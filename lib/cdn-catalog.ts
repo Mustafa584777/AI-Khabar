@@ -21,12 +21,13 @@ export interface PublicSiteMetaSnapshot {
 }
 
 async function fetchJsonWithFallback<T>(urls: string[]): Promise<T | null> {
+  const fetchInit: RequestInit =
+    typeof window !== 'undefined'
+      ? { cache: 'no-cache', mode: 'cors' }
+      : { headers: { Accept: 'application/json' } };
   for (const url of urls) {
     try {
-      const res = await fetch(url, {
-        cache: 'no-cache',
-        mode: 'cors',
-      });
+      const res = await fetch(url, fetchInit);
       if (!res.ok) continue;
       const data = (await res.json()) as T;
       if (data) return data;

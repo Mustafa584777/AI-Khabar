@@ -6,7 +6,7 @@ import { getPromptSlug, getOptimizedImageUrl } from '@/lib/utils';
 export const revalidate = false;
 
 export default async function Page() {
-  const rawPosts = await ServerStorage.getAllPosts(false);
+  const rawPosts = await ServerStorage.getHomepagePosts();
   const categories = await ServerStorage.getAllCategories();
   const settings = await ServerStorage.getSettings();
 

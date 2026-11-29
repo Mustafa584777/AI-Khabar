@@ -1,5 +1,6 @@
 import { Category, PromptPost, SiteSettings, SearchQueryItem, PlanTier } from '@/types/prompt';
 import { INITIAL_CATEGORIES, INITIAL_SETTINGS } from './site-defaults';
+import { INITIAL_FEED_POSTS } from './initial-feed';
 import { fetchPublicCatalogFromCdn } from './cdn-catalog';
 import { db as firestoreDb, isFirebaseConfigured } from './firebase-db';
 import {
@@ -58,7 +59,6 @@ function ensureDataDir() {
 
 function readJsonFile<T>(filePath: string, fallback: T): T {
   try {
-    ensureDataDir();
     if (fs.existsSync(filePath)) {
       const raw = fs.readFileSync(filePath, 'utf-8');
       return JSON.parse(raw);
@@ -471,6 +471,41 @@ export const ServerStorage = {
 
     const staticPosts = await ServerStorage.getStaticPosts();
     return includeDrafts ? staticPosts : staticPosts.filter((p) => p.status === 'published');
+  },
+
+  getHomepagePosts: async (): Promise<PromptPost[]> => {
+    if (memoryPosts && memoryPosts.length > 0 && Date.now() - memoryPostsTimestamp < POSTS_CACHE_TTL) {
+      return memoryPosts.filter((p) => p.status === 'published');
+    }
+
+    const localPosts = hydrateCompactPosts(readJsonFile<unknown[]>(POSTS_FILE, []));
+    if (localPosts.length > 0) {
+      return localPosts.filter((p) => p.status === 'published');
+    }
+
+    // Edge / Cloudflare Worker cold start fast path: avoid parsing 1.5MB full catalog inside 10ms CPU limit
+    let overlayEdits: PromptPost[] = [];
+    let deletedIds: string[] = [];
+    try {
+      const overlay = await Promise.race([
+        readRecentPostEditsOverlay(),
+        new Promise<{ edits: Record<string, PromptPost>; deletedIds: string[] }>((resolve) =>
+          setTimeout(() => resolve({ edits: {}, deletedIds: [] }), 450)
+        ),
+      ]);
+      overlayEdits = Object.values(overlay.edits || {}) as PromptPost[];
+      deletedIds = overlay.deletedIds || [];
+    } catch {}
+
+    const deletedSet = new Set(deletedIds);
+    const mergedMap = new Map<string, PromptPost>();
+    for (const p of INITIAL_FEED_POSTS) {
+      if (p?.id && !deletedSet.has(p.id)) mergedMap.set(p.id, p);
+    }
+    for (const p of overlayEdits) {
+      if (p?.id && !deletedSet.has(p.id)) mergedMap.set(p.id, p);
+    }
+    return Array.from(mergedMap.values()).filter((p) => p.status === 'published');
   },
 
   getPostBySlug: async (slug: string): Promise<PromptPost | undefined> => {
