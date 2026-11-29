@@ -355,37 +355,6 @@
     "isPremium": false
   },
   {
-    "isNoIndex": false,
-    "imageWidth": 1024,
-    "tags": [
-      "Monochrome",
-      "Gothic",
-      "Cinematic",
-      "Dramatic",
-      "Moody",
-      "Fine-art",
-      "Surreal"
-    ],
-    "preferredAi": "Gemini",
-    "category": "Photorealistic & Portraits",
-    "title": "Melancholic Gothic Portrait with Crows",
-    "promptText": "Cinematic black-and-white medium-full portrait of a young man with dark wavy hair in an open field, wearing a long black wool overcoat billowing in the wind and a dark turtleneck. Hands in pockets, looking thoughtfully upward toward the sky. A flock of black ravens flies dramatically around him at varying depths against an overcast, moody sky. Low-angle perspective, fine 35mm film grain, high contrast monochrome photography, sharp subject focus, aspect ratio 3:4",
-    "additionalImages": [],
-    "imageAlt": "Melancholic Gothic Portrait with Crows",
-    "id": "prompt-1794917066185",
-    "imageFileName": "melancholic-gothic-portrait-with-crows.webp",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@603bd06f7333ad4c2b1e4d25a7a629dff1e7d209/prompts/melancholic-gothic-portrait-with-crows.jpg",
-    "updatedAt": "2026-11-26T10:42:54.477Z",
-    "slug": "melancholic-gothic-portrait-with-crows",
-    "parameters": {
-      "isPremium": true
-    },
-    "variables": [],
-    "imageHeight": 1536,
-    "affiliateProducts": [],
-    "isPremium": true
-  },
-  {
     "imageAlt": "Trending Viral Couple Eyes Prompt Free",
     "imageWidth": 1254,
     "isNoIndex": false,
@@ -415,6 +384,37 @@
     "isPremium": true,
     "id": "prompt-1794917236048",
     "variables": []
+  },
+  {
+    "isNoIndex": false,
+    "imageWidth": 1024,
+    "tags": [
+      "Monochrome",
+      "Gothic",
+      "Cinematic",
+      "Dramatic",
+      "Moody",
+      "Fine-art",
+      "Surreal"
+    ],
+    "preferredAi": "Gemini",
+    "category": "Photorealistic & Portraits",
+    "title": "Melancholic Gothic Portrait with Crows",
+    "promptText": "Cinematic black-and-white medium-full portrait of a young man with dark wavy hair in an open field, wearing a long black wool overcoat billowing in the wind and a dark turtleneck. Hands in pockets, looking thoughtfully upward toward the sky. A flock of black ravens flies dramatically around him at varying depths against an overcast, moody sky. Low-angle perspective, fine 35mm film grain, high contrast monochrome photography, sharp subject focus, aspect ratio 3:4",
+    "additionalImages": [],
+    "imageAlt": "Melancholic Gothic Portrait with Crows",
+    "id": "prompt-1794917066185",
+    "imageFileName": "melancholic-gothic-portrait-with-crows.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@603bd06f7333ad4c2b1e4d25a7a629dff1e7d209/prompts/melancholic-gothic-portrait-with-crows.jpg",
+    "updatedAt": "2026-11-26T10:42:54.477Z",
+    "slug": "melancholic-gothic-portrait-with-crows",
+    "parameters": {
+      "isPremium": true
+    },
+    "variables": [],
+    "imageHeight": 1536,
+    "affiliateProducts": [],
+    "isPremium": true
   },
   {
     "category": "Photorealistic & Portraits",
