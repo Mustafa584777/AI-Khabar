@@ -49,8 +49,6 @@ import {
   recordLoadedImageElement,
 } from '@/lib/viewport-cache';
 import { useRouter } from 'next/navigation';
-import { AdsterraBanner300x250 } from '@/components/public/AdsterraBanner300x250';
-import { AdsterraAd, AdsterraResponsiveLeaderboard } from '@/components/public/AdsterraAd';
 
 interface RecommendedPinCardProps {
   pin: PromptPost;
@@ -2144,8 +2142,6 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
                   </Link>
                 </div>
 
-                <AdsterraBanner300x250 key={`ad-${selectedPost.id}`} allowInsideModal />
-
                 {/* Tags */}
                 {selectedPost.tags && selectedPost.tags.length > 0 && (
                   <div className="pt-2 flex flex-wrap items-center gap-1.5">
@@ -2162,6 +2158,13 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
 
                 {/* Comments Section (GitHub-backed) */}
                 <div className="pt-4 mt-2 border-t border-neutral-100 dark:border-neutral-800 space-y-3.5">
+                  <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200/70 dark:border-red-900/50 text-[11px] font-medium text-neutral-700 dark:text-neutral-200">
+                    <span className="px-1.5 py-0.5 rounded bg-[#E60023] text-white text-[9px] font-black uppercase tracking-wider leading-none">
+                      New
+                    </span>
+                    <span>Now you can comment on any prompt &amp; share your thoughts!</span>
+                  </div>
+
                   <div className="flex items-center justify-between">
                     <h3 className="text-sm font-extrabold text-neutral-900 dark:text-white flex items-center gap-2">
                       <MessageSquare className="w-4 h-4 text-[#E60023]" />
@@ -2280,8 +2283,6 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
           </div>
         </section>
 
-        <AdsterraResponsiveLeaderboard key={`lb-${selectedPost.id}`} allowInsideModal className="pt-2" />
-
         {/* "More to explore" / "More Prompts" Masonry Image Grid */}
         <section className="space-y-6 pt-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-neutral-200 dark:border-neutral-800 pb-4">
@@ -2302,76 +2303,58 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
             </span>
           </div>
 
-          <div className="flex items-start gap-6 w-full">
-            {/* Responsive Visual Pins Deterministic Masonry Columns (0 CLS & 0 transitions) */}
-            <div className="flex-1 min-w-0 flex items-start gap-3 sm:gap-4 w-full" id="more-explore-masonry">
-              {exploreMasonryColumns.map((colPins, colIdx) => (
-                <div key={colIdx} className="flex-1 min-w-0 flex flex-col gap-3 sm:gap-4">
-                  {colPins.map((pin) => (
-                    <div
-                      key={pin.id}
-                      ref={(el) => registerExploreCardNode(pin.id, el)}
-                      data-explore-pin-id={pin.id}
-                      className="w-full"
-                    >
-                      <RecommendedPinCard
-                        pin={pin}
-                        isPinBookmarked={bookmarkedIds.includes(pin.id)}
-                        isCopied={copiedPinId === pin.id}
-                        isUnlocked={isPromptUnlocked(pin.id, pin.isPremium)}
-                        isProUser={isProUser}
-                        onSelect={handleSelectPin}
-                        onAspectRatioResolved={handlePinAspectRatioResolved}
-                        onGenerate={(e, p) => {
-                          e.stopPropagation();
-                          const isPinUnlocked = isPromptUnlocked(p.id, p.isPremium);
-                          if (!isPinUnlocked) {
-                            handleSelectPin(p);
-                            return;
+          {/* Responsive Visual Pins Deterministic Masonry Columns (0 CLS & 0 transitions) */}
+          <div className="flex items-start gap-3 sm:gap-4 w-full" id="more-explore-masonry">
+            {exploreMasonryColumns.map((colPins, colIdx) => (
+              <div key={colIdx} className="flex-1 min-w-0 flex flex-col gap-3 sm:gap-4">
+                {colPins.map((pin) => (
+                  <div
+                    key={pin.id}
+                    ref={(el) => registerExploreCardNode(pin.id, el)}
+                    data-explore-pin-id={pin.id}
+                    className="w-full"
+                  >
+                    <RecommendedPinCard
+                      pin={pin}
+                      isPinBookmarked={bookmarkedIds.includes(pin.id)}
+                      isCopied={copiedPinId === pin.id}
+                      isUnlocked={isPromptUnlocked(pin.id, pin.isPremium)}
+                      isProUser={isProUser}
+                      onSelect={handleSelectPin}
+                      onAspectRatioResolved={handlePinAspectRatioResolved}
+                      onGenerate={(e, p) => {
+                        e.stopPropagation();
+                        const isPinUnlocked = isPromptUnlocked(p.id, p.isPremium);
+                        if (!isPinUnlocked) {
+                          handleSelectPin(p);
+                          return;
+                        }
+                        if (typeof window !== 'undefined') {
+                          sessionStorage.setItem('auraprompt_studio_preload', p.promptText);
+                          sessionStorage.setItem('promptcms_studio_preload', p.promptText);
+                          if (p.imageUrl) {
+                            sessionStorage.setItem('promptcms_studio_image_preload', p.imageUrl);
                           }
-                          if (typeof window !== 'undefined') {
-                            sessionStorage.setItem('auraprompt_studio_preload', p.promptText);
-                            sessionStorage.setItem('promptcms_studio_preload', p.promptText);
-                            if (p.imageUrl) {
-                              sessionStorage.setItem('promptcms_studio_image_preload', p.imageUrl);
-                            }
-                          }
-                          setSelectedPost(null);
-                          startRouteNavigation('/create', 'Opening AI Studio...');
-                          router.push('/create');
-                          showToast('Loaded prompt into Create Studio!');
-                        }}
-                        onCopy={(e, p) => handleQuickCopyPin(e, p)}
-                        onToggleBookmark={(e, p) => {
-                          e.stopPropagation();
-                          if (!userAccount?.isLoggedIn) {
-                            openAuthModal('Please sign in or create an account to save prompts.');
-                            return;
-                          }
-                          toggleBookmark(p.id);
-                        }}
-                      />
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
-
-            {/* Desktop Sticky Skyscraper Side Rail (only mounts iframe on >= 1280px) */}
-            <div className="hidden xl:flex flex-col gap-6 w-[176px] shrink-0 sticky top-24 self-start items-center">
-              <AdsterraAd
-                variant="160x300"
-                allowInsideModal
-                minWidthMediaQuery="(min-width: 1280px)"
-                compact
-              />
-              <AdsterraAd
-                variant="160x600"
-                allowInsideModal
-                minWidthMediaQuery="(min-width: 1280px)"
-                compact
-              />
-            </div>
+                        }
+                        setSelectedPost(null);
+                        startRouteNavigation('/create', 'Opening AI Studio...');
+                        router.push('/create');
+                        showToast('Loaded prompt into Create Studio!');
+                      }}
+                      onCopy={(e, p) => handleQuickCopyPin(e, p)}
+                      onToggleBookmark={(e, p) => {
+                        e.stopPropagation();
+                        if (!userAccount?.isLoggedIn) {
+                          openAuthModal('Please sign in or create an account to save prompts.');
+                          return;
+                        }
+                        toggleBookmark(p.id);
+                      }}
+                    />
+                  </div>
+                ))}
+              </div>
+            ))}
           </div>
 
           {/* Bottom Infinite Scroll Sentinel & Loader */}

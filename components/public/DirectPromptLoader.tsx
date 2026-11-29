@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import { useRouter } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import { useApp } from '@/context/AppContext';
 import { Header } from '@/components/public/Header';
@@ -61,6 +62,7 @@ export function DirectPromptLoader({
   id: string;
   initialPost?: PromptPost | null;
 }) {
+  const router = useRouter();
   const { posts, selectedPost, setSelectedPost, currentView, setIsDirectRouteHost, ensureFullCatalogLoaded } = useApp();
   const initializedIdRef = useRef<string | null>(null);
 
@@ -75,10 +77,22 @@ export function DirectPromptLoader({
     // Only initialize ONCE per route id so closing or selecting recommended cards never snaps back to initialPost
     if (initializedIdRef.current === id) return;
 
+    const pushDirectPromptHistory = (post: PromptPost) => {
+      if (typeof window !== 'undefined' && !window.history.state?.hasHomeEntry && !window.history.state?.isPromptDetail) {
+        window.history.replaceState({ isHome: true }, '', '/');
+        window.history.pushState(
+          { postId: post.id, selectedPostId: post.id, isPromptDetail: true, hasHomeEntry: true },
+          '',
+          window.location.pathname
+        );
+      }
+    };
+
     if (initialPost) {
       initializedIdRef.current = id;
       setSelectedPost(initialPost);
       writeCachedPrompt(id, initialPost);
+      pushDirectPromptHistory(initialPost);
       return;
     }
 
@@ -104,6 +118,7 @@ export function DirectPromptLoader({
       initializedIdRef.current = id;
       setSelectedPost(matched);
       writeCachedPrompt(id, matched);
+      pushDirectPromptHistory(matched);
       return;
     }
 
@@ -111,6 +126,7 @@ export function DirectPromptLoader({
     if (cached) {
       initializedIdRef.current = id;
       setSelectedPost(cached);
+      pushDirectPromptHistory(cached);
       return;
     }
 
@@ -122,6 +138,7 @@ export function DirectPromptLoader({
         initializedIdRef.current = id;
         setSelectedPost(deepMatch);
         writeCachedPrompt(id, deepMatch);
+        pushDirectPromptHistory(deepMatch);
         return;
       }
 
@@ -132,6 +149,7 @@ export function DirectPromptLoader({
             initializedIdRef.current = id;
             setSelectedPost(data.post);
             writeCachedPrompt(id, data.post);
+            pushDirectPromptHistory(data.post);
           }
         })
         .catch(() => {});
@@ -181,6 +199,29 @@ export function DirectPromptLoader({
       <div className="min-h-screen bg-[#fafafa] dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 font-sans transition-colors flex flex-col">
         <Header />
         <AIStudioTool />
+        <BottomNav />
+      </div>
+    );
+  }
+
+  useEffect(() => {
+    if (!selectedPost && initializedIdRef.current) {
+      if (typeof window !== 'undefined' && window.location.pathname === '/') {
+        try {
+          router.push('/');
+        } catch {}
+      }
+    }
+  }, [selectedPost, router]);
+
+  if (!selectedPost && initializedIdRef.current) {
+    return (
+      <div className="min-h-screen bg-[#fafafa] dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 font-sans transition-colors flex flex-col pb-20 sm:pb-8">
+        <Header />
+        <main id="view-public-home" className="flex-1">
+          <PromptGrid />
+        </main>
+        <Footer />
         <BottomNav />
       </div>
     );
