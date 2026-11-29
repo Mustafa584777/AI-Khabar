@@ -911,7 +911,7 @@
   },
   {
     "isPremium": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@ed826cd47cdbc9773ccb732bb3e7e464438c05bb/prompts/prompt-seen-gemini-boy.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a050ddc12ecabc80b5916ae53260aa26cc5ffc9b/prompts/prompt-seen-gemini-boy.jpg",
     "imageFileName": "prompt-seen-gemini-boy.webp",
     "preferredAi": "Gemini",
     "imageAlt": "prompt seen gemini boy",
@@ -966,7 +966,7 @@
   },
   {
     "imageFileName": "prompt-seen-girl-prompt.webp",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@ed826cd47cdbc9773ccb732bb3e7e464438c05bb/prompts/prompt-seen-girl-prompt.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a050ddc12ecabc80b5916ae53260aa26cc5ffc9b/prompts/prompt-seen-girl-prompt.jpg",
     "imageHeight": 1536,
     "imageAlt": "prompt seen girl prompt",
     "isNoIndex": false,
@@ -2874,39 +2874,6 @@
       "Volumetric Lighting",
       "Industrial Loft",
       "Photography Aesthetic"
-    ]
-  },
-  {
-    "deletedAt": "2026-11-27T10:51:24.845Z",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1793339685469.jpg",
-    "isPremium": false,
-    "status": "trash",
-    "promptText": "Professional real photograph of a person sitting on an old wooden chair in the middle of a lush tropical garden at daytime. The garden is overflowing with blooming pink rose bushes, large dark green banana leaves, and dense foliage. Extremely realistic natural lighting with ethereal god rays cascading through the trees, creating a dreamy atmosphere. The sunlight creates a strong rim light around the subject and the leaves, with a subtle haze and cinematic lens flare effect. The composition is balanced and serene. Natural light saturated colours, aspect ratio 3:4",
-    "updatedAt": "2026-11-27T10:51:24.845Z",
-    "additionalImages": [],
-    "previousStatus": "published",
-    "imageAlt": "Ethereal Garden Editorial Portrait",
-    "title": "Ethereal Garden Editorial Portrait",
-    "isNoIndex": true,
-    "category": "Fashion & Editorial Photography",
-    "slug": "ethereal-garden-editorial-portrait",
-    "variables": [],
-    "id": "prompt-1793339737203",
-    "imageWidth": 1024,
-    "imageFileName": "ethereal-garden-editorial-portrait.webp",
-    "affiliateProducts": [],
-    "imageHeight": 1536,
-    "parameters": {
-      "isPremium": false
-    },
-    "tags": [
-      "Golden-hour",
-      "Editorial-fashion",
-      "Nature-photography",
-      "Cinematic-portrait",
-      "Linen-style",
-      "Sun-drenched",
-      "Candid-pose"
     ]
   },
   {
@@ -4903,7 +4870,7 @@
   {
     "variables": [],
     "additionalImages": [],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1792669318471.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a050ddc12ecabc80b5916ae53260aa26cc5ffc9b/prompts/cinematic-motion-blur-silhouette-portrait.webp",
     "imageAlt": "Cinematic Motion Blur Silhouette Portrait",
     "promptText": "Cinematic side-profile portrait of user, with glasses, tilted to the right. The portrait features dramatic silhouette lighting with an intense fiery orange rim light tracing the hair, face, enhanced by long horizontal light streaks dragging toward the left. Deep moody background contrasting into dark teal on the left. Highly atmospheric, 85mm lens portrait, rich contrast, film grain texture, aspect ratio 3:4",
     "isPremium": true,
@@ -5011,7 +4978,7 @@
       "Depth-of-field",
       "Dramatic-photography"
     ],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1792504076856.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a050ddc12ecabc80b5916ae53260aa26cc5ffc9b/prompts/ethereal-twilight-portrait-in-floral-meadow.webp",
     "isTrending": false,
     "title": "Ethereal Twilight Portrait in Floral Meadow",
     "isNoIndex": true,
@@ -5045,7 +5012,7 @@
     "isPremium": false,
     "imageFileName": "ethereal-lavender-ethnic-portraiture.webp",
     "isNoIndex": true,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1792504060903.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a050ddc12ecabc80b5916ae53260aa26cc5ffc9b/prompts/ethereal-lavender-ethnic-portraiture.webp",
     "imageAlt": "Ethereal Lavender Ethnic Portraiture",
     "promptText": "A 4-panel collage in a 2x2 grid of half-body candid phone photographs of a young South Asian woman with long dark wavy hair outdoors in bright daytime. She wears an elegant light purple ethnic outfit with a matching sheer dupatta. Each panel shows a distinct natural pose: hands clasped, gently touching her hair, glancing over her shoulder, and smiling straight at the camera. Harsh direct sunlight creates crisp, defined shadows across her dress. The background shows historic stone architecture and lush green trees. Ultra-clear smartphone photography aesthetic, perfectly sharp with no blur, authentic skin micro-texture, aspect ratio 3:4",
     "tags": [
@@ -5071,7 +5038,7 @@
     "imageAlt": "Golden Hour Portrait Masterclass",
     "title": "Golden Hour Portrait Masterclass",
     "updatedAt": "2026-11-05T12:07:51.017Z",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1792503714777.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a050ddc12ecabc80b5916ae53260aa26cc5ffc9b/prompts/golden-hour-portrait-masterclass.webp",
     "id": "prompt-1792503839210",
     "imageHeight": 1536,
     "imageWidth": 1024,
@@ -5119,7 +5086,7 @@
     "negativePrompt": "",
     "imageHeight": 1536,
     "imageAlt": "Ethereal Beachside Saree Portrait",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1792503700583.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a050ddc12ecabc80b5916ae53260aa26cc5ffc9b/prompts/ethereal-beachside-saree-portrait.webp",
     "imageWidth": 1024,
     "slug": "ethereal-beachside-saree-portrait",
     "isFeatured": false
@@ -5395,38 +5362,6 @@
     "isTrending": false
   },
   {
-    "id": "prompt-1792220363840",
-    "imageFileName": "elegant-rose-petal-portrait-instagram-frame.webp",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@ed826cd47cdbc9773ccb732bb3e7e464438c05bb/prompts/elegant-rose-petal-portrait-instagram-frame.webp",
-    "updatedAt": "2026-11-05T12:07:37.956Z",
-    "imageHeight": 1536,
-    "isTrending": false,
-    "promptText": "A professional portrait of a stunning Indian woman with long dark hair, wearing an intricate fuchsia-magenta lehenga with elaborate gold embroidery, looking over her shoulder at the camera with a soft, confident smile, expressive brown eyes, skin texture is natural and flawless, the portrait is encased in a realistic white Instagram post interface overlay, behind the main subject are multiple artistic semi-transparent close-up crops of her eyes, the background is a minimalist soft-focus grey studio wall, floating vibrant pink rose petals scattered throughout the frame, elegant typography overlay with 'BE YOUR OWN KIND OF BEAUTIFUL' and 'POOJA', soft directional beauty lighting, high contrast between the muted grey background and the vibrant magenta dress, cinematic color grading, sharp focus on the subject's face, 85mm lens, 8k resolution, photorealistic, elegant magazine style composition, aspect ratio 3:4",
-    "imageAlt": "Elegant Rose Petal Portrait Instagram Frame",
-    "isPremium": false,
-    "tags": [
-      "Editorial",
-      "Social-media-style",
-      "Cultural-fashion",
-      "Rose-petal",
-      "Glamour-portrait",
-      "Photorealistic",
-      "High-fashion"
-    ],
-    "imageWidth": 1024,
-    "variables": [],
-    "isFeatured": false,
-    "category": "Fashion & Editorial Photography",
-    "negativePrompt": "",
-    "isNoIndex": true,
-    "additionalImages": [],
-    "slug": "elegant-rose-petal-portrait-instagram-frame",
-    "parameters": {
-      "isPremium": false
-    },
-    "title": "Elegant Rose Petal Portrait Instagram Frame"
-  },
-  {
     "tags": [
       "Creative Portrait",
       "Mixed Media Portrait",
@@ -5481,7 +5416,7 @@
     "parameters": {
       "isPremium": false
     },
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1792220145619.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a050ddc12ecabc80b5916ae53260aa26cc5ffc9b/prompts/minimalist-split-color-editorial-indian-portrait.webp",
     "promptText": "A professional portrait of a stunning Indian woman with long dark hair, wearing an intricate fuchsia-magenta lehenga with elaborate gold embroidery, looking over her shoulder at the camera with a soft, confident smile, expressive brown eyes, skin texture is natural and flawless, the portrait is encased in a realistic white Instagram post interface overlay, behind the main subject are multiple artistic semi-transparent close-up crops of her eyes, the background is a minimalist soft-focus grey studio wall, floating vibrant pink rose petals scattered throughout the frame, elegant typography overlay with 'BE YOUR OWN KIND OF BEAUTIFUL' and 'POOJA', soft directional beauty lighting, high contrast between the muted grey background and the vibrant magenta dress, cinematic color grading, sharp focus on the subject's face, 85mm lens, 8k resolution, photorealistic, elegant magazine style composition, aspect ratio 3:4",
     "title": "Minimalist Split-Color Editorial Indian Portrait",
     "isTrending": false,
@@ -6010,7 +5945,7 @@
     "title": "Ethereal Autumn Field Cinematic Portrait",
     "imageAlt": "Ethereal Autumn Field Cinematic Portrait",
     "promptText": "Professional cinematic full-body portrait of a contemplative young man standing amidst a dense, sweeping field of fluffy white Kans grass. The subject has dark hair, wearing a casual light pink and white checkered button-up shirt and faded blue denim jeans. His posture is pensive, with his head bowed downwards, his left hand tucked into his jeans pocket, and his right hand lightly touching the back of his neck. The lighting is soft and diffused, casting an ethereal glow on the grass plumes. The color palette is dominated by dreamy teal, cyan, and desaturated white tones, evoking a melancholy and nostalgic mood. Shot with an 85mm lens at f/1.8, creating a soft, blurred background with deep atmospheric haze. The sky above is a vast, expansive gradient of soft teal with wispy, ethereal clouds. The image possesses a slight organic film grain and a soft, dreamy quality that enhances the emotional narrative. High-detail textures on the fabric and grass, expert focus on the subject, photorealistic, cinematic composition, aspect ratio 3:4",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1791891872478.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a050ddc12ecabc80b5916ae53260aa26cc5ffc9b/prompts/ethereal-autumn-field-cinematic-portrait.webp",
     "updatedAt": "2026-11-02T07:41:54.519Z",
     "imageHeight": 1536,
     "slug": "ethereal-autumn-field-cinematic-portrait",
@@ -14399,43 +14334,6 @@
     "promptText": "Maintain the exact facial identity of the uploaded user photo and transform the user into a hyper-realistic cinematic portrait leaning casually beside a stylish Royal Enfield Hunter 350 in a clean modern city street during sunny daytime. The user wears a fitted white t-shirt, cargo pants, sneakers, and sunglasses for a youthful urban rider vibe. Bright natural sunlight creates clean highlights across the face and bike body. Buildings, street textures, and light shadows create a premium city atmosphere. The Hunter 350 appears sharp and modern with realistic paint reflections. The user faces the camera confidently with relaxed posture. Ultra-realistic cinematic photography with crisp details and sharp textures. Clear Sharp face. Quality: 4K. Aspect ratio 3:4.",
     "slug": "urban-lifestyle-professional-rider-portrait",
     "isTrending": false
-  },
-  {
-    "isTrending": false,
-    "negativePrompt": "",
-    "additionalImages": [],
-    "updatedAt": "2026-11-27T07:43:29.365Z",
-    "promptText": "IMPORTANT – FACE LOCK:\nUse the uploaded image as the ONLY facial identity reference. Preserve the exact facial identity, face shape, eyes, hairstyle, skin texture and natural imperfections.\n\nCreate a photorealistic dreamy outdoor portrait matching the reference: the user sitting on a dark green wooden park bench, leaning forward with both forearms resting across the thighs while holding an open book close to the chest. Head tilted downward, eyes looking toward the book, creating a quiet thoughtful mood. Wear a light lavender button-up shirt with sleeves naturally rolled slightly, dark trousers and a metal wristwatch.\n\nBACKGROUND:\nA lush green grass field completely scattered with numerous red, orange, yellow and brown autumn leaves. Keep the background richly textured but softly diffused.\n\nLIGHTING – EXTREMELY OVER-EXAGGERATED:\nStrong low-angle golden sunlight directly hitting the subject from the front-left. Deliberately create an overexposed dreamy glow across the face, arms, shirt and book. Add intense golden bloom, white halation, veiling flare, soft light leaks, glowing skin highlights and a misty optical diffusion layer. Bright sunlight should appear to spread softly across the image rather than producing crisp photographic contrast.\n\nETHEREAL EFFECT:\nSoft-focus vintage smartphone photograph, heavy atmospheric diffusion, subtle lens haze, glowing edges, creamy highlight roll-off, slightly washed-out blacks and naturally imperfect exposure.\n\nCOLOR GRADING:\nWarm dreamy autumn palette, rich but softened green grass, glowing orange/red leaves, pastel lavender shirt, warm golden skin, slightly faded shadows, low contrast, creamy highlights and subtle film-like warmth.\n\nKeep facial features and hands sharp enough to remain realistic underneath the dreamy glow. No CGI.",
-    "imageHeight": 1536,
-    "variables": [],
-    "imageAlt": "Golden Hour Park Reading Portrait",
-    "status": "draft",
-    "tags": [
-      "Golden Hour",
-      "Book Lover",
-      "Autumn Vibe",
-      "Soft Lighting",
-      "Portrait Photography",
-      "Cinematic",
-      "Natural Light"
-    ],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/golden-hour-park-reading-portrait.webp",
-    "isFeatured": false,
-    "isPremium": false,
-    "imageWidth": 1024,
-    "isNoIndex": true,
-    "id": "prompt-1787463083141",
-    "parameters": {
-      "requestedByName": null,
-      "requestedPromptDescription": null,
-      "isPremium": false,
-      "requestedByAvatar": null,
-      "requestedByEmail": null,
-      "isRequested": false
-    },
-    "slug": "golden-hour-park-reading-portrait",
-    "category": "Lifestyle Photography",
-    "title": "Golden Hour Park Reading Portrait"
   },
   {
     "id": "prompt-1787463057970",
