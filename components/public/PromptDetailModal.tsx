@@ -42,6 +42,7 @@ import Link from 'next/link';
 import { startRouteNavigation, pushPromptHistoryState } from '@/lib/navigation';
 import { PersonalizationEngine } from '@/lib/personalization';
 import { getPromptSlug, slugify, getOptimizedImageUrl, getImageFallbackCandidates, detectPostAspectRatio, getPromptMetaDescription, formatPromptForClipboard } from '@/lib/utils';
+import { getSeededCommentsForPost, mergeCommentsWithSeed } from '@/lib/seed-comments';
 import {
   isImageUrlCachedInMemory,
   getCachedImageAspectRatio,
@@ -973,7 +974,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
     }
   };
 
-  // Load GitHub-backed comments for active prompt
+  // Load seeded + GitHub-backed comments for active prompt
   useEffect(() => {
     const postId = selectedPost?.id;
     if (!postId) {
@@ -981,28 +982,48 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
       return;
     }
 
+    const seedContext = {
+      title: selectedPost.title,
+      category: selectedPost.category,
+      aiTool: selectedPost.preferredAi || selectedPost.aiTool,
+      postDate: selectedPost.publishedAt || selectedPost.createdAt,
+    };
+
     let cancelled = false;
-    setIsLoadingComments(true);
+    const initialSeeded = getSeededCommentsForPost(postId, seedContext);
+    setComments(initialSeeded);
+    setIsLoadingComments(false);
     setCommentInput('');
 
-    fetch(`/api/comments?postId=${encodeURIComponent(postId)}`, { cache: 'no-store' })
+    const params = new URLSearchParams({ postId });
+    if (seedContext.title) params.set('title', seedContext.title.slice(0, 120));
+    if (seedContext.category) params.set('category', seedContext.category.slice(0, 80));
+    if (seedContext.aiTool) params.set('aiTool', seedContext.aiTool.slice(0, 40));
+    if (seedContext.postDate) params.set('postDate', seedContext.postDate.slice(0, 30));
+
+    fetch(`/api/comments?${params.toString()}`, { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : Promise.reject(res)))
       .then((data) => {
         if (!cancelled && data?.success && Array.isArray(data.comments)) {
-          setComments(data.comments);
+          setComments(mergeCommentsWithSeed(postId, data.comments, seedContext));
         }
       })
       .catch(() => {
-        if (!cancelled) setComments([]);
-      })
-      .finally(() => {
-        if (!cancelled) setIsLoadingComments(false);
+        if (!cancelled) setComments(initialSeeded);
       });
 
     return () => {
       cancelled = true;
     };
-  }, [selectedPost?.id]);
+  }, [
+    selectedPost?.id,
+    selectedPost?.title,
+    selectedPost?.category,
+    selectedPost?.preferredAi,
+    selectedPost?.aiTool,
+    selectedPost?.publishedAt,
+    selectedPost?.createdAt,
+  ]);
 
   const handleSubmitComment = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -1018,6 +1039,13 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
       return;
     }
     if (isSubmittingComment) return;
+
+    const seedContext = {
+      title: selectedPost.title,
+      category: selectedPost.category,
+      aiTool: selectedPost.preferredAi || selectedPost.aiTool,
+      postDate: selectedPost.publishedAt || selectedPost.createdAt,
+    };
 
     const optimisticId = `cmt_temp_${Date.now()}`;
     const optimisticComment: PromptComment = {
@@ -1045,6 +1073,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
           userName: userAccount.name || userAccount.username,
           userAvatar: userAccount.avatar,
           text: trimmed,
+          ...seedContext,
         }),
       });
       const data = await res.json();
@@ -1052,7 +1081,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
         throw new Error(data.error || 'Failed to post comment');
       }
       if (Array.isArray(data.comments)) {
-        setComments(data.comments);
+        setComments(mergeCommentsWithSeed(selectedPost.id, data.comments, seedContext));
       }
       showToast('Comment posted!');
     } catch (err: any) {
@@ -1069,6 +1098,13 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
     const prevComments = comments;
     setComments((prev) => prev.filter((c) => c.id !== commentId));
 
+    const seedContext = {
+      title: selectedPost.title,
+      category: selectedPost.category,
+      aiTool: selectedPost.preferredAi || selectedPost.aiTool,
+      postDate: selectedPost.publishedAt || selectedPost.createdAt,
+    };
+
     try {
       const res = await fetch('/api/comments', {
         method: 'DELETE',
@@ -1077,6 +1113,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
           postId: selectedPost.id,
           commentId,
           userId: userAccount.id,
+          ...seedContext,
         }),
       });
       const data = await res.json();
@@ -1084,7 +1121,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
         throw new Error(data.error || 'Failed to delete comment');
       }
       if (Array.isArray(data.comments)) {
-        setComments(data.comments);
+        setComments(mergeCommentsWithSeed(selectedPost.id, data.comments, seedContext));
       }
       showToast('Comment deleted');
     } catch (err: any) {

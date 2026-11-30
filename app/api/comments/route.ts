@@ -7,10 +7,29 @@ import {
 } from '@/lib/github-assets-server';
 import { checkRateLimit, createRateLimitResponse, getClientIp, sanitizePayload } from '@/lib/security';
 import { ServerStorage } from '@/lib/server-storage';
+import { SeedCommentContext } from '@/lib/seed-comments';
 import { PromptComment } from '@/types/prompt';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
+
+function extractSeedContextFromParams(searchParams: URLSearchParams): SeedCommentContext {
+  return {
+    title: searchParams.get('title')?.slice(0, 120) || undefined,
+    category: searchParams.get('category')?.slice(0, 80) || undefined,
+    aiTool: searchParams.get('aiTool')?.slice(0, 40) || undefined,
+    postDate: searchParams.get('postDate')?.slice(0, 30) || undefined,
+  };
+}
+
+function extractSeedContextFromBody(body: Record<string, any>): SeedCommentContext {
+  return {
+    title: typeof body?.title === 'string' ? body.title.slice(0, 120) : undefined,
+    category: typeof body?.category === 'string' ? body.category.slice(0, 80) : undefined,
+    aiTool: typeof body?.aiTool === 'string' ? body.aiTool.slice(0, 40) : undefined,
+    postDate: typeof body?.postDate === 'string' ? body.postDate.slice(0, 30) : undefined,
+  };
+}
 
 export async function GET(req: NextRequest) {
   try {
@@ -20,7 +39,8 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ success: false, error: 'Missing postId' }, { status: 400 });
     }
 
-    const comments = await readCommentsFromGitHub(postId);
+    const seedContext = extractSeedContextFromParams(searchParams);
+    const comments = await readCommentsFromGitHub(postId, seedContext);
     return NextResponse.json(
       { success: true, comments },
       {
@@ -129,7 +149,8 @@ export async function POST(req: NextRequest) {
       createdAt: new Date().toISOString(),
     };
 
-    const saveRes = await addCommentToGitHub(postId, newComment);
+    const seedContext = extractSeedContextFromBody(body);
+    const saveRes = await addCommentToGitHub(postId, newComment, seedContext);
     if (!saveRes.success) {
       return NextResponse.json(
         { success: false, error: saveRes.error || 'Failed to save comment to GitHub' },
@@ -174,7 +195,8 @@ export async function DELETE(req: NextRequest) {
       );
     }
 
-    const res = await deleteCommentFromGitHub(postId, commentId, userId);
+    const seedContext = extractSeedContextFromBody(body);
+    const res = await deleteCommentFromGitHub(postId, commentId, userId, seedContext);
     if (!res.success) {
       return NextResponse.json(
         { success: false, error: res.error || 'Failed to delete comment' },

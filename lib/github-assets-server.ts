@@ -1,6 +1,7 @@
 import { Category, PromptComment, PromptPost, SiteSettings } from '@/types/prompt';
 import { getPromptSlug } from './utils';
 import { compactPostsForJson, hydrateCompactPosts } from './post-normalizer';
+import { mergeCommentsWithSeed, SeedCommentContext } from './seed-comments';
 
 export interface GitHubAssetsConfig {
   token: string;
@@ -1300,13 +1301,16 @@ function normalizeCommentsArray(raw: unknown): PromptComment[] {
   );
 }
 
-export async function readCommentsFromGitHub(postId: string): Promise<PromptComment[]> {
+export async function readCommentsFromGitHub(
+  postId: string,
+  context?: SeedCommentContext
+): Promise<PromptComment[]> {
   const safeId = sanitizeCommentPostId(postId);
   if (!safeId) return [];
 
   const cached = commentsMemoryCache.get(safeId);
   if (cached && Date.now() - cached.cachedAt < COMMENTS_CACHE_TTL_MS) {
-    return cached.comments;
+    return mergeCommentsWithSeed(safeId, cached.comments, context);
   }
 
   const cfg = resolveGitHubAssetsConfig();
@@ -1321,10 +1325,11 @@ export async function readCommentsFromGitHub(postId: string): Promise<PromptComm
       const data = await cdnRes.json().catch(() => []);
       const normalized = normalizeCommentsArray(data);
       commentsMemoryCache.set(safeId, { comments: normalized, cachedAt: Date.now() });
-      return normalized;
+      return mergeCommentsWithSeed(safeId, normalized, context);
     }
     if (cdnRes.status === 404) {
-      return [];
+      commentsMemoryCache.set(safeId, { comments: [], cachedAt: Date.now() });
+      return mergeCommentsWithSeed(safeId, [], context);
     }
   } catch {
     // Fall through to raw.githubusercontent.com fallback if jsDelivr fails
@@ -1337,11 +1342,11 @@ export async function readCommentsFromGitHub(postId: string): Promise<PromptComm
       const data = await rawRes.json().catch(() => []);
       const normalized = normalizeCommentsArray(data);
       commentsMemoryCache.set(safeId, { comments: normalized, cachedAt: Date.now() });
-      return normalized;
+      return mergeCommentsWithSeed(safeId, normalized, context);
     }
   } catch {}
 
-  return cached?.comments || [];
+  return mergeCommentsWithSeed(safeId, cached?.comments || [], context);
 }
 
 async function fetchCommentFileFromGitHubApi(
@@ -1381,7 +1386,8 @@ async function fetchCommentFileFromGitHubApi(
 
 export async function addCommentToGitHub(
   postId: string,
-  newComment: PromptComment
+  newComment: PromptComment,
+  context?: SeedCommentContext
 ): Promise<{ success: boolean; comments: PromptComment[]; error?: string }> {
   const safeId = sanitizeCommentPostId(postId);
   if (!safeId) {
@@ -1451,7 +1457,7 @@ export async function addCommentToGitHub(
     if (!result.ok) {
       return {
         success: false,
-        comments: result.comments,
+        comments: mergeCommentsWithSeed(safeId, result.comments, context),
         error: result.error,
       };
     }
@@ -1463,7 +1469,7 @@ export async function addCommentToGitHub(
 
     return {
       success: true,
-      comments: result.comments,
+      comments: mergeCommentsWithSeed(safeId, result.comments, context),
     };
   } catch (err: any) {
     return {
@@ -1477,11 +1483,16 @@ export async function addCommentToGitHub(
 export async function deleteCommentFromGitHub(
   postId: string,
   commentId: string,
-  userId: string
+  userId: string,
+  context?: SeedCommentContext
 ): Promise<{ success: boolean; comments: PromptComment[]; error?: string }> {
   const safeId = sanitizeCommentPostId(postId);
   if (!safeId || !commentId || !userId) {
     return { success: false, comments: [], error: 'Missing required fields' };
+  }
+
+  if (commentId.startsWith('cmt_seed_')) {
+    return { success: false, comments: [], error: 'You can only delete your own comments' };
   }
 
   const cfg = resolveGitHubAssetsConfig();
@@ -1496,10 +1507,14 @@ export async function deleteCommentFromGitHub(
     const { comments: existing, sha } = await fetchCommentFileFromGitHubApi(cfg, assetPath);
     const target = existing.find((c) => c.id === commentId);
     if (!target) {
-      return { success: true, comments: existing };
+      return { success: true, comments: mergeCommentsWithSeed(safeId, existing, context) };
     }
     if (target.userId !== userId) {
-      return { success: false, comments: existing, error: 'You can only delete your own comments' };
+      return {
+        success: false,
+        comments: mergeCommentsWithSeed(safeId, existing, context),
+        error: 'You can only delete your own comments',
+      };
     }
 
     const updated = existing.filter((c) => c.id !== commentId);
@@ -1523,7 +1538,7 @@ export async function deleteCommentFromGitHub(
       const errData = await putRes.json().catch(() => ({}));
       return {
         success: false,
-        comments: existing,
+        comments: mergeCommentsWithSeed(safeId, existing, context),
         error: errData?.message || `Failed to delete comment (${putRes.status})`,
       };
     }
@@ -1533,7 +1548,7 @@ export async function deleteCommentFromGitHub(
       `https://purge.jsdelivr.net/gh/${cfg.owner}/${cfg.repo}@${cfg.branch}/${assetPath}`
     ).catch(() => {});
 
-    return { success: true, comments: updated };
+    return { success: true, comments: mergeCommentsWithSeed(safeId, updated, context) };
   } catch (err: any) {
     return {
       success: false,
