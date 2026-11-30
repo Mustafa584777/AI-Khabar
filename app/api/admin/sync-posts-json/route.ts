@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
       success: true,
       count: result.count,
       posts: result.posts,
-      message: `Successfully synchronized and merged ${result.count} prompts from Firebase into posts.json!`,
+      message: `Successfully synchronized and merged ${result.count} prompts from GitHub/posts.json!`,
     });
   } catch (error: any) {
     console.error('Error syncing database to local posts.json:', error);

@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { getPromptSlug, getImageFallbackCandidates } from '@/lib/utils';
 import { compactPostsForJson } from '@/lib/post-normalizer';
+import { StorageService } from '@/lib/storage';
 
 const AdminPostThumb = ({ src, alt, slug }: { src: string; alt: string; slug: string }) => {
   const [fallbackIdx, setFallbackIdx] = useState<number>(-1);
@@ -85,15 +86,15 @@ export const PostsManager = () => {
     try {
       let rawList = posts;
       try {
-        const res = await fetch('/api/posts?all=true&source=firebase', { cache: 'no-store' });
+        const res = await fetch('/api/posts?all=true', { cache: 'no-store' });
         if (res.ok) {
           const data = await res.json();
           if (data.success && Array.isArray(data.posts) && data.posts.length > 0) {
-            rawList = data.posts;
+            rawList = StorageService.applyPendingChangesToPosts(data.posts, true);
           }
         }
       } catch (e) {
-        console.warn('Error fetching from firebase for download:', e);
+        console.warn('Error fetching latest posts.json for download:', e);
       }
 
       // Strict client-side deduplication safeguard before generating posts.json download
@@ -138,40 +139,61 @@ export const PostsManager = () => {
     setIsPushingGitHub(true);
     try {
       const recentCutoff = Date.now() - 14 * 24 * 60 * 60 * 1000;
-      const postUpdates = posts.map((p) => {
+      const pendingEdits = StorageService.getPendingPostEdits();
+      const postUpdatesMap = new Map<string, any>();
+
+      posts.forEach((p) => {
         const updatedTs = new Date(p.updatedAt || p.createdAt || 0).getTime();
-        const isDirtyOrTrash = p.status === 'trash' || updatedTs >= recentCutoff;
+        const isDirtyOrTrash =
+          Boolean(pendingEdits[p.id]) || p.status === 'trash' || updatedTs >= recentCutoff;
         if (isDirtyOrTrash) {
-          return {
-            ...p,
+          const merged = pendingEdits[p.id] ? { ...p, ...pendingEdits[p.id] } : p;
+          postUpdatesMap.set(p.id, {
+            ...merged,
+            slug: getPromptSlug(merged),
+          });
+        } else {
+          postUpdatesMap.set(p.id, {
+            id: p.id,
             slug: getPromptSlug(p),
-          };
+            title: p.title,
+            category: p.category,
+            imageUrl: p.imageUrl,
+            imageAlt: p.imageAlt,
+            imageFileName: p.imageFileName,
+            additionalImages: p.additionalImages,
+            status: p.status,
+            isPremium: p.isPremium,
+            isNoIndex: p.isNoIndex,
+            updatedAt: p.updatedAt,
+          });
         }
-        return {
-          id: p.id,
-          slug: getPromptSlug(p),
-          title: p.title,
-          imageUrl: p.imageUrl,
-          imageAlt: p.imageAlt,
-          imageFileName: p.imageFileName,
-          additionalImages: p.additionalImages,
-          status: p.status,
-          isPremium: p.isPremium,
-          isNoIndex: p.isNoIndex,
-          updatedAt: p.updatedAt,
-        };
       });
 
-      let deletedIds: string[] = [];
+      Object.values(pendingEdits).forEach((pendingPost) => {
+        if (pendingPost?.id && !postUpdatesMap.has(pendingPost.id)) {
+          postUpdatesMap.set(pendingPost.id, {
+            ...pendingPost,
+            slug: getPromptSlug(pendingPost),
+          });
+        }
+      });
+
+      const postUpdates = Array.from(postUpdatesMap.values());
+      const deletedSet = new Set<string>(StorageService.getPendingDeletedPostIds());
+
       if (typeof window !== 'undefined') {
         try {
           const rawDel = localStorage.getItem('promptcms_deleted_ids');
           if (rawDel) {
             const parsed = JSON.parse(rawDel);
-            if (Array.isArray(parsed)) deletedIds = parsed.filter(Boolean);
+            if (Array.isArray(parsed)) {
+              parsed.filter(Boolean).forEach((id: string) => deletedSet.add(id));
+            }
           }
         } catch {}
       }
+      const deletedIds = Array.from(deletedSet);
 
       const res = await fetch('/api/admin/push-posts-github', {
         method: 'POST',
@@ -182,13 +204,14 @@ export const PostsManager = () => {
       if (!res.ok || !data.success) {
         throw new Error(data.error || 'Failed to push posts.json to GitHub');
       }
-      if (Array.isArray(data.posts) && data.posts.length > 0) {
-        setPosts(data.posts);
-      }
+      StorageService.clearPendingPostChanges();
       if (typeof window !== 'undefined') {
         try {
           localStorage.removeItem('promptcms_deleted_ids');
         } catch {}
+      }
+      if (Array.isArray(data.posts) && data.posts.length > 0) {
+        setPosts(data.posts);
       }
       markGitHubPushSynced();
       refreshData();

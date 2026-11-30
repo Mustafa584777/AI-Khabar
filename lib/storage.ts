@@ -14,6 +14,69 @@ const STORAGE_KEY_CACHED_POSTS = 'promptcms_cached_posts';
 const STORAGE_KEY_CACHED_CATEGORIES = 'promptcms_cached_categories';
 const STORAGE_KEY_CACHED_TAGS = 'promptcms_cached_tags';
 const STORAGE_KEY_CACHED_SETTINGS = 'promptcms_cached_settings';
+const STORAGE_KEY_PENDING_POST_EDITS = 'promptcms_pending_post_edits';
+const STORAGE_KEY_PENDING_DELETED_IDS = 'promptcms_deleted_ids';
+const STORAGE_KEY_PENDING_GITHUB_PUSH = 'promptcms_pending_github_push';
+
+function getPostVersionTime(p?: Partial<PromptPost> | null): number {
+  if (!p) return 0;
+  const t = new Date(p.updatedAt || p.publishedAt || p.createdAt || 0).getTime();
+  return Number.isFinite(t) ? t : 0;
+}
+
+export function mergeCategoriesWithDefaults(
+  incomingCats: Category[],
+  activePosts?: PromptPost[]
+): Category[] {
+  const map = new Map<string, Category>();
+  const addCat = (cat: Category | undefined | null) => {
+    if (!cat || !cat.name) return;
+    const key = cat.name.toLowerCase().trim();
+    if (!key) return;
+    const existing = map.get(key);
+    if (!existing) {
+      map.set(key, cat);
+    } else {
+      map.set(key, {
+        ...existing,
+        ...cat,
+        description: cat.description || existing.description,
+        iconName: cat.iconName || existing.iconName || 'Sparkles',
+      });
+    }
+  };
+
+  for (const c of INITIAL_CATEGORIES) addCat(c);
+  if (Array.isArray(incomingCats)) {
+    for (const c of incomingCats) addCat(c);
+  }
+
+  if (Array.isArray(activePosts)) {
+    for (const post of activePosts) {
+      if (!post?.category || post.status === 'trash') continue;
+      const cleanName = post.category.trim();
+      if (!cleanName) continue;
+      const key = cleanName.toLowerCase();
+      if (!map.has(key)) {
+        const slug =
+          cleanName
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/(^-|-$)+/g, '') || `cat-${map.size + 1}`;
+        map.set(key, {
+          id: `cat-${slug}`,
+          name: cleanName,
+          slug,
+          iconName: 'Sparkles',
+          description: `${cleanName} AI image prompts and inspirations.`,
+          sortOrder: map.size,
+        });
+      }
+    }
+  }
+
+  return Array.from(map.values()).sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
+}
 
 export const StorageService = {
   // Instant Cache for Fast 0ms Page Load
@@ -22,7 +85,186 @@ export const StorageService = {
   },
 
   saveCachedPosts: (_posts: PromptPost[]): void => {
-    // No-op: main site prompts are strictly driven by posts.json
+    // No-op: base site prompts are driven by posts.json; admin local changes use pending edits cache
+  },
+
+  // Admin Browser Cache for Real-Time Local Changes (before GitHub push)
+  getPendingPostEdits: (): Record<string, PromptPost> => {
+    if (typeof window === 'undefined') return {};
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY_PENDING_POST_EDITS);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+        ? (parsed as Record<string, PromptPost>)
+        : {};
+    } catch {
+      return {};
+    }
+  },
+
+  getPendingDeletedPostIds: (): string[] => {
+    if (typeof window === 'undefined') return [];
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY_PENDING_DELETED_IDS);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed)
+        ? parsed.filter((x): x is string => typeof x === 'string' && x.length > 0)
+        : [];
+    } catch {
+      return [];
+    }
+  },
+
+  hasPendingPostChanges: (): boolean => {
+    if (typeof window === 'undefined') return false;
+    const edits = StorageService.getPendingPostEdits();
+    const deleted = StorageService.getPendingDeletedPostIds();
+    return Object.keys(edits).length > 0 || deleted.length > 0;
+  },
+
+  savePendingPostEdit: (post: PromptPost): void => {
+    if (typeof window === 'undefined' || !post?.id) return;
+    try {
+      const edits = StorageService.getPendingPostEdits();
+      const safePost: PromptPost = { ...post };
+      // Guard against oversized inline base64 hitting 5MB localStorage quota
+      if (safePost.imageUrl && safePost.imageUrl.startsWith('data:') && safePost.imageUrl.length > 200_000) {
+        const prevImg = edits[post.id]?.imageUrl;
+        if (prevImg && !prevImg.startsWith('data:')) {
+          safePost.imageUrl = prevImg;
+        }
+      }
+      edits[post.id] = safePost;
+      try {
+        localStorage.setItem(STORAGE_KEY_PENDING_POST_EDITS, JSON.stringify(edits));
+      } catch {
+        // Fallback: keep only most recent 50 edits if localStorage quota is tight
+        const trimmed = Object.fromEntries(
+          Object.entries(edits)
+            .sort((a, b) => getPostVersionTime(b[1]) - getPostVersionTime(a[1]))
+            .slice(0, 50)
+        );
+        localStorage.setItem(STORAGE_KEY_PENDING_POST_EDITS, JSON.stringify(trimmed));
+      }
+
+      const deleted = StorageService.getPendingDeletedPostIds().filter((id) => id !== post.id);
+      if (deleted.length > 0) {
+        localStorage.setItem(STORAGE_KEY_PENDING_DELETED_IDS, JSON.stringify(deleted));
+      } else {
+        localStorage.removeItem(STORAGE_KEY_PENDING_DELETED_IDS);
+      }
+    } catch (e) {
+      console.warn('Error saving pending post edit to localStorage:', e);
+    }
+  },
+
+  savePendingPostEditsBatch: (postsToSave: PromptPost[]): void => {
+    if (typeof window === 'undefined' || !Array.isArray(postsToSave) || postsToSave.length === 0) return;
+    try {
+      const edits = StorageService.getPendingPostEdits();
+      const restoredIds = new Set<string>();
+      for (const p of postsToSave) {
+        if (!p?.id) continue;
+        edits[p.id] = p;
+        restoredIds.add(p.id);
+      }
+      localStorage.setItem(STORAGE_KEY_PENDING_POST_EDITS, JSON.stringify(edits));
+      const deleted = StorageService.getPendingDeletedPostIds().filter((id) => !restoredIds.has(id));
+      if (deleted.length > 0) {
+        localStorage.setItem(STORAGE_KEY_PENDING_DELETED_IDS, JSON.stringify(deleted));
+      } else {
+        localStorage.removeItem(STORAGE_KEY_PENDING_DELETED_IDS);
+      }
+    } catch (e) {
+      console.warn('Error saving pending post batch to localStorage:', e);
+    }
+  },
+
+  addPendingDeletedPostIds: (ids: string[]): void => {
+    if (typeof window === 'undefined' || !Array.isArray(ids) || ids.length === 0) return;
+    try {
+      const currentDeleted = new Set(StorageService.getPendingDeletedPostIds());
+      const edits = StorageService.getPendingPostEdits();
+      let editsChanged = false;
+      for (const id of ids) {
+        if (!id) continue;
+        currentDeleted.add(id);
+        if (edits[id]) {
+          delete edits[id];
+          editsChanged = true;
+        }
+      }
+      localStorage.setItem(STORAGE_KEY_PENDING_DELETED_IDS, JSON.stringify(Array.from(currentDeleted)));
+      if (editsChanged) {
+        localStorage.setItem(STORAGE_KEY_PENDING_POST_EDITS, JSON.stringify(edits));
+      }
+    } catch (e) {
+      console.warn('Error saving deleted post IDs to localStorage:', e);
+    }
+  },
+
+  clearPendingPostChanges: (): void => {
+    if (typeof window === 'undefined') return;
+    try {
+      localStorage.removeItem(STORAGE_KEY_PENDING_POST_EDITS);
+      localStorage.removeItem(STORAGE_KEY_PENDING_DELETED_IDS);
+      localStorage.removeItem(STORAGE_KEY_PENDING_GITHUB_PUSH);
+    } catch {}
+  },
+
+  applyPendingChangesToPosts: (
+    basePosts: PromptPost[],
+    includeNonPublished = false
+  ): PromptPost[] => {
+    const edits = StorageService.getPendingPostEdits();
+    const deletedSet = new Set(StorageService.getPendingDeletedPostIds());
+    const editEntries = Object.values(edits);
+
+    if (editEntries.length === 0 && deletedSet.size === 0) {
+      return includeNonPublished
+        ? basePosts
+        : basePosts.filter((p) => p && p.status === 'published');
+    }
+
+    const byId = new Map<string, PromptPost>();
+    const slugToId = new Map<string, string>();
+    const orderedIds: string[] = [];
+
+    const addOrUpdate = (raw: PromptPost, prependIfNew: boolean) => {
+      if (!raw?.id || deletedSet.has(raw.id)) return;
+      const slug = getPromptSlug(raw);
+      const existingId = byId.has(raw.id) ? raw.id : slug ? slugToId.get(slug) : undefined;
+      if (!existingId) {
+        byId.set(raw.id, { ...raw, slug });
+        if (slug) slugToId.set(slug, raw.id);
+        if (prependIfNew) orderedIds.unshift(raw.id);
+        else orderedIds.push(raw.id);
+        return;
+      }
+      const existing = byId.get(existingId)!;
+      byId.set(existingId, { ...existing, ...raw, id: existingId, slug });
+    };
+
+    for (const p of basePosts) {
+      addOrUpdate(p, false);
+    }
+    for (const edited of editEntries) {
+      const targetKey = edited.id;
+      const existing = byId.get(targetKey);
+      if (!existing || getPostVersionTime(edited) >= getPostVersionTime(existing)) {
+        addOrUpdate(edited, true);
+      }
+    }
+
+    const result = orderedIds
+      .map((id) => byId.get(id)!)
+      .filter((p) => Boolean(p) && !deletedSet.has(p.id));
+
+    return includeNonPublished
+      ? result
+      : result.filter((p) => p.status === 'published');
   },
 
   getCachedCategories: (): Category[] => {
@@ -31,7 +273,9 @@ export const StorageService = {
         const saved = localStorage.getItem(STORAGE_KEY_CACHED_CATEGORIES);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return mergeCategoriesWithDefaults(parsed);
+          }
         }
       } catch (e) {
         console.error('Error reading cached categories:', e);
@@ -59,7 +303,7 @@ export const StorageService = {
           if (Array.isArray(parsed) && parsed.length > 0) return parsed;
         }
       } catch (e) {
-        console.error('Error reading cached tags:', e);
+        console.error(e);
       }
     }
     return [];

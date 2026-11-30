@@ -5,7 +5,7 @@ import React, { createContext, useContext, useState, useEffect, ReactNode, useRe
 import { usePathname, useRouter } from 'next/navigation';
 import { triggerConfetti } from '@/lib/confetti';
 import { PromptPost, Category, SiteSettings, AdminUser, UserAccount, AIHistoryItem, AiSearchResult, PlanTier, PromptRequestItem, QueuedPlan } from '@/types/prompt';
-import { StorageService } from '@/lib/storage';
+import { StorageService, mergeCategoriesWithDefaults } from '@/lib/storage';
 import { UserSyncService } from '@/lib/user-sync';
 import {
   INITIAL_FEED_POSTS,
@@ -1355,7 +1355,10 @@ export const AppProvider = ({
       // 1. Primary zero-origin path: fetch published catalog directly from GitHub + jsDelivr CDN
       const catalogPosts = (await fetchPublicCatalogFromCdn()) || [];
 
-      const merged = mergeCatalogByVersion(postsRef.current, catalogPosts);
+      const mergedBase = mergeCatalogByVersion(postsRef.current, catalogPosts);
+      const merged = StorageService.hasPendingPostChanges()
+        ? StorageService.applyPendingChangesToPosts(mergedBase, false)
+        : mergedBase;
       setPosts(merged);
       postsRef.current = merged;
       setIsFullCatalogLoaded(true);
@@ -1368,8 +1371,9 @@ export const AppProvider = ({
         void fetchPublicSiteMetaFromCdn().then((meta) => {
           if (!meta || isSavingRef.current) return;
           if (Array.isArray(meta.categories) && meta.categories.length > 0) {
-            setCategories(meta.categories);
-            StorageService.saveCachedCategories(meta.categories);
+            const safeCategories = mergeCategoriesWithDefaults(meta.categories, merged);
+            setCategories(safeCategories);
+            StorageService.saveCachedCategories(safeCategories);
           }
           if (Array.isArray(meta.tags) && meta.tags.length > 0) {
             setTags(meta.tags);
@@ -1433,7 +1437,11 @@ export const AppProvider = ({
   }, [selectedPost, isFullCatalogLoaded, ensureFullCatalogLoaded]);
 
   const categoryPostCounts = useMemo(() => {
-    if (!isFullCatalogLoaded && Object.keys(INITIAL_CATEGORY_COUNTS).length > 0) {
+    if (
+      !isFullCatalogLoaded &&
+      !StorageService.hasPendingPostChanges() &&
+      Object.keys(INITIAL_CATEGORY_COUNTS).length > 0
+    ) {
       return INITIAL_CATEGORY_COUNTS;
     }
     const counts: Record<string, number> = {};
@@ -1447,11 +1455,14 @@ export const AppProvider = ({
     return counts;
   }, [posts, isFullCatalogLoaded]);
 
-  // Admin posts are loaded live from Firebase Firestore for the Editorial CMS
+  // Admin posts are loaded directly from posts.json + local browser pending edits cache
   const [adminPosts, setAdminPosts] = useState<PromptPost[]>([]);
   const [hasPendingGitHubPush, setHasPendingGitHubPush] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
-      return localStorage.getItem('promptcms_pending_github_push') === 'true';
+      return (
+        localStorage.getItem('promptcms_pending_github_push') === 'true' ||
+        StorageService.hasPendingPostChanges()
+      );
     }
     return false;
   });
@@ -1468,6 +1479,7 @@ export const AppProvider = ({
   }, []);
 
   const markGitHubPushSynced = useCallback(() => {
+    StorageService.clearPendingPostChanges();
     markPendingGitHubPush(false);
   }, [markPendingGitHubPush]);
 
@@ -1475,7 +1487,9 @@ export const AppProvider = ({
     postsRef.current = posts;
   }, [posts]);
   const [isLoadingPosts, setIsLoadingPosts] = useState<boolean>(false);
-  const [categories, setCategories] = useState<Category[]>(() => initialCategories || INITIAL_CATEGORIES);
+  const [categories, setCategories] = useState<Category[]>(() =>
+    mergeCategoriesWithDefaults(initialCategories || INITIAL_CATEGORIES)
+  );
   const [tags, setTags] = useState<string[]>([
     'Portrait',
     '35mm',
@@ -2278,7 +2292,7 @@ export const AppProvider = ({
     try {
       const isAdminView = currentView === 'admin' || isAuthenticated || (typeof window !== 'undefined' && (window.location.pathname.includes('admin') || window.location.pathname.includes('cms-login')));
       const fetchPosts = isAdminView
-        ? fetch('/api/posts?all=true&source=firebase', { cache: 'no-store' })
+        ? fetch('/api/posts?all=true', { cache: 'no-store' })
             .then(async (res) => {
               if (res.ok && !isSavingRef.current) {
                 const data = await res.json();
@@ -2295,10 +2309,12 @@ export const AppProvider = ({
                       cleanList.push({ ...p, slug });
                     }
                   }
-                  setAdminPosts(cleanList);
-                  const publishedClean = cleanList.filter((p) => p.status === 'published');
+                  const withLocalPending = StorageService.applyPendingChangesToPosts(cleanList, true);
+                  setAdminPosts(withLocalPending);
+                  const publishedClean = withLocalPending.filter((p) => p.status === 'published');
                   setPosts(publishedClean);
                   postsRef.current = publishedClean;
+                  setCategories((prev) => mergeCategoriesWithDefaults(prev, withLocalPending));
                 }
               }
             })
@@ -2313,8 +2329,9 @@ export const AppProvider = ({
           if (res.ok) {
             const data = await res.json();
             if (data.success && Array.isArray(data.categories)) {
-              setCategories(data.categories);
-              StorageService.saveCachedCategories(data.categories);
+              const mergedCats = mergeCategoriesWithDefaults(data.categories, postsRef.current);
+              setCategories(mergedCats);
+              StorageService.saveCachedCategories(mergedCats);
             }
           }
         })
@@ -2409,8 +2426,20 @@ export const AppProvider = ({
       const reqs = StorageService.getPromptRequests();
       if (reqs && reqs.length > 0) setPromptRequests(reqs);
 
-      // Public site prompts are strictly loaded from posts.json (INITIAL_POSTS)
-      if (currentView === 'admin' || isAuthenticated) {
+      // Public & Admin site prompts load from posts.json + local browser pending edits cache
+      if (StorageService.hasPendingPostChanges()) {
+        const baseFeed = StorageService.getCachedPosts();
+        const withPendingPub = StorageService.applyPendingChangesToPosts(baseFeed, false);
+        if (withPendingPub.length > 0) {
+          setPosts(withPendingPub);
+          postsRef.current = withPendingPub;
+        }
+        if (currentView === 'admin' || isAuthenticated) {
+          const withPendingAdmin = StorageService.applyPendingChangesToPosts(baseFeed, true);
+          setAdminPosts(withPendingAdmin);
+          setIsLoadingPosts(false);
+        }
+      } else if (currentView === 'admin' || isAuthenticated) {
         const cachedPosts = StorageService.getCachedPosts();
         if (cachedPosts && cachedPosts.length > 0) {
           setPosts(cachedPosts);
@@ -2420,7 +2449,7 @@ export const AppProvider = ({
 
       const cachedCats = StorageService.getCachedCategories();
       if (cachedCats && cachedCats.length > 0) {
-        setCategories(cachedCats);
+        setCategories(mergeCategoriesWithDefaults(cachedCats));
       }
 
       const cachedTags = StorageService.getCachedTags();
@@ -2860,41 +2889,38 @@ export const AppProvider = ({
 
   const savePost = async (post: PromptPost): Promise<PromptPost> => {
     isSavingRef.current = true;
+    const now = new Date().toISOString();
+    const postSlug = getPromptSlug(post);
+    const optimisticPost: PromptPost = {
+      ...post,
+      slug: postSlug,
+      updatedAt: post.updatedAt || now,
+    };
 
-    // Unrecord from deleted IDs list if re-saving
-    if (typeof window !== 'undefined') {
-      try {
-        const rawDel = localStorage.getItem('promptcms_deleted_ids');
-        if (rawDel) {
-          const list: string[] = JSON.parse(rawDel);
-          const filtered = list.filter((id) => id !== post.id);
-          localStorage.setItem('promptcms_deleted_ids', JSON.stringify(filtered));
-        }
-      } catch {}
-    }
+    // Persist immediately in browser cache so reloads retain edits before GitHub push
+    StorageService.savePendingPostEdit(optimisticPost);
 
     // Immediate optimistic local update for BOTH admin CMS and public catalog
-    const postSlug = getPromptSlug(post);
     setAdminPosts((prev) => {
-      const idx = prev.findIndex((p) => p.id === post.id || (postSlug && getPromptSlug(p) === postSlug));
+      const idx = prev.findIndex((p) => p.id === optimisticPost.id || (postSlug && getPromptSlug(p) === postSlug));
       if (idx >= 0) {
         const updated = [...prev];
-        updated[idx] = { ...updated[idx], ...post, slug: postSlug };
+        updated[idx] = { ...updated[idx], ...optimisticPost, slug: postSlug };
         return updated;
       }
-      return [{ ...post, slug: postSlug }, ...prev];
+      return [{ ...optimisticPost, slug: postSlug }, ...prev];
     });
     setPosts((prev) => {
       let next: PromptPost[];
-      if (post.status !== 'published') {
-        next = prev.filter((p) => p.id !== post.id);
+      if (optimisticPost.status !== 'published') {
+        next = prev.filter((p) => p.id !== optimisticPost.id);
       } else {
-        const idx = prev.findIndex((p) => p.id === post.id || (postSlug && getPromptSlug(p) === postSlug));
+        const idx = prev.findIndex((p) => p.id === optimisticPost.id || (postSlug && getPromptSlug(p) === postSlug));
         if (idx >= 0) {
           next = [...prev];
-          next[idx] = { ...next[idx], ...post, slug: postSlug };
+          next[idx] = { ...next[idx], ...optimisticPost, slug: postSlug };
         } else {
-          next = [{ ...post, slug: postSlug }, ...prev];
+          next = [{ ...optimisticPost, slug: postSlug }, ...prev];
         }
       }
       postsRef.current = next;
@@ -2902,15 +2928,18 @@ export const AppProvider = ({
     });
 
     try {
-      // Send to server to persist locally/in Firestore (posts.json updates ONLY when user manually clicks Push)
+      // Send to server to handle image upload/normalization (posts.json updates ONLY when user manually clicks Push)
       const res = await fetch('/api/posts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(post),
+        body: JSON.stringify(optimisticPost),
       });
 
       const data = await res.json();
       if (data.success && Array.isArray(data.posts)) {
+        const savedPost: PromptPost = data.post || optimisticPost;
+        StorageService.savePendingPostEdit(savedPost);
+
         const seenSlugs = new Set<string>();
         const seenIds = new Set<string>();
         const cleanPosts: PromptPost[] = [];
@@ -2923,15 +2952,16 @@ export const AppProvider = ({
             cleanPosts.push({ ...p, slug });
           }
         }
-        setAdminPosts(cleanPosts);
-        const publishedClean = cleanPosts.filter((p) => p.status === 'published');
+        const mergedWithPending = StorageService.applyPendingChangesToPosts(cleanPosts, true);
+        setAdminPosts(mergedWithPending);
+        const publishedClean = mergedWithPending.filter((p) => p.status === 'published');
         setPosts(publishedClean);
         postsRef.current = publishedClean;
+        setCategories((prev) => mergeCategoriesWithDefaults(prev, mergedWithPending));
 
-        const savedPost = data.post || post;
         setSelectedPostState((prev) => (prev && prev.id === savedPost.id ? savedPost : prev));
         markPendingGitHubPush(true);
-        showToast('Prompt saved! Click "Push posts.json to GitHub" when ready.');
+        showToast('Prompt saved in local cache! Click "Push posts.json to GitHub" to publish live.');
 
         return savedPost;
       } else {
@@ -2939,7 +2969,8 @@ export const AppProvider = ({
       }
     } catch (err: any) {
       console.error('Failed to save post on server:', err);
-      showToast(err.message || 'Error saving to server database');
+      markPendingGitHubPush(true);
+      showToast(err.message || 'Saved locally in browser cache');
       throw err;
     } finally {
       setTimeout(() => {
@@ -2968,6 +2999,8 @@ export const AppProvider = ({
 
     const sourceList = adminPosts.length > 0 ? adminPosts : posts;
     const affectedPosts = sourceList.filter((p) => p && idSet.has(p.id));
+    const trashedForCache = applyTrashTransform(affectedPosts);
+    StorageService.savePendingPostEditsBatch(trashedForCache);
 
     setAdminPosts((prev) => applyTrashTransform(prev));
     setPosts((prev) => {
@@ -2986,8 +3019,9 @@ export const AppProvider = ({
       });
       const data = await res.json();
       if (data.success && Array.isArray(data.posts)) {
-        setAdminPosts(data.posts);
-        const publishedRemaining = data.posts.filter((p: PromptPost) => p.status === 'published');
+        const mergedWithPending = StorageService.applyPendingChangesToPosts(data.posts, true);
+        setAdminPosts(mergedWithPending);
+        const publishedRemaining = mergedWithPending.filter((p: PromptPost) => p.status === 'published');
         setPosts(publishedRemaining);
         postsRef.current = publishedRemaining;
       }
@@ -3025,6 +3059,8 @@ export const AppProvider = ({
 
     const sourceList = adminPosts.length > 0 ? adminPosts : posts;
     const affectedPosts = sourceList.filter((p) => p && idSet.has(p.id));
+    const restoredForCache = applyRestoreTransform(affectedPosts);
+    StorageService.savePendingPostEditsBatch(restoredForCache);
 
     setAdminPosts((prev) => {
       const nextAdmin = applyRestoreTransform(prev);
@@ -3044,8 +3080,9 @@ export const AppProvider = ({
       });
       const data = await res.json();
       if (data.success && Array.isArray(data.posts)) {
-        setAdminPosts(data.posts);
-        const publishedRemaining = data.posts.filter((p: PromptPost) => p.status === 'published');
+        const mergedWithPending = StorageService.applyPendingChangesToPosts(data.posts, true);
+        setAdminPosts(mergedWithPending);
+        const publishedRemaining = mergedWithPending.filter((p: PromptPost) => p.status === 'published');
         setPosts(publishedRemaining);
         postsRef.current = publishedRemaining;
       }
@@ -3065,17 +3102,8 @@ export const AppProvider = ({
     isSavingRef.current = true;
     const idSet = new Set(ids);
 
-    // Save deleted IDs to localStorage until pushed to GitHub
-    if (typeof window !== 'undefined') {
-      try {
-        const raw = localStorage.getItem('promptcms_deleted_ids');
-        const list: string[] = raw ? JSON.parse(raw) : [];
-        ids.forEach((id) => {
-          if (!list.includes(id)) list.push(id);
-        });
-        localStorage.setItem('promptcms_deleted_ids', JSON.stringify(list));
-      } catch {}
-    }
+    // Save deleted IDs & clear from pending edits in browser cache until pushed to GitHub
+    StorageService.addPendingDeletedPostIds(ids);
 
     setAdminPosts((prev) => prev.filter((p) => !idSet.has(p.id)));
     setPosts((prev) => {
@@ -3112,9 +3140,11 @@ export const AppProvider = ({
       });
       const data = await res.json();
       if (data.success && Array.isArray(data.posts)) {
-        const remaining = data.posts.filter((p: PromptPost) => !idSet.has(p.id));
-        setAdminPosts(remaining);
-        const publishedRemaining = remaining.filter((p: PromptPost) => p.status === 'published');
+        const mergedWithPending = StorageService.applyPendingChangesToPosts(data.posts, true).filter(
+          (p: PromptPost) => !idSet.has(p.id)
+        );
+        setAdminPosts(mergedWithPending);
+        const publishedRemaining = mergedWithPending.filter((p: PromptPost) => p.status === 'published');
         setPosts(publishedRemaining);
         postsRef.current = publishedRemaining;
       }

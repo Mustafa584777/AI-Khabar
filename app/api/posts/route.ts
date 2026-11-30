@@ -27,14 +27,18 @@ function getExtraSyncFiles(): Array<{ path: string; content: string }> {
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
-    const fromFirebase = searchParams.get('source') === 'firebase' || searchParams.get('admin') === 'true';
+    const forceFreshJson =
+      searchParams.get('admin') === 'true' ||
+      searchParams.get('all') === 'true' ||
+      searchParams.get('source') === 'posts.json' ||
+      searchParams.get('source') === 'firebase';
     const hasCacheBust = searchParams.has('t');
-    const includeDrafts = fromFirebase || searchParams.get('all') === 'true';
+    const includeDrafts = forceFreshJson;
     const category = searchParams.get('category');
     const tool = searchParams.get('tool');
     const search = searchParams.get('search');
 
-    let posts = await ServerStorage.getAllPosts(includeDrafts, fromFirebase);
+    let posts = await ServerStorage.getAllPosts(includeDrafts, forceFreshJson);
 
     if (category && category !== 'all') {
       posts = posts.filter(
@@ -61,7 +65,7 @@ export async function GET(req: NextRequest) {
       {
         headers: {
           'Cache-Control':
-            fromFirebase || hasCacheBust
+            forceFreshJson || hasCacheBust
               ? 'no-store, no-cache, must-revalidate, max-age=0'
               : 'public, s-maxage=15, stale-while-revalidate=30',
         },
@@ -90,7 +94,7 @@ export async function POST(req: NextRequest) {
 
       const idSet = new Set(ids);
       const now = new Date().toISOString();
-      const currentAll = await ServerStorage.getFirebasePosts();
+      const currentAll = await ServerStorage.getAdminCatalogPosts();
       const updatesToSave: PromptPost[] = [];
 
       for (const p of currentAll) {
@@ -184,7 +188,7 @@ export async function POST(req: NextRequest) {
     }
 
     const saved = await ServerStorage.savePost(body, token);
-    const fetchedPosts = await ServerStorage.getFirebasePosts();
+    const fetchedPosts = await ServerStorage.getAdminCatalogPosts();
 
     // Ensure the just-saved post unconditionally overrides any stale copy by ID or slug
     const savedSlug = getPromptSlug(saved);
@@ -269,7 +273,7 @@ export async function DELETE(req: NextRequest) {
     await ServerStorage.deletePosts(idsToDelete, token);
     const idSet = new Set(idsToDelete);
     const adminPosts = ServerStorage.applyReconciledPosts(
-      (await ServerStorage.getFirebasePosts()).filter((p) => p && !idSet.has(p.id)),
+      (await ServerStorage.getAdminCatalogPosts()).filter((p) => p && !idSet.has(p.id)),
       { writeLocalJson: shouldPushGitHub }
     );
 

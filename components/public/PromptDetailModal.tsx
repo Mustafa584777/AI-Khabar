@@ -51,6 +51,16 @@ import {
 } from '@/lib/viewport-cache';
 import { useRouter } from 'next/navigation';
 
+function seededHash(seed: number, id: string): number {
+  let h = (seed ^ 0x9e3779b9) >>> 0;
+  for (let i = 0; i < id.length; i++) {
+    h = Math.imul(h ^ id.charCodeAt(i), 0x85ebca6b) >>> 0;
+  }
+  h ^= h >>> 13;
+  h = Math.imul(h, 0xc2b2ae35) >>> 0;
+  return (h ^ (h >>> 16)) >>> 0;
+}
+
 interface RecommendedPinCardProps {
   pin: PromptPost;
   isPinBookmarked: boolean;
@@ -595,7 +605,9 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
     historyStackRef.current = historyStack;
   }, [historyStack]);
 
-  // Cleanly synchronize historyStack whenever selectedPost changes
+  const [exploreRandomSeed, setExploreRandomSeed] = useState<number>(0);
+
+  // Cleanly synchronize historyStack and randomize "More to explore" seed whenever selectedPost changes
   useEffect(() => {
     if (!selectedPost) {
       setHistoryStack([]);
@@ -611,6 +623,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
       return [...prev, selectedPost];
     });
     setDisplayedCount(INITIAL_RECOMMENDED_COUNT);
+    setExploreRandomSeed(Math.floor(Math.random() * 2_000_000_000) + 1);
   }, [selectedPost]);
 
   // Dynamic SEO description & title updates for active prompt modal
@@ -1147,7 +1160,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
     };
   }, [selectedPost]);
 
-  // Recommendation engine: Relevance Scoring & Matching Algorithm
+  // Randomized "More to explore" discovery feed (fresh random order per opened prompt, 0 duplicate images)
   const allRecommendedPins = useMemo(() => {
     if (!selectedPost) return [];
 
@@ -1157,65 +1170,24 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
     if (selectedPost.id) seenIds.add(selectedPost.id);
     if (selectedPost.imageUrl) seenUrls.add(selectedPost.imageUrl);
 
-    // 1. Filter all available posts excluding the current active post
-    const otherPublished = posts.filter((p) => {
-      if (!p || p.id === selectedPost.id || p.status !== 'published') return false;
-      if (p.imageUrl && seenUrls.has(p.imageUrl)) return false;
-      return true;
-    });
+    const uniqueOtherPublished: PromptPost[] = [];
+    for (const post of posts) {
+      if (!post || post.status !== 'published') continue;
+      if (seenIds.has(post.id)) continue;
+      if (post.imageUrl && seenUrls.has(post.imageUrl)) continue;
+      seenIds.add(post.id);
+      if (post.imageUrl) seenUrls.add(post.imageUrl);
+      uniqueOtherPublished.push(post);
+    }
 
-    // Target category & tags for matching
-    const targetCategory = selectedPost.category?.trim().toLowerCase();
-    const targetTags = new Set(
-      (selectedPost.tags || [])
-        .map((t) => (typeof t === 'string' ? t.trim().toLowerCase() : ''))
-        .filter(Boolean)
-    );
+    if (exploreRandomSeed !== 0) {
+      uniqueOtherPublished.sort(
+        (a, b) => seededHash(exploreRandomSeed, a.id) - seededHash(exploreRandomSeed, b.id)
+      );
+    }
 
-    // 2. Calculate relevance score for each remaining post based purely on Tag Overlap (+3 points per matching tag)
-    const scored = otherPublished.map((post) => {
-      let score = 0;
-
-      // Tag Overlap: +3 points for every matching tag
-      if (Array.isArray(post.tags)) {
-        post.tags.forEach((tag) => {
-          const cleanTag = typeof tag === 'string' ? tag.trim().toLowerCase() : '';
-          if (cleanTag && targetTags.has(cleanTag)) {
-            score += 3;
-          }
-        });
-      }
-
-      return { post, score };
-    });
-
-    // 3. Sort posts descending by their total relevance score
-    scored.sort((a, b) => {
-      if (b.score !== a.score) {
-        return b.score - a.score;
-      }
-      // Stable secondary tie-breaker: newest first
-      const timeA = new Date(a.post.createdAt || 0).getTime();
-      const timeB = new Date(b.post.createdAt || 0).getTime();
-      return timeB - timeA;
-    });
-
-    // 4. Arrange posts in descending score order with deduplication
-    const combined: PromptPost[] = [];
-
-    scored.forEach(({ post }) => {
-      if (
-        !seenIds.has(post.id) &&
-        (!post.imageUrl || !seenUrls.has(post.imageUrl))
-      ) {
-        seenIds.add(post.id);
-        if (post.imageUrl) seenUrls.add(post.imageUrl);
-        combined.push(post);
-      }
-    });
-
-    return combined;
-  }, [selectedPost, posts]);
+    return uniqueOtherPublished;
+  }, [selectedPost, posts, exploreRandomSeed]);
 
   const hasMoreLoadedPins = displayedCount < allRecommendedPins.length;
   const hasMorePins = hasMoreLoadedPins || !isFullCatalogLoaded;
@@ -2331,7 +2303,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
                 </span>
               </h2>
               <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1">
-                Visual photo prompts with matching aesthetics & tags. Click any image to open.
+                Discover randomized photo prompts &amp; creative inspirations. Click any image to open.
               </p>
             </div>
 

@@ -1,6 +1,6 @@
 import { Category, PromptPost, SiteSettings, SearchQueryItem, PlanTier } from '@/types/prompt';
 import { INITIAL_CATEGORIES, INITIAL_SETTINGS } from './site-defaults';
-import { INITIAL_FEED_POSTS } from './initial-feed';
+import { INITIAL_FEED_CATEGORIES, INITIAL_FEED_POSTS } from './initial-feed';
 import { fetchPublicCatalogFromCdn } from './cdn-catalog';
 import { db as firestoreDb, isFirebaseConfigured } from './firebase-db';
 import {
@@ -8,9 +8,6 @@ import {
   getDoc,
   setDoc,
   deleteDoc,
-  writeBatch,
-  collection,
-  getDocs,
 } from 'firebase/firestore/lite';
 import { cleanTagsArray, canonicalizeTag } from './tag-utils';
 import { uploadImageToCloudinary } from './cloudinary-server';
@@ -96,17 +93,6 @@ function recordDeletedPostIds(ids: string[]): void {
   memoryDeletedIds = current;
   const list = Array.from(current);
   writeJsonFile(DELETED_POSTS_FILE, list);
-
-  if (isFirebaseConfigured()) {
-    setDoc(
-      doc(firestoreDb, 'settings', 'deleted_posts'),
-      {
-        ids: list,
-        updatedAt: new Date().toISOString(),
-      },
-      { merge: true }
-    ).catch((e) => console.error('Firestore recordDeletedPostIds error:', e));
-  }
 }
 
 function unrecordDeletedPostId(id: string): void {
@@ -116,17 +102,6 @@ function unrecordDeletedPostId(id: string): void {
     memoryDeletedIds = current;
     const list = Array.from(current);
     writeJsonFile(DELETED_POSTS_FILE, list);
-
-    if (isFirebaseConfigured()) {
-      setDoc(
-        doc(firestoreDb, 'settings', 'deleted_posts'),
-        {
-          ids: list,
-          updatedAt: new Date().toISOString(),
-        },
-        { merge: true }
-      ).catch((e) => console.error('Firestore unrecordDeletedPostId error:', e));
-    }
   }
 }
 
@@ -215,30 +190,7 @@ async function readRecentPostEditsOverlay(): Promise<{
     ...readPendingEditsTemp(),
     ...memoryRecentEdits,
   };
-  if (!isFirebaseConfigured()) {
-    return { edits: localOverlay, deletedIds: [] };
-  }
-  try {
-    const snap = await getDoc(doc(firestoreDb, 'settings', 'recent_post_edits'));
-    if (snap.exists()) {
-      const data = snap.data() as any;
-      const remoteEdits = (data?.edits && typeof data.edits === 'object' ? data.edits : {}) as Record<
-        string,
-        PromptPost
-      >;
-      const deletedIds = Array.isArray(data?.deletedIds) ? (data.deletedIds as string[]) : [];
-      for (const [k, v] of Object.entries(remoteEdits)) {
-        if (!v || !v.id) continue;
-        if (!localOverlay[k] || getPostVersionTime(v) >= getPostVersionTime(localOverlay[k])) {
-          localOverlay[k] = v;
-        }
-      }
-      return { edits: localOverlay, deletedIds };
-    }
-  } catch (err) {
-    console.warn('Firestore recent_post_edits read notice:', err);
-  }
-  return { edits: localOverlay, deletedIds: [] };
+  return { edits: localOverlay, deletedIds: Array.from(getDeletedPostIds()) };
 }
 
 async function recordRecentPostEditOverlay(post: PromptPost): Promise<void> {
@@ -253,38 +205,6 @@ async function recordRecentPostEditOverlay(post: PromptPost): Promise<void> {
   );
   memoryRecentEdits = cappedLocal;
   writePendingEditsTemp(cappedLocal);
-
-  if (!isFirebaseConfigured()) return;
-  try {
-    // Merge into the single settings/recent_post_edits doc (1 read + 1 write instead of 469-doc collection scan)
-    let baseEdits: Record<string, PromptPost> = {};
-    try {
-      const existingSnap = await getDoc(doc(firestoreDb, 'settings', 'recent_post_edits'));
-      if (existingSnap.exists()) {
-        const d = existingSnap.data() as any;
-        if (d?.edits && typeof d.edits === 'object') {
-          baseEdits = d.edits;
-        }
-      }
-    } catch {}
-
-    const combined = { ...baseEdits, ...memoryRecentEdits, [post.id]: post };
-    const capped = Object.fromEntries(
-      Object.entries(combined)
-        .sort((a, b) => getPostVersionTime(b[1]) - getPostVersionTime(a[1]))
-        .slice(0, 80)
-    );
-    await setDoc(
-      doc(firestoreDb, 'settings', 'recent_post_edits'),
-      cleanForFirestore({
-        edits: capped,
-        updatedAt: new Date().toISOString(),
-      }),
-      { merge: true }
-    );
-  } catch (err) {
-    console.warn('Firestore recent_post_edits write notice:', err);
-  }
 }
 
 let memoryCategories: Category[] | null = null;
@@ -383,20 +303,6 @@ export const ServerStorage = {
       if (overlayPosts.length > 0) {
         sources.push(overlayPosts);
       }
-
-      if (options?.includeCollectionScanFallback && (!githubPosts || githubPosts.length === 0) && isFirebaseConfigured()) {
-        try {
-          const postsSnap = await getDocs(collection(firestoreDb, 'posts'));
-          const fbPosts: PromptPost[] = [];
-          postsSnap.forEach((docSnap) => {
-            const data = docSnap.data() as PromptPost;
-            if (data && data.id) fbPosts.push(data);
-          });
-          if (fbPosts.length > 0) sources.push(fbPosts);
-        } catch (err) {
-          console.warn('Firestore collection fallback notice:', err);
-        }
-      }
     }
 
     const merged = ServerStorage.deduplicatePosts(mergePostListsPreferNewest(sources));
@@ -408,7 +314,6 @@ export const ServerStorage = {
   syncDatabaseToLocalPosts: async (): Promise<{ count: number; posts: PromptPost[] }> => {
     const merged = await ServerStorage.mergePostsWithSources({
       forceRemote: true,
-      includeCollectionScanFallback: true,
     });
     const cleaned = ServerStorage.applyReconciledPosts(merged, { writeLocalJson: true });
     return { count: cleaned.length, posts: cleaned };
@@ -456,17 +361,21 @@ export const ServerStorage = {
     return ServerStorage.mergePostsWithSources({ forceRemote: false });
   },
 
-  getFirebasePosts: async (): Promise<PromptPost[]> => {
+  getAdminCatalogPosts: async (): Promise<PromptPost[]> => {
     return ServerStorage.mergePostsWithSources({
       forceRemote: true,
-      includeCollectionScanFallback: false,
     });
   },
 
-  getAllPosts: async (includeDrafts = false, fromFirebase = false): Promise<PromptPost[]> => {
-    if (fromFirebase) {
-      const fbPosts = await ServerStorage.getFirebasePosts();
-      return includeDrafts ? fbPosts : fbPosts.filter((p) => p.status === 'published');
+  // Backward-compatible alias (loads strictly from posts.json / GitHub, no Firebase)
+  getFirebasePosts: async (): Promise<PromptPost[]> => {
+    return ServerStorage.getAdminCatalogPosts();
+  },
+
+  getAllPosts: async (includeDrafts = false, forceFreshJson = false): Promise<PromptPost[]> => {
+    if (forceFreshJson) {
+      const catalogPosts = await ServerStorage.getAdminCatalogPosts();
+      return includeDrafts ? catalogPosts : catalogPosts.filter((p) => p.status === 'published');
     }
 
     const staticPosts = await ServerStorage.getStaticPosts();
@@ -538,18 +447,6 @@ export const ServerStorage = {
 
     const posts = await ServerStorage.mergePostsWithSources({ forceRemote: true });
     let existing = post.id ? posts.find((p) => p.id === post.id) : undefined;
-
-    // Check Firestore for existing post by ID when not present in merged list
-    if (!existing && post.id && isFirebaseConfigured()) {
-      try {
-        const snap = await getDoc(doc(firestoreDb, 'posts', post.id));
-        if (snap.exists()) {
-          existing = snap.data() as PromptPost;
-        }
-      } catch (lookupErr) {
-        console.warn('Firestore existing post lookup notice:', lookupErr);
-      }
-    }
 
     // Prevent saving a duplicate with the same slug or same title when creating new post without matching ID
     if (!existing && computedSlug) {
@@ -809,16 +706,9 @@ export const ServerStorage = {
       console.warn('Memory cache update notice:', syncLocalErr);
     }
 
-    // Persist to single recent_post_edits overlay + individual Firestore doc (non-fatal if Firestore daily quota is exhausted)
+    // Persist locally in memory + tmp overlay without overwriting data/posts.json until explicit GitHub push
     unrecordDeletedPostId(savedPost.id);
     await recordRecentPostEditOverlay(savedPost);
-    if (isFirebaseConfigured()) {
-      try {
-        await setDoc(doc(firestoreDb, 'posts', savedPost.id), cleanForFirestore(savedPost));
-      } catch (fErr: any) {
-        console.warn('Firestore savePost notice (continuing with memory sync):', fErr?.message || fErr);
-      }
-    }
 
     // Auto-create category if needed
     if (savedPost.category && savedPost.category.trim()) {
@@ -856,7 +746,7 @@ export const ServerStorage = {
 
   savePostsBatch: async (postsToUpdate: PromptPost[]): Promise<PromptPost[]> => {
     if (!Array.isArray(postsToUpdate) || postsToUpdate.length === 0) {
-      return ServerStorage.getFirebasePosts();
+      return ServerStorage.getAdminCatalogPosts();
     }
     const existingAll = await ServerStorage.mergePostsWithSources({ forceRemote: false });
     const byId = new Map<string, PromptPost>();
@@ -886,46 +776,6 @@ export const ServerStorage = {
     memoryPosts = cleanedAll;
     memoryPostsTimestamp = Date.now();
 
-    if (isFirebaseConfigured()) {
-      try {
-        let baseEdits: Record<string, PromptPost> = {};
-        try {
-          const existingSnap = await getDoc(doc(firestoreDb, 'settings', 'recent_post_edits'));
-          if (existingSnap.exists()) {
-            const d = existingSnap.data() as any;
-            if (d?.edits && typeof d.edits === 'object') baseEdits = d.edits;
-          }
-        } catch {}
-
-        const remoteCombined = { ...baseEdits, ...cappedEdits };
-        const remoteCapped = Object.fromEntries(
-          Object.entries(remoteCombined)
-            .sort((a, b) => getPostVersionTime(b[1]) - getPostVersionTime(a[1]))
-            .slice(0, 80)
-        );
-        await setDoc(
-          doc(firestoreDb, 'settings', 'recent_post_edits'),
-          cleanForFirestore({
-            edits: remoteCapped,
-            updatedAt: new Date().toISOString(),
-          }),
-          { merge: true }
-        );
-
-        const batch = writeBatch(firestoreDb);
-        let count = 0;
-        for (const p of postsToUpdate) {
-          if (!p?.id) continue;
-          batch.set(doc(firestoreDb, 'posts', p.id), cleanForFirestore(p));
-          count++;
-          if (count >= 450) break;
-        }
-        if (count > 0) await batch.commit();
-      } catch (err) {
-        console.warn('Firestore savePostsBatch notice:', err);
-      }
-    }
-
     return cleanedAll;
   },
 
@@ -933,13 +783,13 @@ export const ServerStorage = {
     return ServerStorage.deletePosts([id], token);
   },
 
-  deletePosts: async (ids: string[], token?: string): Promise<void> => {
+  deletePosts: async (ids: string[], _token?: string): Promise<void> => {
     if (!Array.isArray(ids) || ids.length === 0) return;
     const cleanIds = ids.filter(Boolean);
     if (cleanIds.length === 0) return;
     const idSet = new Set(cleanIds);
 
-    await recordDeletedPostIds(cleanIds);
+    recordDeletedPostIds(cleanIds);
 
     // Update in-memory cache and pending edits without overwriting data/posts.json until explicit GitHub push
     try {
@@ -955,34 +805,6 @@ export const ServerStorage = {
       memoryPostsTimestamp = Date.now();
     } catch (localDelErr) {
       console.warn('Memory delete sync notice:', localDelErr);
-    }
-
-    if (isFirebaseConfigured()) {
-      try {
-        await setDoc(
-          doc(firestoreDb, 'settings', 'recent_post_edits'),
-          { deletedIds: Array.from(getDeletedPostIds()), updatedAt: new Date().toISOString() },
-          { merge: true }
-        );
-      } catch {}
-    }
-
-    // 1. Remove from Firebase Firestore (Admin CMS database)
-    if (isFirebaseConfigured()) {
-      try {
-        const batch = writeBatch(firestoreDb);
-        let batchCount = 0;
-        for (const id of cleanIds) {
-          batch.delete(doc(firestoreDb, 'posts', id));
-          batchCount++;
-          if (batchCount >= 450) break;
-        }
-        if (batchCount > 0) {
-          await batch.commit();
-        }
-      } catch (err) {
-        console.error('Firestore deletePosts error:', err);
-      }
     }
   },
 
@@ -1029,18 +851,6 @@ export const ServerStorage = {
     if (mode === 'replace') {
       finalList = cleanIncoming;
       memoryPosts = cleanIncoming;
-
-      // If replacing in Firestore, update posts_cache doc directly (0 reads)
-      if (isFirebaseConfigured()) {
-        try {
-          await setDoc(doc(firestoreDb, 'settings', 'posts_cache'), cleanForFirestore({
-            posts: cleanIncoming,
-            updatedAt: Date.now(),
-          }));
-        } catch (e) {
-          console.warn('Firestore clear posts notice:', e);
-        }
-      }
     } else {
       // Merge mode: combine existing + incoming by ID
       const existing = hydrateCompactPosts(readJsonFile<unknown[]>(POSTS_FILE, []));
@@ -1057,23 +867,7 @@ export const ServerStorage = {
       memoryPosts = finalList;
     }
 
-    // Batch write to Firebase Firestore
-    if (isFirebaseConfigured() && cleanIncoming.length > 0) {
-      try {
-        const chunkSize = 250;
-        for (let i = 0; i < cleanIncoming.length; i += chunkSize) {
-          const chunk = cleanIncoming.slice(i, i + chunkSize);
-          const batch = writeBatch(firestoreDb);
-          for (const post of chunk) {
-            batch.set(doc(firestoreDb, 'posts', post.id), cleanForFirestore(post));
-          }
-          await batch.commit();
-        }
-      } catch (err) {
-        console.error('Firestore batch restorePosts error:', err);
-      }
-    }
-
+    ServerStorage.applyReconciledPosts(finalList, { writeLocalJson: true });
     return finalList;
   },
 
@@ -1105,25 +899,61 @@ export const ServerStorage = {
   },
 
   // Categories
-  getAllCategories: async (): Promise<Category[]> => {
-    if (memoryCategories && memoryCategories.length > 0) {
-      return memoryCategories;
-    }
+  getAllCategories: async (postsForDerivation?: PromptPost[]): Promise<Category[]> => {
+    const baseDefaults =
+      INITIAL_FEED_CATEGORIES.length > 0
+        ? INITIAL_FEED_CATEGORIES
+        : INITIAL_CATEGORIES.map((c, i) => ({ ...c, sortOrder: i }));
 
-    const initial = INITIAL_CATEGORIES.map((c, i) => ({ ...c, sortOrder: i }));
     let localCats: Category[] = [];
     try {
-      localCats = readJsonFile<Category[]>(CATEGORIES_FILE, initial);
+      localCats = readJsonFile<Category[]>(CATEGORIES_FILE, baseDefaults);
     } catch {
-      localCats = initial;
+      localCats = baseDefaults;
     }
 
     const catMap = new Map<string, Category>();
-    for (const c of localCats) {
-      if (c.name) catMap.set(c.name.toLowerCase(), c);
+    const upsertCat = (c: Category) => {
+      if (!c?.name) return;
+      const key = c.name.toLowerCase().trim();
+      if (!key) return;
+      if (!catMap.has(key)) {
+        catMap.set(key, c);
+      }
+    };
+
+    if (Array.isArray(memoryCategories)) {
+      for (const c of memoryCategories) upsertCat(c);
     }
-    for (const c of initial) {
-      if (c.name && !catMap.has(c.name.toLowerCase())) catMap.set(c.name.toLowerCase(), c);
+    for (const c of localCats) upsertCat(c);
+    for (const c of baseDefaults) upsertCat(c);
+    for (const c of INITIAL_CATEGORIES) upsertCat(c);
+
+    // Ensure every active category referenced in posts.json is always included
+    const sourcePosts =
+      Array.isArray(postsForDerivation) && postsForDerivation.length > 0
+        ? postsForDerivation
+        : await ServerStorage.getStaticPosts().catch(() => []);
+    for (const p of sourcePosts) {
+      if (!p?.category || p.status === 'trash') continue;
+      const cleanName = p.category.trim();
+      if (!cleanName) continue;
+      const key = cleanName.toLowerCase();
+      if (!catMap.has(key)) {
+        const slug =
+          cleanName
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/(^-|-$)+/g, '') || `cat-${catMap.size + 1}`;
+        catMap.set(key, {
+          id: `cat-${slug}`,
+          name: cleanName,
+          slug,
+          iconName: 'Sparkles',
+          description: `${cleanName} AI image prompts and inspirations.`,
+          sortOrder: catMap.size,
+        });
+      }
     }
 
     const merged = Array.from(catMap.values()).sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));

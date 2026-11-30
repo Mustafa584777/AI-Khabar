@@ -6,8 +6,9 @@ export const revalidate = 604800;
 
 async function syncMetaToCdn() {
   try {
+    const posts = await ServerStorage.getStaticPosts().catch(() => []);
     const [categories, tags, settings, topQueries] = await Promise.all([
-      ServerStorage.getAllCategories(),
+      ServerStorage.getAllCategories(posts),
       ServerStorage.getAllTags(),
       ServerStorage.getSettings(),
       ServerStorage.getTopSearchQueries(12),
@@ -23,7 +24,8 @@ async function syncMetaToCdn() {
 
 export async function GET() {
   try {
-    const categories = await ServerStorage.getAllCategories();
+    const posts = await ServerStorage.getStaticPosts().catch(() => []);
+    const categories = await ServerStorage.getAllCategories(posts);
     return NextResponse.json(
       { success: true, categories },
       {

@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
     }
 
     const deletedSet = new Set(deletedIds);
-    const serverPosts = await ServerStorage.getFirebasePosts();
+    const serverPosts = await ServerStorage.getAdminCatalogPosts();
 
     // Merge client overrides (supports both compact metadata updates & full new/modified PromptPost objects)
     const clientUpdates = Array.isArray(body?.postUpdates)
@@ -80,6 +80,7 @@ export async function POST(req: NextRequest) {
           id: post.id,
           title: u.title || post.title,
           slug: u.slug || post.slug,
+          category: u.category || post.category,
           imageUrl: u.imageUrl || post.imageUrl,
           imageAlt: u.imageAlt ?? post.imageAlt,
           imageFileName: u.imageFileName ?? post.imageFileName,
@@ -134,7 +135,7 @@ export async function POST(req: NextRequest) {
           : undefined;
 
     const [categories, tags, settings, topQueries] = await Promise.all([
-      ServerStorage.getAllCategories().catch(() => []),
+      ServerStorage.getAllCategories(finalPosts).catch(() => []),
       ServerStorage.getAllTags().catch(() => []),
       ServerStorage.getSettings().catch(() => undefined),
       ServerStorage.getTopSearchQueries(12).catch(() => []),

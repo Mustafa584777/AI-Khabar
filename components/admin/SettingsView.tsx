@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { useApp } from '@/context/AppContext';
 import { Settings, Save, RotateCcw, Download, Database, Cloud, CheckCircle2, AlertCircle, X, Sparkles, RefreshCw } from 'lucide-react';
+import { StorageService } from '@/lib/storage';
 
 export const SettingsView = () => {
   const { settings, saveSettings, posts, categories, tags, restorePromptCards, refreshData, showToast, setAdminSubView } = useApp();
@@ -564,7 +565,7 @@ export const SettingsView = () => {
                 <span>Sync & Download Static JSON for GitHub (posts.json & notifications.json)</span>
               </h3>
               <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5 leading-relaxed">
-                Pulls all latest posts & notifications from Firebase Firestore and permanently saves them to local <code className="px-1.5 py-0.5 rounded bg-neutral-200 dark:bg-neutral-800 text-emerald-600 dark:text-emerald-400 font-mono text-[11px]">data/posts.json</code> and <code className="px-1.5 py-0.5 rounded bg-neutral-200 dark:bg-neutral-800 text-emerald-600 dark:text-emerald-400 font-mono text-[11px]">data/notifications.json</code> so they always load instantly on the homepage with 0 Firestore reads.
+                Pulls all latest prompts from GitHub &amp; local <code className="px-1.5 py-0.5 rounded bg-neutral-200 dark:bg-neutral-800 text-emerald-600 dark:text-emerald-400 font-mono text-[11px]">data/posts.json</code> (plus any pending browser-cache edits) without Firebase prompt reads, and syncs notifications to <code className="px-1.5 py-0.5 rounded bg-neutral-200 dark:bg-neutral-800 text-emerald-600 dark:text-emerald-400 font-mono text-[11px]">data/notifications.json</code>.
               </p>
             </div>
           </div>
@@ -588,20 +589,21 @@ export const SettingsView = () => {
             type="button"
             onClick={async () => {
               try {
-                const res = await fetch('/api/posts?all=true&source=firebase');
+                const res = await fetch('/api/posts?all=true', { cache: 'no-store' });
                 const data = await res.json();
                 if (data.success && data.posts) {
-                  const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(data.posts, null, 2));
+                  const mergedPosts = StorageService.applyPendingChangesToPosts(data.posts, true);
+                  const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(mergedPosts, null, 2));
                   const downloadAnchor = document.createElement('a');
                   downloadAnchor.setAttribute('href', dataStr);
                   downloadAnchor.setAttribute('download', 'posts.json');
                   document.body.appendChild(downloadAnchor);
                   downloadAnchor.click();
                   downloadAnchor.remove();
-                  alert('Downloaded posts.json successfully! Upload or replace data/posts.json in your GitHub repository to make it permanent with 0 Firestore reads.');
+                  showToast(`Downloaded posts.json with ${mergedPosts.length} prompts!`);
                 }
               } catch (err: any) {
-                alert(`Failed to download posts.json: ${err.message}`);
+                showToast(`Failed to download posts.json: ${err.message}`);
               }
             }}
             className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-600/30 transition-all transform active:scale-95 cursor-pointer"
