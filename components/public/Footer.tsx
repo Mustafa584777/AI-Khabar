@@ -62,7 +62,7 @@ export const Footer = () => {
         {/* WhatsApp Social Icon Only */}
         <div className="flex items-center justify-center gap-3 flex-wrap">
           <a
-            href="https://whatsapp.com/channel/0029Vb9pAfHCXC3T0cOuON3e"
+            href="https://whatsapp.com/channel/0029VbDqL9i3AzNKsnn2pb2V"
             target="_blank"
             rel="noopener noreferrer"
             className="w-10 h-10 rounded-full border border-neutral-300 dark:border-neutral-700 hover:border-emerald-500 hover:text-emerald-500 flex items-center justify-center transition-all bg-white dark:bg-neutral-900 shadow-xs hover:scale-110"
