@@ -4,9 +4,9 @@ import React, { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'motion/react';
 
-const WHATSAPP_CHANNEL_URL = 'https://whatsapp.com/channel/0029VbBdohQHltY7L6LJu703';
-const SHOW_DURATION_MS = 5000;
-const CYCLE_INTERVAL_MS = 45000;
+const WHATSAPP_CHANNEL_URL = 'https://whatsapp.com/channel/0029Vb9pAfHCXC3T0cOuON3e';
+const SHOW_DURATION_MS = 10000;
+const CYCLE_INTERVAL_MS = 15000;
 const INITIAL_DELAY_MS = 1200;
 
 export const WhatsAppFloatingButton = () => {
