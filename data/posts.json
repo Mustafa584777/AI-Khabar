@@ -1007,7 +1007,7 @@
   },
   {
     "isPremium": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@79f97879412b7f4c620002f4c3d6b5cc30ae2c4f/prompts/prompt-seen-gemini-boy.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@e82dea991b2e27ce7ea9c1473742481b249161a1/prompts/prompt-seen-gemini-boy.jpg",
     "imageFileName": "prompt-seen-gemini-boy.webp",
     "preferredAi": "Gemini",
     "imageAlt": "prompt seen gemini boy",
@@ -1068,7 +1068,7 @@
   },
   {
     "imageFileName": "prompt-seen-girl-prompt.webp",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@79f97879412b7f4c620002f4c3d6b5cc30ae2c4f/prompts/prompt-seen-girl-prompt.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@e82dea991b2e27ce7ea9c1473742481b249161a1/prompts/prompt-seen-girl-prompt.jpg",
     "imageHeight": 1536,
     "imageAlt": "prompt seen girl prompt",
     "isNoIndex": false,
@@ -7542,7 +7542,7 @@
     "isFeatured": false,
     "imageFileName": "sun-kissed-meadow-radiance-portrait.webp",
     "imageWidth": 1024,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1791378242105.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@e82dea991b2e27ce7ea9c1473742481b249161a1/prompts/sun-kissed-meadow-radiance-portrait.webp",
     "imageAlt": "Sun-Kissed Meadow Radiance Portrait",
     "tags": [
       "Summer Vibe",
@@ -7575,7 +7575,7 @@
     "additionalImages": [
       "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/coastal-melancholy-cinematic-portrait-1791377029123-v0s7.jpg"
     ],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1791376906837.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@e82dea991b2e27ce7ea9c1473742481b249161a1/prompts/coastal-melancholy-cinematic-portrait-photography.webp",
     "promptText": "A cinematic, full-length shot of a man with voluminous curly dark hair, standing in the middle of a gentle, crashing tide on a peaceful beach. He is wearing a crisp, slightly oversized white linen button-down shirt and dark trousers. The man is bowing his head in a moment of deep introspection, his body language conveying profound solitude. The surrounding sea water is swirling around his legs, creating dynamic white foam and splashes. The lighting is soft, natural, and diffused daylight characteristic of an overcast day, casting no hard shadows. The color palette is composed of soothing cerulean, slate blues, and clean whites. The background is a vast, calm ocean stretching to a clear, expansive sky at the horizon. Shot with a 100mm lens, f/2.8, creating a sharp focus on the subject and a serene, atmospheric depth of field. High-resolution, professional color grading, melancholic and artistic mood, highly detailed water physics, realistic fabric texture, aspect ratio 3:4",
     "isTrending": false,
     "tags": [
@@ -7626,12 +7626,12 @@
     "id": "prompt-1791376886456",
     "negativePrompt": "",
     "additionalImages": [
-      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/crowd-formed-mosaic-portrait-1791376822086-nzqt.jpg",
+      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@e82dea991b2e27ce7ea9c1473742481b249161a1/prompts/crowd-formed-mosaic-portrait-slide-1.webp",
       "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/crowd-formed-mosaic-portrait-1791376861414-j3a1.jpg",
       "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/crowd-formed-mosaic-portrait-1791376872251-z7d0.jpg"
     ],
     "isPremium": true,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1791376734977.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@e82dea991b2e27ce7ea9c1473742481b249161a1/prompts/crowd-formed-mosaic-portrait.webp",
     "title": "Crowd-Formed Mosaic Portrait",
     "variables": [],
     "imageAlt": "Crowd-Formed Mosaic Portrait",
@@ -7644,7 +7644,7 @@
     "isNoIndex": true,
     "imageAlt": "Aspirations: Low Angle Editorial Portrait",
     "negativePrompt": "",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1791368891734.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@e82dea991b2e27ce7ea9c1473742481b249161a1/prompts/aspirations-low-angle-editorial-portrait.webp",
     "parameters": {
       "isPremium": false
     },
