@@ -78,12 +78,20 @@ export function DirectPromptLoader({
     if (initializedIdRef.current === id) return;
 
     const pushDirectPromptHistory = (post: PromptPost) => {
-      if (typeof window !== 'undefined' && !window.history.state?.hasHomeEntry && !window.history.state?.isPromptDetail) {
-        window.history.replaceState({ isHome: true }, '', '/');
-        window.history.pushState(
-          { postId: post.id, selectedPostId: post.id, isPromptDetail: true, hasHomeEntry: true },
+      if (typeof window !== 'undefined' && post) {
+        const currentState =
+          window.history.state && typeof window.history.state === 'object'
+            ? window.history.state
+            : {};
+        window.history.replaceState(
+          {
+            ...currentState,
+            postId: post.id,
+            selectedPostId: post.id,
+            isPromptDetail: true,
+          },
           '',
-          window.location.pathname
+          window.location.href
         );
       }
     };
@@ -204,41 +212,20 @@ export function DirectPromptLoader({
     );
   }
 
-  useEffect(() => {
-    if (!selectedPost && initializedIdRef.current) {
-      if (typeof window !== 'undefined' && window.location.pathname === '/') {
-        try {
-          router.push('/');
-        } catch {}
-      }
-    }
-  }, [selectedPost, router]);
-
-  if (!selectedPost && initializedIdRef.current) {
-    return (
-      <div className="min-h-screen bg-[#fafafa] dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 font-sans transition-colors flex flex-col pb-20 sm:pb-8">
-        <Header />
-        <main id="view-public-home" className="flex-1">
-          <PromptGrid />
-        </main>
-        <Footer />
-        <BottomNav />
-      </div>
-    );
-  }
+  const activePost = selectedPost || initialPost;
 
   return (
     <div className="min-h-screen bg-[#fafafa] dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 font-sans flex flex-col pb-20 sm:pb-8">
       <Header />
       <main className="flex-1 w-full">
-        {!initialPost && !selectedPost ? (
+        {!activePost ? (
           <SmartRouteSkeleton
             targetUrl={`/${id}`}
             label="Opening Prompt Card..."
             isFullScreenOverlay={false}
           />
         ) : (
-          <PromptDetailModal inlinePost={initialPost} isDirectRoute />
+          <PromptDetailModal inlinePost={activePost} isDirectRoute />
         )}
       </main>
       <Footer />
