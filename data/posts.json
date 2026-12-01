@@ -305,7 +305,7 @@
     "category": "Photorealistic & Portraits",
     "promptText": "A natural photo of user gazing softly while looking at camera. She is seated on a smooth stone wall, her posture relaxed. Her expression is serene and thoughtful. The background is a dense, lush, and overwhelming wall of brilliant magenta bougainvillea flowers in full bloom. The lighting is soft, diffuse daylight. High-detail skin texture, authentic portrait photography, no focus, blur or Bokeh effect, natural color palette. aspect ratio 3:4",
     "imageFileName": "trending-girl-prompt-for-instagram.webp",
-    "updatedAt": "2026-11-26T10:31:24.905Z",
+    "updatedAt": "2026-12-01T02:58:17.469Z",
     "preferredAi": "Gemini",
     "variables": [],
     "isPremium": false,
@@ -1007,7 +1007,7 @@
   },
   {
     "isPremium": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@e82dea991b2e27ce7ea9c1473742481b249161a1/prompts/prompt-seen-gemini-boy.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@732d6a8764dcdec3fb21a958a5dc9a209fc5279a/prompts/prompt-seen-gemini-boy.jpg",
     "imageFileName": "prompt-seen-gemini-boy.webp",
     "preferredAi": "Gemini",
     "imageAlt": "prompt seen gemini boy",
@@ -1068,7 +1068,7 @@
   },
   {
     "imageFileName": "prompt-seen-girl-prompt.webp",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@e82dea991b2e27ce7ea9c1473742481b249161a1/prompts/prompt-seen-girl-prompt.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@732d6a8764dcdec3fb21a958a5dc9a209fc5279a/prompts/prompt-seen-girl-prompt.jpg",
     "imageHeight": 1536,
     "imageAlt": "prompt seen girl prompt",
     "isNoIndex": false,
@@ -7536,7 +7536,7 @@
       "isPremium": false
     },
     "variables": [],
-    "updatedAt": "2026-11-05T12:06:32.317Z",
+    "updatedAt": "2026-12-01T02:52:11.017Z",
     "negativePrompt": "",
     "title": "Sun-Kissed Meadow Radiance Portrait",
     "isFeatured": false,
@@ -7554,14 +7554,14 @@
       "Spring Aesthetic"
     ],
     "id": "prompt-1791378949935",
-    "additionalImages": [
-      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/sun-kissed-meadow-radiance-portrait-1791378900637-ye3g.jpg"
-    ],
+    "additionalImages": [],
     "promptText": "Professional editorial portrait of a user with long dark hair wearing a vibrant yellow vintage floral print dress with large flower patterns. She is kneeling in a sprawling, sun-drenched field of white daisy flowers under a bright, cloudless, deep blue sky. The camera is placed at a low angle, capturing her arm reaching directly towards the viewer with her palm open, creating an intimate forced perspective. The foreground is filled with slightly blurred, bokeh-rich daisies, while the background shows a distant dark green forest line. Soft, bright, natural sunlight, vivid color saturation, cinematic lighting, sharp facial details, natural skin texture, rosy cheeks, high contrast, 35mm lens style, f/2.8, ultra-high resolution, commercial photography aesthetic, aspect ratio 3:4",
     "isTrending": false,
     "preferredGender": [
       "female"
-    ]
+    ],
+    "isNoIndex": false,
+    "affiliateProducts": []
   },
   {
     "isNoIndex": true,
@@ -7676,10 +7676,8 @@
     ]
   },
   {
-    "updatedAt": "2026-11-02T07:42:27.160Z",
-    "additionalImages": [
-      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/minimalist-studio-male-editorial-portrait-1791368350950-j8ka.jpg"
-    ],
+    "updatedAt": "2026-12-01T02:55:48.255Z",
+    "additionalImages": [],
     "negativePrompt": "",
     "isPremium": true,
     "parameters": {
@@ -7687,7 +7685,7 @@
     },
     "slug": "minimalist-studio-male-editorial-portrait",
     "variables": [],
-    "category": "Photorealistic & Portraits",
+    "category": "Fashion & Editorial Photography",
     "promptText": "Professional studio portrait of user with short curly dark hair. He is wearing a crisp, unbuttoned white shirt with rolled-up sleeves, layered over a white undershirt, paired with light blue distressed denim ripped jeans and stylish beige combat boots. He is seated on a simple black studio chair, leaning slightly forward with a confident, intense gaze directed straight at the camera. The background is a smooth, solid deep royal blue seamless paper backdrop. Lighting is soft and directional, highlighting his facial features and the texture of his clothing with gentle shadows. High-end fashion editorial style, shot on 85mm lens, f/2.8, sharp focus on the subject, subtle film grain, cinematic lighting, 8k resolution, photorealistic, aspect ratio 3:4",
     "imageFileName": "minimalist-studio-male-editorial-portrait.webp",
     "isNoIndex": true,
@@ -7697,27 +7695,31 @@
     "title": "Minimalist Studio Male Editorial Portrait",
     "imageWidth": 1024,
     "imageAlt": "Minimalist Studio Male Editorial Portrait",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1791368267703.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@40c3ead0b92fe8a4cca4965c06da5d6dcb429334/prompts/minimalist-studio-male-editorial-portrait.webp",
     "tags": [
+      "Editorial Portrait",
+      "Studio Photography",
+      "Male Fashion",
+      "Minimalist Portrait",
+      "Professional Lighting",
+      "High-end Fashion",
+      "Photorealistic",
       "Editorial",
       "Minimalist",
-      "Studio-photography",
       "Male-model",
       "High-fashion",
-      "Seamless-backdrop",
-      "Portrait-photography"
+      "Seamless-backdrop"
     ],
     "id": "prompt-1791368407277",
     "preferredGender": [
       "male"
-    ]
+    ],
+    "affiliateProducts": []
   },
   {
     "isFeatured": false,
     "imageWidth": 1024,
-    "additionalImages": [
-      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/ethereal-golden-hour-couple-portrait-1791272866669-w7qr.jpg"
-    ],
+    "additionalImages": [],
     "imageHeight": 1536,
     "title": "Ethereal Golden Hour Couple Portrait",
     "category": "Lifestyle & Creative Portraiture",
@@ -7742,13 +7744,15 @@
       "Soft-lighting",
       "Fashion"
     ],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1791272811738.webp",
-    "updatedAt": "2026-11-05T12:06:28.080Z",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@1e60fc7979d7a2a31fa958350227b7a0b2c48bb8/prompts/ethereal-golden-hour-couple-portrait.webp",
+    "updatedAt": "2026-12-01T03:05:21.856Z",
     "imageAlt": "Ethereal Golden Hour Couple Portrait",
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "ethereal-golden-hour-couple-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "negativePrompt": "",
@@ -7762,7 +7766,7 @@
     "title": "Indian Woman in Blue Saree with Cherry Blossoms",
     "imageHeight": 1536,
     "isTrending": false,
-    "updatedAt": "2026-11-05T12:06:26.288Z",
+    "updatedAt": "2026-12-01T03:05:58.910Z",
     "tags": [
       "Saree Portrait",
       "Cherry Blossom Photography",
@@ -7779,15 +7783,19 @@
     "isNoIndex": true,
     "slug": "indian-woman-in-blue-saree-with-cherry-blossoms",
     "additionalImages": [],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1791272577188.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@732d6a8764dcdec3fb21a958a5dc9a209fc5279a/prompts/indian-woman-in-blue-saree-with-cherry-blossoms.webp",
     "preferredGender": [
       "female"
-    ]
+    ],
+    "imageFileName": "indian-woman-in-blue-saree-with-cherry-blossoms.webp",
+    "affiliateProducts": [],
+    "previousImageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1791272577188.jpg",
+    "previousAdditionalImages": []
   },
   {
     "imageWidth": 1024,
     "isFeatured": false,
-    "updatedAt": "2026-11-04T04:18:09.157Z",
+    "updatedAt": "2026-12-01T03:05:19.766Z",
     "promptText": "A cinematic high-resolution portrait of a young user while clothing, sitting peacefully on a rugged mountain rock ledge. They are holding a coffee cup, looking off into the distance with a gentle, joyful smile. The background shows a breathtaking, hazy mountain landscape under soft golden morning light. The image features a stylized social media aesthetic with whimsical white hand-drawn doodles surrounding the subject, including small clouds, hearts, stars, and a compass icon. The style is soft, airy, and ethereal with a warm, desaturated color palette. The lighting is natural, warm, and diffused, creating a serene and dreamy atmosphere. Every detail is rendered with professional photographic precision, soft skin textures, natural fabric folds, and a shallow depth of field that highlights the subject against the blurred mountainous horizon. The overall composition is balanced and artistic, reflecting a peaceful morning travel vibe. --ar 3:4 --style raw --v 6.1 --s 250",
     "isPremium": true,
     "imageHeight": 1536,
@@ -7804,20 +7812,29 @@
     "title": "Ethereal Wanderlust: The Bohemian Morning Portrait",
     "additionalImages": [],
     "imageAlt": "Ethereal Wanderlust: The Bohemian Morning Portrait",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1791272176451.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@2793889c91da266973e48c264fb8a1d5bded5b6b/prompts/ethereal-wanderlust-the-bohemian-morning-portrait.webp",
     "tags": [
+      "Bohemian Portrait",
+      "Travel Aesthetic",
+      "Cinematic Photography",
+      "Ethereal Vibe",
+      "Social Media Aesthetic",
+      "Golden Hour Photography",
+      "Whimsical Illustration",
       "Portrait Photography",
       "Golden Hour",
       "Doodle Art",
       "Bohemian Aesthetic",
-      "Saree Fashion",
-      "Cinematic Lighting",
-      "Whimsical Vibe"
+      "Saree Fashion"
     ],
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "ethereal-wanderlust-the-bohemian-morning-portrait.webp",
+    "affiliateProducts": [],
+    "previousImageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1791272176451.jpg",
+    "previousAdditionalImages": []
   },
   {
     "category": "Lifestyle & Portrait Photography",
