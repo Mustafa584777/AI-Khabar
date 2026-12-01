@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, useLayoutEffect } from 'react';
 import { useApp } from '@/context/AppContext';
 import { PromptPost } from '@/types/prompt';
 import {
@@ -42,6 +42,31 @@ const AdminPostThumb = ({ src, alt, slug }: { src: string; alt: string; slug: st
   );
 };
 
+const POSTS_NAV_STATE_KEY = 'zeena_admin_posts_nav_state';
+
+interface SavedPostsNavState {
+  scrollY: number;
+  mainScrollTop: number;
+  postId?: string;
+  statusFilter: 'all' | 'published' | 'draft' | 'trash';
+  categoryFilter: string;
+  search: string;
+  restorePending: boolean;
+}
+
+function readSavedPostsNavState(): SavedPostsNavState | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = sessionStorage.getItem(POSTS_NAV_STATE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return null;
+    return parsed as SavedPostsNavState;
+  } catch {
+    return null;
+  }
+}
+
 export const PostsManager = () => {
   const {
     posts,
@@ -63,12 +88,90 @@ export const PostsManager = () => {
     refreshData,
   } = useApp();
 
-  const [statusFilter, setStatusFilter] = useState<'all' | 'published' | 'draft' | 'trash'>('all');
-  const [categoryFilter, setCategoryFilter] = useState<string>('all');
-  const [search, setSearch] = useState<string>('');
+  const initialNav = useMemo(() => {
+    const saved = readSavedPostsNavState();
+    return saved?.restorePending ? saved : null;
+  }, []);
+
+  const [statusFilter, setStatusFilter] = useState<'all' | 'published' | 'draft' | 'trash'>(
+    () => initialNav?.statusFilter || 'all'
+  );
+  const [categoryFilter, setCategoryFilter] = useState<string>(
+    () => initialNav?.categoryFilter || 'all'
+  );
+  const [search, setSearch] = useState<string>(() => initialNav?.search || '');
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [isPushingGitHub, setIsPushingGitHub] = useState(false);
   const [confirmEmptyTrash, setConfirmEmptyTrash] = useState(false);
+  const [highlightedPostId, setHighlightedPostId] = useState<string | null>(
+    () => initialNav?.postId || null
+  );
+
+  const openPostForEdit = (postId: string) => {
+    if (typeof window !== 'undefined') {
+      try {
+        const mainEl = document.querySelector('main');
+        const stateToSave: SavedPostsNavState = {
+          scrollY: window.scrollY || window.pageYOffset || 0,
+          mainScrollTop: mainEl ? mainEl.scrollTop : 0,
+          postId,
+          statusFilter,
+          categoryFilter,
+          search,
+          restorePending: true,
+        };
+        sessionStorage.setItem(POSTS_NAV_STATE_KEY, JSON.stringify(stateToSave));
+      } catch {}
+    }
+    setEditingPostId(postId);
+    setAdminSubView('edit-post');
+  };
+
+  useLayoutEffect(() => {
+    const saved = readSavedPostsNavState();
+    if (!saved?.restorePending || posts.length === 0) return;
+
+    const applyRestore = () => {
+      const mainEl = document.querySelector('main');
+      if (saved.scrollY > 0) {
+        window.scrollTo({ top: saved.scrollY, behavior: 'instant' as ScrollBehavior });
+      }
+      if (mainEl && saved.mainScrollTop > 0) {
+        mainEl.scrollTop = saved.mainScrollTop;
+      }
+      if (saved.scrollY === 0 && saved.mainScrollTop === 0 && saved.postId) {
+        const row = document.querySelector(
+          `tr[data-post-id="${CSS.escape(saved.postId)}"]`
+        );
+        if (row) {
+          row.scrollIntoView({ block: 'center', behavior: 'instant' as ScrollBehavior });
+        }
+      }
+    };
+
+    applyRestore();
+    const rafId = window.requestAnimationFrame(applyRestore);
+    const timerId = window.setTimeout(() => {
+      applyRestore();
+      try {
+        sessionStorage.setItem(
+          POSTS_NAV_STATE_KEY,
+          JSON.stringify({ ...saved, restorePending: false })
+        );
+      } catch {}
+    }, 80);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(timerId);
+    };
+  }, [posts.length]);
+
+  useEffect(() => {
+    if (!highlightedPostId) return;
+    const t = window.setTimeout(() => setHighlightedPostId(null), 2600);
+    return () => window.clearTimeout(t);
+  }, [highlightedPostId]);
 
   const activePosts = useMemo(() => posts.filter((p) => p.status !== 'trash'), [posts]);
   const publishedCount = useMemo(
@@ -604,8 +707,13 @@ export const PostsManager = () => {
                   return (
                     <tr
                       key={post.id}
+                      data-post-id={post.id}
                       className={`group hover:bg-blue-50/40 dark:hover:bg-neutral-800/50 transition-colors ${
-                        isChecked ? 'bg-blue-50/60 dark:bg-blue-950/30' : ''
+                        highlightedPostId === post.id
+                          ? 'bg-blue-100/70 dark:bg-blue-950/50 ring-1 ring-inset ring-blue-500/40'
+                          : isChecked
+                            ? 'bg-blue-50/60 dark:bg-blue-950/30'
+                            : ''
                       }`}
                     >
                       <td className="p-4">
@@ -633,8 +741,7 @@ export const PostsManager = () => {
                               <h4
                                 onClick={() => {
                                   if (!isTrashed) {
-                                    setEditingPostId(post.id);
-                                    setAdminSubView('edit-post');
+                                    openPostForEdit(post.id);
                                   }
                                 }}
                                 className={`font-bold text-neutral-900 dark:text-white text-xs line-clamp-1 ${
@@ -711,8 +818,7 @@ export const PostsManager = () => {
                                     type="button"
                                     onClick={(e) => {
                                       e.stopPropagation();
-                                      setEditingPostId(post.id);
-                                      setAdminSubView('edit-post');
+                                      openPostForEdit(post.id);
                                     }}
                                     className="text-blue-600 dark:text-blue-400 font-bold hover:underline cursor-pointer"
                                   >
@@ -826,8 +932,7 @@ export const PostsManager = () => {
                                 type="button"
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  setEditingPostId(post.id);
-                                  setAdminSubView('edit-post');
+                                  openPostForEdit(post.id);
                                 }}
                                 className="p-1.5 rounded-lg text-neutral-400 hover:text-blue-600 hover:bg-neutral-100 dark:hover:bg-neutral-800 cursor-pointer"
                                 title="Edit"

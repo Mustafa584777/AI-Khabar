@@ -29,6 +29,7 @@ import {
   Layers,
   Trash2,
   ShoppingBag,
+  Copy,
 } from 'lucide-react';
 import { MaleIcon, FemaleIcon } from '@/components/ui/GenderIcons';
 import Image from 'next/image';
@@ -146,6 +147,43 @@ export const PostEditor = () => {
       prev.includes(gender) ? prev.filter((g) => g !== gender) : [...prev, gender]
     );
   };
+
+  const [isPromptCopied, setIsPromptCopied] = useState(false);
+
+  const handleCopyEditorPrompt = async () => {
+    const textToCopy = promptText.trim();
+    if (!textToCopy) {
+      showToast('Prompt text is empty.');
+      return;
+    }
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(textToCopy);
+      } else if (typeof document !== 'undefined') {
+        const ta = document.createElement('textarea');
+        ta.value = textToCopy;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      setIsPromptCopied(true);
+      showToast('Prompt copied to clipboard!');
+      window.setTimeout(() => setIsPromptCopied(false), 2000);
+    } catch {
+      showToast('Failed to copy prompt.');
+    }
+  };
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      const mainEl = document.querySelector('main');
+      if (mainEl) mainEl.scrollTop = 0;
+    }
+  }, [editingPostId]);
 
   useEffect(() => {
     // Only load from existingPost if switching to a DIFFERENT post or when existingPost first arrives
@@ -1501,13 +1539,37 @@ export const PostEditor = () => {
 
           {/* Master Prompt Box */}
           <div className="bg-white dark:bg-neutral-900 p-6 rounded-3xl border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                 <h3 className="text-sm font-bold text-neutral-900 dark:text-white">
                   Primary Copy-Paste Prompt
                 </h3>
               </div>
+
+              <button
+                type="button"
+                onClick={handleCopyEditorPrompt}
+                disabled={!promptText.trim()}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+                  isPromptCopied
+                    ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700'
+                    : 'bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-200 border-neutral-200 dark:border-neutral-700'
+                }`}
+                title="Copy prompt text"
+              >
+                {isPromptCopied ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                    <span>Copied!</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" />
+                    <span>Copy Prompt</span>
+                  </>
+                )}
+              </button>
             </div>
 
             <p className="text-xs text-neutral-500">
