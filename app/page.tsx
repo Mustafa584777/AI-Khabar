@@ -4,7 +4,7 @@ import { HomeClientWrapper } from '@/components/public/HomeClientWrapper';
 import { getPromptSlug, getOptimizedImageUrl } from '@/lib/utils';
 import { isPromptVisibleOnFrontend } from '@/lib/post-visibility';
 
-export const revalidate = false;
+export const revalidate = 60;
 
 export default async function Page() {
   const rawPosts = await ServerStorage.getHomepagePosts();

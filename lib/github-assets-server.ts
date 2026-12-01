@@ -962,6 +962,53 @@ export async function fetchPostsJsonFromGitHub(
     } catch {}
   }
 
+  // 3. Fallback to assets repository data/posts.min.json (authenticated API then raw)
+  const assetsCfg = resolveGitHubAssetsConfig();
+  if (assetsCfg.token && assetsCfg.owner && assetsCfg.repo) {
+    try {
+      const metaRes = await fetch(
+        `https://api.github.com/repos/${assetsCfg.owner}/${assetsCfg.repo}/contents/data/posts.min.json?ref=${encodeURIComponent(assetsCfg.branch)}`,
+        {
+          headers: githubHeaders(assetsCfg.token),
+          cache: 'no-store',
+          signal: AbortSignal.timeout(8000),
+        }
+      );
+      if (metaRes.ok) {
+        const meta = await metaRes.json().catch(() => null);
+        if (meta && typeof meta.content === 'string' && meta.content.length > 0) {
+          const decoded = Buffer.from(meta.content.replace(/\n/g, ''), 'base64').toString('utf-8');
+          const parsed = JSON.parse(decoded);
+          if (Array.isArray(parsed)) return hydrateCompactPosts(parsed);
+        }
+        if (meta && typeof meta.download_url === 'string') {
+          const dlRes = await fetch(meta.download_url, {
+            cache: 'no-store',
+            signal: AbortSignal.timeout(8000),
+          });
+          if (dlRes.ok) {
+            const parsed = await dlRes.json().catch(() => null);
+            if (Array.isArray(parsed)) return hydrateCompactPosts(parsed);
+          }
+        }
+      }
+    } catch {}
+  }
+
+  if (assetsCfg.owner && assetsCfg.repo) {
+    try {
+      const rawAssetsUrl = `https://raw.githubusercontent.com/${assetsCfg.owner}/${assetsCfg.repo}/${encodeURIComponent(assetsCfg.branch)}/data/posts.min.json?t=${Date.now()}`;
+      const rawAssetsRes = await fetch(rawAssetsUrl, {
+        cache: 'no-store',
+        signal: AbortSignal.timeout(8000),
+      });
+      if (rawAssetsRes.ok) {
+        const parsed = await rawAssetsRes.json().catch(() => null);
+        if (Array.isArray(parsed)) return hydrateCompactPosts(parsed);
+      }
+    } catch {}
+  }
+
   return null;
 }
 

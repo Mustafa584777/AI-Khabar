@@ -20,13 +20,18 @@ export interface PublicSiteMetaSnapshot {
   count?: number;
 }
 
-async function fetchJsonWithFallback<T>(urls: string[]): Promise<T | null> {
-  const fetchInit: RequestInit =
-    typeof window !== 'undefined'
-      ? { cache: 'no-cache', mode: 'cors' }
-      : { headers: { Accept: 'application/json' } };
-  for (const url of urls) {
+async function fetchJsonWithFallback<T>(urls: string[], fresh = false): Promise<T | null> {
+  const isBrowser = typeof window !== 'undefined';
+  const fetchInit: RequestInit = isBrowser
+    ? { cache: 'no-cache', mode: 'cors' }
+    : { cache: 'no-store', headers: { Accept: 'application/json' } };
+
+  for (const baseUrl of urls) {
     try {
+      const url =
+        fresh && baseUrl.includes('raw.githubusercontent.com')
+          ? `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}t=${Date.now()}`
+          : baseUrl;
       const res = await fetch(url, fetchInit);
       if (!res.ok) continue;
       const data = (await res.json()) as T;
@@ -42,16 +47,24 @@ export const FALLBACK_CDN_POSTS_URL = `https://cdn.jsdelivr.net/gh/${GITHUB_ASSE
 export const FALLBACK_RAW_POSTS_URL = `https://raw.githubusercontent.com/${GITHUB_ASSETS_OWNER}/AI-Khabar/main/data/posts.json`;
 
 /**
- * Fetches the published prompt catalog directly from GitHub + jsDelivr CDN
+ * Fetches the published prompt catalog directly from GitHub raw / jsDelivr CDN
  * (0 bytes of origin transfer and 0 KB bundled into server worker).
+ * Prioritizes raw.githubusercontent.com so newly pushed prompts reflect promptly
+ * instead of stalling behind stale jsDelivr @main caches.
  */
-export async function fetchPublicCatalogFromCdn(): Promise<PromptPost[] | null> {
-  const data = await fetchJsonWithFallback<unknown[]>([
-    PUBLIC_CDN_POSTS_URL,
-    PUBLIC_RAW_POSTS_URL,
-    FALLBACK_CDN_POSTS_URL,
-    FALLBACK_RAW_POSTS_URL,
-  ]);
+export async function fetchPublicCatalogFromCdn(options?: {
+  fresh?: boolean;
+}): Promise<PromptPost[] | null> {
+  const fresh = Boolean(options?.fresh);
+  const data = await fetchJsonWithFallback<unknown[]>(
+    [
+      PUBLIC_RAW_POSTS_URL,
+      FALLBACK_RAW_POSTS_URL,
+      PUBLIC_CDN_POSTS_URL,
+      FALLBACK_CDN_POSTS_URL,
+    ],
+    fresh
+  );
   if (!Array.isArray(data) || data.length === 0) {
     return null;
   }
@@ -59,14 +72,16 @@ export async function fetchPublicCatalogFromCdn(): Promise<PromptPost[] | null> 
 }
 
 /**
- * Fetches categories, tags, site settings, and top search queries directly from jsDelivr CDN
- * (0 bytes of Vercel Fast Origin Transfer).
+ * Fetches categories, tags, site settings, and top search queries directly from GitHub raw / jsDelivr CDN.
  */
-export async function fetchPublicSiteMetaFromCdn(): Promise<PublicSiteMetaSnapshot | null> {
-  const data = await fetchJsonWithFallback<PublicSiteMetaSnapshot>([
-    PUBLIC_CDN_META_URL,
-    PUBLIC_RAW_META_URL,
-  ]);
+export async function fetchPublicSiteMetaFromCdn(options?: {
+  fresh?: boolean;
+}): Promise<PublicSiteMetaSnapshot | null> {
+  const fresh = Boolean(options?.fresh);
+  const data = await fetchJsonWithFallback<PublicSiteMetaSnapshot>(
+    [PUBLIC_RAW_META_URL, PUBLIC_CDN_META_URL],
+    fresh
+  );
   if (!data || typeof data !== 'object') {
     return null;
   }

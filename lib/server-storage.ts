@@ -18,7 +18,7 @@ import {
   fetchPostsJsonFromGitHub,
 } from './github-assets-server';
 import { PLAN_CONFIGS } from './plans';
-import { getPromptSlug } from './utils';
+import { getPromptSlug, slugify } from './utils';
 import { compactPostsForJson, hydrateCompactPosts } from './post-normalizer';
 import { isVideoPrompt } from './post-visibility';
 import fs from 'fs';
@@ -127,6 +127,8 @@ let memoryPosts: PromptPost[] | null = null;
 let memoryPostsTimestamp = 0;
 const POSTS_CACHE_TTL = 2 * 60 * 1000; // 2 minutes for automatic cross-lambda GitHub sync
 let memoryRecentEdits: Record<string, PromptPost> = {};
+let inflightRemoteMerge: Promise<PromptPost[]> | null = null;
+let inflightForceRemoteMerge: Promise<PromptPost[]> | null = null;
 
 function readPendingEditsTemp(): Record<string, PromptPost> {
   try {
@@ -183,15 +185,41 @@ function mergePostListsPreferNewest(sources: PromptPost[][]): PromptPost[] {
   return Array.from(byId.values());
 }
 
-async function readRecentPostEditsOverlay(): Promise<{
+async function readRecentPostEditsOverlay(includeRemoteFirestore = false): Promise<{
   edits: Record<string, PromptPost>;
   deletedIds: string[];
 }> {
+  let remoteEdits: Record<string, PromptPost> = {};
+  let remoteDeletedIds: string[] = [];
+
+  if (includeRemoteFirestore && isFirebaseConfigured()) {
+    try {
+      const snap = await Promise.race([
+        getDoc(doc(firestoreDb, 'settings', 'recent_post_edits')),
+        new Promise<null>((resolve) => setTimeout(() => resolve(null), 1800)),
+      ]);
+      if (snap && snap.exists()) {
+        const data = snap.data() as {
+          edits?: Record<string, PromptPost>;
+          deletedIds?: string[];
+        };
+        if (data?.edits && typeof data.edits === 'object') {
+          remoteEdits = data.edits;
+        }
+        if (Array.isArray(data?.deletedIds)) {
+          remoteDeletedIds = data.deletedIds.filter(Boolean);
+        }
+      }
+    } catch {}
+  }
+
   const localOverlay: Record<string, PromptPost> = {
+    ...remoteEdits,
     ...readPendingEditsTemp(),
     ...memoryRecentEdits,
   };
-  return { edits: localOverlay, deletedIds: Array.from(getDeletedPostIds()) };
+  const mergedDeleted = Array.from(new Set([...remoteDeletedIds, ...Array.from(getDeletedPostIds())]));
+  return { edits: localOverlay, deletedIds: mergedDeleted };
 }
 
 async function recordRecentPostEditOverlay(post: PromptPost): Promise<void> {
@@ -206,6 +234,60 @@ async function recordRecentPostEditOverlay(post: PromptPost): Promise<void> {
   );
   memoryRecentEdits = cappedLocal;
   writePendingEditsTemp(cappedLocal);
+
+  if (isFirebaseConfigured()) {
+    try {
+      let existingRemote: Record<string, PromptPost> = {};
+      const snap = await getDoc(doc(firestoreDb, 'settings', 'recent_post_edits')).catch(() => null);
+      if (snap && snap.exists()) {
+        const data = snap.data() as { edits?: Record<string, PromptPost> };
+        if (data?.edits && typeof data.edits === 'object') {
+          existingRemote = data.edits;
+        }
+      }
+      const nextRemote = Object.fromEntries(
+        Object.entries({ ...existingRemote, [post.id]: cleanForFirestore(post) })
+          .sort((a, b) => getPostVersionTime(b[1]) - getPostVersionTime(a[1]))
+          .slice(0, 20)
+      );
+      await setDoc(
+        doc(firestoreDb, 'settings', 'recent_post_edits'),
+        {
+          edits: nextRemote,
+          deletedIds: Array.from(getDeletedPostIds()).slice(-50),
+          updatedAt: new Date().toISOString(),
+        },
+        { merge: true }
+      );
+    } catch {}
+  }
+}
+
+function matchPostBySlugOrId(posts: PromptPost[], rawTarget: string): PromptPost | undefined {
+  if (!rawTarget || !Array.isArray(posts) || posts.length === 0) return undefined;
+  const targetSlug = rawTarget.toLowerCase().trim();
+  const cleanSlugTarget = slugify(rawTarget);
+
+  return posts.find((p) => {
+    if (!p) return false;
+    if (p.slug && p.slug.toLowerCase().trim() === targetSlug) return true;
+    if (p.id && p.id.toLowerCase().trim() === targetSlug) return true;
+    const canonicalSlug = getPromptSlug(p).toLowerCase();
+    if (canonicalSlug && (canonicalSlug === targetSlug || (cleanSlugTarget && canonicalSlug === cleanSlugTarget))) {
+      return true;
+    }
+    if (p.slug && cleanSlugTarget && slugify(p.slug) === cleanSlugTarget) return true;
+    if (p.title) {
+      if (cleanSlugTarget && slugify(p.title) === cleanSlugTarget) return true;
+      const titleSlug = p.title
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)+/g, '');
+      if (titleSlug === targetSlug) return true;
+    }
+    return false;
+  });
 }
 
 let memoryCategories: Category[] | null = null;
@@ -259,57 +341,82 @@ export const ServerStorage = {
     forceRemote?: boolean;
     includeCollectionScanFallback?: boolean;
   }): Promise<PromptPost[]> => {
-    const localPosts = hydrateCompactPosts(readJsonFile<unknown[]>(POSTS_FILE, []));
-    const sources: PromptPost[][] = [];
-    if (localPosts.length > 0) {
-      sources.push(localPosts);
+    const forceRemote = Boolean(options?.forceRemote);
+    if (forceRemote && inflightForceRemoteMerge) {
+      return inflightForceRemoteMerge;
+    }
+    if (!forceRemote && inflightRemoteMerge) {
+      return inflightRemoteMerge;
     }
 
-    if (memoryPosts && memoryPosts.length > 0) {
-      sources.push(memoryPosts);
-    }
+    const runMerge = async (): Promise<PromptPost[]> => {
+      const localPosts = hydrateCompactPosts(readJsonFile<unknown[]>(POSTS_FILE, []));
+      const sources: PromptPost[][] = [];
+      if (localPosts.length > 0) {
+        sources.push(localPosts);
+      }
 
-    const recentEditsList = Object.values({
-      ...readPendingEditsTemp(),
-      ...memoryRecentEdits,
+      if (memoryPosts && memoryPosts.length > 0) {
+        sources.push(memoryPosts);
+      }
+
+      const recentEditsList = Object.values({
+        ...readPendingEditsTemp(),
+        ...memoryRecentEdits,
+      });
+      if (recentEditsList.length > 0) {
+        sources.push(recentEditsList);
+      }
+
+      const cacheExpired = !memoryPosts || Date.now() - memoryPostsTimestamp > POSTS_CACHE_TTL;
+      if (forceRemote || cacheExpired || localPosts.length === 0) {
+        const [githubPosts, cdnPosts, overlay] = await Promise.all([
+          fetchPostsJsonFromGitHub().catch(() => null),
+          fetchPublicCatalogFromCdn({ fresh: forceRemote }).catch(() => null),
+          readRecentPostEditsOverlay(forceRemote).catch(
+            () => ({ edits: {} as Record<string, PromptPost>, deletedIds: [] as string[] })
+          ),
+        ]);
+
+        if (Array.isArray(cdnPosts) && cdnPosts.length > 0) {
+          sources.push(cdnPosts);
+        }
+
+        if (Array.isArray(githubPosts) && githubPosts.length > 0) {
+          sources.push(githubPosts);
+        }
+
+        if (overlay.deletedIds.length > 0) {
+          const delSet = getDeletedPostIds();
+          overlay.deletedIds.forEach((id) => delSet.add(id));
+        }
+
+        const overlayPosts = Object.values(overlay.edits || {}) as PromptPost[];
+        if (overlayPosts.length > 0) {
+          sources.push(overlayPosts);
+        }
+      }
+
+      const merged = ServerStorage.deduplicatePosts(mergePostListsPreferNewest(sources));
+      memoryPosts = merged;
+      memoryPostsTimestamp = Date.now();
+      return merged;
+    };
+
+    const promise = runMerge().finally(() => {
+      if (forceRemote) {
+        inflightForceRemoteMerge = null;
+      } else {
+        inflightRemoteMerge = null;
+      }
     });
-    if (recentEditsList.length > 0) {
-      sources.push(recentEditsList);
+
+    if (forceRemote) {
+      inflightForceRemoteMerge = promise;
+    } else {
+      inflightRemoteMerge = promise;
     }
-
-    const cacheExpired = !memoryPosts || Date.now() - memoryPostsTimestamp > POSTS_CACHE_TTL;
-    if (options?.forceRemote || cacheExpired || localPosts.length === 0) {
-      const [githubPosts, cdnPosts, overlay] = await Promise.all([
-        fetchPostsJsonFromGitHub().catch(() => null),
-        localPosts.length === 0 ? fetchPublicCatalogFromCdn().catch(() => null) : Promise.resolve(null),
-        readRecentPostEditsOverlay().catch(
-          () => ({ edits: {} as Record<string, PromptPost>, deletedIds: [] as string[] })
-        ),
-      ]);
-
-      if (Array.isArray(cdnPosts) && cdnPosts.length > 0) {
-        sources.push(cdnPosts);
-      }
-
-      if (Array.isArray(githubPosts) && githubPosts.length > 0) {
-        sources.push(githubPosts);
-      }
-
-      if (overlay.deletedIds.length > 0) {
-        const delSet = getDeletedPostIds();
-        overlay.deletedIds.forEach((id) => delSet.add(id));
-      }
-
-      const overlayPosts = Object.values(overlay.edits || {}) as PromptPost[];
-      if (overlayPosts.length > 0) {
-        sources.push(overlayPosts);
-      }
-    }
-
-    const merged = ServerStorage.deduplicatePosts(mergePostListsPreferNewest(sources));
-    memoryPosts = merged;
-    memoryPostsTimestamp = Date.now();
-    return merged;
+    return promise;
   },
 
   syncDatabaseToLocalPosts: async (): Promise<{ count: number; posts: PromptPost[] }> => {
@@ -388,9 +495,16 @@ export const ServerStorage = {
       return memoryPosts.filter((p) => p.status === 'published');
     }
 
+    const recentLocal = Object.values({
+      ...readPendingEditsTemp(),
+      ...memoryRecentEdits,
+    });
     const localPosts = hydrateCompactPosts(readJsonFile<unknown[]>(POSTS_FILE, []));
     if (localPosts.length > 0) {
-      return localPosts.filter((p) => p.status === 'published');
+      const base = recentLocal.length > 0
+        ? ServerStorage.deduplicatePosts(mergePostListsPreferNewest([localPosts, recentLocal]))
+        : localPosts;
+      return base.filter((p) => p.status === 'published');
     }
 
     // Edge / Cloudflare Worker cold start fast path: avoid parsing 1.5MB full catalog inside 10ms CPU limit
@@ -398,7 +512,7 @@ export const ServerStorage = {
     let deletedIds: string[] = [];
     try {
       const overlay = await Promise.race([
-        readRecentPostEditsOverlay(),
+        readRecentPostEditsOverlay(true),
         new Promise<{ edits: Record<string, PromptPost>; deletedIds: string[] }>((resolve) =>
           setTimeout(() => resolve({ edits: {}, deletedIds: [] }), 450)
         ),
@@ -420,25 +534,25 @@ export const ServerStorage = {
 
   getPostBySlug: async (slug: string): Promise<PromptPost | undefined> => {
     const posts = await ServerStorage.getStaticPosts();
-    const targetSlug = slug.toLowerCase().trim();
-    return posts.find((p) => {
-      if (p.slug && p.slug.toLowerCase() === targetSlug) return true;
-      if (p.id && p.id.toLowerCase() === targetSlug) return true;
-      if (p.title) {
-        const titleSlug = p.title
-          .toLowerCase()
-          .trim()
-          .replace(/[^a-z0-9]+/g, '-')
-          .replace(/(^-|-$)+/g, '');
-        if (titleSlug === targetSlug) return true;
-      }
-      return false;
-    });
+    const fastMatch = matchPostBySlugOrId(posts, slug);
+    if (fastMatch && fastMatch.status === 'published') {
+      return fastMatch;
+    }
+
+    // On miss (or if cached version was non-published), force fresh remote sync across GitHub/CDN/recent-edits
+    const freshPosts = await ServerStorage.mergePostsWithSources({ forceRemote: true });
+    return matchPostBySlugOrId(freshPosts, slug) || fastMatch;
   },
 
   getPostById: async (id: string): Promise<PromptPost | undefined> => {
     const posts = await ServerStorage.getStaticPosts();
-    return posts.find((p) => p.id === id);
+    const fastMatch = posts.find((p) => p.id === id) || matchPostBySlugOrId(posts, id);
+    if (fastMatch) {
+      return fastMatch;
+    }
+
+    const freshPosts = await ServerStorage.mergePostsWithSources({ forceRemote: true });
+    return freshPosts.find((p) => p.id === id) || matchPostBySlugOrId(freshPosts, id);
   },
 
   savePost: async (post: PromptPost, token?: string): Promise<PromptPost> => {

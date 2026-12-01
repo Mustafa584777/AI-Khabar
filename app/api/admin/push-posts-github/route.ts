@@ -185,7 +185,12 @@ export async function POST(req: NextRequest) {
 
     try {
       revalidatePath('/');
+      revalidatePath('/[id]', 'page');
+      revalidatePath('/sitemap.xml');
       revalidatePath('/api/posts');
+      for (const u of clientUpdates) {
+        if (u?.slug) revalidatePath(`/${u.slug}`);
+      }
     } catch {}
 
     return NextResponse.json(

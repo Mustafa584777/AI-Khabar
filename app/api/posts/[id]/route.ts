@@ -1,6 +1,9 @@
 import { ServerStorage } from '@/lib/server-storage';
 import { NextRequest, NextResponse } from 'next/server';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
@@ -19,13 +22,21 @@ export async function GET(
       (await ServerStorage.getPostBySlug(id));
 
     if (!post) {
-      return NextResponse.json({ error: 'Post not found' }, { status: 404 });
+      return NextResponse.json(
+        { error: 'Post not found' },
+        {
+          status: 404,
+          headers: {
+            'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0',
+          },
+        }
+      );
     }
     return NextResponse.json(
       { success: true, post },
       {
         headers: {
-          'Cache-Control': 'public, max-age=300, s-maxage=86400, stale-while-revalidate=604800',
+          'Cache-Control': 'public, max-age=30, s-maxage=60, stale-while-revalidate=300',
         },
       }
     );

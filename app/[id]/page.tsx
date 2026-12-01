@@ -6,26 +6,8 @@ import { getPromptSlug, getPromptMetaDescription, getOptimizedImageUrl, getOptim
 import { isVideoPrompt } from '@/lib/post-visibility';
 import { DirectPromptLoader } from '@/components/public/DirectPromptLoader';
 
-export const revalidate = 86400;
+export const dynamic = 'force-dynamic';
 export const dynamicParams = true;
-
-export async function generateStaticParams() {
-  const posts = await ServerStorage.getAllPosts(false);
-  const seen = new Set<string>();
-  const paramsList: { id: string }[] = [];
-
-  for (const post of posts) {
-    if (!post) continue;
-    const slug = getPromptSlug(post);
-    if (slug && !seen.has(slug)) {
-      seen.add(slug);
-      paramsList.push({ id: slug });
-      if (paramsList.length >= 24) break;
-    }
-  }
-
-  return paramsList;
-}
 
 interface PageProps {
   params: Promise<{ id: string }>;
