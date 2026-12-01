@@ -3,7 +3,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useApp } from '@/context/AppContext';
-import { PromptPost, Category, AffiliateProduct } from '@/types/prompt';
+import { PromptPost, Category, AffiliateProduct, PreferredGender } from '@/types/prompt';
 import {
   Save,
   Globe,
@@ -29,9 +29,12 @@ import {
   Layers,
   Trash2,
   ShoppingBag,
+  Mars,
+  Venus,
 } from 'lucide-react';
 import Image from 'next/image';
 import { cleanTagsArray, canonicalizeTag, slugify } from '@/lib/utils';
+import { inferPreferredGenders, normalizePreferredGenders } from '@/lib/gender-utils';
 import { SendPushNotificationModal } from './SendPushNotificationModal';
 
 const generateImageFileNameFromTitle = (titleText: string, currentFileName?: string): string => {
@@ -129,6 +132,21 @@ export const PostEditor = () => {
   const [preferredAi, setPreferredAi] = useState<'ChatGPT' | 'Gemini' | ''>(
     () => (existingPost?.preferredAi === 'ChatGPT' || existingPost?.preferredAi === 'Gemini') ? existingPost.preferredAi : ''
   );
+  const [preferredGender, setPreferredGender] = useState<PreferredGender[]>(() => {
+    if (Array.isArray(existingPost?.preferredGender)) {
+      return normalizePreferredGenders(existingPost.preferredGender);
+    }
+    if (existingPost) {
+      return inferPreferredGenders(existingPost.promptText, existingPost.title);
+    }
+    return [];
+  });
+
+  const togglePreferredGender = (gender: PreferredGender) => {
+    setPreferredGender((prev) =>
+      prev.includes(gender) ? prev.filter((g) => g !== gender) : [...prev, gender]
+    );
+  };
 
   useEffect(() => {
     // Only load from existingPost if switching to a DIFFERENT post or when existingPost first arrives
@@ -148,6 +166,11 @@ export const PostEditor = () => {
       setIsPremium(Boolean(existingPost.isPremium || existingPost.parameters?.isPremium));
       setIsNoIndex(Boolean(existingPost.isNoIndex));
       setPreferredAi((existingPost.preferredAi === 'ChatGPT' || existingPost.preferredAi === 'Gemini') ? existingPost.preferredAi : '');
+      setPreferredGender(
+        Array.isArray(existingPost.preferredGender)
+          ? normalizePreferredGenders(existingPost.preferredGender)
+          : inferPreferredGenders(existingPost.promptText, existingPost.title)
+      );
       setAffiliateProducts(Array.isArray(existingPost.affiliateProducts) ? existingPost.affiliateProducts : []);
       if (existingPost.articleContent) setArticleContent(existingPost.articleContent);
       if (Array.isArray(existingPost.tags) && existingPost.tags.length > 0) {
@@ -173,6 +196,7 @@ export const PostEditor = () => {
       setIsPremium(false);
       setIsNoIndex(false);
       setPreferredAi('');
+      setPreferredGender([]);
       setAffiliateProducts([]);
       setArticleContent('## How to Use This Prompt\n\nRun this prompt in your favorite AI image generator to produce photorealistic results.');
       setTags(['AI Prompt', 'Photorealistic', 'Masterpiece']);
@@ -797,6 +821,7 @@ export const PostEditor = () => {
       isPremium: Boolean(isPremium),
       isNoIndex: Boolean(isNoIndex),
       preferredAi: preferredAi || undefined,
+      preferredGender: normalizePreferredGenders(preferredGender),
       affiliateProducts: affiliateProducts.filter((p) => p.amazonUrl.trim() && p.label.trim()),
       parameters: {
         ...(existingPost?.parameters || {}),
@@ -1550,6 +1575,78 @@ export const PostEditor = () => {
                 Standard prompt: public and free to copy for everyone.
               </p>
             )}
+          </div>
+
+          {/* Gender Preference Card */}
+          <div className="bg-white dark:bg-neutral-900 p-6 rounded-3xl border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-2xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center border border-sky-500/20">
+                  <Mars className="w-4 h-4" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-neutral-900 dark:text-white flex items-center gap-2 flex-wrap">
+                    <span>Gender Preference</span>
+                    {preferredGender.includes('male') && preferredGender.includes('female') ? (
+                      <span className="px-2 py-0.5 rounded-full bg-purple-600 text-white text-[9px] font-black tracking-wider uppercase">
+                        MALE &amp; FEMALE
+                      </span>
+                    ) : preferredGender.includes('male') ? (
+                      <span className="px-2 py-0.5 rounded-full bg-blue-600 text-white text-[9px] font-black tracking-wider uppercase">
+                        MALE
+                      </span>
+                    ) : preferredGender.includes('female') ? (
+                      <span className="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[9px] font-black tracking-wider uppercase">
+                        FEMALE
+                      </span>
+                    ) : (
+                      <span className="px-2 py-0.5 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-500 text-[9px] font-semibold">
+                        NONE
+                      </span>
+                    )}
+                  </h3>
+                  <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">
+                    Select Male, Female, or both together for this prompt
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setPreferredGender(inferPreferredGenders(promptText, title))}
+                className="px-2.5 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-[10px] font-bold text-neutral-600 dark:text-neutral-300 transition-colors cursor-pointer shrink-0"
+                title="Auto-detect gender from prompt pronouns (he/she/user)"
+              >
+                Auto
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={() => togglePreferredGender('male')}
+                className={`py-2.5 px-3 rounded-xl text-xs font-bold border transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                  preferredGender.includes('male')
+                    ? 'bg-blue-600 text-white border-blue-600 shadow-sm shadow-blue-600/25'
+                    : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 border-neutral-200 dark:border-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-700'
+                }`}
+              >
+                <Mars className="w-4 h-4" />
+                <span>Male</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => togglePreferredGender('female')}
+                className={`py-2.5 px-3 rounded-xl text-xs font-bold border transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                  preferredGender.includes('female')
+                    ? 'bg-rose-600 text-white border-rose-600 shadow-sm shadow-rose-600/25'
+                    : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 border-neutral-200 dark:border-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-700'
+                }`}
+              >
+                <Venus className="w-4 h-4" />
+                <span>Female</span>
+              </button>
+            </div>
           </div>
 
           {/* Preferred In / Preferred AI Card */}

@@ -90,6 +90,9 @@ export async function POST(req: NextRequest) {
           status: nextStatus,
           isPremium: u.isPremium ?? post.isPremium,
           isNoIndex: u.isNoIndex ?? post.isNoIndex,
+          preferredGender: Array.isArray(u.preferredGender)
+            ? u.preferredGender
+            : post.preferredGender,
           updatedAt: u.updatedAt || post.updatedAt,
         };
         if (nextStatus !== 'trash') {

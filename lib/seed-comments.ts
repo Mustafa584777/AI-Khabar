@@ -7,91 +7,80 @@ export interface SeedCommentContext {
   postDate?: string;
 }
 
-// Mix of realistic Indian names/usernames (~70%) and weird email-prefix/random text handles (~30%)
-const COMMENTER_NAMES: readonly string[] = [
-  'Rahul Sharma',
-  'Priya Verma',
-  'Shadow254',
-  'Amit Kumar',
-  'Anjali Patel',
-  'iphone 15 cover',
-  'Neha Gupta',
-  'Sandeep Yadav',
-  'rohit_07',
-  'Pooja Nair',
-  'Harsh Rajput',
-  'redmi_note13',
-  'Ritu Chauhan',
-  'Kunal Joshi',
-  'dark_knight99',
-  'Aakash Tiwari',
-  'Muskan Shaikh',
-  'ankit.edits',
-  'Vivek Pandey',
-  'Shraddha Kulkarni',
-  'freefire_pro',
-  'Manpreet Singh',
-  'Divya Reddy',
-  'samsung_user07',
-  'Aditi Deshmukh',
-  'Nitin Agarwal',
-  'unknown_404',
-  'Kajal Mishra',
-  'Arjun Thakur',
-  'broken_star',
-  'Saurabh Verma',
-  'Rashi Bansal',
-  'sneha.creates',
-  'Siddharth Iyer',
-  'Zoya Khan',
-  'cricket_lover18',
-  'Adnan Ali',
-  'Simran Kaur',
-  'oneplus_nord',
-  'Nikhil Verma',
-  'Aisha Siddiqui',
-  'bhai_ka_id',
-  'Gaurav Tiwari',
-  'Shruti Menon',
-  'xyz_9811',
-  'Varun Kapoor',
-  'Manish Yadav',
-  'kartik_vfx',
-  'Prachi Jain',
-  'Kritika Roy',
-  'vivo_v29',
-  'Akash Sen',
-  'Tarun Gill',
-  'mr_nobody',
-  'Nandini Rao',
-  'Kunal Bhatia',
-  'night_owl_22',
-  'Niharika Bose',
-  'Sahil Qureshi',
-  'chai_lover',
-  'Rehan Sheikh',
-  'Kavya Shetty',
-  'diya_frames',
-  'Noor Fatima',
-  'Rhea Kapoor',
-  'realme_gt',
-  'Vivek Mishra',
-  'Bilal Ahmed',
-  'study_laptop',
-  'Shreya Kulkarni',
-  'Jhanvi Patel',
-  'gamer_op_09',
-  'Keshav Sharma',
-  'farhan.clicks',
-  'insta_id_new',
-  'pranav.editz',
-  'black_cobra77',
-  'temp_user_12',
-  'king_7860',
-  'rocky_bhai00',
+const INDIAN_FIRST_NAMES: readonly string[] = [
+  'Aarav', 'Aditya', 'Aakash', 'Aman', 'Amit', 'Ananya', 'Anjali', 'Ankit', 'Arjun', 'Aryan',
+  'Ashish', 'Ayush', 'Bhavna', 'Bilal', 'Deepak', 'Devansh', 'Divya', 'Diya', 'Farhan', 'Gaurav',
+  'Harsh', 'Ishita', 'Jhanvi', 'Kabir', 'Kajal', 'Karan', 'Kartik', 'Kavya', 'Keshav', 'Komal',
+  'Kritika', 'Kunal', 'Manish', 'Manpreet', 'Meera', 'Mehak', 'Mohit', 'Muskan', 'Nandini', 'Neha',
+  'Niharika', 'Nikhil', 'Nitin', 'Noor', 'Omkar', 'Pallavi', 'Pankaj', 'Pooja', 'Prachi', 'Pranav',
+  'Priya', 'Rahul', 'Rajat', 'Rashi', 'Rehan', 'Rhea', 'Rishabh', 'Ritik', 'Ritu', 'Rohan',
+  'Rohit', 'Sagar', 'Sahil', 'Sakshi', 'Sameer', 'Sandeep', 'Saurabh', 'Shraddha', 'Shreya', 'Shruti',
+  'Siddharth', 'Simran', 'Sneha', 'Sohail', 'Sonali', 'Sumit', 'Tanya', 'Tarun', 'Tushar', 'Vaishnavi',
+  'Varun', 'Vikas', 'Vikram', 'Vivek', 'Yash', 'Yusuf', 'Zoya',
 ];
 
-// ~90% natural Hinglish across 1-line, multi-line, emoji-heavy, zero-emoji, incomplete/no-punctuation, and request styles; ~10% simple Indian English
+const INDIAN_LAST_NAMES: readonly string[] = [
+  'Sharma', 'Verma', 'Kumar', 'Patel', 'Gupta', 'Yadav', 'Nair', 'Rajput', 'Chauhan', 'Joshi',
+  'Tiwari', 'Shaikh', 'Pandey', 'Kulkarni', 'Singh', 'Reddy', 'Deshmukh', 'Agarwal', 'Mishra', 'Thakur',
+  'Bansal', 'Iyer', 'Khan', 'Ali', 'Kaur', 'Siddiqui', 'Menon', 'Kapoor', 'Jain', 'Roy',
+  'Sen', 'Gill', 'Rao', 'Bhatia', 'Bose', 'Qureshi', 'Shetty', 'Malhotra', 'Choudhary',
+  'Srivastava', 'Saxena', 'Dubey', 'Mehta', 'Desai', 'Chatterjee', 'Banerjee', 'Patil', 'Bhardwaj',
+  'Rathore', 'Solanki', 'Khandelwal', 'Bhattacharya', 'Tripathi', 'Dwivedi', 'Soni', 'Prajapati',
+];
+
+const WEIRD_EMAIL_HANDLES: readonly string[] = [
+  'Shadow',
+  'iphone 15 cover',
+  'redmi_note13',
+  'dark_knight',
+  'freefire_king',
+  'samsung_a54',
+  'unknown_user',
+  'broken_star',
+  'cricket_lover',
+  'oneplus_nord',
+  'bhai_ka_id',
+  'vivo_v29',
+  'mr_nobody',
+  'night_owl',
+  'chai_sutta',
+  'realme_gt',
+  'study_laptop',
+  'gamer_op',
+  'insta_id_new',
+  'black_cobra',
+  'temp_mail',
+  'rocky_bhai',
+  'pubg_pro',
+  'mahakal_bhakt',
+  'dil_jale',
+  'backbencher',
+  'no_name',
+  'silent_killer',
+  'kalyug_boy',
+  'android_user',
+  'google_play_id',
+  'my_phone_acc',
+  'bholenath_ji',
+  'bgmi_squad',
+  'college_pc',
+  'old_id_backup',
+  'poco_x6_pro',
+  'hostel_wifi',
+  'nothing_phone2',
+  'motog54_user',
+  'random_guy',
+  'exam_over',
+  'midnight_tea',
+  'last_bench',
+];
+
+const HANDLE_SUFFIXES: readonly string[] = [
+  'edits', 'vfx', 'clicks', 'ai', 'psd', 'raw', 'studio', 'frames', 'creates', 'art', 'official', '07', '18', '99',
+  'snaps', 'visuals', 'fx', 'lens', 'zone', 'hub',
+];
+
+// ~90% Hinglish across: no-emoji short, emoji-heavy, incomplete/no-punctuation, 2-3 line stories, mistakes/critiques, and prompt requests; ~10% simple Indian English
 const HINGLISH_NO_EMOJI_SHORT: readonly string[] = [
   'bhai ekdum mast aya h',
   'gemini me try kiya 1st try me ban gya',
@@ -108,9 +97,9 @@ const HINGLISH_NO_EMOJI_SHORT: readonly string[] = [
   'background blur bht natural lag rha h',
   'normal phone selfie se bhi bdiya ban gya',
   '10 me se 10 h bhai ye wala',
-  'bhai iski quality ekdum top notch h',
   'bina kisi glitch ke ban gya first time me',
   'maine bas kapde ka color change kiya baki sab same rkha',
+  'bhai ye wala ab tak ka best prompt laga mujhe',
 ];
 
 const HINGLISH_HEAVY_EMOJI: readonly string[] = [
@@ -144,6 +133,25 @@ const HINGLISH_INCOMPLETE_NO_PUNCT: readonly string[] = [
   'bhai thoda aur bright hota to',
 ];
 
+const HINGLISH_CRITIQUE_MISTAKES: readonly string[] = [
+  'bhai isme haath ki ungliyan thodi weird aa rhi h 2 baar try kiya',
+  'mere photo me chashma pehna tha to face bilkul change ho gya yaar',
+  'background thoda fake aur AI jaisa lag rha h is prompt me',
+  'bhai gemini ne isme text me spelling mistake kar di',
+  'dress ka color prompt ke hisaab se nhi aya mere wale me',
+  'side face wali selfie pe bilkul kaam nhi krta sirf front photo chalti h',
+  'skin thodi zyada smooth kr di AI ne real texture kam h',
+  '3 baar generate kiya fir bhi ek eye thodi alag lag rhi h',
+  'bhai meri natural skin tone ko thoda zyada gora kr diya isne',
+  'vertical ratio dene ke baad bhi image upar se crop ho gyi',
+  'piche background me faltu log aa gye jabki solo photo bola tha',
+  'hairline thodi ajeeb aur cut si lag rhi h forehead ke paas',
+  'lighting thodi over-exposed aa rhi h face par detailing ud gyi',
+  'chatgpt pe try kiya to policy error aa gya is wale me',
+  'zoom krne pe ears aur accessories thode mix lagte h',
+  'itna khaas nhi lga mujhe purane wale prompts isse better the',
+];
+
 const HINGLISH_MULTILINE: readonly string[] = [
   'Pehle maine low light wali selfie dali thi to sahi nhi bna tha.\nFir din ki clear photo upload ki to ekdum real DSLR jaisa nikla bhai\nFace bhi bilkul same rha',
   'Bhai ye prompt gemini me 2 baar run kiya.\nSecond wala result itna clean aya ki seedha insta dp lga liya\nHands aur eyes me koi glitch nhi aya',
@@ -174,7 +182,7 @@ const INDIAN_ENGLISH_COMMENTS: readonly string[] = [
   'Tried in Gemini and the face matched really well',
   'Nice one bro worked on first try',
   'Looks super realistic, saved for later',
-  'Clean output without any weird eye glitch',
+  'Hands look slightly off in my output, had to regenerate once',
   'Tried with daylight selfie and it came out great',
 ];
 
@@ -199,26 +207,27 @@ const AUTOMOTIVE_BIKE_HINGLISH: readonly string[] = [
   'bullet wale pose me ekdum asli lag rha h bhai 🔥',
   'bike ke tank aur wheel spokes bilkul melt nhi hue isme',
   'ladakh trip wali feel aa gyi bhai is photo me ❤️🔥',
-  'bhai full body photo dalna tab bike ke saath pose natural bnta h',
+  'bhai mere wale me bike ka mirror aur number plate thoda tedha bna',
 ];
 
 const SAREE_TRADITIONAL_HINGLISH: readonly string[] = [
   'saree ki pleats aur border ekdum real lag rhi h 😍',
   'festive look ke liye best h ye jewellery details bhi sharp aayi',
   'mummy ko dikhaya to unko lga asli studio photo h 😂❤️',
-  'traditional look me warm lighting bht pyari lag rhi h',
+  'blouse design thoda alag aya prompt se baki saree mast h',
 ];
 
 const COUPLE_HINGLISH: readonly string[] = [
   'dono ki alag alag clear photo upload ki aur mast couple pic ban gyi ❤️',
   'pre-wedding photoshoot jaisa feel aa rha h bhai',
   'dono photos me ek jaisi lighting rkhna tab zyada real lgta h',
+  'ek photo me face match hua dusre wale me thoda mix ho gya',
 ];
 
 const POSTER_COVER_HINGLISH: readonly string[] = [
   'magazine cover wala text aur cutout ekdum clean aya 🔥',
   'dosto ne sach me maan liya ki designer se edit kraya h 😂',
-  'story pe lgaya sab puch rhe h kaunsa app h',
+  'poster ke text me thodi spelling galti aa rhi h gemini me',
 ];
 
 const ANIME_3D_HINGLISH: readonly string[] = [
@@ -252,19 +261,80 @@ function createRng(seed: number): () => number {
   };
 }
 
+function generateUniqueIndianCommenterName(
+  safeId: string,
+  index: number,
+  rng: () => number,
+  usedNames: Set<string>
+): string {
+  const uniqueCode = fnv1aHash(`${safeId}::u::${index}`);
+  const altCode = fnv1aHash(`${index}::tag::${safeId}`);
+
+  for (let attempt = 0; attempt < 25; attempt++) {
+    const roll = rng();
+    const tag4 = String(((uniqueCode + attempt * 7919) % 8999) + 1000);
+    const tag3 = String(((altCode + attempt * 3571) % 899) + 100);
+    let candidate = '';
+
+    if (roll < 0.3) {
+      // Weird email-derived / random handles (like Shadow254, iphone 15 cover 482, redmi_note13_4821)
+      const base = WEIRD_EMAIL_HANDLES[Math.floor(rng() * WEIRD_EMAIL_HANDLES.length)];
+      if (base === 'Shadow') {
+        candidate = `Shadow${(uniqueCode % 9000) + 254}`;
+      } else if (base === 'iphone 15 cover') {
+        candidate = `iphone 15 cover ${tag3}`;
+      } else {
+        const sep = rng() < 0.5 ? '_' : '';
+        candidate = `${base}${sep}${tag4}`;
+      }
+    } else if (roll < 0.72) {
+      // Casual lowercase Instagram/email-style Indian handles (huge collision-free space)
+      const first = INDIAN_FIRST_NAMES[Math.floor(rng() * INDIAN_FIRST_NAMES.length)].toLowerCase();
+      const last = INDIAN_LAST_NAMES[Math.floor(rng() * INDIAN_LAST_NAMES.length)].toLowerCase();
+      const suffix = HANDLE_SUFFIXES[Math.floor(rng() * HANDLE_SUFFIXES.length)];
+      const sep = rng() < 0.5 ? '.' : '_';
+      candidate =
+        rng() < 0.5
+          ? `${first}${sep}${last}${sep}${tag4}`
+          : `${first}${sep}${suffix}${sep}${tag4}`;
+    } else {
+      // Full realistic Indian display names (First M. Last or First Last + subtle numeric tag)
+      const first = INDIAN_FIRST_NAMES[Math.floor(rng() * INDIAN_FIRST_NAMES.length)];
+      const last = INDIAN_LAST_NAMES[Math.floor(rng() * INDIAN_LAST_NAMES.length)];
+      const realisticInitials = 'ABDGJKMNPRSV';
+      const midInitial = realisticInitials[(altCode + attempt) % realisticInitials.length];
+      const tag2 = String(((uniqueCode + attempt * 97) % 90) + 10);
+      candidate =
+        rng() < 0.35
+          ? `${first} ${midInitial}. ${last} ${tag2}`
+          : `${first} ${last} ${tag3}`;
+    }
+
+    if (!usedNames.has(candidate.toLowerCase())) {
+      usedNames.add(candidate.toLowerCase());
+      return candidate;
+    }
+  }
+
+  const fallbackFirst = INDIAN_FIRST_NAMES[(uniqueCode + index) % INDIAN_FIRST_NAMES.length].toLowerCase();
+  const fallbackName = `${fallbackFirst}_${((uniqueCode ^ altCode) % 89999) + 10000}`;
+  usedNames.add(fallbackName.toLowerCase());
+  return fallbackName;
+}
+
 function buildWeightedPool(context?: SeedCommentContext): string[] {
   const title = (context?.title || '').toLowerCase();
   const category = (context?.category || '').toLowerCase();
   const aiTool = (context?.aiTool || '').toLowerCase();
   const combined = `${title} ${category}`;
 
-  // Maintain ~90% Hinglish across diverse styles and ~10% simple Indian English
+  // Maintain ~90% Hinglish across praise, tips, incomplete, stories, requests (critiques are injected per-post below at 1-2 per prompt)
   const pool: string[] = [
     ...HINGLISH_NO_EMOJI_SHORT,
     ...HINGLISH_NO_EMOJI_SHORT,
     ...HINGLISH_INCOMPLETE_NO_PUNCT,
-    ...HINGLISH_INCOMPLETE_NO_PUNCT,
     ...HINGLISH_MULTILINE,
+    ...HINGLISH_HEAVY_EMOJI,
     ...HINGLISH_HEAVY_EMOJI,
     ...HINGLISH_REQUEST_COMMENTS,
     ...INDIAN_ENGLISH_COMMENTS,
@@ -310,18 +380,18 @@ export function getSeededCommentsForPost(
     .slice(0, 120);
   if (!safeId) return [];
 
-  const seed = fnv1aHash(`zeena-comments-v2::${safeId}`);
+  const seed = fnv1aHash(`zeena-comments-v3::${safeId}`);
   const rng = createRng(seed);
 
-  // Deterministic count between 2 and 10 inclusive per prompt
-  const count = 2 + Math.floor(rng() * 9);
+  // Added 2-3 more comments per prompt (now 4 to 12 comments per prompt)
+  const count = 4 + Math.floor(rng() * 9);
 
   const textPool = buildWeightedPool(context);
   const usedNames = new Set<string>();
   const usedTexts = new Set<string>();
 
   // Anchor timestamps cleanly between Oct 2026 and Nov 30, 2026 (always in the past)
-  const anchorMs = Date.UTC(2026, 10, 30, 12, 0, 0);
+  const anchorMs = Date.UTC(2026, 10, 30, 16, 0, 0);
   let minAllowedMs = anchorMs - 45 * 24 * 60 * 60 * 1000;
   if (context?.postDate) {
     const parsedPostMs = Date.parse(context.postDate);
@@ -334,14 +404,16 @@ export function getSeededCommentsForPost(
   const generated: PromptComment[] = [];
 
   for (let i = 0; i < count; i++) {
-    let userName = COMMENTER_NAMES[Math.floor(rng() * COMMENTER_NAMES.length)];
-    for (let retry = 0; retry < 10 && usedNames.has(userName); retry++) {
-      userName = COMMENTER_NAMES[Math.floor(rng() * COMMENTER_NAMES.length)];
-    }
-    usedNames.add(userName);
+    const userName = generateUniqueIndianCommenterName(safeId, i, rng, usedNames);
 
-    let text = textPool[Math.floor(rng() * textPool.length)];
-    for (let retry = 0; retry < 18 && usedTexts.has(text); retry++) {
+    // Guarantee 1 critique/mistake comment per prompt (and a 2nd on larger threads) so feedback feels real, not overly negative
+    let text = '';
+    if (i === 1 || (i === 6 && count >= 8)) {
+      text = HINGLISH_CRITIQUE_MISTAKES[Math.floor(rng() * HINGLISH_CRITIQUE_MISTAKES.length)];
+    } else {
+      text = textPool[Math.floor(rng() * textPool.length)];
+    }
+    for (let retry = 0; retry < 20 && usedTexts.has(text); retry++) {
       text = textPool[Math.floor(rng() * textPool.length)];
     }
     usedTexts.add(text);
@@ -349,11 +421,10 @@ export function getSeededCommentsForPost(
     const offsetFraction = rng();
     const createdMs = Math.floor(minAllowedMs + offsetFraction * spanMs);
 
-    const nameIdx = COMMENTER_NAMES.indexOf(userName);
     generated.push({
       id: `cmt_seed_${safeId}_${i}`,
       postId: safeId,
-      userId: `seed_u_${nameIdx >= 0 ? nameIdx : i}`,
+      userId: `seed_u_${safeId}_${i}`,
       userName,
       text,
       createdAt: new Date(createdMs).toISOString(),

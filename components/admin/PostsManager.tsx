@@ -165,6 +165,7 @@ export const PostsManager = () => {
             status: p.status,
             isPremium: p.isPremium,
             isNoIndex: p.isNoIndex,
+            preferredGender: p.preferredGender,
             updatedAt: p.updatedAt,
           });
         }

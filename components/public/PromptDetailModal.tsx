@@ -36,12 +36,16 @@ import {
   MessageSquare,
   Send,
   Trash2,
+  Mars,
+  Venus,
+  Info,
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { startRouteNavigation, pushPromptHistoryState } from '@/lib/navigation';
 import { PersonalizationEngine } from '@/lib/personalization';
 import { getPromptSlug, slugify, getOptimizedImageUrl, getImageFallbackCandidates, detectPostAspectRatio, getPromptMetaDescription, formatPromptForClipboard } from '@/lib/utils';
+import { resolvePostPreferredGenders } from '@/lib/gender-utils';
 import { getSeededCommentsForPost, mergeCommentsWithSeed } from '@/lib/seed-comments';
 import {
   isImageUrlCachedInMemory,
@@ -606,9 +610,11 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
   }, [historyStack]);
 
   const [exploreRandomSeed, setExploreRandomSeed] = useState<number>(0);
+  const [showGenderTooltip, setShowGenderTooltip] = useState<boolean>(false);
 
   // Cleanly synchronize historyStack and randomize "More to explore" seed whenever selectedPost changes
   useEffect(() => {
+    setShowGenderTooltip(false);
     if (!selectedPost) {
       setHistoryStack([]);
       return;
@@ -1950,8 +1956,57 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
                     </span>
                   </div>
 
-                  {/* Action Icons: Preferred AI, Copy */}
+                  {/* Action Icons: Gender Preference, Preferred AI, Copy */}
                   <div className="flex items-center gap-1.5 sm:gap-2">
+                    {(() => {
+                      const genders = resolvePostPreferredGenders(selectedPost);
+                      if (genders.length === 0) return null;
+                      const hasMale = genders.includes('male');
+                      const hasFemale = genders.includes('female');
+                      const genderTooltipText =
+                        hasMale && hasFemale
+                          ? 'Best for both Male & Female'
+                          : hasMale
+                            ? 'Best for Male'
+                            : 'Best for Female';
+                      return (
+                        <div
+                          className="relative flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 shadow-xs"
+                          onMouseEnter={() => setShowGenderTooltip(true)}
+                          onMouseLeave={() => setShowGenderTooltip(false)}
+                        >
+                          <div className="flex items-center gap-1" aria-label={genderTooltipText}>
+                            {hasMale && (
+                              <Mars className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
+                            )}
+                            {hasFemale && (
+                              <Venus className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 shrink-0" />
+                            )}
+                          </div>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setShowGenderTooltip((prev) => !prev);
+                            }}
+                            aria-label={genderTooltipText}
+                            title={genderTooltipText}
+                            className="w-4 h-4 rounded-full bg-neutral-200/80 dark:bg-neutral-700 hover:bg-neutral-300 dark:hover:bg-neutral-600 text-neutral-600 dark:text-neutral-300 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                          >
+                            <Info className="w-2.5 h-2.5" />
+                          </button>
+                          {showGenderTooltip && (
+                            <div
+                              role="tooltip"
+                              className="absolute bottom-full right-0 mb-2 px-2.5 py-1.5 rounded-xl bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 text-[11px] font-bold whitespace-nowrap shadow-lg z-40 pointer-events-none"
+                            >
+                              {genderTooltipText}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })()}
+
                     {selectedPost.preferredAi && (
                       <a
                         href={selectedPost.preferredAi === 'ChatGPT' ? 'https://chatgpt.com' : 'https://gemini.google.com'}

@@ -31,7 +31,11 @@
       "Fashion Editorial"
     ],
     "title": "Viral GTA 6 Trending Photo Prompt",
-    "promptText": "Use the uploaded reference image as the primary reference for the main person. Create an ultra-realistic cinematic Grand Theft Auto VI (GTA 6) inspired promotional poster.\n\nMain Subject:\nThe person from the uploaded reference image must appear as a real-life human, standing naturally beside the hood of iconic gta vice city muscle car with folded hands. Preserve the original facial identity, face shape, hairstyle, beard, skin tone, body proportions and overall appearance. Do not change the person's identity.\n\nBackground & Environment:\nCreate a beautiful GTA 6 / Vice City-inspired tropical Miami atmosphere featuring:\n\n- Beautiful pink, purple and orange sunset sky.\n- Tall tropical palm trees.\n- Neon-lit city atmosphere.\n- Modern coastal nightlife environment.\n- Cinematic urban surroundings.\n- Other background characters dressed in stylish modern streetwear.\n- Realistic environmental lighting and cinematic depth.\n\nGTA 6 Poster Theme:\nUse the iconic Grand Theft Auto VI promotional artwork aesthetic, vibrant pink and purple color grading, warm sunset lighting, cinematic composition and polished video-game poster atmosphere.\n\nAdd an authentic-looking GTA VI logo in the upper-left corner, clearly visible and integrated naturally into the poster.\n\nQuality & Realism:\nUltra-photorealistic, 8K quality, realistic skin texture, natural facial details, accurate shadows, professional cinematic photography, realistic clothing fabric, detailed surroundings and premium movie-poster composition.\n\nIMPORTANT INSTRUCTIONS:\n\n- Main person's face must remain identical to the uploaded reference.\n- Maintain the EXACT original sitting posture.\n- Do not change the person's clothes unless necessary.\n- Do not make the person look cartoonish or animated.\n- The main person must look like a real human photographed inside a GTA 6-inspired world.\n- Do not distort hands, legs, face or body.\n- Make the final image look like a premium GTA 6 fan-made promotional poster."
+    "promptText": "Use the uploaded reference image as the primary reference for the main person. Create an ultra-realistic cinematic Grand Theft Auto VI (GTA 6) inspired promotional poster.\n\nMain Subject:\nThe person from the uploaded reference image must appear as a real-life human, standing naturally beside the hood of iconic gta vice city muscle car with folded hands. Preserve the original facial identity, face shape, hairstyle, beard, skin tone, body proportions and overall appearance. Do not change the person's identity.\n\nBackground & Environment:\nCreate a beautiful GTA 6 / Vice City-inspired tropical Miami atmosphere featuring:\n\n- Beautiful pink, purple and orange sunset sky.\n- Tall tropical palm trees.\n- Neon-lit city atmosphere.\n- Modern coastal nightlife environment.\n- Cinematic urban surroundings.\n- Other background characters dressed in stylish modern streetwear.\n- Realistic environmental lighting and cinematic depth.\n\nGTA 6 Poster Theme:\nUse the iconic Grand Theft Auto VI promotional artwork aesthetic, vibrant pink and purple color grading, warm sunset lighting, cinematic composition and polished video-game poster atmosphere.\n\nAdd an authentic-looking GTA VI logo in the upper-left corner, clearly visible and integrated naturally into the poster.\n\nQuality & Realism:\nUltra-photorealistic, 8K quality, realistic skin texture, natural facial details, accurate shadows, professional cinematic photography, realistic clothing fabric, detailed surroundings and premium movie-poster composition.\n\nIMPORTANT INSTRUCTIONS:\n\n- Main person's face must remain identical to the uploaded reference.\n- Maintain the EXACT original sitting posture.\n- Do not change the person's clothes unless necessary.\n- Do not make the person look cartoonish or animated.\n- The main person must look like a real human photographed inside a GTA 6-inspired world.\n- Do not distort hands, legs, face or body.\n- Make the final image look like a premium GTA 6 fan-made promotional poster.",
+    "preferredGender": [
+      "male",
+      "female"
+    ]
   },
   {
     "additionalImages": [],
@@ -61,7 +65,10 @@
       "Urban Aesthetic",
       "360-degree View"
     ],
-    "category": "Photorealistic & Portraits"
+    "category": "Photorealistic & Portraits",
+    "preferredGender": [
+      "female"
+    ]
   },
   {
     "parameters": {
@@ -95,7 +102,10 @@
       "Top-down-view"
     ],
     "title": "Sticker Art Urban Portrait for Girl",
-    "promptText": "Full body high-angle overhead shot of user. There is a small white heart sticker on her left cheek. The image has a distinctive digital 'sticker' effect, where the subject has a white outline border separating her from the background. The background is an urban grey stone sidewalk with the large, bold white stenciled text 'WALK YOUR OWN WAY' painted directly onto the ground. Near her feet, there is a small, simple white doodle of a cute cat character. The lighting is soft, natural, and diffused daylight. The perspective is slightly distorted with a wide-angle mobile photography feel. Sharp focus, clean composition, high contrast, street aesthetic, urban fashion photography, 8k resolution, crisp details, aspect ratio 3:4"
+    "promptText": "Full body high-angle overhead shot of user. There is a small white heart sticker on her left cheek. The image has a distinctive digital 'sticker' effect, where the subject has a white outline border separating her from the background. The background is an urban grey stone sidewalk with the large, bold white stenciled text 'WALK YOUR OWN WAY' painted directly onto the ground. Near her feet, there is a small, simple white doodle of a cute cat character. The lighting is soft, natural, and diffused daylight. The perspective is slightly distorted with a wide-angle mobile photography feel. Sharp focus, clean composition, high contrast, street aesthetic, urban fashion photography, 8k resolution, crisp details, aspect ratio 3:4",
+    "preferredGender": [
+      "female"
+    ]
   },
   {
     "promptText": "A professional cinematic poster featuring a motorcyclist, split composition. TOP: a large, detailed profile shot of a male subject wearing a glossy black full-face motorcycle helmet and a black Palm Angels hoodie, dramatic studio lighting with soft highlights on the helmet shell. BOTTOM: a smaller, dynamic full-body shot of the same rider on a sleek black Yamaha R15 sports bike, captured in motion on an asphalt road with motion blur. BACKGROUND: the image transitions from the dark asphalt into a clean, atmospheric white gradient fog. TYPOGRAPHY: large, bold, architectural white typography spelling 'BIKER' overlaid behind the portrait, in mono space font. lSTYLE: high-contrast street photography, sharp details on the subject, ethereal misty aesthetics, professional graphic design composition, 8k resolution, cinematic color grading, cold blue-black tones, high-speed shutter, aspect ratio 3:4",
@@ -123,7 +133,10 @@
     "title": "Trending Viral Bike Poster Photo Prompt for Boy",
     "parameters": {
       "isPremium": false
-    }
+    },
+    "preferredGender": [
+      "male"
+    ]
   },
   {
     "additionalImages": [],
@@ -153,7 +166,10 @@
       "Adventure Aesthetic",
       "Royal Enfield Bike"
     ],
-    "category": "Vehicles & Automotive"
+    "category": "Vehicles & Automotive",
+    "preferredGender": [
+      "male"
+    ]
   },
   {
     "isNoIndex": true,
@@ -181,7 +197,10 @@
     "imageFileName": "urban-isolation-kinetic-street-portraiture.webp",
     "variables": [],
     "imageAlt": "Urban Isolation: Kinetic Street Portraiture",
-    "slug": "urban-isolation-kinetic-street-portraiture"
+    "slug": "urban-isolation-kinetic-street-portraiture",
+    "preferredGender": [
+      "male"
+    ]
   },
   {
     "imageAlt": "New royal Enfield bike trend prompt ai photo",
@@ -207,7 +226,11 @@
       "Masterpiece",
       "New Royal Enfield Bike Trend Prompt AI"
     ],
-    "updatedAt": "2026-11-26T06:02:37.232Z"
+    "updatedAt": "2026-11-26T06:02:37.232Z",
+    "preferredGender": [
+      "male",
+      "female"
+    ]
   },
   {
     "additionalImages": [
@@ -243,7 +266,10 @@
     ],
     "title": "Viral Instagram DP Prompt",
     "category": "Instagram Trend",
-    "isNoIndex": false
+    "isNoIndex": false,
+    "preferredGender": [
+      "female"
+    ]
   },
   {
     "updatedAt": "2026-11-26T10:06:51.915Z",
@@ -269,6 +295,10 @@
       "Photorealistic",
       "Masterpiece",
       "Mirror Selfie Prompt Gemini"
+    ],
+    "preferredGender": [
+      "male",
+      "female"
     ]
   },
   {
@@ -295,7 +325,10 @@
     "slug": "trending-girl-prompt-for-instagram",
     "parameters": {
       "isPremium": false
-    }
+    },
+    "preferredGender": [
+      "female"
+    ]
   },
   {
     "isNoIndex": false,
@@ -321,7 +354,10 @@
     },
     "category": "Lifestyle & Portrait Photography",
     "isPremium": false,
-    "imageFileName": "new-bike-trend-prompt.webp"
+    "imageFileName": "new-bike-trend-prompt.webp",
+    "preferredGender": [
+      "male"
+    ]
   },
   {
     "imageFileName": "trending-paper-cutout-effect-prompt.webp",
@@ -352,7 +388,10 @@
     "imageHeight": 1024,
     "additionalImages": [],
     "affiliateProducts": [],
-    "isPremium": false
+    "isPremium": false,
+    "preferredGender": [
+      "male"
+    ]
   },
   {
     "imageAlt": "Trending Viral Couple Eyes Prompt Free",
@@ -383,7 +422,10 @@
     "imageFileName": "trending-viral-couple-eyes-prompt-free.webp",
     "isPremium": true,
     "id": "prompt-1794917236048",
-    "variables": []
+    "variables": [],
+    "preferredGender": [
+      "male"
+    ]
   },
   {
     "isNoIndex": false,
@@ -414,7 +456,10 @@
     "variables": [],
     "imageHeight": 1536,
     "affiliateProducts": [],
-    "isPremium": true
+    "isPremium": true,
+    "preferredGender": [
+      "male"
+    ]
   },
   {
     "category": "Photorealistic & Portraits",
@@ -447,7 +492,10 @@
     "updatedAt": "2026-11-26T10:43:34.966Z",
     "imageWidth": 1024,
     "imageFileName": "golden-hour-bougainvillea-portrait-boy-prompt.webp",
-    "imageHeight": 1536
+    "imageHeight": 1536,
+    "preferredGender": [
+      "male"
+    ]
   },
   {
     "id": "prompt-1794665512901",
@@ -478,6 +526,9 @@
       "Sharp-focus"
     ],
     "category": "Fashion & Editorial Photography",
-    "preferredAi": "ChatGPT"
+    "preferredAi": "ChatGPT",
+    "preferredGender": [
+      "male"
+    ]
   }
 ]

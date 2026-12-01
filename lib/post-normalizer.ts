@@ -1,4 +1,5 @@
 import { AITool, PromptPost } from '@/types/prompt';
+import { inferPreferredGenders, normalizePreferredGenders } from './gender-utils';
 
 const FALLBACK_ISO = '2026-01-01T00:00:00.000Z';
 
@@ -61,10 +62,15 @@ export function hydrateCompactPost(raw: any): PromptPost {
         : createdAt
       : source.publishedAt;
 
+  const preferredGender = Array.isArray(source.preferredGender)
+    ? normalizePreferredGenders(source.preferredGender)
+    : inferPreferredGenders(source.promptText, source.title);
+
   return {
     ...source,
     status,
     aiTool,
+    preferredGender,
     tags: Array.isArray(source.tags) ? source.tags : [],
     articleContent: typeof source.articleContent === 'string' ? source.articleContent : '',
     viewsCount: Number(source.viewsCount) || 0,

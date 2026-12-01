@@ -58,6 +58,8 @@ export interface SEOMeta {
   focusKeyword?: string;
 }
 
+export type PreferredGender = 'male' | 'female';
+
 export interface PromptPost {
   id: string;
   title: string;
@@ -86,6 +88,7 @@ export interface PromptPost {
   isPremium?: boolean;
   isNoIndex?: boolean;
   preferredAi?: 'ChatGPT' | 'Gemini' | '';
+  preferredGender?: PreferredGender[];
   affiliateProducts?: AffiliateProduct[];
   viewsCount: number;
   copiesCount: number;
