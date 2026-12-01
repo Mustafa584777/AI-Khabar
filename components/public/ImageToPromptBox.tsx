@@ -6,6 +6,7 @@ import { useApp } from '@/context/AppContext';
 import { UploadCloud, Wand2, Sparkles, X, Image as ImageIcon, Camera, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import { getOptimizedImageUrl } from '@/lib/utils';
+import { isPromptVisibleOnFrontend, hasKnownMissingImage } from '@/lib/post-visibility';
 import { startRouteNavigation } from '@/lib/navigation';
 
 const SAMPLE_TEST_IMAGES = [
@@ -39,7 +40,7 @@ export const ImageToPromptBox = () => {
   // Use top post images as sample images if available
   const sampleImages = React.useMemo(() => {
     const valid = (posts || []).filter(
-      (p) => p.imageUrl && p.imageUrl.startsWith('https://') && !p.imageUrl.startsWith('data:')
+      (p) => isPromptVisibleOnFrontend(p) && !hasKnownMissingImage(p) && p.imageUrl.startsWith('https://')
     );
     if (valid.length >= 4) {
       return valid.slice(0, 4).map((p) => ({

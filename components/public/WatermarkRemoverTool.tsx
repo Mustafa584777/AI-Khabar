@@ -44,6 +44,7 @@ import type {
 import { useApp } from '@/context/AppContext';
 import { startRouteNavigation } from '@/lib/navigation';
 import { WatermarkRemoverSEO } from '@/components/public/WatermarkRemoverSEO';
+import { isPromptVisibleOnFrontend, hasKnownMissingImage } from '@/lib/post-visibility';
 import { clearWatermarkHandoff, peekWatermarkHandoff } from '@/lib/watermark-handoff';
 
 interface BulkWatermarkItem {
@@ -121,7 +122,7 @@ export const WatermarkRemoverTool = () => {
 
   const latestHomepagePost = useMemo(() => {
     const published = (posts || []).filter(
-      (p) => p && p.status === 'published' && typeof p.imageUrl === 'string' && p.imageUrl.trim().length > 0
+      (p) => isPromptVisibleOnFrontend(p) && !hasKnownMissingImage(p)
     );
     if (published.length === 0) return null;
     const sorted = [...published].sort((a, b) => {

@@ -16,6 +16,7 @@ import {
   Shuffle,
 } from 'lucide-react';
 import { getPromptSlug, getDynamicPopularTags, getOptimizedImageUrl } from '@/lib/utils';
+import { isPromptVisibleOnFrontend } from '@/lib/post-visibility';
 import { pushPromptHistoryState } from '@/lib/navigation';
 import { GeminiWatermarkRemoverBox } from './GeminiWatermarkRemoverBox';
 
@@ -62,7 +63,7 @@ export const HeroSection = () => {
   // Compute category previews strictly when search dropdown opens so initial hero mount stays 0ms
   const validMostViewedCategories = useMemo(() => {
     if (!isSearchOpen) return [];
-    const published = posts.filter((p) => p.status === 'published');
+    const published = posts.filter((p) => isPromptVisibleOnFrontend(p));
     return categories
       .map((cat) => {
         const catPosts = published.filter(

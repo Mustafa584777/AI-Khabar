@@ -44,6 +44,7 @@ import Link from 'next/link';
 import { startRouteNavigation, pushPromptHistoryState } from '@/lib/navigation';
 import { PersonalizationEngine } from '@/lib/personalization';
 import { getPromptSlug, slugify, getOptimizedImageUrl, getImageFallbackCandidates, detectPostAspectRatio, getPromptMetaDescription, formatPromptForClipboard } from '@/lib/utils';
+import { isPromptVisibleOnFrontend } from '@/lib/post-visibility';
 import { resolvePostPreferredGenders } from '@/lib/gender-utils';
 import { getSeededCommentsForPost, mergeCommentsWithSeed } from '@/lib/seed-comments';
 import {
@@ -1177,7 +1178,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
 
     const uniqueOtherPublished: PromptPost[] = [];
     for (const post of posts) {
-      if (!post || post.status !== 'published') continue;
+      if (!isPromptVisibleOnFrontend(post)) continue;
       if (seenIds.has(post.id)) continue;
       if (post.imageUrl && seenUrls.has(post.imageUrl)) continue;
       seenIds.add(post.id);

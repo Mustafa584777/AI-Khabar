@@ -2,6 +2,7 @@ import { Type } from '@google/genai';
 import { NextRequest, NextResponse } from 'next/server';
 import { ServerStorage } from '@/lib/server-storage';
 import { PromptPost } from '@/types/prompt';
+import { isPromptVisibleOnFrontend } from '@/lib/post-visibility';
 import { runGeminiWithFastFallback } from '@/lib/gemini-runner';
 
 // Common typo & transliteration dictionary for local heuristic fallback
@@ -108,7 +109,7 @@ export async function POST(req: NextRequest) {
 
     // 2. Fetch all published posts
     const allPosts = await ServerStorage.getAllPosts(false);
-    const published = allPosts.filter((p) => p.status === 'published');
+    const published = allPosts.filter((p) => isPromptVisibleOnFrontend(p));
 
     if (published.length === 0) {
       return NextResponse.json({

@@ -29,6 +29,7 @@ import { WatermarkRemoverTool } from '@/components/public/WatermarkRemoverTool';
 import { PromptToolHowTo } from '@/components/public/PromptToolHowTo';
 import { PromptToolExploreSection } from '@/components/public/PromptToolExploreSection';
 import { ensureAspectRatio34, formatPromptForClipboard } from '@/lib/utils';
+import { isPromptVisibleOnFrontend, hasKnownMissingImage } from '@/lib/post-visibility';
 import { startRouteNavigation } from '@/lib/navigation';
 
 const SAMPLE_IMAGES_FALLBACK = [
@@ -105,7 +106,10 @@ export const AIStudioTool = ({
 
   const sampleImages = React.useMemo(() => {
     const validPosts = (posts || []).filter(
-      (p) => p.imageUrl && p.imageUrl.trim().length > 0 && !p.imageUrl.startsWith('data:image')
+      (p) =>
+        isPromptVisibleOnFrontend(p) &&
+        !hasKnownMissingImage(p) &&
+        !p.imageUrl.startsWith('data:image')
     );
     const list: { name: string; url: string; style: string }[] = [];
     validPosts.slice(0, 4).forEach((p) => {

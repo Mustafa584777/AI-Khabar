@@ -9,6 +9,7 @@ import { SearchX, Filter, Loader2, Sparkles, Wand2 } from 'lucide-react';
 import { PromptPost } from '@/types/prompt';
 import { PersonalizationEngine } from '@/lib/personalization';
 import { getPromptSlug, detectPostAspectRatio } from '@/lib/utils';
+import { isPromptVisibleOnFrontend } from '@/lib/post-visibility';
 import { prepareViewportPromptCards, getCachedImageAspectRatio } from '@/lib/viewport-cache';
 
 const INITIAL_BATCH_SIZE = 10;
@@ -121,7 +122,7 @@ export const PromptGrid = () => {
 
   // Filter only published posts for the public directory and strictly deduplicate with deterministic ordering
   const filteredPosts = useMemo(() => {
-    let list = posts.filter((p) => p.status === 'published');
+    let list = posts.filter((p) => isPromptVisibleOnFrontend(p));
 
     if (selectedCategory && selectedCategory !== 'all' && selectedCategory !== 'latest') {
       list = list.filter(
@@ -336,7 +337,7 @@ export const PromptGrid = () => {
   }, [visiblePosts, columnCount, measuredRatios]);
 
   const totalPublishedCount = useMemo(() => {
-    return posts.filter((p) => p.status === 'published').length;
+    return posts.filter((p) => isPromptVisibleOnFrontend(p)).length;
   }, [posts]);
 
   return (

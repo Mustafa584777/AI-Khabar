@@ -27,6 +27,7 @@ import {
   BillingCycle,
 } from '@/lib/plans';
 import { getPromptSlug, getEmailAvatarUrl, formatPromptForClipboard, slugify } from '@/lib/utils';
+import { isPromptVisibleOnFrontend } from '@/lib/post-visibility';
 import { fetchPublicCatalogFromCdn, fetchPublicSiteMetaFromCdn } from '@/lib/cdn-catalog';
 import { hydrateCompactPosts } from '@/lib/post-normalizer';
 
@@ -1447,7 +1448,7 @@ export const AppProvider = ({
     const counts: Record<string, number> = {};
     for (let i = 0; i < posts.length; i++) {
       const p = posts[i];
-      if (p.status === 'published' && p.category) {
+      if (isPromptVisibleOnFrontend(p) && p.category) {
         const k = p.category.toLowerCase().trim();
         counts[k] = (counts[k] || 0) + 1;
       }

@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { Category, PromptPost } from '@/types/prompt';
 import { getPromptSlug, getOptimizedImageUrl } from '@/lib/utils';
+import { isPromptVisibleOnFrontend } from '@/lib/post-visibility';
 import { pushPromptHistoryState } from '@/lib/navigation';
 import { useRouter } from 'next/navigation';
 
@@ -142,7 +143,7 @@ export const SearchExploreModal = () => {
 
   // Calculate Most Viewed Categories with their top visual image (excluding categories with < 5 prompts)
   const mostViewedCategories = useMemo(() => {
-    const publishedPosts = posts.filter((p) => p.status === 'published');
+    const publishedPosts = posts.filter((p) => isPromptVisibleOnFrontend(p));
 
     const catWithStats = categories.map((cat) => {
       const catPosts = publishedPosts.filter(
@@ -176,7 +177,7 @@ export const SearchExploreModal = () => {
     const query = localInput.trim().toLowerCase();
     if (!query || query.length < 2) return [];
 
-    const published = posts.filter((p) => p.status === 'published');
+    const published = posts.filter((p) => isPromptVisibleOnFrontend(p));
     const hasAiMatches = modalAiResult && modalAiResult.query?.toLowerCase() === query;
     const matchedIds = hasAiMatches ? new Set<string>(modalAiResult.matchedPostIds || []) : new Set<string>();
     const expandedTerms = hasAiMatches

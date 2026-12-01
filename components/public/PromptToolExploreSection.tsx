@@ -4,6 +4,7 @@ import React, { useMemo, useState, useEffect, useCallback } from 'react';
 import { useApp } from '@/context/AppContext';
 import { PromptPost } from '@/types/prompt';
 import { detectPostAspectRatio, getOptimizedImageUrl, getPromptSlug } from '@/lib/utils';
+import { isPromptVisibleOnFrontend } from '@/lib/post-visibility';
 import { pushPromptHistoryState } from '@/lib/navigation';
 import { warmPromptDetailModalChunk, preloadAndCacheImageUrl } from '@/lib/viewport-cache';
 import {
@@ -96,7 +97,7 @@ export const PromptToolExploreSection = ({
   }, []);
 
   const availableCategories = useMemo(() => {
-    const published = (posts || []).filter((p) => p && p.status === 'published' && p.category);
+    const published = (posts || []).filter((p) => isPromptVisibleOnFrontend(p) && p.category);
     const countMap = new Map<string, number>();
     published.forEach((p) => {
       const cat = p.category.trim();
@@ -114,7 +115,7 @@ export const PromptToolExploreSection = ({
   }, [posts, categories]);
 
   const filteredPosts = useMemo(() => {
-    const published = (posts || []).filter((p) => p && p.status === 'published' && p.imageUrl);
+    const published = (posts || []).filter((p) => isPromptVisibleOnFrontend(p));
     let list = published;
 
     if (localCategory !== 'all') {

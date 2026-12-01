@@ -2,6 +2,7 @@ import ReactDOM from 'react-dom';
 import { ServerStorage } from '@/lib/server-storage';
 import { HomeClientWrapper } from '@/components/public/HomeClientWrapper';
 import { getPromptSlug, getOptimizedImageUrl } from '@/lib/utils';
+import { isPromptVisibleOnFrontend } from '@/lib/post-visibility';
 
 export const revalidate = false;
 
@@ -30,7 +31,7 @@ export default async function Page() {
 
   // Sort newest first deterministically to match PromptGrid default SSR order and preload top 2 hero cards
   const newestSorted = [...posts]
-    .filter((p) => p.status === 'published')
+    .filter((p) => isPromptVisibleOnFrontend(p))
     .sort(
       (a, b) =>
         new Date(b.publishedAt || b.createdAt || 0).getTime() -
@@ -71,7 +72,7 @@ export default async function Page() {
 
         <h2>Latest AI Photo Prompts</h2>
         <ul>
-          {posts.map((post) => {
+          {newestSorted.map((post) => {
             const slug = getPromptSlug(post);
             return (
               <li key={post.id}>
