@@ -114,23 +114,32 @@ const HINGLISH_HEAVY_EMOJI: readonly string[] = [
   'love it yaar 😍😍💕✨🙌',
 ];
 
+const HINGLISH_LIGHT_EMOJI: readonly string[] = [
+  'bhai ekdum real DSLR jaisa nikla h 🔥',
+  'gemini me 1st try me face match ho gya 😍',
+  'lighting bht sahi aayi h isme ✨',
+  'insta dp ke liye ekdum perfect bana h ❤️',
+  'chatgpt pe try kiya bht crisp output aya 👌',
+  'save kr liya bhai next week try krunga 🙌',
+  'mere dost puch rhe the kaha shoot kraya 😂',
+  'natural skin tone rha bilkul fake nhi laga 💯',
+  'background blur bht realistic lag rha h 🤩',
+  'ekdum movie scene jaisa vibe aa rha h 🎬🔥',
+];
+
 const HINGLISH_INCOMPLETE_NO_PUNCT: readonly string[] = [
-  'bhai face match nhi ho rha sahi se kya kru',
   'gemini me try kiya mast',
   'lighting achi h iski baki',
-  'mere me hair thoda alag aya',
   'ye wala chatgpt me chlega kya',
-  'photo thodi blur aa rhi h shayad light kam thi',
-  'bhai ek',
-  'achha hai par thoda dark',
-  'face thoda alag lag rha h baki sab',
   'dhoop wali selfie se try krke dekho',
   'bina chashme wali pic lagana tab sahi',
   'sahi lag rha h try krta hu abhi',
   'copy kaise krna h isko',
   'background thoda change krke dekha',
   'mere phone me gallery wali photo se bna liya',
-  'bhai thoda aur bright hota to',
+  'clear front photo upload krna tabhi best',
+  '1st try me hi bdiya aa gya',
+  'outfit color change krke bna liya mast',
 ];
 
 const HINGLISH_CRITIQUE_MISTAKES: readonly string[] = [
@@ -150,6 +159,10 @@ const HINGLISH_CRITIQUE_MISTAKES: readonly string[] = [
   'chatgpt pe try kiya to policy error aa gya is wale me',
   'zoom krne pe ears aur accessories thode mix lagte h',
   'itna khaas nhi lga mujhe purane wale prompts isse better the',
+  'bhai mere wale me bike ka mirror aur number plate thoda tedha bna',
+  'blouse design thoda alag aya prompt se baki saree mast h',
+  'ek photo me face match hua dusre wale me thoda mix ho gya',
+  'poster ke text me thodi spelling galti aa rhi h gemini me',
 ];
 
 const HINGLISH_MULTILINE: readonly string[] = [
@@ -161,7 +174,7 @@ const HINGLISH_MULTILINE: readonly string[] = [
   'Bhai maine apne dost ki photo pe try kiya tha mazak me.\nAb wo khud link maang rha h ki kaha se banwaya\nEkdum real lagta h',
 ];
 
-const HINGLISH_REQUEST_COMMENTS: readonly string[] = [
+const HINGLISH_REQUEST_NO_EMOJI: readonly string[] = [
   'bhai diwali ke liye traditional kurta aur diyas wala prompt dalo na please',
   'navratri garba chaniya choli ka koi naya prompt add kro',
   'bhai holi festival special couple prompt kab daloge',
@@ -176,20 +189,39 @@ const HINGLISH_REQUEST_COMMENTS: readonly string[] = [
   'birthday cake aur balloons wala girl portrait prompt dalo pls',
   '15 august independence day tricolor theme wala prompt bhi add krna',
   'bhai car ke saath night street aesthetic wala prompt dalo na',
+  'linkedin corporate blazer headshot ke aur prompts dalo bhai',
+  'manali snowfall jacket aesthetic wala prompt add kr do please',
+  'bhai vintage old money aesthetic male portrait aur chahiye',
+  'ganpati visarjan ya dahi handi festival wala prompt dalo na',
+  'bhai iphone mirror selfie cafe look wale aur prompts banao',
+  'shadi reception sherwani look ke liye koi naya prompt dalo pls',
+];
+
+const HINGLISH_REQUEST_WITH_EMOJI: readonly string[] = [
+  'bhai diwali sparkles aur ethnic wear ka couple prompt dalo na please ✨🪔',
+  'kashmir shikara boat ride aesthetic wala prompt upload kro bhai ❤️🏔️',
+  'bhai black suit mafia / gangster aesthetic wala prompt dalo na 😎🔥',
+  'sunset beach aesthetic solo portrait prompt add kro pls 🌅✨',
+  'mahadev / bholenath bhakt aesthetic ka koi naya prompt banao bhai 🙏🔱',
+  'college farewell saree & suit look ka prompt chahiye yaar 😍✨',
+  'cricket stadium jersey celebration look ka prompt dalo na bhai 🏏🔥',
+  'aesthetic rainy window coffee shop portrait aur dalo pls ☕🌧️',
+  'royal wedding dulha dulhan entry wala prompt kab daloge 💍❤️',
+  'bhai neon gaming setup ke saath portrait prompt add kro 🎮🔥',
 ];
 
 const INDIAN_ENGLISH_COMMENTS: readonly string[] = [
   'Tried in Gemini and the face matched really well',
   'Nice one bro worked on first try',
   'Looks super realistic, saved for later',
-  'Hands look slightly off in my output, had to regenerate once',
   'Tried with daylight selfie and it came out great',
+  'Clean lighting and sharp details on first attempt',
 ];
 
 const GEMINI_HINGLISH: readonly string[] = [
   'gemini me ek baar me face match ho gya bhai',
   'gemini pe try kro bht fast aur clean bnta h',
-  'gemini me bas achi lighting wali solo photo dalna warna background face mix kr deta h',
+  'gemini me bas achi lighting wali solo photo dalna best aata h',
 ];
 
 const CHATGPT_HINGLISH: readonly string[] = [
@@ -203,43 +235,63 @@ const MIDJOURNEY_HINGLISH: readonly string[] = [
   'midjourney me grain aur lens feel bht sahi nikla',
 ];
 
-const AUTOMOTIVE_BIKE_HINGLISH: readonly string[] = [
+const AUTOMOTIVE_BIKE_NO_EMOJI: readonly string[] = [
+  'bike ke tank aur wheel spokes bilkul real lag rhe h isme',
+  'biker jacket aur road reflection bht natural aya h',
+];
+
+const AUTOMOTIVE_BIKE_EMOJI: readonly string[] = [
   'bullet wale pose me ekdum asli lag rha h bhai 🔥',
-  'bike ke tank aur wheel spokes bilkul melt nhi hue isme',
   'ladakh trip wali feel aa gyi bhai is photo me ❤️🔥',
-  'bhai mere wale me bike ka mirror aur number plate thoda tedha bna',
 ];
 
-const SAREE_TRADITIONAL_HINGLISH: readonly string[] = [
-  'saree ki pleats aur border ekdum real lag rhi h 😍',
+const SAREE_TRADITIONAL_NO_EMOJI: readonly string[] = [
   'festive look ke liye best h ye jewellery details bhi sharp aayi',
-  'mummy ko dikhaya to unko lga asli studio photo h 😂❤️',
-  'blouse design thoda alag aya prompt se baki saree mast h',
+  'saree border aur lighting ekdum natural studio look deti h',
 ];
 
-const COUPLE_HINGLISH: readonly string[] = [
-  'dono ki alag alag clear photo upload ki aur mast couple pic ban gyi ❤️',
+const SAREE_TRADITIONAL_EMOJI: readonly string[] = [
+  'saree ki pleats aur border ekdum real lag rhi h 😍',
+  'mummy ko dikhaya to unko lga asli studio photo h 😂❤️',
+];
+
+const COUPLE_NO_EMOJI: readonly string[] = [
   'pre-wedding photoshoot jaisa feel aa rha h bhai',
   'dono photos me ek jaisi lighting rkhna tab zyada real lgta h',
-  'ek photo me face match hua dusre wale me thoda mix ho gya',
 ];
 
-const POSTER_COVER_HINGLISH: readonly string[] = [
+const COUPLE_EMOJI: readonly string[] = [
+  'dono ki alag alag clear photo upload ki aur mast couple pic ban gyi ❤️',
+  'ekdum romantic movie poster jaisa look aaya h 😍✨',
+];
+
+const POSTER_COVER_NO_EMOJI: readonly string[] = [
+  'typography aur cutout edges ekdum clean nikle h',
+];
+
+const POSTER_COVER_EMOJI: readonly string[] = [
   'magazine cover wala text aur cutout ekdum clean aya 🔥',
   'dosto ne sach me maan liya ki designer se edit kraya h 😂',
-  'poster ke text me thodi spelling galti aa rhi h gemini me',
 ];
 
-const ANIME_3D_HINGLISH: readonly string[] = [
+const ANIME_3D_NO_EMOJI: readonly string[] = [
   'face bhi pehchan me aa rha h aur 3d style bhi mast bna h',
-  'bhai wallpaper ke liye ekdum bawal lag rha h 🔥',
   'colors aur glow bilkul animated movie jaisa aya',
 ];
 
-const TRAVEL_OUTDOOR_HINGLISH: readonly string[] = [
+const ANIME_3D_EMOJI: readonly string[] = [
+  'bhai wallpaper ke liye ekdum bawal lag rha h 🔥',
+  '3d render finish ekdum pixar movie jaisa nikla 🤩✨',
+];
+
+const TRAVEL_OUTDOOR_NO_EMOJI: readonly string[] = [
   'golden hour sunlight ekdum real lag rhi h koi fake filter nhi lgta',
-  'dekh ke hi trip pe jane ka mann kr gya bhai ❤️',
   'outdoor daylight photo ke saath mast match krta h ye',
+];
+
+const TRAVEL_OUTDOOR_EMOJI: readonly string[] = [
+  'dekh ke hi trip pe jane ka mann kr gya bhai ❤️',
+  'sky aur sunlight tones ekdum DSLR jaise aye h 🌅🔥',
 ];
 
 function fnv1aHash(str: string): number {
@@ -303,11 +355,10 @@ function generateUniqueIndianCommenterName(
       const last = INDIAN_LAST_NAMES[Math.floor(rng() * INDIAN_LAST_NAMES.length)];
       const realisticInitials = 'ABDGJKMNPRSV';
       const midInitial = realisticInitials[(altCode + attempt) % realisticInitials.length];
-      const tag2 = String(((uniqueCode + attempt * 97) % 90) + 10);
       candidate =
         rng() < 0.35
-          ? `${first} ${midInitial}. ${last} ${tag2}`
-          : `${first} ${last} ${tag3}`;
+          ? `${first} ${midInitial}. ${last} ${tag3}`
+          : `${first} ${last} ${tag4}`;
     }
 
     if (!usedNames.has(candidate.toLowerCase())) {
@@ -322,52 +373,84 @@ function generateUniqueIndianCommenterName(
   return fallbackName;
 }
 
-function buildWeightedPool(context?: SeedCommentContext): string[] {
+interface WeightedPools {
+  regularNoEmoji: string[];
+  regularWithEmoji: string[];
+  requestNoEmoji: string[];
+  requestWithEmoji: string[];
+}
+
+function buildWeightedPools(context?: SeedCommentContext): WeightedPools {
   const title = (context?.title || '').toLowerCase();
   const category = (context?.category || '').toLowerCase();
   const aiTool = (context?.aiTool || '').toLowerCase();
   const combined = `${title} ${category}`;
 
-  // Maintain ~90% Hinglish across praise, tips, incomplete, stories, requests (critiques are injected per-post below at 1-2 per prompt)
-  const pool: string[] = [
+  const regularNoEmoji: string[] = [
     ...HINGLISH_NO_EMOJI_SHORT,
     ...HINGLISH_NO_EMOJI_SHORT,
     ...HINGLISH_INCOMPLETE_NO_PUNCT,
     ...HINGLISH_MULTILINE,
-    ...HINGLISH_HEAVY_EMOJI,
-    ...HINGLISH_HEAVY_EMOJI,
-    ...HINGLISH_REQUEST_COMMENTS,
     ...INDIAN_ENGLISH_COMMENTS,
   ];
 
+  const regularWithEmoji: string[] = [
+    ...HINGLISH_LIGHT_EMOJI,
+    ...HINGLISH_LIGHT_EMOJI,
+    ...HINGLISH_HEAVY_EMOJI,
+  ];
+
   if (aiTool.includes('gemini')) {
-    pool.push(...GEMINI_HINGLISH, ...GEMINI_HINGLISH);
+    regularNoEmoji.push(...GEMINI_HINGLISH, ...GEMINI_HINGLISH);
   } else if (aiTool.includes('chatgpt') || aiTool.includes('gpt')) {
-    pool.push(...CHATGPT_HINGLISH, ...CHATGPT_HINGLISH);
+    regularNoEmoji.push(...CHATGPT_HINGLISH, ...CHATGPT_HINGLISH);
   } else if (aiTool.includes('midjourney')) {
-    pool.push(...MIDJOURNEY_HINGLISH, ...MIDJOURNEY_HINGLISH);
+    regularNoEmoji.push(...MIDJOURNEY_HINGLISH, ...MIDJOURNEY_HINGLISH);
   }
 
   if (/(bike|biker|enfield|yamaha|car|vehicle|automotive|motor|ride)/.test(combined)) {
-    pool.push(...AUTOMOTIVE_BIKE_HINGLISH, ...AUTOMOTIVE_BIKE_HINGLISH);
+    regularNoEmoji.push(...AUTOMOTIVE_BIKE_NO_EMOJI);
+    regularWithEmoji.push(...AUTOMOTIVE_BIKE_EMOJI, ...AUTOMOTIVE_BIKE_EMOJI);
   }
   if (/(saree|lehenga|ethnic|traditional|kurta|festive|diwali)/.test(combined)) {
-    pool.push(...SAREE_TRADITIONAL_HINGLISH, ...SAREE_TRADITIONAL_HINGLISH);
+    regularNoEmoji.push(...SAREE_TRADITIONAL_NO_EMOJI);
+    regularWithEmoji.push(...SAREE_TRADITIONAL_EMOJI, ...SAREE_TRADITIONAL_EMOJI);
   }
   if (/(couple|eyes|romantic|valentine|wedding)/.test(combined)) {
-    pool.push(...COUPLE_HINGLISH, ...COUPLE_HINGLISH);
+    regularNoEmoji.push(...COUPLE_NO_EMOJI);
+    regularWithEmoji.push(...COUPLE_EMOJI, ...COUPLE_EMOJI);
   }
   if (/(poster|magazine|cover|sticker|gta|cutout|typography|graphic|logo)/.test(combined)) {
-    pool.push(...POSTER_COVER_HINGLISH, ...POSTER_COVER_HINGLISH);
+    regularNoEmoji.push(...POSTER_COVER_NO_EMOJI);
+    regularWithEmoji.push(...POSTER_COVER_EMOJI, ...POSTER_COVER_EMOJI);
   }
   if (/(anime|manga|3d|cgi|fantasy|illustration|ghibli|pixar|cyberpunk|sci-fi)/.test(combined)) {
-    pool.push(...ANIME_3D_HINGLISH, ...ANIME_3D_HINGLISH);
+    regularNoEmoji.push(...ANIME_3D_NO_EMOJI);
+    regularWithEmoji.push(...ANIME_3D_EMOJI, ...ANIME_3D_EMOJI);
   }
   if (/(travel|hanoi|street|outdoor|golden hour|beach|mountain|trip|city)/.test(combined)) {
-    pool.push(...TRAVEL_OUTDOOR_HINGLISH);
+    regularNoEmoji.push(...TRAVEL_OUTDOOR_NO_EMOJI);
+    regularWithEmoji.push(...TRAVEL_OUTDOOR_EMOJI, ...TRAVEL_OUTDOOR_EMOJI);
   }
 
-  return pool;
+  return {
+    regularNoEmoji,
+    regularWithEmoji,
+    requestNoEmoji: [...HINGLISH_REQUEST_NO_EMOJI],
+    requestWithEmoji: [...HINGLISH_REQUEST_WITH_EMOJI],
+  };
+}
+
+function pickFromBucket(
+  bucket: string[],
+  rng: () => number,
+  usedTexts: Set<string>
+): string {
+  let text = bucket[Math.floor(rng() * bucket.length)];
+  for (let retry = 0; retry < 20 && usedTexts.has(text); retry++) {
+    text = bucket[Math.floor(rng() * bucket.length)];
+  }
+  return text;
 }
 
 export function getSeededCommentsForPost(
@@ -383,10 +466,10 @@ export function getSeededCommentsForPost(
   const seed = fnv1aHash(`zeena-comments-v3::${safeId}`);
   const rng = createRng(seed);
 
-  // Added 2-3 more comments per prompt (now 4 to 12 comments per prompt)
+  // 4 to 12 comments per prompt
   const count = 4 + Math.floor(rng() * 9);
 
-  const textPool = buildWeightedPool(context);
+  const pools = buildWeightedPools(context);
   const usedNames = new Set<string>();
   const usedTexts = new Set<string>();
 
@@ -401,20 +484,64 @@ export function getSeededCommentsForPost(
   }
   const spanMs = Math.max(12 * 60 * 60 * 1000, anchorMs - minAllowedMs);
 
+  // Plan slot roles:
+  // 1) ~1% critique across the entire app
+  // 2) ~30% prompt requests across the entire app
+  // 3) At least 30% of comments inside EVERY prompt contain 1+ emojis
+  const isCritiqueSlot = Array.from({ length: count }, (_, idx) => {
+    return fnv1aHash(`${safeId}::critique::${idx}`) % 103 === 0;
+  });
+
+  const isRequestSlot = Array.from({ length: count }, (_, idx) => {
+    if (isCritiqueSlot[idx]) return false;
+    return rng() < 0.303;
+  });
+
+  const needsEmojiSlot = Array.from({ length: count }, (_, idx) => {
+    if (isCritiqueSlot[idx]) return false;
+    return rng() < 0.34;
+  });
+
+  const minEmojiRequired = Math.ceil(count * 0.3);
+  let currentEmojiCount = needsEmojiSlot.filter(Boolean).length;
+  if (currentEmojiCount < minEmojiRequired) {
+    const candidateIndices = Array.from({ length: count }, (_, idx) => idx).filter(
+      (idx) => !isCritiqueSlot[idx] && !needsEmojiSlot[idx]
+    );
+    // Deterministic Fisher-Yates shuffle
+    for (let idx = candidateIndices.length - 1; idx > 0; idx--) {
+      const swapIdx = Math.floor(rng() * (idx + 1));
+      const tmp = candidateIndices[idx];
+      candidateIndices[idx] = candidateIndices[swapIdx];
+      candidateIndices[swapIdx] = tmp;
+    }
+    for (const idx of candidateIndices) {
+      if (currentEmojiCount >= minEmojiRequired) break;
+      needsEmojiSlot[idx] = true;
+      currentEmojiCount++;
+    }
+  }
+
   const generated: PromptComment[] = [];
 
   for (let i = 0; i < count; i++) {
     const userName = generateUniqueIndianCommenterName(safeId, i, rng, usedNames);
 
-    // Guarantee 1 critique/mistake comment per prompt (and a 2nd on larger threads) so feedback feels real, not overly negative
     let text = '';
-    if (i === 1 || (i === 6 && count >= 8)) {
-      text = HINGLISH_CRITIQUE_MISTAKES[Math.floor(rng() * HINGLISH_CRITIQUE_MISTAKES.length)];
+    if (isCritiqueSlot[i]) {
+      text = pickFromBucket(HINGLISH_CRITIQUE_MISTAKES as string[], rng, usedTexts);
+    } else if (isRequestSlot[i]) {
+      text = pickFromBucket(
+        needsEmojiSlot[i] ? pools.requestWithEmoji : pools.requestNoEmoji,
+        rng,
+        usedTexts
+      );
     } else {
-      text = textPool[Math.floor(rng() * textPool.length)];
-    }
-    for (let retry = 0; retry < 20 && usedTexts.has(text); retry++) {
-      text = textPool[Math.floor(rng() * textPool.length)];
+      text = pickFromBucket(
+        needsEmojiSlot[i] ? pools.regularWithEmoji : pools.regularNoEmoji,
+        rng,
+        usedTexts
+      );
     }
     usedTexts.add(text);
 

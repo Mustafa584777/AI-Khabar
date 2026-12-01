@@ -29,9 +29,8 @@ import {
   Layers,
   Trash2,
   ShoppingBag,
-  Mars,
-  Venus,
 } from 'lucide-react';
+import { MaleIcon, FemaleIcon } from '@/components/ui/GenderIcons';
 import Image from 'next/image';
 import { cleanTagsArray, canonicalizeTag, slugify } from '@/lib/utils';
 import { inferPreferredGenders, normalizePreferredGenders } from '@/lib/gender-utils';
@@ -1582,7 +1581,7 @@ export const PostEditor = () => {
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-2xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center border border-sky-500/20">
-                  <Mars className="w-4 h-4" />
+                  <MaleIcon className="w-4 h-4" />
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-neutral-900 dark:text-white flex items-center gap-2 flex-wrap">
@@ -1631,7 +1630,7 @@ export const PostEditor = () => {
                     : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 border-neutral-200 dark:border-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-700'
                 }`}
               >
-                <Mars className="w-4 h-4" />
+                <MaleIcon className="w-4 h-4" />
                 <span>Male</span>
               </button>
               <button
@@ -1643,7 +1642,7 @@ export const PostEditor = () => {
                     : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 border-neutral-200 dark:border-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-700'
                 }`}
               >
-                <Venus className="w-4 h-4" />
+                <FemaleIcon className="w-4 h-4" />
                 <span>Female</span>
               </button>
             </div>

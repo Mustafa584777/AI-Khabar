@@ -36,10 +36,9 @@ import {
   MessageSquare,
   Send,
   Trash2,
-  Mars,
-  Venus,
   Info,
 } from 'lucide-react';
+import { MaleIcon, FemaleIcon } from '@/components/ui/GenderIcons';
 import Image from 'next/image';
 import Link from 'next/link';
 import { startRouteNavigation, pushPromptHistoryState } from '@/lib/navigation';
@@ -1977,10 +1976,10 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
                         >
                           <div className="flex items-center gap-1" aria-label={genderTooltipText}>
                             {hasMale && (
-                              <Mars className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
+                              <MaleIcon className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
                             )}
                             {hasFemale && (
-                              <Venus className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 shrink-0" />
+                              <FemaleIcon className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 shrink-0" />
                             )}
                           </div>
                           <button
