@@ -7,198 +7,230 @@ export interface SeedCommentContext {
   postDate?: string;
 }
 
+// Mix of realistic Indian names/usernames (~70%) and weird email-prefix/random text handles (~30%)
 const COMMENTER_NAMES: readonly string[] = [
-  'Aarav Mehta',
-  'Riya Sharma',
-  'kabir_vfx',
-  'Sneha K.',
-  'Rohan Verma',
-  'ananya.ai',
-  'Devansh',
+  'Rahul Sharma',
+  'Priya Verma',
+  'Shadow254',
+  'Amit Kumar',
+  'Anjali Patel',
+  'iphone 15 cover',
+  'Neha Gupta',
+  'Sandeep Yadav',
+  'rohit_07',
+  'Pooja Nair',
+  'Harsh Rajput',
+  'redmi_note13',
+  'Ritu Chauhan',
+  'Kunal Joshi',
+  'dark_knight99',
+  'Aakash Tiwari',
+  'Muskan Shaikh',
+  'ankit.edits',
+  'Vivek Pandey',
+  'Shraddha Kulkarni',
+  'freefire_pro',
+  'Manpreet Singh',
+  'Divya Reddy',
+  'samsung_user07',
+  'Aditi Deshmukh',
+  'Nitin Agarwal',
+  'unknown_404',
+  'Kajal Mishra',
+  'Arjun Thakur',
+  'broken_star',
+  'Saurabh Verma',
+  'Rashi Bansal',
+  'sneha.creates',
+  'Siddharth Iyer',
   'Zoya Khan',
-  'Arjun Patel',
-  'maya_creates',
-  'Vikram Singh',
-  'Priya Nair',
-  'samir.edits',
-  'Neha Joshi',
-  'Karan Malhotra',
-  'ishita_art',
-  'Harsh Vardhan',
-  'Tanya Gupta',
+  'cricket_lover18',
   'Adnan Ali',
-  'Meera Iyer',
-  'Siddharth R',
-  'Pooja Deshmukh',
-  'lucas.studio',
-  'Elena M',
-  'Daniel Chen',
-  'Sarah K.',
-  'Noah Vance',
-  'chloe_art',
-  'Yusuf Raza',
   'Simran Kaur',
+  'oneplus_nord',
   'Nikhil Verma',
   'Aisha Siddiqui',
-  'ritik.raw',
-  'Komal S',
+  'bhai_ka_id',
   'Gaurav Tiwari',
-  'tanvi_d',
-  'Omar Farooq',
   'Shruti Menon',
+  'xyz_9811',
   'Varun Kapoor',
-  'diya_frames',
   'Manish Yadav',
+  'kartik_vfx',
   'Prachi Jain',
-  'farhan.clicks',
   'Kritika Roy',
+  'vivo_v29',
   'Akash Sen',
-  'bhavna.s',
   'Tarun Gill',
-  'Sanya Mirza',
-  'deepak_ai',
+  'mr_nobody',
   'Nandini Rao',
   'Kunal Bhatia',
-  'mehak.psd',
-  'Raghavendra',
-  'Alisha Thomas',
-  'ankit_visuals',
+  'night_owl_22',
   'Niharika Bose',
   'Sahil Qureshi',
-  'divya.lens',
+  'chai_lover',
   'Rehan Sheikh',
   'Kavya Shetty',
-  'Liam Brooks',
-  'Sofia Reyes',
-  'jayden_px',
-  'Hannah Kim',
-  'Mateo Silva',
+  'diya_frames',
   'Noor Fatima',
-  'pranav.editz',
   'Rhea Kapoor',
+  'realme_gt',
   'Vivek Mishra',
-  'tara_studio',
   'Bilal Ahmed',
+  'study_laptop',
   'Shreya Kulkarni',
-  'aryan.k',
   'Jhanvi Patel',
+  'gamer_op_09',
   'Keshav Sharma',
-  'zara_renders',
+  'farhan.clicks',
+  'insta_id_new',
+  'pranav.editz',
+  'black_cobra77',
+  'temp_user_12',
+  'king_7860',
+  'rocky_bhai00',
 ];
 
-const GENERAL_REACTIONS: readonly string[] = [
-  'Tried this right now and the output came out way cleaner than I expected.',
-  'Face match stayed super accurate on my photo, didn’t warp the jawline at all.',
-  'Instant save! Used a bright front-facing selfie and got great results first try.',
-  'Lighting and shadows in this prompt hit different, looks like an actual DSLR shot.',
-  'Been scrolling for something with this exact vibe, finally found a good one.',
-  'Pro tip: upload a clear photo with decent lighting—makes a huge difference.',
-  'Ran it twice to pick the best framing and the second one looked unreal.',
-  'Zero hand or eye weirdness, which is honestly rare with detailed prompts.',
-  'Loved how natural the skin texture stays instead of looking airbrushed.',
-  'Changed just one line for the outfit color and kept everything else—worked like magic.',
-  'Used this for my profile pic and friends genuinely asked where I got it clicked 😂',
-  'Cleanest prompt structure I have seen in a while, easy to tweak too.',
-  'If your face looks slightly off, try uploading a closer portrait without sunglasses.',
-  'The depth of field and color grading came out spot on.',
-  'Works surprisingly well even with a normal phone camera selfie as reference.',
-  'Adding 3:4 vertical framing at the end made it fit Stories perfectly.',
-  'Solid prompt. Didn’t even need a second regeneration.',
-  'That background blur gives it such a real cinematic look.',
-  'Tested this with an outdoor photo and the contrast turned out crazy good.',
-  'Bookmarking this for sure, going to try a couple more outfit variations tonight.',
-  'Finally a prompt that doesn’t over-smooth skin or turn it plastic.',
-  'Tried it with low light input first (didn’t work well), switched to daylight photo and nailed it.',
-  'Super consistent results. Thanks for sharing the full prompt!',
-  'Wait this actually looks like a real photoshoot lol',
-  'Tweaked the expression to a subtle smile and it kept the whole aesthetic intact.',
-  'Sharp details on the hair and fabric, no weird AI artifacts.',
-  '10/10 composition, everything blends naturally with the background.',
-  'Just tested—keep the background simple in your reference pic for best accuracy.',
-  'Saved me so much time trying to write lighting keywords myself.',
-  'This tone and color palette is chef’s kiss.',
+// ~90% natural Hinglish across 1-line, multi-line, emoji-heavy, zero-emoji, incomplete/no-punctuation, and request styles; ~10% simple Indian English
+const HINGLISH_NO_EMOJI_SHORT: readonly string[] = [
+  'bhai ekdum mast aya h',
+  'gemini me try kiya 1st try me ban gya',
+  'face bilkul match ho gya isme',
+  'lighting bht sahi aayi h',
+  'chatgpt me try kiya mast nikla',
+  'ye wala prompt sach me kaam krta h',
+  'bhai profile pic ke liye perfect h',
+  'ekdum real DSLR jaisa look aya h',
+  'skin tone natural rha plastic jaisa nhi bna',
+  'clear selfie upload kro tabhi best aata h',
+  'save kr liya baad me try krunga',
+  'mere dost puch rhe the kaha shoot kraya',
+  'background blur bht natural lag rha h',
+  'normal phone selfie se bhi bdiya ban gya',
+  '10 me se 10 h bhai ye wala',
+  'bhai iski quality ekdum top notch h',
+  'bina kisi glitch ke ban gya first time me',
+  'maine bas kapde ka color change kiya baki sab same rkha',
 ];
 
-const GEMINI_COMMENTS: readonly string[] = [
-  'Ran this in Gemini and it preserved my facial features almost 1:1.',
-  'Gemini nailed the lighting and skin pores on the very first generation.',
-  'Tested on Gemini just now—worked super fast and kept the reference likeness intact.',
-  'Tip for Gemini users: upload a crisp solo photo so it doesn’t mix background faces.',
-  'Gemini handles the subtle shadows in this prompt really well.',
+const HINGLISH_HEAVY_EMOJI: readonly string[] = [
+  'bhai kya bawal bana hai 🔥🔥🔥😍😍 ekdum real lag rha hai 💯✨',
+  'waah bhai maza aa gaya 😍😍😍👌🔥',
+  'mastt hai yaar ❤️❤️❤️🙌🔥💯',
+  'ekdum kadak output aaya bro 🤯🔥🔥💥',
+  'bht pyara lag rha h 😍🥰✨💖🌸',
+  'op prompt bhai 🔥🔥🔥👑💯',
+  'sach me kamaal ka h yaar 🤩🔥👌✨',
+  'khatarnak look aaya h bhai 😎🔥🔥💯❤️',
+  'love it yaar 😍😍💕✨🙌',
 ];
 
-const CHATGPT_COMMENTS: readonly string[] = [
-  'Tried this on ChatGPT image gen and the composition came out crisp as hell.',
-  'ChatGPT followed every single detail here including the background mood.',
-  'Took around 25 seconds in ChatGPT, totally worth it—the textures look realistic.',
-  'Works great on ChatGPT! Just make sure to attach your clearest selfie.',
-  'ChatGPT rendered the framing and text/details cleanly without any gibberish.',
+const HINGLISH_INCOMPLETE_NO_PUNCT: readonly string[] = [
+  'bhai face match nhi ho rha sahi se kya kru',
+  'gemini me try kiya mast',
+  'lighting achi h iski baki',
+  'mere me hair thoda alag aya',
+  'ye wala chatgpt me chlega kya',
+  'photo thodi blur aa rhi h shayad light kam thi',
+  'bhai ek',
+  'achha hai par thoda dark',
+  'face thoda alag lag rha h baki sab',
+  'dhoop wali selfie se try krke dekho',
+  'bina chashme wali pic lagana tab sahi',
+  'sahi lag rha h try krta hu abhi',
+  'copy kaise krna h isko',
+  'background thoda change krke dekha',
+  'mere phone me gallery wali photo se bna liya',
+  'bhai thoda aur bright hota to',
 ];
 
-const MIDJOURNEY_COMMENTS: readonly string[] = [
-  'Looks insane in Midjourney, the lighting cues do heavy lifting.',
-  'Tested with --stylize 200 and the mood came out super editorial.',
-  'Midjourney nailed the lens compression and film grain feel.',
+const HINGLISH_MULTILINE: readonly string[] = [
+  'Pehle maine low light wali selfie dali thi to sahi nhi bna tha.\nFir din ki clear photo upload ki to ekdum real DSLR jaisa nikla bhai\nFace bhi bilkul same rha',
+  'Bhai ye prompt gemini me 2 baar run kiya.\nSecond wala result itna clean aya ki seedha insta dp lga liya\nHands aur eyes me koi glitch nhi aya',
+  'Agar kisi ka face thoda alag aa rha hai to close-up portrait upload karo.\nAur sunglasses mat pehnna photo me\nEk baar me accurate match kr deta h',
+  'Maine isme bas outfit ka color change kiya baki sab same rakha.\nSach me studio shoot jaisa look aa gya\nThanks bhai aise prompts aur dalo',
+  'Chatgpt me thoda time lga approx 20 second.\nLekin jab image aayi to ekdum original photography lag rhi thi\nShadows bht natural h',
+  'Bhai maine apne dost ki photo pe try kiya tha mazak me.\nAb wo khud link maang rha h ki kaha se banwaya\nEkdum real lagta h',
 ];
 
-const PORTRAIT_COMMENTS: readonly string[] = [
-  'Skin tone and eye reflections look genuinely natural in this portrait.',
-  'Tried with a slightly angled selfie and the facial proportions stayed accurate.',
-  'The studio-style rim light around the hair makes the whole portrait pop.',
-  'Works awesome for DPs! Cropped it slightly and the sharpness held up.',
-  'Love how realistic the fabric folds and collar details look.',
-  'Best results when your reference photo has both eyes clearly visible.',
+const HINGLISH_REQUEST_COMMENTS: readonly string[] = [
+  'bhai diwali ke liye traditional kurta aur diyas wala prompt dalo na please',
+  'navratri garba chaniya choli ka koi naya prompt add kro',
+  'bhai holi festival special couple prompt kab daloge',
+  'raksha bandhan ya bhai dooj ke liye siblings wala prompt chahiye',
+  'eid ke liye chand raat aur white kurta wala prompt banao na',
+  'durga puja ya ganesh chaturthi saree look ka prompt dalo bhai',
+  'kedarnath mandir ya mahashivratri aesthetic wala prompt add kro pls',
+  'bhai wedding haldi aur mehendi look ke liye couple prompt dalo',
+  'royal enfield bullet aur ladakh road trip wale aur prompts chahiye',
+  'black saree aur rainy evening aesthetic wala prompt upload kro na',
+  'bhai gym mirror selfie aur fitness transformation ke aur prompts dalo',
+  'birthday cake aur balloons wala girl portrait prompt dalo pls',
+  '15 august independence day tricolor theme wala prompt bhi add krna',
+  'bhai car ke saath night street aesthetic wala prompt dalo na',
 ];
 
-const FASHION_EDITORIAL_COMMENTS: readonly string[] = [
-  'Straight up looks like a luxury fashion editorial campaign.',
-  'The outfit drape and fabric texture came out super crisp.',
-  'Changed the jacket shade to charcoal and it looked even classier.',
-  'Editorial framing is spot on—minimal yet super stylish.',
-  'The pose and camera angle give huge magazine shoot energy.',
+const INDIAN_ENGLISH_COMMENTS: readonly string[] = [
+  'Tried in Gemini and the face matched really well',
+  'Nice one bro worked on first try',
+  'Looks super realistic, saved for later',
+  'Clean output without any weird eye glitch',
+  'Tried with daylight selfie and it came out great',
 ];
 
-const SAREE_TRADITIONAL_COMMENTS: readonly string[] = [
-  'The saree pleats and border detailing came out so clean and realistic!',
-  'Tried this for a festive look and the jewelry details didn’t smudge at all.',
-  'Soft warm lighting suits traditional outfits so well here.',
-  'Loved how natural the draping and hair styling look together.',
+const GEMINI_HINGLISH: readonly string[] = [
+  'gemini me ek baar me face match ho gya bhai',
+  'gemini pe try kro bht fast aur clean bnta h',
+  'gemini me bas achi lighting wali solo photo dalna warna background face mix kr deta h',
 ];
 
-const AUTOMOTIVE_BIKE_COMMENTS: readonly string[] = [
-  'Finally a bike prompt where the spokes, mirror, and tank logo don’t look melted!',
-  'Tried this with my own photo and the stance beside the bike looks super natural.',
-  'Metallic reflections on the tank and chrome parts look crazy realistic.',
-  'That moody asphalt + overcast sky combo hits hard.',
-  'Used a full-body reference pic and the proportions on the bike matched nicely.',
+const CHATGPT_HINGLISH: readonly string[] = [
+  'chatgpt pe try kiya ekdum crisp bna h',
+  'chatgpt me 20-25 sec lga par result mast aya h',
+  'chatgpt ne saari details same to same nikal di',
 ];
 
-const TRAVEL_OUTDOOR_COMMENTS: readonly string[] = [
-  'Golden hour sunlight in this one looks completely real, zero fake glow.',
-  'Looks like a legit travel vlog thumbnail or vacation shot.',
-  'The horizon depth and warm tones make the whole scene feel alive.',
-  'Swapped the location vibe slightly and it still kept that cinematic travel look.',
+const MIDJOURNEY_HINGLISH: readonly string[] = [
+  'midjourney me lighting ekdum movie scene jaisi aayi h',
+  'midjourney me grain aur lens feel bht sahi nikla',
 ];
 
-const POSTER_ART_STICKER_COMMENTS: readonly string[] = [
-  'The graphic layout and typography blended right in on the first try.',
-  'Cleanest poster-style prompt—edges and cutouts look super sharp.',
-  'Used this for a fun story edit and everyone thought a designer made it.',
-  'Color contrast on the poster text and subject separation looks super crisp.',
-  'Didn’t expect the cutout outline and shadows to come out this clean!',
+const AUTOMOTIVE_BIKE_HINGLISH: readonly string[] = [
+  'bullet wale pose me ekdum asli lag rha h bhai 🔥',
+  'bike ke tank aur wheel spokes bilkul melt nhi hue isme',
+  'ladakh trip wali feel aa gyi bhai is photo me ❤️🔥',
+  'bhai full body photo dalna tab bike ke saath pose natural bnta h',
 ];
 
-const ANIME_3D_FANTASY_COMMENTS: readonly string[] = [
-  'The stylized shading and expressive eyes turned out super clean.',
-  'Kept the likeness while still giving it that rich 3D/illustrated finish.',
-  'Color palette and atmospheric particles look straight out of an animated film.',
-  'Lighting rim on the hair and clothes gives it real depth.',
+const SAREE_TRADITIONAL_HINGLISH: readonly string[] = [
+  'saree ki pleats aur border ekdum real lag rhi h 😍',
+  'festive look ke liye best h ye jewellery details bhi sharp aayi',
+  'mummy ko dikhaya to unko lga asli studio photo h 😂❤️',
+  'traditional look me warm lighting bht pyari lag rhi h',
 ];
 
-const COUPLE_COMMENTS: readonly string[] = [
-  'Uploaded two clear solo portraits together and it blended both faces nicely!',
-  'Tip: use photos with similar lighting angles for both people for best realism.',
-  'Came out way more natural than other couple prompts I’ve tried.',
+const COUPLE_HINGLISH: readonly string[] = [
+  'dono ki alag alag clear photo upload ki aur mast couple pic ban gyi ❤️',
+  'pre-wedding photoshoot jaisa feel aa rha h bhai',
+  'dono photos me ek jaisi lighting rkhna tab zyada real lgta h',
+];
+
+const POSTER_COVER_HINGLISH: readonly string[] = [
+  'magazine cover wala text aur cutout ekdum clean aya 🔥',
+  'dosto ne sach me maan liya ki designer se edit kraya h 😂',
+  'story pe lgaya sab puch rhe h kaunsa app h',
+];
+
+const ANIME_3D_HINGLISH: readonly string[] = [
+  'face bhi pehchan me aa rha h aur 3d style bhi mast bna h',
+  'bhai wallpaper ke liye ekdum bawal lag rha h 🔥',
+  'colors aur glow bilkul animated movie jaisa aya',
+];
+
+const TRAVEL_OUTDOOR_HINGLISH: readonly string[] = [
+  'golden hour sunlight ekdum real lag rhi h koi fake filter nhi lgta',
+  'dekh ke hi trip pe jane ka mann kr gya bhai ❤️',
+  'outdoor daylight photo ke saath mast match krta h ye',
 ];
 
 function fnv1aHash(str: string): number {
@@ -220,45 +252,49 @@ function createRng(seed: number): () => number {
   };
 }
 
-function buildContextPool(context?: SeedCommentContext): string[] {
+function buildWeightedPool(context?: SeedCommentContext): string[] {
   const title = (context?.title || '').toLowerCase();
   const category = (context?.category || '').toLowerCase();
   const aiTool = (context?.aiTool || '').toLowerCase();
   const combined = `${title} ${category}`;
 
-  const pool: string[] = [...GENERAL_REACTIONS];
+  // Maintain ~90% Hinglish across diverse styles and ~10% simple Indian English
+  const pool: string[] = [
+    ...HINGLISH_NO_EMOJI_SHORT,
+    ...HINGLISH_NO_EMOJI_SHORT,
+    ...HINGLISH_INCOMPLETE_NO_PUNCT,
+    ...HINGLISH_INCOMPLETE_NO_PUNCT,
+    ...HINGLISH_MULTILINE,
+    ...HINGLISH_HEAVY_EMOJI,
+    ...HINGLISH_REQUEST_COMMENTS,
+    ...INDIAN_ENGLISH_COMMENTS,
+  ];
 
   if (aiTool.includes('gemini')) {
-    pool.push(...GEMINI_COMMENTS, ...GEMINI_COMMENTS);
+    pool.push(...GEMINI_HINGLISH, ...GEMINI_HINGLISH);
   } else if (aiTool.includes('chatgpt') || aiTool.includes('gpt')) {
-    pool.push(...CHATGPT_COMMENTS, ...CHATGPT_COMMENTS);
+    pool.push(...CHATGPT_HINGLISH, ...CHATGPT_HINGLISH);
   } else if (aiTool.includes('midjourney')) {
-    pool.push(...MIDJOURNEY_COMMENTS, ...MIDJOURNEY_COMMENTS);
+    pool.push(...MIDJOURNEY_HINGLISH, ...MIDJOURNEY_HINGLISH);
   }
 
   if (/(bike|biker|enfield|yamaha|car|vehicle|automotive|motor|ride)/.test(combined)) {
-    pool.push(...AUTOMOTIVE_BIKE_COMMENTS, ...AUTOMOTIVE_BIKE_COMMENTS);
+    pool.push(...AUTOMOTIVE_BIKE_HINGLISH, ...AUTOMOTIVE_BIKE_HINGLISH);
   }
   if (/(saree|lehenga|ethnic|traditional|kurta|festive|diwali)/.test(combined)) {
-    pool.push(...SAREE_TRADITIONAL_COMMENTS, ...SAREE_TRADITIONAL_COMMENTS);
+    pool.push(...SAREE_TRADITIONAL_HINGLISH, ...SAREE_TRADITIONAL_HINGLISH);
   }
   if (/(couple|eyes|romantic|valentine|wedding)/.test(combined)) {
-    pool.push(...COUPLE_COMMENTS, ...COUPLE_COMMENTS);
+    pool.push(...COUPLE_HINGLISH, ...COUPLE_HINGLISH);
   }
   if (/(poster|magazine|cover|sticker|gta|cutout|typography|graphic|logo)/.test(combined)) {
-    pool.push(...POSTER_ART_STICKER_COMMENTS, ...POSTER_ART_STICKER_COMMENTS);
+    pool.push(...POSTER_COVER_HINGLISH, ...POSTER_COVER_HINGLISH);
   }
   if (/(anime|manga|3d|cgi|fantasy|illustration|ghibli|pixar|cyberpunk|sci-fi)/.test(combined)) {
-    pool.push(...ANIME_3D_FANTASY_COMMENTS, ...ANIME_3D_FANTASY_COMMENTS);
-  }
-  if (/(fashion|editorial|streetwear|suede|outfit|aesthetic|mirror|selfie)/.test(combined)) {
-    pool.push(...FASHION_EDITORIAL_COMMENTS);
+    pool.push(...ANIME_3D_HINGLISH, ...ANIME_3D_HINGLISH);
   }
   if (/(travel|hanoi|street|outdoor|golden hour|beach|mountain|trip|city)/.test(combined)) {
-    pool.push(...TRAVEL_OUTDOOR_COMMENTS);
-  }
-  if (/(portrait|girl|boy|dp|selfie|photorealistic|lifestyle)/.test(combined)) {
-    pool.push(...PORTRAIT_COMMENTS);
+    pool.push(...TRAVEL_OUTDOOR_HINGLISH);
   }
 
   return pool;
@@ -274,19 +310,19 @@ export function getSeededCommentsForPost(
     .slice(0, 120);
   if (!safeId) return [];
 
-  const seed = fnv1aHash(`zeena-comments-v1::${safeId}`);
+  const seed = fnv1aHash(`zeena-comments-v2::${safeId}`);
   const rng = createRng(seed);
 
   // Deterministic count between 2 and 10 inclusive per prompt
   const count = 2 + Math.floor(rng() * 9);
 
-  const textPool = buildContextPool(context);
+  const textPool = buildWeightedPool(context);
   const usedNames = new Set<string>();
   const usedTexts = new Set<string>();
 
-  // Anchor timestamps cleanly between Oct 2026 and Nov 29, 2026 (always in the past)
-  const anchorMs = Date.UTC(2026, 10, 29, 18, 0, 0); // 2026-11-29T18:00:00Z
-  let minAllowedMs = anchorMs - 42 * 24 * 60 * 60 * 1000;
+  // Anchor timestamps cleanly between Oct 2026 and Nov 30, 2026 (always in the past)
+  const anchorMs = Date.UTC(2026, 10, 30, 12, 0, 0);
+  let minAllowedMs = anchorMs - 45 * 24 * 60 * 60 * 1000;
   if (context?.postDate) {
     const parsedPostMs = Date.parse(context.postDate);
     if (Number.isFinite(parsedPostMs) && parsedPostMs < anchorMs && parsedPostMs > minAllowedMs) {
@@ -305,12 +341,11 @@ export function getSeededCommentsForPost(
     usedNames.add(userName);
 
     let text = textPool[Math.floor(rng() * textPool.length)];
-    for (let retry = 0; retry < 16 && usedTexts.has(text); retry++) {
+    for (let retry = 0; retry < 18 && usedTexts.has(text); retry++) {
       text = textPool[Math.floor(rng() * textPool.length)];
     }
     usedTexts.add(text);
 
-    // Spread dates realistically within [minAllowedMs, anchorMs]
     const offsetFraction = rng();
     const createdMs = Math.floor(minAllowedMs + offsetFraction * spanMs);
 

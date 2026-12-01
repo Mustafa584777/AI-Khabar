@@ -1570,11 +1570,12 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
                     return (
                       <a
                         key={item.id}
-                        href={item.amazonUrl}
+                        href={`/go/${encodeURIComponent(selectedPost.id)}/${encodeURIComponent(item.id)}`}
                         target="_blank"
-                        rel="noopener noreferrer sponsored"
+                        rel="sponsored nofollow noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        title={`Shop ${item.label} on Amazon`}
+                        title={`Shop ${item.label}`}
+                        aria-label={`Shop ${item.label}`}
                         className="w-10 h-10 rounded-full bg-[#E60023] hover:bg-[#ad081b] text-white flex items-center justify-center backdrop-blur-md transition-transform hover:scale-110 shadow-2xl border border-white/30 cursor-pointer"
                       >
                         {getAffiliateIcon(item.type)}
@@ -2273,7 +2274,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
                                   )}
                                 </div>
                               </div>
-                              <p className="text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed break-words mt-0.5">
+                              <p className="text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed break-words whitespace-pre-line mt-0.5">
                                 {comment.text}
                               </p>
                             </div>

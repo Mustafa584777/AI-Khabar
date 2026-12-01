@@ -46,6 +46,8 @@ export default function robots(): MetadataRoute.Robots {
           '/cancellation-refund/',
           '/affiliate-disclosure',
           '/affiliate-disclosure/',
+          '/go',
+          '/go/',
           '/ai-policy',
           '/ai-policy/',
           '/notifications',
