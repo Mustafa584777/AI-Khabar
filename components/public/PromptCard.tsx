@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { PromptPost } from '@/types/prompt';
 import { useApp } from '@/context/AppContext';
 import Image from 'next/image';
-import { Sparkles, Bookmark, Crown, ChevronLeft, ChevronRight, ChevronUp, ChevronDown, Layers, Copy, Video } from 'lucide-react';
+import { Sparkles, Bookmark, Crown, ChevronLeft, ChevronRight, ChevronUp, ChevronDown, Layers, Copy, Video, Play, X } from 'lucide-react';
 import { getPromptSlug, getOptimizedImageUrl, getImageFallbackCandidates, getOptimizedVideoUrl, getVideoFallbackCandidates, detectPostAspectRatio, getPromptMetaDescription } from '@/lib/utils';
 import { isVideoPrompt } from '@/lib/post-visibility';
 import { startRouteNavigation, pushPromptHistoryState } from '@/lib/navigation';
@@ -35,6 +35,7 @@ export const PromptCard = ({
     userAccount,
     openAuthModal,
     copyPromptToClipboard,
+    selectedCategory,
   } = useApp();
 
   const router = useRouter();
@@ -42,6 +43,19 @@ export const PromptCard = ({
   const [fallbackAttempts, setFallbackAttempts] = useState<Record<string, number>>({});
   const [videoFallbackAttempt, setVideoFallbackAttempt] = useState<number>(-1);
   const isVideo = isVideoPrompt(post) && Boolean(post.videoUrl);
+  const isVideoSectionActive = selectedCategory === 'video-prompts';
+  const [isInlineVideoPlaying, setIsInlineVideoPlaying] = useState(false);
+  const [prevVideoResetKey, setPrevVideoResetKey] = useState(() => `${post.id}::${selectedCategory}`);
+  const currentVideoResetKey = `${post.id}::${selectedCategory}`;
+  if (currentVideoResetKey !== prevVideoResetKey) {
+    setPrevVideoResetKey(currentVideoResetKey);
+    if (isInlineVideoPlaying) {
+      setIsInlineVideoPlaying(false);
+    }
+    if (videoFallbackAttempt !== -1) {
+      setVideoFallbackAttempt(-1);
+    }
+  }
   const [resolvedAspectRatio, setResolvedAspectRatio] = useState<string | null>(() =>
     post.imageUrl ? getCachedImageAspectRatio(post.imageUrl) : null
   );
@@ -276,25 +290,46 @@ export const PromptCard = ({
           </div>
         )}
 
-        {/* Video Badge */}
+        {/* Video Badge / Stop Inline Playback Control */}
         {isVideo && (
-          <div className="absolute top-2.5 right-2.5 z-20 flex items-center gap-1 px-2 py-1 rounded-full bg-black/75 backdrop-blur-md text-white text-[10px] font-bold shadow-lg border border-white/15 pointer-events-none">
-            <Video className="w-3 h-3 text-[#E60023]" />
-            <span>Video</span>
-          </div>
+          isVideoSectionActive && isInlineVideoPlaying ? (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setIsInlineVideoPlaying(false);
+              }}
+              className="absolute top-2.5 right-2.5 z-30 w-7 h-7 rounded-full bg-black/80 hover:bg-[#E60023] text-white flex items-center justify-center shadow-lg border border-white/20 cursor-pointer"
+              title="Stop video"
+              aria-label="Stop video"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          ) : (
+            <div className="absolute top-2.5 right-2.5 z-20 flex items-center gap-1 px-2 py-1 rounded-full bg-black/75 backdrop-blur-md text-white text-[10px] font-bold shadow-lg border border-white/15 pointer-events-none">
+              <Video className="w-3 h-3 text-[#E60023]" />
+              <span>Video</span>
+            </div>
+          )
         )}
 
-        {inView && isVideo ? (
+        {/* Click-to-play Video inside Video Prompts section (never loads video until user clicks Play) */}
+        {inView && isVideo && isVideoSectionActive && isInlineVideoPlaying ? (
           <video
             key={activeVideoSrc}
             src={activeVideoSrc}
             poster={post.imageUrl ? getOptimizedImageUrl(post.imageUrl, 520) : undefined}
-            muted
-            loop
-            playsInline
+            controls
             autoPlay
-            preload={priority ? 'metadata' : 'none'}
-            className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none bg-neutral-900"
+            playsInline
+            loop
+            preload="auto"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+            }}
+            className="absolute inset-0 w-full h-full object-cover bg-black z-20"
             onLoadedMetadata={(e) => {
               const v = e.currentTarget;
               if (v.videoWidth > 0 && v.videoHeight > 0) {
@@ -310,7 +345,7 @@ export const PromptCard = ({
               }
             }}
           />
-        ) : inView && isMultiple ? (
+        ) : inView && !isVideo && isMultiple ? (
           <div
             className={`absolute inset-0 flex ${
               isVerticalSlide ? 'flex-col' : 'flex-row'
@@ -397,14 +432,37 @@ export const PromptCard = ({
             );
           })()
         ) : !post.imageUrl ? (
-          <div className="w-full h-full flex items-center justify-center bg-gradient-to-tr from-neutral-800 to-neutral-900 text-neutral-400">
-            <Sparkles className="w-8 h-8 opacity-40" />
+          <div className="w-full h-full flex items-center justify-center bg-gradient-to-tr from-neutral-900 via-neutral-800 to-neutral-900 text-neutral-400">
+            {isVideo ? <Video className="w-8 h-8 opacity-35" /> : <Sparkles className="w-8 h-8 opacity-40" />}
           </div>
         ) : null}
 
+        {/* Centered Play Button for Video Cards (interactive only inside Video Prompts section; indicator-only outside) */}
+        {isVideo && !(isVideoSectionActive && isInlineVideoPlaying) && (
+          isVideoSectionActive ? (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setIsInlineVideoPlaying(true);
+              }}
+              aria-label={`Play ${post.title}`}
+              title="Play video"
+              className="absolute inset-0 m-auto z-20 w-12 h-12 rounded-full bg-black/75 hover:bg-[#E60023] text-white backdrop-blur-md shadow-xl border border-white/25 flex items-center justify-center transition-transform hover:scale-110 active:scale-95 cursor-pointer"
+            >
+              <Play className="w-5 h-5 fill-current ml-0.5" />
+            </button>
+          ) : (
+            <div className="absolute inset-0 m-auto z-20 w-11 h-11 rounded-full bg-black/65 text-white backdrop-blur-md shadow-lg border border-white/20 flex items-center justify-center pointer-events-none">
+              <Play className="w-4 h-4 fill-current ml-0.5" />
+            </div>
+          )
+        )}
+
         {/* Dark Semi-Transparent Overlay with White Action Buttons (only for unlocked/free cards so locked cards always open prompt view) */}
-        {!(post.isPremium && !isUnlocked) && (
-          <div className="hidden sm:flex absolute inset-0 bg-black/65 opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto items-center justify-center gap-2 z-10 px-3">
+        {!(post.isPremium && !isUnlocked) && !(isVideoSectionActive && isInlineVideoPlaying) && (
+          <div className={`hidden sm:flex absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto justify-center gap-2 z-10 px-3 ${isVideo ? 'items-end pb-3' : 'items-center'}`}>
             {userAccount?.isLoggedIn && (
               <button
                 type="button"

@@ -16,9 +16,10 @@ import {
   ChevronRight,
   Tag,
   Video,
+  Play,
 } from 'lucide-react';
 import { Category, PromptPost } from '@/types/prompt';
-import { getPromptSlug, getOptimizedImageUrl, getOptimizedVideoUrl } from '@/lib/utils';
+import { getPromptSlug, getOptimizedImageUrl } from '@/lib/utils';
 import { isPromptVisibleOnFrontend, isVideoPrompt } from '@/lib/post-visibility';
 import { pushPromptHistoryState } from '@/lib/navigation';
 import { useRouter } from 'next/navigation';
@@ -491,27 +492,11 @@ export const SearchExploreModal = () => {
                       }}
                       className="group relative rounded-2xl overflow-hidden bg-neutral-100 dark:bg-neutral-900 border border-neutral-200/60 dark:border-neutral-800 cursor-pointer shadow-xs hover:shadow-xl transition-all"
                     >
-                      {/* Image or Video Thumbnail */}
+                      {/* Image or Video Poster Thumbnail (zero eager video fetches) */}
                       <div className="relative aspect-square w-full overflow-hidden bg-neutral-800">
-                        {isVideoPrompt(post) && post.videoUrl ? (
-                          <>
-                            <video
-                              src={getOptimizedVideoUrl(post.videoUrl)}
-                              poster={post.imageUrl ? getOptimizedImageUrl(post.imageUrl, 250) : undefined}
-                              muted
-                              loop
-                              playsInline
-                              preload="metadata"
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                            />
-                            <div className="absolute top-2 left-2 z-10 flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/75 backdrop-blur-sm text-white text-[9px] font-bold border border-white/15">
-                              <Video className="w-2.5 h-2.5 text-[#E60023]" />
-                              <span>Video</span>
-                            </div>
-                          </>
-                        ) : (
+                        {post.imageUrl ? (
                           <img
-                            src={getOptimizedImageUrl(post.imageUrl, 250) || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80'}
+                            src={getOptimizedImageUrl(post.imageUrl, 250)}
                             alt={post.title}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                             referrerPolicy="no-referrer"
@@ -522,6 +507,29 @@ export const SearchExploreModal = () => {
                               }
                             }}
                           />
+                        ) : isVideoPrompt(post) && post.videoUrl ? (
+                          <div className="w-full h-full bg-gradient-to-tr from-neutral-900 via-neutral-800 to-neutral-900 flex items-center justify-center text-neutral-500">
+                            <Video className="w-8 h-8 opacity-40" />
+                          </div>
+                        ) : (
+                          <img
+                            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"
+                            alt={post.title}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            referrerPolicy="no-referrer"
+                            loading="lazy"
+                          />
+                        )}
+                        {isVideoPrompt(post) && post.videoUrl && (
+                          <>
+                            <div className="absolute top-2 left-2 z-10 flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/75 backdrop-blur-sm text-white text-[9px] font-bold border border-white/15">
+                              <Video className="w-2.5 h-2.5 text-[#E60023]" />
+                              <span>Video</span>
+                            </div>
+                            <div className="absolute inset-0 m-auto z-10 w-9 h-9 rounded-full bg-black/65 text-white backdrop-blur-sm border border-white/20 flex items-center justify-center pointer-events-none">
+                              <Play className="w-4 h-4 fill-current ml-0.5" />
+                            </div>
+                          </>
                         )}
                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
 

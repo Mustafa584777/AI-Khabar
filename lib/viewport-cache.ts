@@ -185,6 +185,9 @@ export function preloadAndCacheImageUrl(rawUrl: string | undefined | null, width
   if (typeof window === 'undefined' || !rawUrl || typeof rawUrl !== 'string') return;
   const trimmed = rawUrl.trim();
   if (!trimmed || trimmed.startsWith('data:')) return;
+  if (/\.(mp4|webm|mov|m4v|ogv)(?:[?#].*)?$/i.test(trimmed) || trimmed.includes('/video/upload/')) {
+    return;
+  }
 
   const targetUrl = getOptimizedImageUrl(trimmed, width);
   if (warmedImageUrls.has(targetUrl)) return;

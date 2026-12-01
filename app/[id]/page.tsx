@@ -105,6 +105,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         ? [
             {
               url: resolvedVideoUrl,
+              type: /\.webm(?:[?#].*)?$/i.test(resolvedVideoUrl) ? 'video/webm' : 'video/mp4',
               width: post.imageWidth || 1080,
               height: post.imageHeight || 1920,
             },
@@ -129,12 +130,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
           index: false,
           follow: false,
           'max-image-preview': 'large',
+          'max-video-preview': -1,
           'max-snippet': -1,
         }
       : {
           index: true,
           follow: true,
           'max-image-preview': 'large',
+          'max-video-preview': -1,
           'max-snippet': -1,
         },
   };
@@ -208,8 +211,10 @@ export default async function SinglePromptDetailPage({ params }: PageProps) {
         name: post.title,
         description: getPromptMetaDescription(post),
         contentUrl: resolvedVideoUrl,
-        thumbnailUrl: resolvedImageUrl || undefined,
+        embedUrl: pageUrl,
+        thumbnailUrl: [resolvedImageUrl || 'https://zeenaprompt.com/logo.png'],
         uploadDate: post.publishedAt || post.createdAt,
+        inLanguage: 'en',
       }
     : null;
 

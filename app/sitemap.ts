@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { ServerStorage } from '@/lib/server-storage';
-import { getPromptSlug } from '@/lib/utils';
+import { getPromptSlug, getOptimizedImageUrl, getOptimizedVideoUrl, getPromptMetaDescription } from '@/lib/utils';
+import { isVideoPrompt } from '@/lib/post-visibility';
 
 export const revalidate = false;
 
@@ -109,11 +110,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
     .map((post) => {
       const slug = getPromptSlug(post);
+      const isVideo = isVideoPrompt(post) && Boolean(post.videoUrl);
+      const videoUrl = isVideo && post.videoUrl ? getOptimizedVideoUrl(post.videoUrl) : '';
+      const thumbUrl = post.imageUrl ? getOptimizedImageUrl(post.imageUrl, 1200) : `${baseUrl}/logo.png`;
       return {
         url: `${baseUrl}/${slug}`,
         lastModified: new Date(post.updatedAt || post.publishedAt || post.createdAt || new Date()),
         changeFrequency: 'weekly',
         priority: 0.9,
+        ...(videoUrl
+          ? {
+              videos: [
+                {
+                  title: post.title,
+                  thumbnail_loc: thumbUrl,
+                  description: getPromptMetaDescription(post),
+                  content_loc: videoUrl,
+                  publication_date: new Date(post.publishedAt || post.createdAt || new Date()).toISOString(),
+                  family_friendly: 'yes' as const,
+                },
+              ],
+            }
+          : {}),
       };
     });
 

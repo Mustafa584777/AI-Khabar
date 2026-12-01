@@ -27,6 +27,8 @@ export default function robots(): MetadataRoute.Robots {
           '/*.webp$',
           '/*.svg$',
           '/*.ico$',
+          '/*.mp4$',
+          '/*.webm$',
         ],
         disallow: [
           '/admin',

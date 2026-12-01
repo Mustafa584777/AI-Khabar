@@ -38,6 +38,7 @@ import {
   Trash2,
   Info,
   Video,
+  Play,
 } from 'lucide-react';
 import { MaleIcon, FemaleIcon } from '@/components/ui/GenderIcons';
 import Image from 'next/image';
@@ -117,18 +118,8 @@ const RecommendedPinCard: React.FC<RecommendedPinCardProps> = ({
 
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [pinFallbackAttempts, setPinFallbackAttempts] = useState<Record<string, number>>({});
-  const [pinVideoFallbackAttempt, setPinVideoFallbackAttempt] = useState<number>(-1);
   const isMultiple = !isVideoPin && allImages.length > 1;
   const pinSlug = getPromptSlug(pin);
-  const pinVideoUrl = isVideoPin ? getOptimizedVideoUrl(pin.videoUrl) : '';
-  const pinVideoCandidates = useMemo(
-    () => (isVideoPin ? getVideoFallbackCandidates(pinVideoUrl, pinSlug) : []),
-    [isVideoPin, pinVideoUrl, pinSlug]
-  );
-  const activePinVideoSrc =
-    pinVideoFallbackAttempt >= 0 && pinVideoFallbackAttempt < pinVideoCandidates.length
-      ? pinVideoCandidates[pinVideoFallbackAttempt]
-      : pinVideoUrl;
 
   const isVerticalSlide = useMemo(() => {
     if (!pin.id) return false;
@@ -222,39 +213,47 @@ const RecommendedPinCard: React.FC<RecommendedPinCardProps> = ({
 
       {/* Video Badge */}
       {isVideoPin && (
-        <div className="absolute top-2 right-2 z-20 flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/75 backdrop-blur-md text-white text-[9px] font-bold shadow-md border border-white/15 pointer-events-none">
-          <Video className="w-2.5 h-2.5 text-[#E60023]" />
-          <span>Video</span>
-        </div>
+        <>
+          <div className="absolute top-2 right-2 z-20 flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/75 backdrop-blur-md text-white text-[9px] font-bold shadow-md border border-white/15 pointer-events-none">
+            <Video className="w-2.5 h-2.5 text-[#E60023]" />
+            <span>Video</span>
+          </div>
+          <div className="absolute inset-0 m-auto z-20 w-10 h-10 rounded-full bg-black/65 text-white backdrop-blur-md shadow-lg border border-white/20 flex items-center justify-center pointer-events-none">
+            <Play className="w-4 h-4 fill-current ml-0.5" />
+          </div>
+        </>
       )}
 
-      {/* Photo Pin Image, Video Player, or Multi-Image Slider matching Homepage PromptCard */}
+      {/* Photo Pin Image, Poster Thumbnail (for videos — zero eager video network load), or Multi-Image Slider */}
       {isVideoPin ? (
-        <video
-          key={activePinVideoSrc}
-          src={activePinVideoSrc}
-          poster={pin.imageUrl ? getOptimizedImageUrl(pin.imageUrl, 360) : undefined}
-          muted
-          loop
-          playsInline
-          autoPlay
-          preload="metadata"
-          className="absolute inset-0 w-full h-full object-cover block select-none pointer-events-none bg-neutral-900"
-          onLoadedMetadata={(e) => {
-            const v = e.currentTarget;
-            if (v.videoWidth > 0 && v.videoHeight > 0) {
-              const ratioStr = `${v.videoWidth} / ${v.videoHeight}`;
-              setResolvedPinRatio((prev) => (prev === ratioStr ? prev : ratioStr));
-              onAspectRatioResolved?.(pin.id, v.videoHeight / v.videoWidth);
-            }
-          }}
-          onError={() => {
-            const nextAttempt = pinVideoFallbackAttempt + 1;
-            if (nextAttempt < pinVideoCandidates.length) {
-              setPinVideoFallbackAttempt(nextAttempt);
-            }
-          }}
-        />
+        pin.imageUrl ? (
+          (() => {
+            const primarySrc = getOptimizedImageUrl(pin.imageUrl, 360);
+            const candidates = getImageFallbackCandidates(primarySrc, pinSlug);
+            const attempt = pinFallbackAttempts[pin.imageUrl] ?? -1;
+            const activeSrc = attempt >= 0 && attempt < candidates.length ? candidates[attempt] : primarySrc;
+            return (
+              <img
+                ref={pinImgRef}
+                src={activeSrc}
+                alt={pin.imageAlt || pin.title}
+                loading="lazy"
+                decoding="async"
+                onLoad={(e) => syncPinRatio(e.currentTarget)}
+                onError={() => {
+                  const nextAttempt = attempt + 1;
+                  if (nextAttempt < candidates.length) {
+                    setPinFallbackAttempts((prev) => ({ ...prev, [pin.imageUrl]: nextAttempt }));
+                  }
+                }}
+                className="absolute inset-0 w-full h-full object-cover block"
+                referrerPolicy="no-referrer"
+              />
+            );
+          })()
+        ) : (
+          <div className="absolute inset-0 w-full h-full bg-gradient-to-tr from-neutral-900 via-neutral-800 to-neutral-900" />
+        )
       ) : isMultiple ? (
         <div
           className={`absolute inset-0 flex ${
@@ -553,6 +552,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
   const [erroredMediaMap, setErroredMediaMap] = useState<Record<string, boolean>>({});
   const [mediaFallbackMap, setMediaFallbackMap] = useState<Record<string, number>>({});
   const [videoFallbackAttempt, setVideoFallbackAttempt] = useState<number>(-1);
+  const [isDetailVideoPlaying, setIsDetailVideoPlaying] = useState<boolean>(false);
   const mediaImgRefs = useRef<Record<number, HTMLImageElement | null>>({});
 
   // Reset active slide synchronously during render when switching posts so frame 1 has index 0
@@ -563,6 +563,9 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
     }
     if (videoFallbackAttempt !== -1) {
       setVideoFallbackAttempt(-1);
+    }
+    if (isDetailVideoPlaying) {
+      setIsDetailVideoPlaying(false);
     }
   }
 
@@ -1074,6 +1077,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
       category: selectedPost.category,
       aiTool: selectedPost.preferredAi || selectedPost.aiTool,
       postDate: selectedPost.publishedAt || selectedPost.createdAt,
+      mediaType: (isVideoPrompt(selectedPost) ? 'video' : 'image') as 'video' | 'image',
     };
 
     let cancelled = false;
@@ -1087,6 +1091,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
     if (seedContext.category) params.set('category', seedContext.category.slice(0, 80));
     if (seedContext.aiTool) params.set('aiTool', seedContext.aiTool.slice(0, 40));
     if (seedContext.postDate) params.set('postDate', seedContext.postDate.slice(0, 30));
+    params.set('mediaType', seedContext.mediaType);
 
     fetch(`/api/comments?${params.toString()}`, { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : Promise.reject(res)))
@@ -1110,6 +1115,8 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
     selectedPost?.aiTool,
     selectedPost?.publishedAt,
     selectedPost?.createdAt,
+    selectedPost?.mediaType,
+    selectedPost?.videoUrl,
   ]);
 
   const handleSubmitComment = async (e: React.FormEvent) => {
@@ -1132,6 +1139,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
       category: selectedPost.category,
       aiTool: selectedPost.preferredAi || selectedPost.aiTool,
       postDate: selectedPost.publishedAt || selectedPost.createdAt,
+      mediaType: (isVideoPrompt(selectedPost) ? 'video' : 'image') as 'video' | 'image',
     };
 
     const optimisticId = `cmt_temp_${Date.now()}`;
@@ -1190,6 +1198,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
       category: selectedPost.category,
       aiTool: selectedPost.preferredAi || selectedPost.aiTool,
       postDate: selectedPost.publishedAt || selectedPost.createdAt,
+      mediaType: (isVideoPrompt(selectedPost) ? 'video' : 'image') as 'video' | 'image',
     };
 
     try {
@@ -1675,31 +1684,61 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
                     style={{ aspectRatio: imageRatios[`${selectedPost.id}::video`] || activeImageRatio }}
                     className="relative w-full max-h-[82vh] bg-black flex items-center justify-center"
                   >
-                    <video
-                      key={activeSelectedVideoSrc}
-                      src={activeSelectedVideoSrc}
-                      poster={selectedPost.imageUrl ? getOptimizedImageUrl(selectedPost.imageUrl, 1000) : undefined}
-                      controls
-                      autoPlay
-                      loop
-                      playsInline
-                      preload="metadata"
-                      onLoadedMetadata={(e) => {
-                        const v = e.currentTarget;
-                        if (v.videoWidth > 0 && v.videoHeight > 0) {
-                          const ratio = `${v.videoWidth} / ${v.videoHeight}`;
-                          const key = `${selectedPost.id}::video`;
-                          setImageRatios((prev) => (prev[key] === ratio ? prev : { ...prev, [key]: ratio }));
-                        }
-                      }}
-                      onError={() => {
-                        const nextAttempt = videoFallbackAttempt + 1;
-                        if (nextAttempt < selectedVideoCandidates.length) {
-                          setVideoFallbackAttempt(nextAttempt);
-                        }
-                      }}
-                      className="w-full h-full max-h-[82vh] object-contain bg-black block"
-                    />
+                    {isDetailVideoPlaying ? (
+                      <video
+                        key={activeSelectedVideoSrc}
+                        src={activeSelectedVideoSrc}
+                        poster={selectedPost.imageUrl ? getOptimizedImageUrl(selectedPost.imageUrl, 1000) : undefined}
+                        controls
+                        autoPlay
+                        loop
+                        playsInline
+                        preload="auto"
+                        onLoadedMetadata={(e) => {
+                          const v = e.currentTarget;
+                          if (v.videoWidth > 0 && v.videoHeight > 0) {
+                            const ratio = `${v.videoWidth} / ${v.videoHeight}`;
+                            const key = `${selectedPost.id}::video`;
+                            setImageRatios((prev) => (prev[key] === ratio ? prev : { ...prev, [key]: ratio }));
+                          }
+                        }}
+                        onError={() => {
+                          const nextAttempt = videoFallbackAttempt + 1;
+                          if (nextAttempt < selectedVideoCandidates.length) {
+                            setVideoFallbackAttempt(nextAttempt);
+                          }
+                        }}
+                        className="w-full h-full max-h-[82vh] object-contain bg-black block"
+                      />
+                    ) : (
+                      <>
+                        {selectedPost.imageUrl ? (
+                          <img
+                            src={getOptimizedImageUrl(selectedPost.imageUrl, 1000)}
+                            alt={selectedPost.imageAlt || selectedPost.title}
+                            className="w-full h-full max-h-[82vh] object-contain bg-black block select-none pointer-events-none"
+                            referrerPolicy="no-referrer"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center bg-gradient-to-tr from-neutral-950 via-neutral-900 to-neutral-800 text-neutral-500">
+                            <Video className="w-12 h-12 opacity-30" />
+                          </div>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => setIsDetailVideoPlaying(true)}
+                          className="absolute inset-0 flex flex-col items-center justify-center gap-2.5 bg-black/25 hover:bg-black/35 transition-colors cursor-pointer group/play"
+                          aria-label="Play video"
+                        >
+                          <span className="w-16 h-16 rounded-full bg-black/80 group-hover/play:bg-[#E60023] text-white backdrop-blur-md shadow-2xl border border-white/25 flex items-center justify-center transition-transform group-hover/play:scale-110">
+                            <Play className="w-7 h-7 fill-current ml-1" />
+                          </span>
+                          <span className="px-3.5 py-1 rounded-full bg-black/75 text-white text-xs font-bold backdrop-blur-md border border-white/15">
+                            Click to Play Video
+                          </span>
+                        </button>
+                      </>
+                    )}
                   </div>
 
                   {/* Top-Right Video Actions (kept away from bottom native video controls) */}
@@ -2687,16 +2726,44 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
             className="relative max-w-5xl max-h-[90vh] w-full h-full flex items-center justify-center select-none"
           >
             {isSelectedVideo ? (
-              <video
-                key={activeSelectedVideoSrc}
-                src={activeSelectedVideoSrc}
-                poster={selectedPost.imageUrl ? getOptimizedImageUrl(selectedPost.imageUrl, 1200) : undefined}
-                controls
-                autoPlay
-                loop
-                playsInline
-                className="max-w-full max-h-[90vh] object-contain rounded-2xl shadow-2xl select-none pointer-events-auto bg-black"
-              />
+              isDetailVideoPlaying ? (
+                <video
+                  key={activeSelectedVideoSrc}
+                  src={activeSelectedVideoSrc}
+                  poster={selectedPost.imageUrl ? getOptimizedImageUrl(selectedPost.imageUrl, 1200) : undefined}
+                  controls
+                  autoPlay
+                  loop
+                  playsInline
+                  preload="auto"
+                  className="max-w-full max-h-[90vh] object-contain rounded-2xl shadow-2xl select-none pointer-events-auto bg-black"
+                />
+              ) : (
+                <div className="relative flex items-center justify-center max-w-full max-h-[90vh]">
+                  {selectedPost.imageUrl ? (
+                    <img
+                      src={getOptimizedImageUrl(selectedPost.imageUrl, 1200)}
+                      alt={selectedPost.imageAlt || selectedPost.title}
+                      className="max-w-full max-h-[90vh] object-contain rounded-2xl shadow-2xl select-none"
+                      referrerPolicy="no-referrer"
+                    />
+                  ) : (
+                    <div className="w-80 h-96 rounded-2xl bg-neutral-900 flex items-center justify-center text-neutral-500">
+                      <Video className="w-12 h-12 opacity-40" />
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setIsDetailVideoPlaying(true)}
+                    aria-label="Play video"
+                    className="absolute inset-0 flex items-center justify-center cursor-pointer group/lbplay"
+                  >
+                    <span className="w-16 h-16 rounded-full bg-black/80 group-hover/lbplay:bg-[#E60023] text-white backdrop-blur-md shadow-2xl border border-white/25 flex items-center justify-center transition-transform group-hover/lbplay:scale-110">
+                      <Play className="w-7 h-7 fill-current ml-1" />
+                    </span>
+                  </button>
+                </div>
+              )
             ) : (
               <img
                 key={allImages[currentImageIndex] || selectedPost.imageUrl}

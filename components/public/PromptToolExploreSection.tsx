@@ -3,7 +3,7 @@
 import React, { useMemo, useState, useEffect, useCallback } from 'react';
 import { useApp } from '@/context/AppContext';
 import { PromptPost } from '@/types/prompt';
-import { detectPostAspectRatio, getOptimizedImageUrl, getOptimizedVideoUrl, getPromptSlug } from '@/lib/utils';
+import { detectPostAspectRatio, getOptimizedImageUrl, getPromptSlug } from '@/lib/utils';
 import { isPromptVisibleOnFrontend, isVideoPrompt } from '@/lib/post-visibility';
 import { pushPromptHistoryState } from '@/lib/navigation';
 import { warmPromptDetailModalChunk, preloadAndCacheImageUrl } from '@/lib/viewport-cache';
@@ -21,6 +21,7 @@ import {
   Compass,
   ChevronDown,
   Video,
+  Play,
 } from 'lucide-react';
 
 export type ExploreToolMode = 'reverse' | 'generator' | 'editor';
@@ -337,7 +338,6 @@ export const PromptToolExploreSection = ({
                 const slug = getPromptSlug(post);
                 const isVideo = isVideoPrompt(post) && Boolean(post.videoUrl);
                 const imgUrl = post.imageUrl ? getOptimizedImageUrl(post.imageUrl, 360) : '';
-                const videoUrl = isVideo ? getOptimizedVideoUrl(post.videoUrl) : '';
                 const isUnlocked = isPromptUnlocked(post.id, post.isPremium);
                 const isBookmarked = bookmarkedIds.includes(post.id);
                 const ratio = measuredRatios[post.id]
@@ -379,30 +379,18 @@ export const PromptToolExploreSection = ({
                       )}
 
                       {isVideo && (
-                        <div className="absolute top-2.5 right-2.5 z-20 flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/75 backdrop-blur-md text-white text-[9px] font-bold shadow-md border border-white/15 pointer-events-none">
-                          <Video className="w-2.5 h-2.5 text-[#E60023]" />
-                          <span>Video</span>
-                        </div>
+                        <>
+                          <div className="absolute top-2.5 right-2.5 z-20 flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/75 backdrop-blur-md text-white text-[9px] font-bold shadow-md border border-white/15 pointer-events-none">
+                            <Video className="w-2.5 h-2.5 text-[#E60023]" />
+                            <span>Video</span>
+                          </div>
+                          <div className="absolute inset-0 m-auto z-20 w-10 h-10 rounded-full bg-black/65 text-white backdrop-blur-md shadow-lg border border-white/20 flex items-center justify-center pointer-events-none">
+                            <Play className="w-4 h-4 fill-current ml-0.5" />
+                          </div>
+                        </>
                       )}
 
-                      {isVideo ? (
-                        <video
-                          src={videoUrl}
-                          poster={imgUrl || undefined}
-                          muted
-                          loop
-                          playsInline
-                          autoPlay
-                          preload="metadata"
-                          onLoadedMetadata={(e) => {
-                            const v = e.currentTarget;
-                            if (v.videoWidth > 0 && v.videoHeight > 0) {
-                              handleAspectRatioResolved(post.id, v.videoHeight / v.videoWidth);
-                            }
-                          }}
-                          className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none bg-neutral-900"
-                        />
-                      ) : (
+                      {imgUrl ? (
                         <img
                           src={imgUrl}
                           alt={post.imageAlt || post.title}
@@ -418,6 +406,8 @@ export const PromptToolExploreSection = ({
                           }}
                           className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none"
                         />
+                      ) : (
+                        <div className="absolute inset-0 w-full h-full bg-gradient-to-tr from-neutral-900 via-neutral-800 to-neutral-900" />
                       )}
 
                       {/* Hover Desktop Actions */}

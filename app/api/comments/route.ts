@@ -14,11 +14,13 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 function extractSeedContextFromParams(searchParams: URLSearchParams): SeedCommentContext {
+  const rawMediaType = searchParams.get('mediaType');
   return {
     title: searchParams.get('title')?.slice(0, 120) || undefined,
     category: searchParams.get('category')?.slice(0, 80) || undefined,
     aiTool: searchParams.get('aiTool')?.slice(0, 40) || undefined,
     postDate: searchParams.get('postDate')?.slice(0, 30) || undefined,
+    mediaType: rawMediaType === 'video' ? 'video' : rawMediaType === 'image' ? 'image' : undefined,
   };
 }
 
@@ -28,6 +30,7 @@ function extractSeedContextFromBody(body: Record<string, any>): SeedCommentConte
     category: typeof body?.category === 'string' ? body.category.slice(0, 80) : undefined,
     aiTool: typeof body?.aiTool === 'string' ? body.aiTool.slice(0, 40) : undefined,
     postDate: typeof body?.postDate === 'string' ? body.postDate.slice(0, 30) : undefined,
+    mediaType: body?.mediaType === 'video' ? 'video' : body?.mediaType === 'image' ? 'image' : undefined,
   };
 }
 
