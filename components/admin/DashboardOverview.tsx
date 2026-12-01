@@ -19,6 +19,7 @@ import {
   Zap,
 } from 'lucide-react';
 import Image from 'next/image';
+import { isVideoPrompt } from '@/lib/post-visibility';
 
 export const DashboardOverview = () => {
   const {
@@ -266,7 +267,7 @@ export const DashboardOverview = () => {
                       <h4
                         onClick={() => {
                           setEditingPostId(post.id);
-                          setAdminSubView('edit-post');
+                          setAdminSubView(isVideoPrompt(post) ? 'edit-video-post' : 'edit-post');
                         }}
                         className="text-xs font-bold text-neutral-900 dark:text-white hover:text-blue-600 cursor-pointer truncate"
                       >
@@ -292,7 +293,7 @@ export const DashboardOverview = () => {
                     <button
                       onClick={() => {
                         setEditingPostId(post.id);
-                        setAdminSubView('edit-post');
+                        setAdminSubView(isVideoPrompt(post) ? 'edit-video-post' : 'edit-post');
                       }}
                       className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800"
                       title="Edit"

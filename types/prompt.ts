@@ -59,6 +59,7 @@ export interface SEOMeta {
 }
 
 export type PreferredGender = 'male' | 'female';
+export type PromptMediaType = 'image' | 'video';
 
 export interface PromptPost {
   id: string;
@@ -66,6 +67,7 @@ export interface PromptPost {
   slug: string;
   category: string;
   aiTool: AITool;
+  mediaType?: PromptMediaType;
   promptText: string;
   negativePrompt?: string;
   imageUrl: string;
@@ -73,6 +75,8 @@ export interface PromptPost {
   imageFileName?: string;
   imageWidth?: number;
   imageHeight?: number;
+  videoUrl?: string;
+  videoFileName?: string;
   additionalImages?: string[];
   additionalImageAlts?: string[];
   additionalImageFileNames?: string[];

@@ -16,10 +16,13 @@ import {
   Loader2,
   RotateCcw,
   AlertTriangle,
+  Video,
+  Play,
 } from 'lucide-react';
-import { getPromptSlug, getImageFallbackCandidates } from '@/lib/utils';
+import { getPromptSlug, getImageFallbackCandidates, getOptimizedVideoUrl } from '@/lib/utils';
 import { compactPostsForJson } from '@/lib/post-normalizer';
 import { StorageService } from '@/lib/storage';
+import { isVideoPrompt } from '@/lib/post-visibility';
 
 const AdminPostThumb = ({ src, alt, slug }: { src: string; alt: string; slug: string }) => {
   const [fallbackIdx, setFallbackIdx] = useState<number>(-1);
@@ -42,7 +45,8 @@ const AdminPostThumb = ({ src, alt, slug }: { src: string; alt: string; slug: st
   );
 };
 
-const POSTS_NAV_STATE_KEY = 'zeena_admin_posts_nav_state';
+const PHOTO_POSTS_NAV_STATE_KEY = 'zeena_admin_posts_nav_state';
+const VIDEO_POSTS_NAV_STATE_KEY = 'zeena_admin_video_posts_nav_state';
 
 interface SavedPostsNavState {
   scrollY: number;
@@ -54,10 +58,10 @@ interface SavedPostsNavState {
   restorePending: boolean;
 }
 
-function readSavedPostsNavState(): SavedPostsNavState | null {
+function readSavedPostsNavState(storageKey: string): SavedPostsNavState | null {
   if (typeof window === 'undefined') return null;
   try {
-    const raw = sessionStorage.getItem(POSTS_NAV_STATE_KEY);
+    const raw = sessionStorage.getItem(storageKey);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object') return null;
@@ -67,7 +71,7 @@ function readSavedPostsNavState(): SavedPostsNavState | null {
   }
 }
 
-export const PostsManager = () => {
+export const PostsManager = ({ mediaType = 'image' }: { mediaType?: 'image' | 'video' }) => {
   const {
     posts,
     setPosts,
@@ -88,10 +92,13 @@ export const PostsManager = () => {
     refreshData,
   } = useApp();
 
+  const isVideoSection = mediaType === 'video';
+  const navStorageKey = isVideoSection ? VIDEO_POSTS_NAV_STATE_KEY : PHOTO_POSTS_NAV_STATE_KEY;
+
   const initialNav = useMemo(() => {
-    const saved = readSavedPostsNavState();
+    const saved = readSavedPostsNavState(navStorageKey);
     return saved?.restorePending ? saved : null;
-  }, []);
+  }, [navStorageKey]);
 
   const [statusFilter, setStatusFilter] = useState<'all' | 'published' | 'draft' | 'trash'>(
     () => initialNav?.statusFilter || 'all'
@@ -120,15 +127,15 @@ export const PostsManager = () => {
           search,
           restorePending: true,
         };
-        sessionStorage.setItem(POSTS_NAV_STATE_KEY, JSON.stringify(stateToSave));
+        sessionStorage.setItem(navStorageKey, JSON.stringify(stateToSave));
       } catch {}
     }
     setEditingPostId(postId);
-    setAdminSubView('edit-post');
+    setAdminSubView(isVideoSection ? 'edit-video-post' : 'edit-post');
   };
 
   useLayoutEffect(() => {
-    const saved = readSavedPostsNavState();
+    const saved = readSavedPostsNavState(navStorageKey);
     if (!saved?.restorePending || posts.length === 0) return;
 
     const applyRestore = () => {
@@ -155,7 +162,7 @@ export const PostsManager = () => {
       applyRestore();
       try {
         sessionStorage.setItem(
-          POSTS_NAV_STATE_KEY,
+          navStorageKey,
           JSON.stringify({ ...saved, restorePending: false })
         );
       } catch {}
@@ -165,7 +172,7 @@ export const PostsManager = () => {
       window.cancelAnimationFrame(rafId);
       window.clearTimeout(timerId);
     };
-  }, [posts.length]);
+  }, [posts.length, navStorageKey]);
 
   useEffect(() => {
     if (!highlightedPostId) return;
@@ -173,7 +180,12 @@ export const PostsManager = () => {
     return () => window.clearTimeout(t);
   }, [highlightedPostId]);
 
-  const activePosts = useMemo(() => posts.filter((p) => p.status !== 'trash'), [posts]);
+  const sectionPosts = useMemo(
+    () => posts.filter((p) => (isVideoSection ? isVideoPrompt(p) : !isVideoPrompt(p))),
+    [posts, isVideoSection]
+  );
+
+  const activePosts = useMemo(() => sectionPosts.filter((p) => p.status !== 'trash'), [sectionPosts]);
   const publishedCount = useMemo(
     () => activePosts.filter((p) => p.status === 'published').length,
     [activePosts]
@@ -182,7 +194,7 @@ export const PostsManager = () => {
     () => activePosts.filter((p) => p.status === 'draft').length,
     [activePosts]
   );
-  const trashPosts = useMemo(() => posts.filter((p) => p.status === 'trash'), [posts]);
+  const trashPosts = useMemo(() => sectionPosts.filter((p) => p.status === 'trash'), [sectionPosts]);
   const trashCount = trashPosts.length;
 
   const handleDownloadPostsJson = async () => {
@@ -261,9 +273,13 @@ export const PostsManager = () => {
             slug: getPromptSlug(p),
             title: p.title,
             category: p.category,
+            mediaType: p.mediaType,
             imageUrl: p.imageUrl,
             imageAlt: p.imageAlt,
             imageFileName: p.imageFileName,
+            videoUrl: p.videoUrl,
+            videoFileName: p.videoFileName,
+            preferredAi: p.preferredAi,
             additionalImages: p.additionalImages,
             status: p.status,
             isPremium: p.isPremium,
@@ -334,7 +350,7 @@ export const PostsManager = () => {
   };
 
   const filteredPosts = useMemo(() => {
-    return posts.filter((post) => {
+    return sectionPosts.filter((post) => {
       if (statusFilter === 'trash') {
         if (post.status !== 'trash') return false;
       } else {
@@ -353,7 +369,7 @@ export const PostsManager = () => {
       }
       return true;
     });
-  }, [posts, statusFilter, categoryFilter, search]);
+  }, [sectionPosts, statusFilter, categoryFilter, search]);
 
   const handleSelectAll = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.checked) {
@@ -427,13 +443,16 @@ export const PostsManager = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold text-neutral-900 dark:text-white flex items-center gap-2">
-            <span>Prompt Articles & Posts</span>
+            {isVideoSection && <Video className="w-6 h-6 text-[#E60023]" />}
+            <span>{isVideoSection ? 'Video Prompts' : 'Photo Prompt Articles & Posts'}</span>
             <span className="text-xs px-2.5 py-0.5 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 font-bold">
               {activePosts.length}
             </span>
           </h1>
           <p className="text-xs text-neutral-500 mt-0.5">
-            Manage your prompt catalog, edit articles, and push posts.json to GitHub only when ready.
+            {isVideoSection
+              ? 'Manage your AI video prompts, upload MP4/WebM clips, and push updates to GitHub.'
+              : 'Manage your prompt catalog, edit articles, and push posts.json to GitHub only when ready.'}
           </p>
         </div>
 
@@ -476,13 +495,13 @@ export const PostsManager = () => {
           <button
             onClick={() => {
               setEditingPostId(null);
-              setAdminSubView('new-post');
+              setAdminSubView(isVideoSection ? 'new-video-post' : 'new-post');
             }}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-600/30 transition-colors cursor-pointer"
             id="btn-add-new-post-top"
           >
             <PlusCircle className="w-4 h-4" />
-            <span>Add New Prompt</span>
+            <span>{isVideoSection ? 'Add New Video Prompt' : 'Add New Prompt'}</span>
           </button>
         </div>
       </div>
@@ -667,7 +686,7 @@ export const PostsManager = () => {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search posts..."
+              placeholder={isVideoSection ? 'Search video prompts...' : 'Search posts...'}
               className="text-xs py-2 pl-8 pr-3 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-700 text-neutral-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-blue-500 w-44"
             />
             <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-2.5 top-2.5" />
@@ -727,13 +746,36 @@ export const PostsManager = () => {
 
                       <td className="py-4 pr-3 max-w-sm">
                         <div className="flex items-center gap-3">
-                          {post.imageUrl && (
+                          {(isVideoPrompt(post) ? (post.videoUrl || post.imageUrl) : post.imageUrl) && (
                             <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-neutral-900 shrink-0 border border-neutral-200 dark:border-neutral-800">
-                              <AdminPostThumb
-                                src={post.imageUrl}
-                                alt={post.title}
-                                slug={getPromptSlug(post)}
-                              />
+                              {isVideoPrompt(post) ? (
+                                <>
+                                  {post.imageUrl ? (
+                                    <AdminPostThumb
+                                      src={post.imageUrl}
+                                      alt={post.title}
+                                      slug={getPromptSlug(post)}
+                                    />
+                                  ) : (
+                                    <video
+                                      src={getOptimizedVideoUrl(post.videoUrl)}
+                                      muted
+                                      playsInline
+                                      preload="metadata"
+                                      className="w-full h-full object-cover"
+                                    />
+                                  )}
+                                  <span className="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-black/75 text-white flex items-center justify-center">
+                                    <Play className="w-2.5 h-2.5 fill-white" />
+                                  </span>
+                                </>
+                              ) : (
+                                <AdminPostThumb
+                                  src={post.imageUrl}
+                                  alt={post.title}
+                                  slug={getPromptSlug(post)}
+                                />
+                              )}
                             </div>
                           )}
                           <div className="min-w-0">

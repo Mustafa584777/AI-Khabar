@@ -31,8 +31,13 @@ function extensionFromContentType(contentType: string, pathname: string): string
   if (ct === 'image/gif') return 'gif';
   if (ct === 'image/avif') return 'avif';
   if (ct === 'image/jpeg' || ct === 'image/jpg') return 'jpg';
+  if (ct === 'video/mp4') return 'mp4';
+  if (ct === 'video/webm') return 'webm';
+  if (ct === 'video/quicktime') return 'mov';
+  if (ct === 'video/x-m4v') return 'm4v';
+  if (ct === 'video/ogg') return 'ogv';
 
-  const pathMatch = pathname.toLowerCase().match(/\.(png|webp|gif|avif|jpe?g)(?:$|\?)/);
+  const pathMatch = pathname.toLowerCase().match(/\.(png|webp|gif|avif|jpe?g|mp4|webm|mov|m4v|ogv)(?:$|\?)/);
   if (pathMatch) {
     return pathMatch[1] === 'jpeg' ? 'jpg' : pathMatch[1];
   }
@@ -43,7 +48,7 @@ export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
     const rawUrl = (searchParams.get('url') || '').trim();
-    const rawFilename = (searchParams.get('filename') || 'zeenaprompt-photo').trim();
+    const rawFilename = (searchParams.get('filename') || 'zeenaprompt-media').trim();
 
     if (!rawUrl) {
       return NextResponse.json({ error: 'Missing url parameter' }, { status: 400 });
@@ -55,11 +60,11 @@ export async function GET(req: NextRequest) {
     try {
       parsedUrl = new URL(resolvedUrl);
     } catch {
-      return NextResponse.json({ error: 'Invalid image URL' }, { status: 400 });
+      return NextResponse.json({ error: 'Invalid media URL' }, { status: 400 });
     }
 
     if (parsedUrl.protocol !== 'https:') {
-      return NextResponse.json({ error: 'Only HTTPS image URLs are supported' }, { status: 400 });
+      return NextResponse.json({ error: 'Only HTTPS media URLs are supported' }, { status: 400 });
     }
 
     if (!isAllowedImageHost(parsedUrl.hostname)) {
@@ -68,33 +73,48 @@ export async function GET(req: NextRequest) {
 
     const upstream = await fetch(parsedUrl.toString(), {
       headers: {
-        Accept: 'image/avif,image/webp,image/png,image/jpeg,image/*,*/*;q=0.8',
+        Accept: 'video/mp4,video/webm,video/*,image/avif,image/webp,image/png,image/jpeg,image/*,*/*;q=0.8',
       },
       redirect: 'follow',
     });
 
     if (!upstream.ok || !upstream.body) {
       return NextResponse.json(
-        { error: `Failed to fetch upstream image (${upstream.status})` },
+        { error: `Failed to fetch upstream media (${upstream.status})` },
         { status: upstream.status === 404 ? 404 : 502 }
       );
     }
 
-    const contentType = upstream.headers.get('content-type') || 'image/jpeg';
-    if (!contentType.toLowerCase().startsWith('image/') && !contentType.toLowerCase().includes('octet-stream')) {
-      return NextResponse.json({ error: 'Upstream resource is not an image' }, { status: 415 });
+    const contentType = upstream.headers.get('content-type') || 'application/octet-stream';
+    const lowerCt = contentType.toLowerCase();
+    const isVideoExt = /\.(mp4|webm|mov|m4v|ogv)(?:$|\?)/i.test(parsedUrl.pathname);
+    const isMediaContentType =
+      lowerCt.startsWith('image/') ||
+      lowerCt.startsWith('video/') ||
+      lowerCt.includes('octet-stream');
+
+    if (!isMediaContentType) {
+      return NextResponse.json({ error: 'Upstream resource is not a supported image or video' }, { status: 415 });
     }
 
     const ext = extensionFromContentType(contentType, parsedUrl.pathname);
     const safeBase = rawFilename
-      .replace(/\.(png|webp|gif|avif|jpe?g)$/i, '')
+      .replace(/\.(png|webp|gif|avif|jpe?g|mp4|webm|mov|m4v|ogv)$/i, '')
       .replace(/[^a-zA-Z0-9_-]+/g, '-')
       .replace(/^-+|-+$/g, '')
-      .slice(0, 80) || 'zeenaprompt-photo';
+      .slice(0, 80) || 'zeenaprompt-media';
     const finalFilename = `${safeBase}.${ext}`;
 
+    const isVideoResult = lowerCt.startsWith('video/') || (isVideoExt && !lowerCt.startsWith('image/'));
+    const fallbackMime = isVideoResult
+      ? `video/${ext === 'mov' ? 'quicktime' : ext === 'm4v' ? 'x-m4v' : ext === 'ogv' ? 'ogg' : ext}`
+      : `image/${ext === 'jpg' ? 'jpeg' : ext}`;
+
     const headers = new Headers();
-    headers.set('Content-Type', contentType.toLowerCase().startsWith('image/') ? contentType : `image/${ext === 'jpg' ? 'jpeg' : ext}`);
+    headers.set(
+      'Content-Type',
+      lowerCt.startsWith('image/') || lowerCt.startsWith('video/') ? contentType : fallbackMime
+    );
     headers.set('Content-Disposition', `attachment; filename="${finalFilename}"; filename*=UTF-8''${encodeURIComponent(finalFilename)}`);
     headers.set('Cache-Control', 'private, no-store, max-age=0');
     headers.set('X-Content-Type-Options', 'nosniff');
@@ -110,7 +130,7 @@ export async function GET(req: NextRequest) {
     });
   } catch (error: any) {
     return NextResponse.json(
-      { error: error?.message || 'Failed to download image' },
+      { error: error?.message || 'Failed to download media' },
       { status: 500 }
     );
   }

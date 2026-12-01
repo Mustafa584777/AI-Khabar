@@ -1,5 +1,6 @@
 import { AITool, PromptPost } from '@/types/prompt';
 import { inferPreferredGenders, normalizePreferredGenders } from './gender-utils';
+import { isVideoPrompt } from './post-visibility';
 
 const FALLBACK_ISO = '2026-01-01T00:00:00.000Z';
 
@@ -66,10 +67,20 @@ export function hydrateCompactPost(raw: any): PromptPost {
     ? normalizePreferredGenders(source.preferredGender)
     : inferPreferredGenders(source.promptText, source.title);
 
+  const isVideo = isVideoPrompt(source);
+  const videoUrl = typeof source.videoUrl === 'string' && source.videoUrl.trim() ? source.videoUrl.trim() : undefined;
+  const videoFileName =
+    typeof source.videoFileName === 'string' && source.videoFileName.trim()
+      ? source.videoFileName.trim()
+      : undefined;
+
   return {
     ...source,
     status,
     aiTool,
+    mediaType: isVideo ? 'video' : 'image',
+    ...(videoUrl ? { videoUrl } : {}),
+    ...(videoFileName ? { videoFileName } : {}),
     preferredGender,
     tags: Array.isArray(source.tags) ? source.tags : [],
     articleContent: typeof source.articleContent === 'string' ? source.articleContent : '',
@@ -119,6 +130,16 @@ export function compactPostForJson(
   delete out.likesCount;
   delete out.publishedAt;
   delete out.bookmarksCount;
+
+  if (!isVideoPrompt(post)) {
+    delete out.mediaType;
+    delete out.videoUrl;
+    delete out.videoFileName;
+  } else {
+    out.mediaType = 'video';
+    if (!post.videoUrl) delete out.videoUrl;
+    if (!post.videoFileName) delete out.videoFileName;
+  }
 
   if (options?.omitPublishedStatus || !post.status || post.status === 'published') {
     delete out.status;

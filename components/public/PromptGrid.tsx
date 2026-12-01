@@ -5,11 +5,11 @@ import Image from 'next/image';
 import { useApp } from '@/context/AppContext';
 import { PromptCard } from './PromptCard';
 import { PromptGridSkeleton } from './PromptCardSkeleton';
-import { SearchX, Filter, Loader2, Sparkles, Wand2 } from 'lucide-react';
+import { SearchX, Filter, Loader2, Sparkles, Wand2, Video } from 'lucide-react';
 import { PromptPost } from '@/types/prompt';
 import { PersonalizationEngine } from '@/lib/personalization';
 import { getPromptSlug, detectPostAspectRatio } from '@/lib/utils';
-import { isPromptVisibleOnFrontend } from '@/lib/post-visibility';
+import { isPromptVisibleOnFrontend, isVideoPrompt } from '@/lib/post-visibility';
 import { prepareViewportPromptCards, getCachedImageAspectRatio } from '@/lib/viewport-cache';
 
 const INITIAL_BATCH_SIZE = 10;
@@ -124,7 +124,9 @@ export const PromptGrid = () => {
   const filteredPosts = useMemo(() => {
     let list = posts.filter((p) => isPromptVisibleOnFrontend(p));
 
-    if (selectedCategory && selectedCategory !== 'all' && selectedCategory !== 'latest') {
+    if (selectedCategory === 'video-prompts') {
+      list = list.filter((p) => isVideoPrompt(p));
+    } else if (selectedCategory && selectedCategory !== 'all' && selectedCategory !== 'latest') {
       list = list.filter(
         (p) => p.category.toLowerCase() === selectedCategory.toLowerCase()
       );
@@ -188,7 +190,11 @@ export const PromptGrid = () => {
         });
       }
     } else {
-      if (selectedCategory === 'latest' || selectedSort === 'newest') {
+      if (
+        selectedCategory === 'latest' ||
+        selectedSort === 'newest' ||
+        (selectedCategory === 'video-prompts' && selectedSort === 'random')
+      ) {
         list = [...list].sort((a, b) => {
           const timeB = new Date(b.publishedAt || b.createdAt || 0).getTime();
           const timeA = new Date(a.publishedAt || a.createdAt || 0).getTime();
@@ -322,7 +328,9 @@ export const PromptGrid = () => {
       // Estimate normalized height (height / width) + uniform card spacing factor using true image ratio
       let heightFactor = measuredRatios[post.id];
       if (!heightFactor) {
-        const ratioStr = getCachedImageAspectRatio(post.imageUrl) || detectPostAspectRatio(post);
+        const ratioStr =
+          (post.imageUrl ? getCachedImageAspectRatio(post.imageUrl) : null) ||
+          detectPostAspectRatio(post);
         const parts = ratioStr.split('/').map((n) => Number(n.trim()));
         if (parts.length === 2 && parts[0] > 0 && parts[1] > 0) {
           heightFactor = parts[1] / parts[0];
@@ -564,6 +572,29 @@ export const PromptGrid = () => {
                 </button>
               </div>
             </div>
+          ) : selectedCategory === 'video-prompts' && !searchQuery.trim() ? (
+            <>
+              <div className="w-14 h-14 rounded-2xl bg-red-50 dark:bg-red-950/60 text-[#E60023] flex items-center justify-center mx-auto mb-4">
+                <Video className="w-7 h-7" />
+              </div>
+              <h3 className="text-lg font-bold text-neutral-900 dark:text-white mb-2">
+                No Video Prompts Yet
+              </h3>
+              <p className="text-sm text-neutral-500 dark:text-neutral-400 mb-6">
+                Video prompts added from the Admin Panel will appear here automatically.
+              </p>
+              <button
+                onClick={() => {
+                  setSearchQuery('');
+                  setSelectedCategory('all');
+                  setSelectedTool('all');
+                }}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#E60023] hover:bg-[#ad081b] text-white text-sm font-semibold shadow-md transition-colors cursor-pointer"
+              >
+                <Filter className="w-4 h-4" />
+                <span>Browse All Prompts</span>
+              </button>
+            </>
           ) : (
             <>
               <div className="w-14 h-14 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto mb-4">

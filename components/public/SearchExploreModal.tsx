@@ -15,10 +15,11 @@ import {
   Check,
   ChevronRight,
   Tag,
+  Video,
 } from 'lucide-react';
 import { Category, PromptPost } from '@/types/prompt';
-import { getPromptSlug, getOptimizedImageUrl } from '@/lib/utils';
-import { isPromptVisibleOnFrontend } from '@/lib/post-visibility';
+import { getPromptSlug, getOptimizedImageUrl, getOptimizedVideoUrl } from '@/lib/utils';
+import { isPromptVisibleOnFrontend, isVideoPrompt } from '@/lib/post-visibility';
 import { pushPromptHistoryState } from '@/lib/navigation';
 import { useRouter } from 'next/navigation';
 
@@ -154,7 +155,9 @@ export const SearchExploreModal = () => {
       const sortedPosts = [...catPosts].sort((a, b) => (b.copiesCount || 0) - (a.copiesCount || 0));
       const rawTotalCopies = catPosts.reduce((sum, p) => sum + (p.copiesCount || 0), 0);
       const totalCopies = Math.max(153682, (rawTotalCopies || 12000) * 13);
-      const topImage = sortedPosts[0]?.imageUrl || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80';
+      const topImage =
+        sortedPosts.find((p) => p.imageUrl && p.imageUrl.trim())?.imageUrl ||
+        'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80';
 
       return {
         ...cat,
@@ -488,20 +491,38 @@ export const SearchExploreModal = () => {
                       }}
                       className="group relative rounded-2xl overflow-hidden bg-neutral-100 dark:bg-neutral-900 border border-neutral-200/60 dark:border-neutral-800 cursor-pointer shadow-xs hover:shadow-xl transition-all"
                     >
-                      {/* Image Thumbnail */}
+                      {/* Image or Video Thumbnail */}
                       <div className="relative aspect-square w-full overflow-hidden bg-neutral-800">
-                        <img
-                          src={getOptimizedImageUrl(post.imageUrl, 250) || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80'}
-                          alt={post.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                          referrerPolicy="no-referrer"
-                          loading="lazy"
-                          onError={(e) => {
-                            if (post.imageUrl && e.currentTarget.src !== post.imageUrl) {
-                              e.currentTarget.src = post.imageUrl;
-                            }
-                          }}
-                        />
+                        {isVideoPrompt(post) && post.videoUrl ? (
+                          <>
+                            <video
+                              src={getOptimizedVideoUrl(post.videoUrl)}
+                              poster={post.imageUrl ? getOptimizedImageUrl(post.imageUrl, 250) : undefined}
+                              muted
+                              loop
+                              playsInline
+                              preload="metadata"
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            />
+                            <div className="absolute top-2 left-2 z-10 flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/75 backdrop-blur-sm text-white text-[9px] font-bold border border-white/15">
+                              <Video className="w-2.5 h-2.5 text-[#E60023]" />
+                              <span>Video</span>
+                            </div>
+                          </>
+                        ) : (
+                          <img
+                            src={getOptimizedImageUrl(post.imageUrl, 250) || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80'}
+                            alt={post.title}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            referrerPolicy="no-referrer"
+                            loading="lazy"
+                            onError={(e) => {
+                              if (post.imageUrl && e.currentTarget.src !== post.imageUrl) {
+                                e.currentTarget.src = post.imageUrl;
+                              }
+                            }}
+                          />
+                        )}
                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
 
                         {/* Quick Copy Button on hover */}

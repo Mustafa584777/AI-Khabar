@@ -246,38 +246,50 @@ export async function listGitHubAssetPaths(): Promise<Set<string>> {
 }
 
 function normalizeMimeExtension(mimeOrExt?: string): string {
-  const clean = (mimeOrExt || '').toLowerCase().replace(/^image\//, '').replace(/[^a-z0-9]/g, '');
+  const raw = (mimeOrExt || '').toLowerCase().trim();
+  const isVideoMime = raw.startsWith('video/');
+  const clean = raw.replace(/^(image|video)\//, '').replace(/[^a-z0-9+.-]/g, '');
   if (!clean || clean === 'jpeg' || clean === 'pjpeg') return 'jpg';
-  if (clean === 'svg+xml') return 'svg';
-  return clean;
+  if (clean === 'svg+xml' || clean === 'svg') return 'svg';
+  if (clean === 'quicktime' || clean === 'mov') return 'mov';
+  if (clean === 'x-m4v' || clean === 'm4v') return 'm4v';
+  if (clean === 'mp4') return 'mp4';
+  if (clean === 'webm') return 'webm';
+  if (clean === 'ogg' || clean === 'ogv') return isVideoMime ? 'ogv' : 'ogg';
+  return clean.replace(/[^a-z0-9]/g, '') || 'webp';
 }
 
-async function resolveImageToBase64(image: string): Promise<{ base64: string; ext: string }> {
-  const dataUriMatch = image.match(/^data:image\/([a-zA-Z0-9+.-]+);base64,(.+)$/);
+async function resolveImageToBase64(image: string, extHint?: string): Promise<{ base64: string; ext: string }> {
+  const dataUriMatch = image.match(/^data:(image|video)\/([a-zA-Z0-9+.-]+);base64,(.+)$/i);
   if (dataUriMatch) {
     return {
-      ext: normalizeMimeExtension(dataUriMatch[1]),
-      base64: dataUriMatch[2],
+      ext: normalizeMimeExtension(`${dataUriMatch[1].toLowerCase()}/${dataUriMatch[2]}`),
+      base64: dataUriMatch[3],
     };
   }
 
   if (/^https?:\/\//i.test(image)) {
     const res = await fetch(image);
     if (!res.ok) {
-      throw new Error(`Failed to fetch remote image (${res.status})`);
+      throw new Error(`Failed to fetch remote media (${res.status})`);
     }
-    const contentType = res.headers.get('content-type') || 'image/jpeg';
+    const contentType = res.headers.get('content-type') || '';
     const arrBuf = await res.arrayBuffer();
     const base64 = Buffer.from(arrBuf).toString('base64');
+    const parsedExt = contentType
+      ? normalizeMimeExtension(contentType.split(';')[0])
+      : extHint
+        ? normalizeMimeExtension(extHint)
+        : normalizeMimeExtension(image.split('?')[0].split('.').pop());
     return {
-      ext: normalizeMimeExtension(contentType.split(';')[0]),
+      ext: parsedExt,
       base64,
     };
   }
 
   // Raw base64 fallback
   return {
-    ext: 'webp',
+    ext: extHint ? normalizeMimeExtension(extHint) : 'webp',
     base64: image.replace(/^data:[^;]+;base64,/, ''),
   };
 }
@@ -296,11 +308,11 @@ function sanitizeAssetPath(folder: string, fileName: string): string {
 
 export async function uploadImageToGitHubAssets(
   image: string,
-  options?: { folder?: string; publicId?: string; exactPath?: string }
+  options?: { folder?: string; publicId?: string; exactPath?: string; extHint?: string }
 ): Promise<{ success: boolean; url: string; path?: string; error?: string }> {
   try {
     if (!image || typeof image !== 'string') {
-      return { success: false, url: image, error: 'No image data provided' };
+      return { success: false, url: image, error: 'No media data provided' };
     }
 
     const cfg = resolveGitHubAssetsConfig();
@@ -312,7 +324,7 @@ export async function uploadImageToGitHubAssets(
       };
     }
 
-    const { base64, ext } = await resolveImageToBase64(image);
+    const { base64, ext } = await resolveImageToBase64(image, options?.extHint);
 
     let targetPath: string;
     if (options?.exactPath) {
@@ -320,7 +332,7 @@ export async function uploadImageToGitHubAssets(
     } else {
       const folder = (options?.folder || 'prompts').trim() || 'prompts';
       const baseId = (options?.publicId || `prompt-${Date.now()}`)
-        .replace(/\.(jpg|jpeg|png|webp|gif|avif)$/i, '')
+        .replace(/\.(jpg|jpeg|png|webp|gif|avif|mp4|webm|mov|m4v|ogv)$/i, '')
         .replace(/[^a-zA-Z0-9-_]/g, '-')
         .replace(/-+/g, '-')
         .slice(0, 100);
@@ -1026,6 +1038,8 @@ export async function reconcilePostsWithGitHubAssets(
 
   const updatedPosts = rawPosts.map((post) => {
     if (!post || !post.id) return post;
+    const isVideoPost =
+      post.mediaType === 'video' || Boolean(post.videoUrl && post.videoUrl.trim());
     const slug = getPromptSlug(post);
     const stemCandidates = assetsByStem.get(slug.toLowerCase()) || [];
 
@@ -1038,8 +1052,12 @@ export async function reconcilePostsWithGitHubAssets(
       currentInfo && /^prompts\/(prompt-\d+|prompt-seen-)/i.test(currentInfo.path)
     );
 
-    // Heal if current imageUrl is missing from zeena-prompt-assets OR still points to a legacy timestamp/broken filename while <slug>.<ext> exists in zeena-prompt-assets
-    if (stemCandidates.length > 0 && (!currentExistsOnMain || isLegacyRandomPath || !post.imageUrl)) {
+    // Heal photo prompt imageUrl if missing from zeena-prompt-assets OR still points to a legacy timestamp/broken filename while <slug>.<ext> exists in zeena-prompt-assets
+    if (
+      !isVideoPost &&
+      stemCandidates.length > 0 &&
+      (!currentExistsOnMain || isLegacyRandomPath || !post.imageUrl)
+    ) {
       const bestAssetPath = preferExtOrder(stemCandidates);
       const healedUrl = buildJsDelivrUrl(bestAssetPath, { ...cfg, branch: cdnBranchRef });
       if (healedUrl !== nextImageUrl) {

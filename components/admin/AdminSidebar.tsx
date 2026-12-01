@@ -18,8 +18,10 @@ import {
   Users,
   Bell,
   MessageSquare,
+  Video,
 } from 'lucide-react';
 import { getEmailAvatarUrl } from '@/lib/utils';
+import { isVideoPrompt } from '@/lib/post-visibility';
 
 export const AdminSidebar = () => {
   const {
@@ -32,11 +34,15 @@ export const AdminSidebar = () => {
     currentUser,
   } = useApp();
 
-  const activePostsCount = posts.filter((p) => p.status !== 'trash').length;
-  const draftCount = posts.filter((p) => p.status === 'draft').length;
+  const photoPostsCount = posts.filter((p) => p.status !== 'trash' && !isVideoPrompt(p)).length;
+  const videoPostsCount = posts.filter((p) => p.status !== 'trash' && isVideoPrompt(p)).length;
+  const photoDraftCount = posts.filter((p) => p.status === 'draft' && !isVideoPrompt(p)).length;
+  const videoDraftCount = posts.filter((p) => p.status === 'draft' && isVideoPrompt(p)).length;
+  const draftCount = photoDraftCount + videoDraftCount;
 
   interface NavItem {
     id: string;
+    activeIds?: string[];
     label: string;
     icon: React.ComponentType<{ className?: string }>;
     badge?: number | null;
@@ -46,9 +52,17 @@ export const AdminSidebar = () => {
   const navItems: NavItem[] = [
     {
       id: 'posts',
-      label: 'All Prompts / Articles',
+      activeIds: ['posts', 'new-post', 'edit-post'],
+      label: 'Photo Prompts',
       icon: FileText,
-      badge: activePostsCount,
+      badge: photoPostsCount,
+    },
+    {
+      id: 'video-posts',
+      activeIds: ['video-posts', 'new-video-post', 'edit-video-post'],
+      label: 'Video Prompts',
+      icon: Video,
+      badge: videoPostsCount,
     },
     {
       id: 'categories',
@@ -87,7 +101,7 @@ export const AdminSidebar = () => {
         </div>
         <div>
           <h2 className="text-sm font-bold text-white tracking-tight">Editorial Suite</h2>
-          <span className="text-[11px] text-blue-400 font-medium">Trending Photo Prompts</span>
+          <span className="text-[11px] text-blue-400 font-medium">Trending Photo &amp; Video Prompts</span>
         </div>
       </div>
 
@@ -98,7 +112,9 @@ export const AdminSidebar = () => {
         </div>
 
         {navItems.map((item) => {
-          const isActive = adminSubView === item.id;
+          const isActive = item.activeIds
+            ? item.activeIds.includes(adminSubView)
+            : adminSubView === item.id;
           const Icon = item.icon;
 
           return (
@@ -138,7 +154,9 @@ export const AdminSidebar = () => {
           <div className="mt-4 p-3 rounded-xl bg-amber-950/40 border border-amber-800/50 text-amber-300 text-xs flex items-center justify-between">
             <span className="font-semibold">{draftCount} Unpublished Drafts</span>
             <button
-              onClick={() => setAdminSubView('posts')}
+              onClick={() =>
+                setAdminSubView(videoDraftCount > 0 && photoDraftCount === 0 ? 'video-posts' : 'posts')
+              }
               className="text-[11px] underline font-bold"
             >
               Review

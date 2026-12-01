@@ -92,38 +92,98 @@ export async function GET(req: Request) {
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
-    const { image, folder, publicId, exactPath } = body || {};
+    const contentType = (req.headers.get('content-type') || '').toLowerCase();
+    let mediaData = '';
+    let folder: string | undefined;
+    let publicId: string | undefined;
+    let exactPath: string | undefined;
+    let extHint: string | undefined;
+    let isVideoUpload = false;
 
-    if (!image || typeof image !== 'string') {
-      return NextResponse.json({ error: 'No valid image data provided' }, { status: 400 });
+    if (contentType.includes('multipart/form-data')) {
+      const formData = await req.formData();
+      const fileEntry = formData.get('file') || formData.get('video') || formData.get('image');
+      folder = (formData.get('folder') as string | null) || undefined;
+      publicId = (formData.get('publicId') as string | null) || undefined;
+      exactPath = (formData.get('exactPath') as string | null) || undefined;
+
+      if (fileEntry && typeof fileEntry !== 'string') {
+        const mime = (fileEntry.type || '').toLowerCase();
+        const fileName = fileEntry.name || '';
+        const MAX_VIDEO_BYTES = 24 * 1024 * 1024;
+        if (fileEntry.size > MAX_VIDEO_BYTES) {
+          return NextResponse.json(
+            {
+              success: false,
+              error: `File too large (${(fileEntry.size / (1024 * 1024)).toFixed(1)} MB). Max upload size is 24 MB — for larger videos, paste a Direct Video URL.`,
+            },
+            { status: 413 }
+          );
+        }
+        isVideoUpload =
+          mime.startsWith('video/') || /\.(mp4|webm|mov|m4v|ogv)$/i.test(fileName);
+        if (!extHint && fileName) {
+          const m = fileName.toLowerCase().match(/\.([a-z0-9]+)$/);
+          if (m) extHint = m[1];
+        }
+        const safeMime = mime || (isVideoUpload ? `video/${extHint === 'mov' ? 'quicktime' : extHint || 'mp4'}` : 'image/webp');
+        const arrBuf = await fileEntry.arrayBuffer();
+        mediaData = `data:${safeMime};base64,${Buffer.from(arrBuf).toString('base64')}`;
+      } else if (typeof fileEntry === 'string') {
+        mediaData = fileEntry;
+      }
+    } else {
+      const body = await req.json();
+      const { image, video, media, folder: f, publicId: pid, exactPath: ep, extHint: eh } = body || {};
+      mediaData = video || media || image || '';
+      folder = f;
+      publicId = pid;
+      exactPath = ep;
+      extHint = eh;
+      isVideoUpload =
+        Boolean(video) ||
+        (typeof mediaData === 'string' &&
+          (mediaData.startsWith('data:video/') || /\.(mp4|webm|mov|m4v|ogv)(?:[?#].*)?$/i.test(mediaData)));
+    }
+
+    if (!mediaData || typeof mediaData !== 'string') {
+      return NextResponse.json({ error: 'No valid image or video data provided' }, { status: 400 });
     }
 
     // 1. Primary: GitHub Assets Repo + jsDelivr CDN
     const ghConfig = resolveGitHubAssetsConfig();
     let ghError: string | undefined;
     if (ghConfig.isConfigured) {
-      const ghRes = await uploadImageToGitHubAssets(image, { folder, publicId, exactPath });
+      const ghRes = await uploadImageToGitHubAssets(mediaData, {
+        folder: folder || (isVideoUpload ? 'videos' : 'prompts'),
+        publicId,
+        exactPath,
+        extHint,
+      });
       if (ghRes.success && ghRes.url) {
         return NextResponse.json({
           url: ghRes.url,
           provider: 'github_cdn',
           path: ghRes.path,
+          mediaType: isVideoUpload ? 'video' : 'image',
           success: true,
         });
       }
       ghError = ghRes.error || 'GitHub Assets upload failed';
     }
 
-    // 2. Fallback: Cloudinary (only if GitHub not configured or failed)
-    const uploadRes = await uploadImageToCloudinary(image, { folder, publicId });
-    if (uploadRes.success && uploadRes.url) {
-      return NextResponse.json({
-        url: uploadRes.url,
-        provider: 'cloudinary',
-        public_id: uploadRes.publicId,
-        success: true,
-      });
+    // 2. Fallback: Cloudinary (images only; Cloudinary helper is configured for image uploads)
+    if (!isVideoUpload) {
+      const uploadRes = await uploadImageToCloudinary(mediaData, { folder, publicId });
+      if (uploadRes.success && uploadRes.url) {
+        return NextResponse.json({
+          url: uploadRes.url,
+          provider: 'cloudinary',
+          public_id: uploadRes.publicId,
+          mediaType: 'image',
+          success: true,
+        });
+      }
     }
 
     // If GitHub was configured and failed, do NOT fake success with raw base64 fallback
@@ -132,19 +192,29 @@ export async function POST(req: Request) {
         {
           success: false,
           provider: 'github_cdn',
-          error: ghError || 'Failed to upload image to GitHub Assets',
+          error: ghError || `Failed to upload ${isVideoUpload ? 'video' : 'image'} to GitHub Assets`,
         },
         { status: 502 }
       );
     }
 
-    // 3. Local fallback only when no cloud provider is configured
+    // 3. Local fallback only when no cloud provider is configured (avoid storing multi-MB video data URI in JSON)
+    if (isVideoUpload && mediaData.startsWith('data:video/')) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'GitHub Assets storage (GITHUB_ASSETS_TOKEN) is required for uploading video files, or paste a Direct Video URL.',
+        },
+        { status: 400 }
+      );
+    }
+
     return NextResponse.json({
-      url: image,
+      url: mediaData,
       provider: 'fallback',
+      mediaType: isVideoUpload ? 'video' : 'image',
       success: true,
-      warning: uploadRes.error,
-      message: uploadRes.error || 'Media cloud upload fallback used.',
+      message: 'Media cloud upload fallback used.',
     });
   } catch (error: any) {
     console.error('Upload route processing error:', error?.message || error);

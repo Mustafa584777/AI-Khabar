@@ -38,6 +38,8 @@ export function getPromptMetaDescription(post: {
   title?: string;
   category?: string;
   aiTool?: string;
+  mediaType?: 'image' | 'video';
+  videoUrl?: string;
   tags?: string[];
   seoDescription?: string;
   seo?: { metaDescription?: string };
@@ -50,15 +52,16 @@ export function getPromptMetaDescription(post: {
   if (post.seo?.metaDescription && post.seo.metaDescription.trim().length > 15) {
     return post.seo.metaDescription.trim();
   }
-  const toolName = post.aiTool || 'Midjourney, ChatGPT, Gemini and Flux';
-  const category = post.category || 'AI Photography';
-  const title = post.title || 'Creative AI Photo Prompt';
+  const isVideo = post.mediaType === 'video' || Boolean(post.videoUrl && post.videoUrl.trim());
+  const toolName = post.aiTool || (isVideo ? 'Sora, Veo, Runway, Kling and Gemini' : 'Midjourney, ChatGPT, Gemini and Flux');
+  const category = post.category || (isVideo ? 'AI Video' : 'AI Photography');
+  const title = post.title || (isVideo ? 'Creative AI Video Prompt' : 'Creative AI Photo Prompt');
   const tagsStr = post.tags && post.tags.length > 0 ? ` featuring ${post.tags.slice(0, 3).join(', ')}` : '';
   const lightingStr = post.parameters?.lighting ? ` with ${post.parameters.lighting}` : '';
   const cameraStr = post.parameters?.camera ? ` (${post.parameters.camera})` : '';
   const ratioStr = post.parameters?.aspectRatio ? ` [--ar ${post.parameters.aspectRatio}]` : '';
   
-  return `Copy and paste this ${title} photo prompt for ${toolName}. Curated ${category.toLowerCase()} aesthetic${lightingStr}${cameraStr}${tagsStr}${ratioStr}. Instant 1-click copy.`;
+  return `Copy and paste this ${title} ${isVideo ? 'video' : 'photo'} prompt for ${toolName}. Curated ${category.toLowerCase()} aesthetic${lightingStr}${cameraStr}${tagsStr}${ratioStr}. Instant 1-click copy.`;
 }
 
 export function getOptimizedImageUrl(url?: string, width = 550): string {
@@ -67,6 +70,9 @@ export function getOptimizedImageUrl(url?: string, width = 550): string {
     return url;
   }
   const cleanDirect = url.split('?')[0].trim();
+  if (/\.(mp4|webm|mov|m4v|ogv)$/i.test(cleanDirect) || url.includes('/video/upload/')) {
+    return getOptimizedVideoUrl(url);
+  }
   if (mediaRedirects[url]) {
     return mediaRedirects[url];
   }
@@ -101,6 +107,68 @@ export function getOptimizedImageUrl(url?: string, width = 550): string {
     return url.replace('/image/upload/', `/image/upload/f_auto,q_auto:good,w_${width},c_limit/`);
   }
   return url;
+}
+
+export function getOptimizedVideoUrl(url?: string): string {
+  if (!url || typeof url !== 'string') return url || '';
+  const trimmed = url.trim();
+  if (!trimmed || trimmed.startsWith('data:') || trimmed.startsWith('blob:')) {
+    return trimmed;
+  }
+  const cleanDirect = trimmed.split('?')[0].trim();
+  if (mediaRedirects[trimmed]) {
+    return mediaRedirects[trimmed];
+  }
+  if (mediaRedirects[cleanDirect]) {
+    return mediaRedirects[cleanDirect];
+  }
+  return trimmed;
+}
+
+export function getVideoFallbackCandidates(url?: string, slug?: string): string[] {
+  if (!url || typeof url !== 'string') return [];
+  const trimmed = url.trim();
+  if (!trimmed || trimmed.startsWith('data:') || trimmed.startsWith('blob:')) {
+    return [];
+  }
+
+  const candidates: string[] = [];
+  const addCandidate = (candidate?: string | null) => {
+    if (!candidate) return;
+    if (candidate !== trimmed && !candidates.includes(candidate)) {
+      candidates.push(candidate);
+    }
+  };
+
+  const jsdMatch = trimmed.match(/^https:\/\/cdn\.jsdelivr\.net\/gh\/([^/]+)\/([^/@]+)@([^/]+)\/([^?#]+)(?:[?#].*)?$/i);
+  if (jsdMatch) {
+    const [, owner, repo, ref, assetPath] = jsdMatch;
+    addCandidate(`https://raw.githubusercontent.com/${owner}/${repo}/${ref}/${assetPath}`);
+    if (ref !== 'main') {
+      addCandidate(`https://raw.githubusercontent.com/${owner}/${repo}/main/${assetPath}`);
+      addCandidate(`https://cdn.jsdelivr.net/gh/${owner}/${repo}@main/${assetPath}`);
+    }
+    if (slug) {
+      const cleanSlug = slugify(slug);
+      if (cleanSlug) {
+        for (const ext of ['mp4', 'webm', 'mov']) {
+          const slugPath = `videos/${cleanSlug}.${ext}`;
+          if (slugPath !== assetPath) {
+            addCandidate(`https://cdn.jsdelivr.net/gh/${owner}/${repo}@main/${slugPath}`);
+            addCandidate(`https://raw.githubusercontent.com/${owner}/${repo}/main/${slugPath}`);
+          }
+        }
+      }
+    }
+  } else {
+    const rawMatch = trimmed.match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\/([^?#]+)(?:[?#].*)?$/i);
+    if (rawMatch) {
+      const [, owner, repo, ref, assetPath] = rawMatch;
+      addCandidate(`https://cdn.jsdelivr.net/gh/${owner}/${repo}@${ref}/${assetPath}`);
+    }
+  }
+
+  return candidates;
 }
 
 export function getImageFallbackCandidates(url?: string, slug?: string): string[] {

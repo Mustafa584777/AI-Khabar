@@ -30,13 +30,29 @@ export function isPostNoIndex(post: Partial<PromptPost> | null | undefined): boo
   );
 }
 
+export function isVideoPrompt(post: Partial<PromptPost> | null | undefined): boolean {
+  if (!post || typeof post !== 'object') return false;
+  if (post.mediaType === 'video') return true;
+  if (typeof post.videoUrl === 'string' && post.videoUrl.trim().length > 0) return true;
+  if (
+    typeof post.imageUrl === 'string' &&
+    /\.(mp4|webm|mov|m4v|ogv)(?:[?#].*)?$/i.test(post.imageUrl.trim())
+  ) {
+    return true;
+  }
+  return false;
+}
+
 /**
- * Detects whether a prompt lacks a working display image (empty URL or known-missing @main/ asset URL).
- * As soon as a new image is uploaded or pasted (e.g. commit-pinned @<sha>/prompts/... or any valid URL),
- * this immediately returns false so the prompt unhides automatically.
+ * Detects whether a prompt lacks a working display image/video.
+ * Video prompts with a valid videoUrl are always considered media-valid even if poster imageUrl is omitted.
  */
 export function hasKnownMissingImage(post: Partial<PromptPost> | null | undefined): boolean {
   if (!post || typeof post !== 'object') return true;
+  if (isVideoPrompt(post)) {
+    const rawVideo = typeof post.videoUrl === 'string' ? post.videoUrl.trim() : '';
+    if (rawVideo) return false;
+  }
   const rawUrl = typeof post.imageUrl === 'string' ? post.imageUrl.trim() : '';
   if (!rawUrl) return true;
 
@@ -66,8 +82,8 @@ export function hasKnownMissingImage(post: Partial<PromptPost> | null | undefine
  * Public frontend visibility rule:
  * - Must be published
  * - Prompts with indexing ON (!isNoIndex) ALWAYS stay visible so organic users never hit 404s
- * - Prompts with valid/restored images ALWAYS stay visible
- * - Prompts that are both noIndex AND missing their image are temporarily hidden on public frontend
+ * - Prompts with valid/restored images or videos ALWAYS stay visible
+ * - Prompts that are both noIndex AND missing their image/video are temporarily hidden on public frontend
  *   (while staying visible & editable in Admin Panel).
  */
 export function isPromptVisibleOnFrontend(post: Partial<PromptPost> | null | undefined): boolean {

@@ -5,8 +5,9 @@ import { useRouter } from 'next/navigation';
 import { PromptPost } from '@/types/prompt';
 import { useApp } from '@/context/AppContext';
 import Image from 'next/image';
-import { Sparkles, Bookmark, Crown, ChevronLeft, ChevronRight, ChevronUp, ChevronDown, Layers, Copy } from 'lucide-react';
-import { getPromptSlug, getOptimizedImageUrl, getImageFallbackCandidates, detectPostAspectRatio, getPromptMetaDescription } from '@/lib/utils';
+import { Sparkles, Bookmark, Crown, ChevronLeft, ChevronRight, ChevronUp, ChevronDown, Layers, Copy, Video } from 'lucide-react';
+import { getPromptSlug, getOptimizedImageUrl, getImageFallbackCandidates, getOptimizedVideoUrl, getVideoFallbackCandidates, detectPostAspectRatio, getPromptMetaDescription } from '@/lib/utils';
+import { isVideoPrompt } from '@/lib/post-visibility';
 import { startRouteNavigation, pushPromptHistoryState } from '@/lib/navigation';
 import {
   warmPromptDetailModalChunk,
@@ -39,8 +40,10 @@ export const PromptCard = ({
   const router = useRouter();
   const [imageLoaded, setImageLoaded] = useState(false);
   const [fallbackAttempts, setFallbackAttempts] = useState<Record<string, number>>({});
+  const [videoFallbackAttempt, setVideoFallbackAttempt] = useState<number>(-1);
+  const isVideo = isVideoPrompt(post) && Boolean(post.videoUrl);
   const [resolvedAspectRatio, setResolvedAspectRatio] = useState<string | null>(() =>
-    getCachedImageAspectRatio(post.imageUrl)
+    post.imageUrl ? getCachedImageAspectRatio(post.imageUrl) : null
   );
   const [inView, setInView] = useState(() => priority || typeof window === 'undefined' || !('IntersectionObserver' in window));
   const cardRef = useRef<HTMLElement>(null);
@@ -130,9 +133,18 @@ export const PromptCard = ({
   const promptSlug = getPromptSlug(post);
   const detectedRatio = detectPostAspectRatio(post);
   const effectiveAspectRatio =
-    resolvedAspectRatio || getCachedImageAspectRatio(post.imageUrl) || detectedRatio;
+    resolvedAspectRatio || (post.imageUrl ? getCachedImageAspectRatio(post.imageUrl) : null) || detectedRatio;
   const currentImg = isMultiple ? (allImages[activeImageIndex] || post.imageUrl) : post.imageUrl;
   const optimizedImgUrl = getOptimizedImageUrl(currentImg, 600);
+  const optimizedVideoUrl = isVideo ? getOptimizedVideoUrl(post.videoUrl) : '';
+  const videoCandidates = React.useMemo(
+    () => (isVideo ? getVideoFallbackCandidates(optimizedVideoUrl, promptSlug) : []),
+    [isVideo, optimizedVideoUrl, promptSlug]
+  );
+  const activeVideoSrc =
+    videoFallbackAttempt >= 0 && videoFallbackAttempt < videoCandidates.length
+      ? videoCandidates[videoFallbackAttempt]
+      : optimizedVideoUrl;
 
   const syncNaturalRatio = React.useCallback(
     (img: HTMLImageElement | null) => {
@@ -234,11 +246,11 @@ export const PromptCard = ({
       onMouseEnter={() => {
         setIsHovered(true);
         warmPromptDetailModalChunk();
-        preloadAndCacheImageUrl(post.imageUrl, 800);
+        if (post.imageUrl) preloadAndCacheImageUrl(post.imageUrl, 800);
       }}
       onTouchStart={() => {
         warmPromptDetailModalChunk();
-        preloadAndCacheImageUrl(post.imageUrl, 800);
+        if (post.imageUrl) preloadAndCacheImageUrl(post.imageUrl, 800);
       }}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -248,7 +260,7 @@ export const PromptCard = ({
         href={`/${promptSlug}`}
         onClick={handleCardClick}
         style={{ aspectRatio: effectiveAspectRatio }}
-        aria-label={`${post.title} - ${post.category} AI Photo Prompt`}
+        aria-label={`${post.title} - ${post.category} AI ${isVideo ? 'Video' : 'Photo'} Prompt`}
         className="block relative w-full overflow-hidden bg-neutral-100 dark:bg-neutral-800 focus:outline-none"
         onContextMenu={(e) => e.preventDefault()}
       >
@@ -264,7 +276,41 @@ export const PromptCard = ({
           </div>
         )}
 
-        {inView && isMultiple ? (
+        {/* Video Badge */}
+        {isVideo && (
+          <div className="absolute top-2.5 right-2.5 z-20 flex items-center gap-1 px-2 py-1 rounded-full bg-black/75 backdrop-blur-md text-white text-[10px] font-bold shadow-lg border border-white/15 pointer-events-none">
+            <Video className="w-3 h-3 text-[#E60023]" />
+            <span>Video</span>
+          </div>
+        )}
+
+        {inView && isVideo ? (
+          <video
+            key={activeVideoSrc}
+            src={activeVideoSrc}
+            poster={post.imageUrl ? getOptimizedImageUrl(post.imageUrl, 520) : undefined}
+            muted
+            loop
+            playsInline
+            autoPlay
+            preload={priority ? 'metadata' : 'none'}
+            className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none bg-neutral-900"
+            onLoadedMetadata={(e) => {
+              const v = e.currentTarget;
+              if (v.videoWidth > 0 && v.videoHeight > 0) {
+                const ratioStr = `${v.videoWidth} / ${v.videoHeight}`;
+                setResolvedAspectRatio((prev) => (prev === ratioStr ? prev : ratioStr));
+                onAspectRatioResolved?.(post.id, v.videoHeight / v.videoWidth);
+              }
+            }}
+            onError={() => {
+              const nextAttempt = videoFallbackAttempt + 1;
+              if (nextAttempt < videoCandidates.length) {
+                setVideoFallbackAttempt(nextAttempt);
+              }
+            }}
+          />
+        ) : inView && isMultiple ? (
           <div
             className={`absolute inset-0 flex ${
               isVerticalSlide ? 'flex-col' : 'flex-row'
@@ -392,22 +438,24 @@ export const PromptCard = ({
               <span>Copy</span>
             </button>
 
-            <button
-              type="button"
-              onClick={handleDeconstructImagePrompt}
-              data-action="decode-prompt"
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-neutral-100 text-neutral-900 shadow-2xl text-xs font-bold"
-              title="Decode"
-              aria-label="Decode"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-              <span>Decode</span>
-            </button>
+            {(!isVideo || Boolean(post.imageUrl)) && (
+              <button
+                type="button"
+                onClick={handleDeconstructImagePrompt}
+                data-action="decode-prompt"
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-neutral-100 text-neutral-900 shadow-2xl text-xs font-bold"
+                title="Decode"
+                aria-label="Decode"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+                <span>Decode</span>
+              </button>
+            )}
           </div>
         )}
 
         {/* Multi-Image Pinterest Slider Controls on Card */}
-        {isMultiple && (
+        {!isVideo && isMultiple && (
           <>
             {isVerticalSlide ? (
               <>

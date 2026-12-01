@@ -70,7 +70,9 @@ export async function POST(req: NextRequest) {
         const hasSha = (url?: string) => Boolean(url && /@[a-f0-9]{40}\//i.test(url));
         const shouldTakeClient =
           clientTs > serverTs ||
-          (clientTs === serverTs && hasSha(u.imageUrl) && !hasSha(post.imageUrl));
+          (clientTs === serverTs &&
+            ((hasSha(u.imageUrl) && !hasSha(post.imageUrl)) ||
+              (hasSha(u.videoUrl) && !hasSha(post.videoUrl))));
         if (!shouldTakeClient) return post;
 
         const nextStatus = u.status || post.status;
@@ -81,9 +83,13 @@ export async function POST(req: NextRequest) {
           title: u.title || post.title,
           slug: u.slug || post.slug,
           category: u.category || post.category,
-          imageUrl: u.imageUrl || post.imageUrl,
+          mediaType: u.mediaType || post.mediaType,
+          imageUrl: u.imageUrl !== undefined ? u.imageUrl : post.imageUrl,
           imageAlt: u.imageAlt ?? post.imageAlt,
           imageFileName: u.imageFileName ?? post.imageFileName,
+          videoUrl: u.videoUrl !== undefined ? u.videoUrl : post.videoUrl,
+          videoFileName: u.videoFileName ?? post.videoFileName,
+          preferredAi: u.preferredAi ?? post.preferredAi,
           additionalImages: Array.isArray(u.additionalImages)
             ? u.additionalImages
             : post.additionalImages,

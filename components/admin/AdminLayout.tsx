@@ -38,10 +38,15 @@ export const AdminLayout = () => {
   const renderCurrentSubView = () => {
     switch (adminSubView) {
       case 'posts':
-        return <PostsManager />;
+        return <PostsManager key="image" mediaType="image" />;
+      case 'video-posts':
+        return <PostsManager key="video" mediaType="video" />;
       case 'new-post':
       case 'edit-post':
-        return <PostEditor key={editingPostId || 'new-post'} />;
+        return <PostEditor key={`image-${editingPostId || 'new-post'}`} mediaType="image" />;
+      case 'new-video-post':
+      case 'edit-video-post':
+        return <PostEditor key={`video-${editingPostId || 'new-video-post'}`} mediaType="video" />;
       case 'categories':
         return <CategoriesManager key={settings.popularTags?.join(',') || 'categories'} />;
       case 'notifications':
@@ -51,7 +56,7 @@ export const AdminLayout = () => {
       case 'users':
         return <UsersManager />;
       default:
-        return <PostsManager />;
+        return <PostsManager key="image" mediaType="image" />;
     }
   };
 

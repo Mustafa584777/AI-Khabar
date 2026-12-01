@@ -23,6 +23,7 @@ export const AdminHeader = ({ onToggleSidebar }: { onToggleSidebar?: () => void 
   const router = useRouter();
   const {
     setCurrentView,
+    adminSubView,
     setAdminSubView,
     setEditingPostId,
     logout,
@@ -31,6 +32,11 @@ export const AdminHeader = ({ onToggleSidebar }: { onToggleSidebar?: () => void 
     showToast,
     refreshData,
   } = useApp();
+
+  const isInVideoSection =
+    adminSubView === 'video-posts' ||
+    adminSubView === 'new-video-post' ||
+    adminSubView === 'edit-video-post';
 
   const [isClearingCache, setIsClearingCache] = useState(false);
 
@@ -135,17 +141,17 @@ export const AdminHeader = ({ onToggleSidebar }: { onToggleSidebar?: () => void 
           <span className="hidden sm:inline">{isClearingCache ? 'Purging...' : 'Clear Cache'}</span>
         </button>
 
-        {/* Quick Add New Prompt Button */}
+        {/* Quick Add New Prompt / Video Prompt Button */}
         <button
           onClick={() => {
             setEditingPostId(null);
-            setAdminSubView('new-post');
+            setAdminSubView(isInVideoSection ? 'new-video-post' : 'new-post');
           }}
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition-colors"
           id="admin-topbar-new-prompt-btn"
         >
           <PlusCircle className="w-3.5 h-3.5" />
-          <span>New Prompt</span>
+          <span>{isInVideoSection ? 'New Video' : 'New Prompt'}</span>
         </button>
 
         {/* AI Quick Generator */}

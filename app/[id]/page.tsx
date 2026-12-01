@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import ReactDOM from 'react-dom';
 import { notFound } from 'next/navigation';
 import { ServerStorage } from '@/lib/server-storage';
-import { getPromptSlug, getPromptMetaDescription, getOptimizedImageUrl } from '@/lib/utils';
+import { getPromptSlug, getPromptMetaDescription, getOptimizedImageUrl, getOptimizedVideoUrl } from '@/lib/utils';
+import { isVideoPrompt } from '@/lib/post-visibility';
 import { DirectPromptLoader } from '@/components/public/DirectPromptLoader';
 
 export const revalidate = 86400;
@@ -61,7 +62,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const cleanTitle = post.title;
   const cleanDesc = getPromptMetaDescription(post);
   const pageUrl = `https://zeenaprompt.com/${slug}`;
+  const isVideo = isVideoPrompt(post) && Boolean(post.videoUrl);
   const resolvedImageUrl = post.imageUrl ? getOptimizedImageUrl(post.imageUrl, 1200) : '';
+  const resolvedVideoUrl = isVideo && post.videoUrl ? getOptimizedVideoUrl(post.videoUrl) : '';
 
   return {
     title: cleanTitle,
@@ -70,11 +73,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       post.title,
       post.category,
       ...(post.tags || []),
-      'ai photo prompt',
+      isVideo ? 'ai video prompt' : 'ai photo prompt',
       'copy paste prompt',
-      'midjourney prompt',
-      'chatgpt image prompt',
-      'flux prompt',
+      isVideo ? 'sora prompt' : 'midjourney prompt',
+      isVideo ? 'veo prompt' : 'chatgpt image prompt',
+      isVideo ? 'runway kling prompt' : 'flux prompt',
       'gemini prompt',
     ],
     alternates: {
@@ -85,7 +88,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: cleanDesc,
       url: pageUrl,
       siteName: 'Trending Copy Paste Photo Prompts',
-      type: 'article',
+      type: resolvedVideoUrl ? 'video.other' : 'article',
       publishedTime: post.publishedAt || post.createdAt,
       modifiedTime: post.updatedAt || post.publishedAt || post.createdAt,
       images: resolvedImageUrl
@@ -95,6 +98,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
               width: post.imageWidth || 1200,
               height: post.imageHeight || 1600,
               alt: post.imageAlt || post.title,
+            },
+          ]
+        : undefined,
+      videos: resolvedVideoUrl
+        ? [
+            {
+              url: resolvedVideoUrl,
+              width: post.imageWidth || 1080,
+              height: post.imageHeight || 1920,
             },
           ]
         : undefined,
@@ -145,7 +157,9 @@ export default async function SinglePromptDetailPage({ params }: PageProps) {
 
   const slug = getPromptSlug(post);
   const pageUrl = `https://zeenaprompt.com/${slug}`;
+  const isVideo = isVideoPrompt(post) && Boolean(post.videoUrl);
   const resolvedImageUrl = post.imageUrl ? getOptimizedImageUrl(post.imageUrl, 1200) : '';
+  const resolvedVideoUrl = isVideo && post.videoUrl ? getOptimizedVideoUrl(post.videoUrl) : '';
 
   // Structured Data Schema for Google (JSON-LD) - Strict NO AUTHOR
   const jsonLd = post
@@ -155,7 +169,7 @@ export default async function SinglePromptDetailPage({ params }: PageProps) {
         name: post.title,
         headline: post.title,
         description: post.seoDescription || post.seo?.metaDescription || post.promptText,
-        image: resolvedImageUrl || post.imageUrl,
+        image: resolvedImageUrl || post.imageUrl || undefined,
         datePublished: post.publishedAt || post.createdAt,
         dateModified: post.updatedAt || post.publishedAt || post.createdAt,
         genre: post.category,
@@ -183,7 +197,19 @@ export default async function SinglePromptDetailPage({ params }: PageProps) {
         name: post.title,
         description: post.imageAlt || post.title,
         caption: post.title,
-        representativeOfPage: true,
+        representativeOfPage: !resolvedVideoUrl,
+      }
+    : null;
+
+  const videoSchema = resolvedVideoUrl
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'VideoObject',
+        name: post.title,
+        description: getPromptMetaDescription(post),
+        contentUrl: resolvedVideoUrl,
+        thumbnailUrl: resolvedImageUrl || undefined,
+        uploadDate: post.publishedAt || post.createdAt,
       }
     : null;
 
@@ -199,6 +225,12 @@ export default async function SinglePromptDetailPage({ params }: PageProps) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(imageSchema) }}
+        />
+      )}
+      {videoSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(videoSchema) }}
         />
       )}
       {/* Semantic Crawl-Friendly Content for Search Engines without Design Impact */}

@@ -6,6 +6,7 @@ import { getPromptSlug } from '@/lib/utils';
 import fs from 'fs';
 import path from 'path';
 import type { PromptPost } from '@/types/prompt';
+import { isVideoPrompt } from '@/lib/post-visibility';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -37,8 +38,15 @@ export async function GET(req: NextRequest) {
     const category = searchParams.get('category');
     const tool = searchParams.get('tool');
     const search = searchParams.get('search');
+    const mediaType = searchParams.get('mediaType');
 
     let posts = await ServerStorage.getAllPosts(includeDrafts, forceFreshJson);
+
+    if (mediaType === 'video') {
+      posts = posts.filter((p) => isVideoPrompt(p));
+    } else if (mediaType === 'image') {
+      posts = posts.filter((p) => !isVideoPrompt(p));
+    }
 
     if (category && category !== 'all') {
       posts = posts.filter(

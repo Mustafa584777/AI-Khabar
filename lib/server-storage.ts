@@ -20,6 +20,7 @@ import {
 import { PLAN_CONFIGS } from './plans';
 import { getPromptSlug } from './utils';
 import { compactPostsForJson, hydrateCompactPosts } from './post-normalizer';
+import { isVideoPrompt } from './post-visibility';
 import fs from 'fs';
 import path from 'path';
 import os from 'os';
@@ -505,21 +506,34 @@ export const ServerStorage = {
             ? 'scheduled'
             : 'published';
 
+    const isVideo = isVideoPrompt({ ...existing, ...post });
+    const resolvedImageUrl =
+      post.imageUrl !== undefined
+        ? post.imageUrl
+        : existing?.imageUrl !== undefined
+          ? existing.imageUrl
+          : isVideo
+            ? ''
+            : 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe';
+
     const savedPost: PromptPost = {
       ...existing,
       ...post,
       id,
       title: safeTitle,
       slug: autoSlug,
+      mediaType: isVideo ? 'video' : 'image',
       status: resolvedStatus,
       promptText: post.promptText || existing?.promptText || '',
       negativePrompt: post.negativePrompt || existing?.negativePrompt,
       category: post.category || existing?.category || 'General',
       aiTool: post.aiTool || existing?.aiTool || 'Midjourney',
-      imageUrl: post.imageUrl || existing?.imageUrl || 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe',
+      imageUrl: resolvedImageUrl,
       imageAlt: post.imageAlt || existing?.imageAlt || safeTitle,
       imageWidth: post.imageWidth || existing?.imageWidth,
       imageHeight: post.imageHeight || existing?.imageHeight,
+      videoUrl: post.videoUrl !== undefined ? post.videoUrl : existing?.videoUrl,
+      videoFileName: post.videoFileName !== undefined ? post.videoFileName : existing?.videoFileName,
       additionalImages: Array.isArray(post.additionalImages) ? post.additionalImages : (existing?.additionalImages || []),
       isPremium,
       parameters: mergedParameters,
@@ -550,71 +564,91 @@ export const ServerStorage = {
 
     const uploadDataUriToCloud = async (
       dataUri: string,
-      publicIdSlug: string
+      publicIdSlug: string,
+      folderOverride?: string
     ): Promise<{ url: string; width?: number; height?: number }> => {
-      if (!dataUri.startsWith('data:image/')) {
+      const isImageUri = dataUri.startsWith('data:image/');
+      const isVideoUri = dataUri.startsWith('data:video/');
+      if (!isImageUri && !isVideoUri) {
         return { url: dataUri };
       }
 
+      const targetFolder = folderOverride || (isVideoUri ? 'videos' : 'prompts');
       const ghCfg = resolveGitHubAssetsConfig();
       if (ghCfg.isConfigured) {
         const ghRes = await uploadImageToGitHubAssets(dataUri, {
-          folder: 'prompts',
+          folder: targetFolder,
           publicId: publicIdSlug,
         });
         if (ghRes.success && ghRes.url) {
           return { url: ghRes.url };
         }
-        throw new Error(ghRes.error || `GitHub image upload failed for ${publicIdSlug}`);
+        throw new Error(ghRes.error || `GitHub media upload failed for ${publicIdSlug}`);
       }
 
-      try {
-        const clRes = await uploadImageToCloudinary(dataUri, {
-          folder: 'prompts',
-          publicId: publicIdSlug,
-        });
-        if (clRes.success && clRes.url) {
-          return {
-            url: clRes.url,
-            width: clRes.width,
-            height: clRes.height,
-          };
-        }
-      } catch (uploadErr) {
-        console.warn('ServerStorage Cloudinary auto-upload fallback:', uploadErr);
-      }
-
-      try {
-        const match = dataUri.match(/^data:image\/([a-zA-Z0-9+]+);base64,(.+)$/);
-        if (match) {
-          const safeId = publicIdSlug.replace(/[^a-zA-Z0-9_-]/g, '_');
-          let ext = match[1] === 'jpeg' ? 'jpg' : match[1];
-          if (ext.includes('webp')) ext = 'webp';
-          const promptsDir = path.join(process.cwd(), 'public', 'images', 'prompts');
-          if (!fs.existsSync(promptsDir)) {
-            fs.mkdirSync(promptsDir, { recursive: true });
+      if (isImageUri) {
+        try {
+          const clRes = await uploadImageToCloudinary(dataUri, {
+            folder: targetFolder,
+            publicId: publicIdSlug,
+          });
+          if (clRes.success && clRes.url) {
+            return {
+              url: clRes.url,
+              width: clRes.width,
+              height: clRes.height,
+            };
           }
-          const filename = `${safeId}.${ext}`;
-          const filePath = path.join(promptsDir, filename);
-          const buffer = Buffer.from(match[2], 'base64');
-          fs.writeFileSync(filePath, buffer);
-          return { url: `/images/prompts/${filename}` };
+        } catch (uploadErr) {
+          console.warn('ServerStorage Cloudinary auto-upload fallback:', uploadErr);
         }
-      } catch (localFileErr) {
-        console.error('Failed to save static prompt image:', localFileErr);
+
+        try {
+          const match = dataUri.match(/^data:image\/([a-zA-Z0-9+]+);base64,(.+)$/);
+          if (match) {
+            const safeId = publicIdSlug.replace(/[^a-zA-Z0-9_-]/g, '_');
+            let ext = match[1] === 'jpeg' ? 'jpg' : match[1];
+            if (ext.includes('webp')) ext = 'webp';
+            const promptsDir = path.join(process.cwd(), 'public', 'images', 'prompts');
+            if (!fs.existsSync(promptsDir)) {
+              fs.mkdirSync(promptsDir, { recursive: true });
+            }
+            const filename = `${safeId}.${ext}`;
+            const filePath = path.join(promptsDir, filename);
+            const buffer = Buffer.from(match[2], 'base64');
+            fs.writeFileSync(filePath, buffer);
+            return { url: `/images/prompts/${filename}` };
+          }
+        } catch (localFileErr) {
+          console.error('Failed to save static prompt image:', localFileErr);
+        }
       }
 
       return { url: dataUri };
     };
 
-    // Auto-upload cover image if still base64 data URI
+    // Auto-upload cover image / video poster if still base64 data URI
     if (savedPost.imageUrl && savedPost.imageUrl.startsWith('data:image/')) {
-      const uploadedCover = await uploadDataUriToCloud(savedPost.imageUrl, savedPost.slug || savedPost.id);
+      const uploadedCover = await uploadDataUriToCloud(
+        savedPost.imageUrl,
+        isVideo ? `${savedPost.slug || savedPost.id}-poster` : savedPost.slug || savedPost.id,
+        isVideo ? 'videos' : 'prompts'
+      );
       savedPost.imageUrl = uploadedCover.url;
       if (uploadedCover.width && uploadedCover.height) {
         savedPost.imageWidth = uploadedCover.width;
         savedPost.imageHeight = uploadedCover.height;
       }
+    }
+
+    // Auto-upload video file if still base64 data URI
+    if (savedPost.videoUrl && savedPost.videoUrl.startsWith('data:video/')) {
+      const uploadedVideo = await uploadDataUriToCloud(
+        savedPost.videoUrl,
+        savedPost.slug || savedPost.id,
+        'videos'
+      );
+      savedPost.videoUrl = uploadedVideo.url;
     }
 
     // Auto-upload any deferred carousel/additional base64 images too

@@ -3,8 +3,8 @@
 import React, { useMemo, useState, useEffect, useCallback } from 'react';
 import { useApp } from '@/context/AppContext';
 import { PromptPost } from '@/types/prompt';
-import { detectPostAspectRatio, getOptimizedImageUrl, getPromptSlug } from '@/lib/utils';
-import { isPromptVisibleOnFrontend } from '@/lib/post-visibility';
+import { detectPostAspectRatio, getOptimizedImageUrl, getOptimizedVideoUrl, getPromptSlug } from '@/lib/utils';
+import { isPromptVisibleOnFrontend, isVideoPrompt } from '@/lib/post-visibility';
 import { pushPromptHistoryState } from '@/lib/navigation';
 import { warmPromptDetailModalChunk, preloadAndCacheImageUrl } from '@/lib/viewport-cache';
 import {
@@ -20,6 +20,7 @@ import {
   X,
   Compass,
   ChevronDown,
+  Video,
 } from 'lucide-react';
 
 export type ExploreToolMode = 'reverse' | 'generator' | 'editor';
@@ -334,7 +335,9 @@ export const PromptToolExploreSection = ({
             <div key={colIdx} className="flex-1 min-w-0 flex flex-col gap-3 sm:gap-4">
               {colPosts.map((post) => {
                 const slug = getPromptSlug(post);
-                const imgUrl = getOptimizedImageUrl(post.imageUrl, 360);
+                const isVideo = isVideoPrompt(post) && Boolean(post.videoUrl);
+                const imgUrl = post.imageUrl ? getOptimizedImageUrl(post.imageUrl, 360) : '';
+                const videoUrl = isVideo ? getOptimizedVideoUrl(post.videoUrl) : '';
                 const isUnlocked = isPromptUnlocked(post.id, post.isPremium);
                 const isBookmarked = bookmarkedIds.includes(post.id);
                 const ratio = measuredRatios[post.id]
@@ -347,7 +350,7 @@ export const PromptToolExploreSection = ({
                     className="group relative rounded-[20px] overflow-hidden bg-neutral-100 dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800/80 shadow-xs hover:shadow-xl transition-shadow select-none"
                     onMouseEnter={() => {
                       warmPromptDetailModalChunk();
-                      preloadAndCacheImageUrl(post.imageUrl, 800);
+                      if (post.imageUrl) preloadAndCacheImageUrl(post.imageUrl, 800);
                     }}
                   >
                     <a
@@ -375,21 +378,47 @@ export const PromptToolExploreSection = ({
                         </div>
                       )}
 
-                      <img
-                        src={imgUrl}
-                        alt={post.imageAlt || post.title}
-                        loading="lazy"
-                        decoding="async"
-                        referrerPolicy="no-referrer"
-                        draggable={false}
-                        onLoad={(e) => {
-                          const img = e.currentTarget;
-                          if (img.naturalWidth > 0 && img.naturalHeight > 0) {
-                            handleAspectRatioResolved(post.id, img.naturalHeight / img.naturalWidth);
-                          }
-                        }}
-                        className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none"
-                      />
+                      {isVideo && (
+                        <div className="absolute top-2.5 right-2.5 z-20 flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/75 backdrop-blur-md text-white text-[9px] font-bold shadow-md border border-white/15 pointer-events-none">
+                          <Video className="w-2.5 h-2.5 text-[#E60023]" />
+                          <span>Video</span>
+                        </div>
+                      )}
+
+                      {isVideo ? (
+                        <video
+                          src={videoUrl}
+                          poster={imgUrl || undefined}
+                          muted
+                          loop
+                          playsInline
+                          autoPlay
+                          preload="metadata"
+                          onLoadedMetadata={(e) => {
+                            const v = e.currentTarget;
+                            if (v.videoWidth > 0 && v.videoHeight > 0) {
+                              handleAspectRatioResolved(post.id, v.videoHeight / v.videoWidth);
+                            }
+                          }}
+                          className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none bg-neutral-900"
+                        />
+                      ) : (
+                        <img
+                          src={imgUrl}
+                          alt={post.imageAlt || post.title}
+                          loading="lazy"
+                          decoding="async"
+                          referrerPolicy="no-referrer"
+                          draggable={false}
+                          onLoad={(e) => {
+                            const img = e.currentTarget;
+                            if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+                              handleAspectRatioResolved(post.id, img.naturalHeight / img.naturalWidth);
+                            }
+                          }}
+                          className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none"
+                        />
+                      )}
 
                       {/* Hover Desktop Actions */}
                       <div className="hidden sm:flex absolute inset-0 bg-black/65 opacity-0 group-hover:opacity-100 transition-opacity items-center justify-center gap-2 px-3 z-10">

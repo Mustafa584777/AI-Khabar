@@ -30,10 +30,12 @@ import {
   Trash2,
   ShoppingBag,
   Copy,
+  Video,
 } from 'lucide-react';
 import { MaleIcon, FemaleIcon } from '@/components/ui/GenderIcons';
 import Image from 'next/image';
-import { cleanTagsArray, canonicalizeTag, slugify } from '@/lib/utils';
+import { cleanTagsArray, canonicalizeTag, slugify, getOptimizedVideoUrl } from '@/lib/utils';
+import { isVideoPrompt } from '@/lib/post-visibility';
 import { inferPreferredGenders, normalizePreferredGenders } from '@/lib/gender-utils';
 import { SendPushNotificationModal } from './SendPushNotificationModal';
 
@@ -54,6 +56,25 @@ const generateImageFileNameFromTitle = (titleText: string, currentFileName?: str
   return `${cleanSlug || 'photo-prompt'}.webp`;
 };
 
+const generateVideoFileNameFromTitle = (titleText: string, currentFileNameOrUrl?: string): string => {
+  const extMatch = (currentFileNameOrUrl || '').toLowerCase().match(/\.(mp4|webm|mov|m4v|ogv)(?:[?#].*)?$/);
+  const ext = extMatch ? extMatch[1] : 'mp4';
+  if (!titleText || !titleText.trim()) {
+    if (currentFileNameOrUrl) {
+      const cleanName = currentFileNameOrUrl.split('/').pop()?.split('?')[0] || '';
+      const base = cleanName.replace(/\.[^/.]+$/, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
+      return `${base || 'video-prompt'}.${ext}`;
+    }
+    return `video-prompt.${ext}`;
+  }
+  const cleanSlug = titleText
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)+/g, '');
+
+  return `${cleanSlug || 'video-prompt'}.${ext}`;
+};
+
 const detectCategoryFromText = (text: string): string => {
   const t = (text || '').toLowerCase();
   if (t.includes('cyber') || t.includes('sci-fi') || t.includes('robot') || t.includes('future') || t.includes('mecha')) return 'Sci-Fi & Cyberpunk';
@@ -69,7 +90,7 @@ const detectCategoryFromText = (text: string): string => {
   return 'Photorealistic & Portraits';
 };
 
-export const PostEditor = () => {
+export const PostEditor = ({ mediaType }: { mediaType?: 'image' | 'video' }) => {
   const {
     posts,
     savePost,
@@ -85,6 +106,8 @@ export const PostEditor = () => {
 
   const isEditing = Boolean(editingPostId);
   const existingPost = editingPostId ? posts.find((p) => p.id === editingPostId) : null;
+  const isVideoMode = mediaType === 'video' || Boolean(existingPost && isVideoPrompt(existingPost));
+  const listSubView = isVideoMode ? 'video-posts' : 'posts';
 
   // Form State
   const [title, setTitle] = useState(() => existingPost?.title || '');
@@ -103,6 +126,21 @@ export const PostEditor = () => {
   const [imageFileName, setImageFileName] = useState(
     () => existingPost?.imageFileName || (existingPost?.title ? generateImageFileNameFromTitle(existingPost.title) : '')
   );
+  const [capturedWidth, setCapturedWidth] = useState<number | undefined>(() => existingPost?.imageWidth);
+  const [capturedHeight, setCapturedHeight] = useState<number | undefined>(() => existingPost?.imageHeight);
+  const [videoUrl, setVideoUrl] = useState(() => existingPost?.videoUrl || '');
+  const [videoFileName, setVideoFileName] = useState(
+    () =>
+      existingPost?.videoFileName ||
+      (existingPost?.title && isVideoPrompt(existingPost)
+        ? generateVideoFileNameFromTitle(existingPost.title, existingPost.videoUrl)
+        : '')
+  );
+  const [videoSourceTab, setVideoSourceTab] = useState<'upload' | 'url'>('upload');
+  const [isUploadingVideo, setIsUploadingVideo] = useState(false);
+  const [uploadedVideoInfo, setUploadedVideoInfo] = useState<{ name: string; size: string } | null>(null);
+  const videoFileInputRef = React.useRef<HTMLInputElement | null>(null);
+
   const [additionalImages, setAdditionalImages] = useState<string[]>(
     () => Array.isArray(existingPost?.additionalImages) ? existingPost.additionalImages : []
   );
@@ -198,6 +236,16 @@ export const PostEditor = () => {
       setUploadedFileInfo(null);
       setImageAlt(existingPost.imageAlt || existingPost.title || '');
       setImageFileName(existingPost.imageFileName || (existingPost.title ? generateImageFileNameFromTitle(existingPost.title) : ''));
+      setCapturedWidth(existingPost.imageWidth);
+      setCapturedHeight(existingPost.imageHeight);
+      setVideoUrl(existingPost.videoUrl || '');
+      setVideoFileName(
+        existingPost.videoFileName ||
+          (existingPost.title && isVideoPrompt(existingPost)
+            ? generateVideoFileNameFromTitle(existingPost.title, existingPost.videoUrl)
+            : '')
+      );
+      setUploadedVideoInfo(null);
       setAdditionalImages(Array.isArray(existingPost.additionalImages) ? existingPost.additionalImages : []);
       setStatus(existingPost.status === 'draft' ? 'draft' : 'published');
       setIsPremium(Boolean(existingPost.isPremium || existingPost.parameters?.isPremium));
@@ -228,6 +276,11 @@ export const PostEditor = () => {
       setUploadedFileInfo(null);
       setImageAlt('');
       setImageFileName('');
+      setCapturedWidth(undefined);
+      setCapturedHeight(undefined);
+      setVideoUrl('');
+      setVideoFileName('');
+      setUploadedVideoInfo(null);
       setAdditionalImages([]);
       setStatus('published');
       setIsPremium(false);
@@ -235,13 +288,17 @@ export const PostEditor = () => {
       setPreferredAi('');
       setPreferredGender([]);
       setAffiliateProducts([]);
-      setArticleContent('## How to Use This Prompt\n\nRun this prompt in your favorite AI image generator to produce photorealistic results.');
-      setTags(['AI Prompt', 'Photorealistic', 'Masterpiece']);
+      setArticleContent(
+        isVideoMode
+          ? '## How to Use This Video Prompt\n\nRun this prompt in your favorite AI video generator (Sora, Veo, Kling, Runway, or Gemini) for cinematic motion results.'
+          : '## How to Use This Prompt\n\nRun this prompt in your favorite AI image generator to produce photorealistic results.'
+      );
+      setTags(isVideoMode ? ['AI Video', 'Cinematic', 'Motion'] : ['AI Prompt', 'Photorealistic', 'Masterpiece']);
       setMetaTitle('');
       setMetaDescription('');
       setFocusKeyword('');
     }
-  }, [editingPostId, existingPost, categories]);
+  }, [editingPostId, existingPost, categories, isVideoMode]);
   const [articleContent, setArticleContent] = useState(
     () =>
       existingPost?.articleContent ||
@@ -473,13 +530,17 @@ export const PostEditor = () => {
     });
   };
 
-  const uploadWebpToGitHub = async (webpDataUri: string, targetPublicId: string): Promise<string> => {
+  const uploadWebpToGitHub = async (
+    webpDataUri: string,
+    targetPublicId: string,
+    folder = 'prompts'
+  ): Promise<string> => {
     const upRes = await fetch('/api/upload', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         image: webpDataUri,
-        folder: 'prompts',
+        folder,
         publicId: targetPublicId,
       }),
     });
@@ -491,6 +552,178 @@ export const PostEditor = () => {
       throw new Error(upJson?.warning || upJson?.message || 'Cloud upload returned local base64 fallback.');
     }
     return String(upJson.url);
+  };
+
+  const captureVideoPosterInBrowser = (
+    file: File
+  ): Promise<{ dataUri: string; width: number; height: number } | null> => {
+    return new Promise((resolve) => {
+      if (typeof document === 'undefined' || typeof URL === 'undefined') {
+        resolve(null);
+        return;
+      }
+      const objectUrl = URL.createObjectURL(file);
+      const video = document.createElement('video');
+      video.muted = true;
+      video.playsInline = true;
+      video.preload = 'auto';
+
+      let settled = false;
+      const cleanup = () => {
+        try {
+          URL.revokeObjectURL(objectUrl);
+          video.removeAttribute('src');
+          video.load();
+        } catch {}
+      };
+      const finish = (res: { dataUri: string; width: number; height: number } | null) => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timeoutId);
+        cleanup();
+        resolve(res);
+      };
+
+      const timeoutId = window.setTimeout(() => finish(null), 5000);
+
+      const drawFrame = () => {
+        try {
+          const vw = video.videoWidth || 0;
+          const vh = video.videoHeight || 0;
+          if (!vw || !vh) {
+            finish(null);
+            return;
+          }
+          const maxDim = 1200;
+          let width = vw;
+          let height = vh;
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            finish({ dataUri: '', width: vw, height: vh });
+            return;
+          }
+          ctx.drawImage(video, 0, 0, width, height);
+          const webp = canvas.toDataURL('image/webp', 0.85);
+          const dataUri =
+            webp && webp.startsWith('data:image/webp') ? webp : canvas.toDataURL('image/jpeg', 0.85);
+          finish({ dataUri, width: vw, height: vh });
+        } catch {
+          finish(null);
+        }
+      };
+
+      video.onloadeddata = () => {
+        const targetSeek =
+          Number.isFinite(video.duration) && video.duration > 0.25 ? 0.2 : 0;
+        if (targetSeek > 0 && Math.abs(video.currentTime - targetSeek) > 0.05) {
+          video.onseeked = () => drawFrame();
+          try {
+            video.currentTime = targetSeek;
+          } catch {
+            drawFrame();
+          }
+        } else {
+          drawFrame();
+        }
+      };
+      video.onerror = () => finish(null);
+      video.src = objectUrl;
+    });
+  };
+
+  const handleVideoFileUpload = async (file: File) => {
+    const isValidVideo =
+      file.type.startsWith('video/') || /\.(mp4|webm|mov|m4v|ogv)$/i.test(file.name);
+    if (!isValidVideo) {
+      showToast('Please select a valid video file (MP4, WebM, MOV, M4V).');
+      return;
+    }
+
+    if (file.size > 24 * 1024 * 1024) {
+      showToast('Video exceeds 24MB GitHub upload limit — paste a Direct Video URL instead.');
+      return;
+    }
+
+    setIsUploadingVideo(true);
+    try {
+      const formattedSize =
+        file.size / 1024 < 1024
+          ? `${Math.max(1, Math.round(file.size / 1024))} KB`
+          : `${(file.size / (1024 * 1024)).toFixed(1)} MB`;
+
+      setUploadedVideoInfo({ name: file.name, size: formattedSize });
+
+      const autoAlt = title.trim() || file.name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ');
+      if (!imageAlt.trim()) setImageAlt(autoAlt);
+      setVideoFileName(generateVideoFileNameFromTitle(title || file.name, file.name));
+
+      const targetSlug =
+        slugify(slug || title || existingPost?.slug || file.name.replace(/\.[^/.]+$/, '')) ||
+        existingPost?.id ||
+        `video-${Date.now()}`;
+
+      // 1. Capture poster thumbnail & exact video dimensions in browser
+      const captured = await captureVideoPosterInBrowser(file);
+      if (captured?.width && captured?.height) {
+        setCapturedWidth(captured.width);
+        setCapturedHeight(captured.height);
+      }
+
+      if (captured?.dataUri) {
+        setLocalImageBase64(captured.dataUri);
+        setImageUrl(captured.dataUri);
+        setImageFileName(`${targetSlug}-poster.webp`);
+        try {
+          const posterCdnUrl = await uploadWebpToGitHub(
+            captured.dataUri,
+            `${targetSlug}-poster`,
+            'videos'
+          );
+          setImageUrl(posterCdnUrl);
+          setLocalImageBase64('');
+        } catch (posterErr) {
+          console.warn('Video poster upload notice:', posterErr);
+        }
+      }
+
+      // 2. Upload actual video via FormData (avoids JSON base64 overhead)
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('folder', 'videos');
+      formData.append('publicId', targetSlug);
+
+      const upRes = await fetch('/api/upload', {
+        method: 'POST',
+        body: formData,
+      });
+      const upJson = await upRes.json().catch(() => ({}));
+      if (!upRes.ok || !upJson?.success || !upJson?.url) {
+        throw new Error(upJson?.error || `Video upload failed (${upRes.status})`);
+      }
+
+      setVideoUrl(String(upJson.url));
+      showToast('Video uploaded to GitHub CDN with auto cover poster!');
+
+      if (title.trim() || promptText.trim()) {
+        handleAutoTaxonomy();
+      }
+    } catch (err: any) {
+      showToast(err?.message || 'Failed to upload video');
+    } finally {
+      setIsUploadingVideo(false);
+    }
   };
 
   const [isUploadingImage, setIsUploadingImage] = useState(false);
@@ -544,17 +777,21 @@ export const PostEditor = () => {
         `prompt-${Date.now()}`;
 
       try {
-        const cdnUrl = await uploadWebpToGitHub(webpDataUri, targetSlug);
+        const cdnUrl = await uploadWebpToGitHub(
+          webpDataUri,
+          isVideoMode ? `${targetSlug}-poster` : targetSlug,
+          isVideoMode ? 'videos' : 'prompts'
+        );
         setImageUrl(cdnUrl);
         setLocalImageBase64('');
-        showToast('Converted to WebP & uploaded to GitHub!');
+        showToast(isVideoMode ? 'Cover poster uploaded to GitHub!' : 'Converted to WebP & uploaded to GitHub!');
       } catch (uploadErr: any) {
         console.warn('Immediate GitHub upload failed, keeping WebP staged:', uploadErr);
         showToast('Converted to WebP locally — GitHub upload will retry on Save.');
       }
 
       // Auto-assign category & tags if title or prompt is present
-      if (title.trim() || promptText.trim()) {
+      if (!isVideoMode && (title.trim() || promptText.trim())) {
         handleAutoTaxonomy();
       }
     } catch {
@@ -628,7 +865,12 @@ export const PostEditor = () => {
     e.preventDefault();
     setIsDragging(false);
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-      handleFileUpload(e.dataTransfer.files[0]);
+      const dropped = e.dataTransfer.files[0];
+      if (isVideoMode) {
+        handleVideoFileUpload(dropped);
+      } else {
+        handleFileUpload(dropped);
+      }
     }
   };
 
@@ -651,7 +893,10 @@ export const PostEditor = () => {
     const cleanFileName = generateImageFileNameFromTitle(title, imageFileName);
     setImageAlt(cleanAlt);
     setImageFileName(cleanFileName);
-    showToast('Image Alt Text and File Name refreshed from Title!');
+    if (isVideoMode) {
+      setVideoFileName(generateVideoFileNameFromTitle(title, videoFileName || videoUrl));
+    }
+    showToast(isVideoMode ? 'Video Alt Text and File Name refreshed from Title!' : 'Image Alt Text and File Name refreshed from Title!');
   };
 
   // Auto-generate slug from title if not custom
@@ -666,7 +911,7 @@ export const PostEditor = () => {
       setSlug(generatedSlug);
     }
     if (!metaTitle) {
-      setMetaTitle(`${newTitle} | Trending Copy Paste Photo Prompts`);
+      setMetaTitle(`${newTitle} | Trending Copy Paste ${isVideoMode ? 'Video' : 'Photo'} Prompts`);
     }
 
     // Auto-update category based on title keywords
@@ -682,27 +927,37 @@ export const PostEditor = () => {
     if (!imageFileName || imageFileName.startsWith(slug) || imageFileName === 'photo-prompt.webp') {
       setImageFileName(generateImageFileNameFromTitle(newTitle, imageFileName));
     }
+    if (isVideoMode && (!videoFileName || videoFileName.startsWith(slug) || videoFileName.startsWith('video-prompt'))) {
+      setVideoFileName(generateVideoFileNameFromTitle(newTitle, videoFileName || videoUrl));
+    }
   };
 
   // AI Copilot generation via Gemini server API with multi-model fallback & vision
   const handleGenerateWithAi = async () => {
     const effectiveTopic = aiTopic.trim() || title.trim();
     const effectiveImage = localImageBase64 || imageUrl;
+    const effectiveMode = isVideoMode && autoFillMode === 'image' && !effectiveImage ? 'title' : autoFillMode;
 
-    if (autoFillMode === 'title' && !effectiveTopic) {
+    if (effectiveMode === 'title' && !effectiveTopic) {
       showToast('Please enter a Title or Prompt Concept for AI auto-fill');
       return;
     }
 
-    if (autoFillMode === 'image' && !effectiveImage) {
-      showToast('Please upload or select a Featured Image first to auto-fill from image');
+    if (effectiveMode === 'image' && !effectiveImage) {
+      showToast(
+        isVideoMode
+          ? 'Please upload a video (or cover poster) first, or switch mode to Title / Concept.'
+          : 'Please upload or select a Featured Image first to auto-fill from image'
+      );
       return;
     }
 
     setIsAiGenerating(true);
     showToast(
-      autoFillMode === 'image'
-        ? 'Gemini Vision is analyzing the uploaded image...'
+      effectiveMode === 'image'
+        ? isVideoMode
+          ? 'Gemini Vision is analyzing the video cover frame...'
+          : 'Gemini Vision is analyzing the uploaded image...'
         : 'Gemini is generating full prompt fields...'
     );
 
@@ -712,10 +967,10 @@ export const PostEditor = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'generate_full_post',
-          mode: autoFillMode,
-          topic: effectiveTopic || 'Photorealistic Artwork Recreation',
-          image: autoFillMode === 'image' ? effectiveImage : undefined,
-          tool: 'Gemini',
+          mode: effectiveMode,
+          topic: effectiveTopic || (isVideoMode ? 'Cinematic AI Video Scene' : 'Photorealistic Artwork Recreation'),
+          image: effectiveMode === 'image' ? effectiveImage : undefined,
+          tool: isVideoMode ? 'Sora' : 'Gemini',
           category,
           categories: categories.map((c) => c.name),
         }),
@@ -724,12 +979,15 @@ export const PostEditor = () => {
       const json = await res.json();
       if (res.ok && json.success && json.data) {
         const data = json.data;
-        const newTitle = data.title || (autoFillMode === 'title' ? effectiveTopic : title);
+        const newTitle = data.title || (effectiveMode === 'title' ? effectiveTopic : title);
         
         if (newTitle) {
           setTitle(newTitle);
           setImageAlt(newTitle);
           setImageFileName(generateImageFileNameFromTitle(newTitle, imageFileName));
+          if (isVideoMode) {
+            setVideoFileName(generateVideoFileNameFromTitle(newTitle, videoFileName || videoUrl));
+          }
         }
 
         if (data.slug) setSlug(data.slug);
@@ -799,8 +1057,8 @@ export const PostEditor = () => {
 
   const handleSave = async (publishStatus: 'published' | 'draft') => {
     if (isSavingPost) return;
-    if (isUploadingImage || isUploadingAdditional) {
-      showToast('Please wait for WebP image upload to GitHub to finish...');
+    if (isUploadingImage || isUploadingAdditional || isUploadingVideo) {
+      showToast('Please wait for media upload to GitHub to finish...');
       return;
     }
 
@@ -809,8 +1067,16 @@ export const PostEditor = () => {
       return;
     }
 
-    const finalAlt = imageAlt.trim() || title.trim() || 'AI Photo Prompt';
+    if (isVideoMode && publishStatus === 'published' && !videoUrl.trim()) {
+      showToast('Please upload a video or enter a Video URL before publishing.');
+      return;
+    }
+
+    const finalAlt = imageAlt.trim() || title.trim() || (isVideoMode ? 'AI Video Prompt' : 'AI Photo Prompt');
     const finalFileName = imageFileName.trim() || generateImageFileNameFromTitle(title, imageFileName);
+    const finalVideoFileName = isVideoMode
+      ? videoFileName.trim() || generateVideoFileNameFromTitle(title, videoFileName || videoUrl)
+      : undefined;
     const finalSlug = (slug || slugify(title) || `prompt-${Date.now()}`).trim();
 
     const chosenCat = (category || categories[0]?.name || 'Photorealistic & Portraits').trim();
@@ -845,12 +1111,17 @@ export const PostEditor = () => {
       title,
       slug: finalSlug,
       category: chosenCat,
-      aiTool: existingPost?.aiTool || 'Midjourney',
+      aiTool: existingPost?.aiTool || (isVideoMode ? 'Sora' : 'Midjourney'),
+      mediaType: isVideoMode ? 'video' : 'image',
       promptText,
-      imageUrl: imageUrl || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=80',
+      imageUrl: isVideoMode
+        ? imageUrl.trim()
+        : imageUrl || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=80',
       imageAlt: finalAlt,
       imageFileName: finalFileName,
-      additionalImages: additionalImages.filter(Boolean),
+      ...(capturedWidth && capturedHeight ? { imageWidth: capturedWidth, imageHeight: capturedHeight } : {}),
+      ...(isVideoMode ? { videoUrl: videoUrl.trim(), videoFileName: finalVideoFileName } : {}),
+      additionalImages: isVideoMode ? [] : additionalImages.filter(Boolean),
       variables: [],
       articleContent,
       tags: cleanTagsArray(tags.length > 0 ? tags : [chosenCat || 'AI Prompt']),
@@ -873,8 +1144,10 @@ export const PostEditor = () => {
         role: 'Author',
       },
       seo: {
-        metaTitle: metaTitle || `${title} | Trending Copy Paste Photo Prompts`,
-        metaDescription: metaDescription || `Copy and paste this photo prompt for ${title}.`,
+        metaTitle: metaTitle || `${title} | Trending Copy Paste ${isVideoMode ? 'Video' : 'Photo'} Prompts`,
+        metaDescription:
+          metaDescription ||
+          `Copy and paste this ${isVideoMode ? 'video' : 'photo'} prompt for ${title}.`,
         focusKeyword: focusKeyword || title,
       },
       createdAt: existingPost?.createdAt || new Date().toISOString(),
@@ -887,18 +1160,22 @@ export const PostEditor = () => {
 
     setIsSavingPost(true);
     try {
-      // Fallback upload only if cover image is still a local data URI (already converted to WebP)
+      // Fallback upload only if cover image / video poster is still a local data URI (already converted to WebP)
       let finalImageUrl = postPayload.imageUrl;
       if (finalImageUrl && finalImageUrl.startsWith('data:image/')) {
-        showToast('Uploading WebP cover image to GitHub CDN...');
-        finalImageUrl = await uploadWebpToGitHub(finalImageUrl, finalSlug);
+        showToast(isVideoMode ? 'Uploading video cover poster to GitHub CDN...' : 'Uploading WebP cover image to GitHub CDN...');
+        finalImageUrl = await uploadWebpToGitHub(
+          finalImageUrl,
+          isVideoMode ? `${finalSlug}-poster` : finalSlug,
+          isVideoMode ? 'videos' : 'prompts'
+        );
         setImageUrl(finalImageUrl);
         setLocalImageBase64('');
       }
 
       // Fallback upload only if any carousel slides are still local data URIs
       const finalAdditionalImages: string[] = [];
-      for (let i = 0; i < postPayload.additionalImages!.length; i++) {
+      for (let i = 0; i < (postPayload.additionalImages || []).length; i++) {
         const slideImg = postPayload.additionalImages![i];
         if (slideImg && slideImg.startsWith('data:image/')) {
           showToast(`Uploading WebP slide ${i + 1} to GitHub CDN...`);
@@ -924,9 +1201,9 @@ export const PostEditor = () => {
           : {}),
       } as PromptPost);
       setEditingPostId(null);
-      setAdminSubView('posts');
+      setAdminSubView(listSubView);
     } catch (err: any) {
-      showToast(err.message || 'Failed to upload image or save prompt');
+      showToast(err.message || 'Failed to upload media or save prompt');
     } finally {
       setIsSavingPost(false);
     }
@@ -940,15 +1217,24 @@ export const PostEditor = () => {
           <button
             onClick={() => {
               setEditingPostId(null);
-              setAdminSubView('posts');
+              setAdminSubView(listSubView);
             }}
             className="p-2 rounded-xl border border-neutral-200 dark:border-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-600 dark:text-neutral-400 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
           <div>
-            <h1 className="text-2xl font-extrabold text-neutral-900 dark:text-white">
-              {isEditing ? 'Edit Prompt Article' : 'Create New Prompt Article'}
+            <h1 className="text-2xl font-extrabold text-neutral-900 dark:text-white flex items-center gap-2">
+              {isVideoMode && <Video className="w-5 h-5 text-[#E60023]" />}
+              <span>
+                {isVideoMode
+                  ? isEditing
+                    ? 'Edit Video Prompt'
+                    : 'Create New Video Prompt'
+                  : isEditing
+                    ? 'Edit Prompt Article'
+                    : 'Create New Prompt Article'}
+              </span>
             </h1>
           </div>
         </div>
@@ -1001,388 +1287,646 @@ export const PostEditor = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Left 2 Columns: Image Upload, Gemini AI Auto-Fill, Title & Prompt Form */}
         <div className="lg:col-span-2 space-y-6">
-          {/* Featured Image Management: Manual Upload & Direct URL (Above Title) */}
-          <div className="bg-white dark:bg-neutral-900 p-6 rounded-3xl border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-5">
-            <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-neutral-900 dark:text-white flex items-center gap-2">
-                <ImageIcon className="w-4 h-4 text-blue-600" />
-                <span>Featured Image & Media</span>
-              </h3>
-              {imageUrl && (
+          {/* Featured Media Management: Photo OR Video Mode */}
+          {isVideoMode ? (
+            <div className="bg-white dark:bg-neutral-900 p-6 rounded-3xl border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-5">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-neutral-900 dark:text-white flex items-center gap-2">
+                  <Video className="w-4 h-4 text-[#E60023]" />
+                  <span>Featured Video &amp; Cover Poster</span>
+                </h3>
+                {(videoUrl || imageUrl) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setVideoUrl('');
+                      setUploadedVideoInfo(null);
+                      setImageUrl('');
+                      setLocalImageBase64('');
+                      setUploadedFileInfo(null);
+                    }}
+                    className="text-[11px] font-semibold text-red-500 hover:text-red-600 hover:underline"
+                  >
+                    Clear Video
+                  </button>
+                )}
+              </div>
+
+              {/* Upload Method Switcher Tabs (Manual Upload vs Direct Video URL) */}
+              <div className="flex items-center p-1 bg-neutral-100 dark:bg-neutral-950 rounded-2xl border border-neutral-200 dark:border-neutral-800 text-xs font-semibold">
                 <button
                   type="button"
-                  onClick={() => {
-                    setImageUrl('');
-                    setLocalImageBase64('');
-                    setUploadedFileInfo(null);
-                  }}
-                  className="text-[11px] font-semibold text-red-500 hover:text-red-600 hover:underline"
+                  onClick={() => setVideoSourceTab('upload')}
+                  className={`flex-1 py-1.5 px-3 rounded-xl transition-all flex items-center justify-center gap-1.5 ${
+                    videoSourceTab === 'upload'
+                      ? 'bg-white dark:bg-neutral-800 text-blue-600 dark:text-blue-400 shadow-sm'
+                      : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
+                  }`}
                 >
-                  Clear Image
+                  <Upload className="w-3.5 h-3.5" />
+                  <span>Upload Video</span>
                 </button>
-              )}
-            </div>
+                <button
+                  type="button"
+                  onClick={() => setVideoSourceTab('url')}
+                  className={`flex-1 py-1.5 px-3 rounded-xl transition-all flex items-center justify-center gap-1.5 ${
+                    videoSourceTab === 'url'
+                      ? 'bg-white dark:bg-neutral-800 text-blue-600 dark:text-blue-400 shadow-sm'
+                      : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
+                  }`}
+                >
+                  <LinkIcon className="w-3.5 h-3.5" />
+                  <span>Video URL</span>
+                </button>
+              </div>
 
-            {/* Upload Method Switcher Tabs (Only Manual Upload and Direct URL) */}
-            <div className="flex items-center p-1 bg-neutral-100 dark:bg-neutral-950 rounded-2xl border border-neutral-200 dark:border-neutral-800 text-xs font-semibold">
-              <button
-                type="button"
-                onClick={() => setImageSourceTab('upload')}
-                className={`flex-1 py-1.5 px-3 rounded-xl transition-all flex items-center justify-center gap-1.5 ${
-                  imageSourceTab === 'upload'
-                    ? 'bg-white dark:bg-neutral-800 text-blue-600 dark:text-blue-400 shadow-sm'
-                    : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
-                }`}
-              >
-                <Upload className="w-3.5 h-3.5" />
-                <span>Manual Upload</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setImageSourceTab('url')}
-                className={`flex-1 py-1.5 px-3 rounded-xl transition-all flex items-center justify-center gap-1.5 ${
-                  imageSourceTab === 'url'
-                    ? 'bg-white dark:bg-neutral-800 text-blue-600 dark:text-blue-400 shadow-sm'
-                    : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
-                }`}
-              >
-                <LinkIcon className="w-3.5 h-3.5" />
-                <span>Image URL</span>
-              </button>
-            </div>
+              <input
+                type="file"
+                ref={videoFileInputRef}
+                accept="video/mp4,video/webm,video/quicktime,video/x-m4v,video/ogg,.mp4,.webm,.mov,.m4v,.ogv"
+                onChange={(e) => {
+                  if (e.target.files && e.target.files[0]) {
+                    handleVideoFileUpload(e.target.files[0]);
+                    e.target.value = '';
+                  }
+                }}
+                className="hidden"
+                id="admin-video-file-input"
+              />
 
-            {/* TAB 1: Manual File Upload (Drag & Drop + File Picker) */}
-            {imageSourceTab === 'upload' && (
-              <div className="space-y-3">
-                <input
-                  type="file"
-                  ref={fileInputRef}
-                  accept="image/png,image/jpeg,image/webp,image/gif,image/avif"
-                  onChange={(e) => {
-                    if (e.target.files && e.target.files[0]) {
-                      handleFileUpload(e.target.files[0]);
-                      e.target.value = '';
-                    }
-                  }}
-                  className="hidden"
-                  id="admin-image-file-input"
-                />
+              <input
+                type="file"
+                ref={fileInputRef}
+                accept="image/png,image/jpeg,image/webp,image/gif,image/avif"
+                onChange={(e) => {
+                  if (e.target.files && e.target.files[0]) {
+                    handleFileUpload(e.target.files[0]);
+                    e.target.value = '';
+                  }
+                }}
+                className="hidden"
+                id="admin-video-poster-file-input"
+              />
 
+              {videoSourceTab === 'upload' && (
                 <div
                   onDragOver={handleDragOver}
                   onDragLeave={handleDragLeave}
                   onDrop={handleDrop}
-                  onClick={() => !isUploadingImage && fileInputRef.current?.click()}
+                  onClick={() => !isUploadingVideo && videoFileInputRef.current?.click()}
                   className={`relative p-6 border-2 border-dashed rounded-2xl cursor-pointer transition-all flex flex-col items-center justify-center text-center group ${
                     isDragging
                       ? 'border-blue-500 bg-blue-50/50 dark:bg-blue-950/40 scale-[0.99]'
                       : 'border-neutral-300 dark:border-neutral-700 bg-neutral-50/50 dark:bg-neutral-950/50 hover:border-blue-400 hover:bg-neutral-50 dark:hover:bg-neutral-950'
-                  } ${isUploadingImage ? 'opacity-70 cursor-wait' : ''}`}
+                  } ${isUploadingVideo ? 'opacity-70 cursor-wait' : ''}`}
                 >
-                  {isUploadingImage ? (
+                  {isUploadingVideo ? (
                     <div className="flex flex-col items-center justify-center py-2">
-                      <div className="w-10 h-10 rounded-full border-2 border-blue-500 border-t-transparent animate-spin mb-3" />
+                      <div className="w-10 h-10 rounded-full border-2 border-[#E60023] border-t-transparent animate-spin mb-3" />
                       <p className="text-xs font-bold text-neutral-900 dark:text-white">
-                        Converting to WebP &amp; Uploading to GitHub...
+                        Uploading Video &amp; Auto-Generating Cover Poster...
                       </p>
                       <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">
-                        Optimizing image in browser before pushing to GitHub CDN
+                        Pushing MP4/WebM directly to GitHub CDN
                       </p>
                     </div>
                   ) : (
                     <>
-                      <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-                        <FileUp className="w-6 h-6" />
+                      <div className="w-12 h-12 rounded-2xl bg-red-50 dark:bg-red-950/60 text-[#E60023] flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                        <Video className="w-6 h-6" />
                       </div>
                       <p className="text-xs font-bold text-neutral-900 dark:text-white mb-1">
-                        Click to browse or drag &amp; drop photo
+                        Click to browse or drag &amp; drop AI video
                       </p>
                       <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
-                        PNG, JPG, WebP, AVIF or GIF — converts to WebP in browser &amp; uploads directly to GitHub
+                        MP4, WebM, MOV or M4V (up to 24MB) — auto-captures cover thumbnail &amp; uploads to GitHub CDN
                       </p>
-                      {uploadedFileInfo && (
+                      {uploadedVideoInfo && (
                         <div className="mt-3 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[11px] font-medium flex items-center gap-1.5">
                           <CheckCircle2 className="w-3.5 h-3.5" />
-                          <span className="truncate max-w-[200px]">{uploadedFileInfo.name}</span>
-                          <span>({uploadedFileInfo.size})</span>
+                          <span className="truncate max-w-[200px]">{uploadedVideoInfo.name}</span>
+                          <span>({uploadedVideoInfo.size})</span>
                         </div>
                       )}
                     </>
                   )}
                 </div>
-              </div>
-            )}
+              )}
 
-            {/* TAB 2: Direct Image URL */}
-            {imageSourceTab === 'url' && (
-              <div className="space-y-2">
-                <label className="block text-xs font-semibold text-neutral-600 dark:text-neutral-400">
-                  Direct Image Link (CDN, Unsplash, Imgur)
-                </label>
-                <input
-                  type="url"
-                  value={imageUrl}
-                  onChange={(e) => {
-                    setImageUrl(e.target.value);
-                    if (!imageAlt) setImageAlt(title);
-                    if (!imageFileName) setImageFileName(generateImageFileNameFromTitle(title));
-                  }}
-                  placeholder="https://images.unsplash.com/..."
-                  className="w-full px-3 py-2 text-xs rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-700 text-neutral-900 dark:text-white font-mono"
-                />
-              </div>
-            )}
-
-            {/* Active Image Preview Card */}
-            {imageUrl && (
-              <div className="space-y-2 pt-2 border-t border-neutral-100 dark:border-neutral-800">
-                <div className="flex items-center justify-between text-[11px] font-semibold text-neutral-500">
-                  <span>Current Preview</span>
-                  {imageUrl.startsWith('data:image/') ? (
-                    <span className="text-amber-600 dark:text-amber-400 font-bold">
-                      {isUploadingImage ? 'Uploading WebP to GitHub...' : 'WebP ready locally — will retry upload on Save'}
-                    </span>
-                  ) : (
-                    <span className="text-emerald-600 dark:text-emerald-400 font-bold">
-                      Uploaded to GitHub CDN (WebP)
-                    </span>
-                  )}
-                </div>
-                <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-neutral-950 border border-neutral-200 dark:border-neutral-800 shadow-inner group">
-                  <img
-                    src={imageUrl}
-                    alt={imageAlt || title || 'Preview'}
-                    className="w-full h-full object-cover"
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => fileInputRef.current?.click()}
-                      className="px-3 py-1.5 rounded-xl bg-white text-neutral-900 text-xs font-bold shadow-md hover:bg-neutral-100"
-                    >
-                      Replace
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setImageUrl('');
-                        setLocalImageBase64('');
-                        setUploadedFileInfo(null);
+              {videoSourceTab === 'url' && (
+                <div className="space-y-3">
+                  <div>
+                    <label className="block text-xs font-semibold text-neutral-600 dark:text-neutral-400 mb-1">
+                      Direct Video Link (.mp4, .webm, .mov, jsDelivr CDN)
+                    </label>
+                    <input
+                      type="url"
+                      value={videoUrl}
+                      onChange={(e) => {
+                        setVideoUrl(e.target.value);
+                        if (!imageAlt) setImageAlt(title);
+                        if (!videoFileName) setVideoFileName(generateVideoFileNameFromTitle(title, e.target.value));
                       }}
-                      className="px-3 py-1.5 rounded-xl bg-red-600 text-white text-xs font-bold shadow-md hover:bg-red-700"
-                    >
-                      Remove
-                    </button>
+                      placeholder="https://cdn.jsdelivr.net/gh/.../videos/sample.mp4"
+                      className="w-full px-3 py-2 text-xs rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-700 text-neutral-900 dark:text-white font-mono"
+                    />
                   </div>
-                </div>
-              </div>
-            )}
-
-            {/* Multi-Image Carousel / Slider Photos (Pinterest Style) */}
-            <div className="p-4 rounded-2xl bg-neutral-50 dark:bg-neutral-950/70 border border-neutral-200 dark:border-neutral-800 space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-neutral-800 dark:text-neutral-200">
-                  <Layers className="w-3.5 h-3.5 text-[#E60023]" />
-                  <span>Pinterest Carousel / Slider Photos</span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-neutral-200 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 font-normal">
-                    {additionalImages.length} additional {additionalImages.length === 1 ? 'photo' : 'photos'}
-                  </span>
-                </div>
-              </div>
-              <p className="text-[11px] text-neutral-500">
-                Add more photos to make this a multi-photo carousel slider. Users can slide through all photos in prompt cards and in the opened prompt modal.
-              </p>
-
-              {/* Hidden file input for manual slider images upload */}
-              <input
-                ref={additionalFileInputRef}
-                type="file"
-                accept="image/*"
-                multiple
-                onChange={(e) => {
-                  if (e.target.files && e.target.files.length > 0) {
-                    handleAdditionalFileUpload(e.target.files);
-                    e.target.value = '';
-                  }
-                }}
-                className="hidden"
-              />
-
-              {/* Upload Slider Images Button & Dropzone */}
-              <div
-                onClick={() => additionalFileInputRef.current?.click()}
-                className="border-2 border-dashed border-neutral-300 dark:border-neutral-700 hover:border-[#E60023] dark:hover:border-[#E60023] rounded-2xl p-4 text-center cursor-pointer transition-all hover:bg-neutral-100 dark:hover:bg-neutral-900/60 flex flex-col items-center justify-center gap-2 group select-none"
-              >
-                {isUploadingAdditional ? (
-                  <div className="flex items-center gap-2 text-xs font-semibold text-neutral-600 dark:text-neutral-400">
-                    <Loader2 className="w-4 h-4 animate-spin text-[#E60023]" />
-                    <span>Converting slide(s) to WebP &amp; uploading to GitHub...</span>
-                  </div>
-                ) : (
-                  <>
-                    <div className="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/60 text-[#E60023] flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <Upload className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <p className="text-xs font-bold text-neutral-900 dark:text-white">
-                        Click to upload slider images
-                      </p>
-                      <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">
-                        Auto-converts to WebP in browser &amp; uploads directly to GitHub (up to 15MB)
-                      </p>
-                    </div>
-                  </>
-                )}
-              </div>
-
-              {/* Slider Thumbnails Preview */}
-              {additionalImages.length > 0 && (
-                <div className="space-y-3 pt-2">
-                  <div className="flex items-center justify-between text-[11px] font-semibold text-neutral-500">
-                    <span className="flex items-center gap-1.5 font-bold text-neutral-800 dark:text-neutral-200">
-                      <span>Uploaded Slides ({additionalImages.length})</span>
-                    </span>
-                    <div className="flex items-center gap-3">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setAdditionalImages([]);
-                          showToast('All carousel slides cleared');
-                        }}
-                        className="text-red-500 hover:text-red-600 dark:text-red-400 dark:hover:text-red-300 font-bold hover:underline cursor-pointer"
-                      >
-                        Clear All Slides
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => additionalFileInputRef.current?.click()}
-                        className="text-[#E60023] hover:underline font-bold cursor-pointer"
-                      >
-                        + Add More Slides
-                      </button>
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    {additionalImages.map((imgUrl, idx) => (
-                      <div
-                        key={idx}
-                        className="relative rounded-2xl overflow-hidden bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-xs p-1 flex flex-col group"
-                      >
-                        <div className="relative aspect-square rounded-xl overflow-hidden bg-neutral-950">
-                          <img
-                            src={imgUrl}
-                            alt={`Slide ${idx + 2}`}
-                            className="w-full h-full object-cover"
-                            referrerPolicy="no-referrer"
-                          />
-                          <div className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-black/80 text-[10px] font-black text-white shadow-xs">
-                            Slide #{idx + 2}
-                          </div>
-                          {/* Prominent Always-Visible Circular Remove Button on Top Right */}
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setAdditionalImages((prev) => prev.filter((_, i) => i !== idx));
-                              showToast(`Removed Slide #${idx + 2}`);
-                            }}
-                            className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-red-600 hover:bg-red-700 active:scale-95 text-white flex items-center justify-center shadow-lg transition-transform cursor-pointer border border-white/60 z-10"
-                            title={`Remove Slide #${idx + 2}`}
-                            aria-label={`Remove Slide #${idx + 2}`}
-                          >
-                            <X className="w-4 h-4 stroke-[2.5]" />
-                          </button>
-                        </div>
-                        {/* Dedicated Bottom Remove Action Button */}
-                        <div className="pt-2 pb-1 px-1 flex items-center justify-between gap-1">
-                          <span className="text-[11px] font-semibold text-neutral-500 truncate">
-                            Photo #{idx + 2}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setAdditionalImages((prev) => prev.filter((_, i) => i !== idx));
-                              showToast(`Removed Slide #${idx + 2}`);
-                            }}
-                            className="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 dark:bg-red-950/60 dark:hover:bg-red-900/80 text-red-600 dark:text-red-400 text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer"
-                            title={`Remove Slide #${idx + 2}`}
-                          >
-                            <Trash2 className="w-3 h-3" />
-                            <span>Remove</span>
-                          </button>
-                        </div>
-                      </div>
-                    ))}
+                  <div>
+                    <label className="block text-xs font-semibold text-neutral-600 dark:text-neutral-400 mb-1">
+                      Optional Cover Poster Image URL
+                    </label>
+                    <input
+                      type="url"
+                      value={imageUrl}
+                      onChange={(e) => setImageUrl(e.target.value)}
+                      placeholder="https://... (auto-filled when uploading video)"
+                      className="w-full px-3 py-2 text-xs rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-700 text-neutral-900 dark:text-white font-mono"
+                    />
                   </div>
                 </div>
               )}
-            </div>
 
-            {/* Image SEO: Alt Text & File Name (Auto-derived from Title) */}
-            <div className="p-4 rounded-2xl bg-neutral-50 dark:bg-neutral-950/70 border border-neutral-200 dark:border-neutral-800 space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-neutral-800 dark:text-neutral-200">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                  <span>Image SEO & Accessibility Meta</span>
+              {/* Active Video Preview Card */}
+              {videoUrl && (
+                <div className="space-y-3 pt-2 border-t border-neutral-100 dark:border-neutral-800">
+                  <div className="flex items-center justify-between text-[11px] font-semibold text-neutral-500">
+                    <span>Current Video Preview</span>
+                    <span className="text-emerald-600 dark:text-emerald-400 font-bold">
+                      Ready on GitHub / CDN
+                    </span>
+                  </div>
+                  <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-black border border-neutral-200 dark:border-neutral-800 shadow-inner">
+                    <video
+                      src={getOptimizedVideoUrl(videoUrl)}
+                      poster={imageUrl || undefined}
+                      controls
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => videoFileInputRef.current?.click()}
+                        className="px-3 py-1.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 text-xs font-bold hover:bg-neutral-200 dark:hover:bg-neutral-700"
+                      >
+                        Replace Video
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => fileInputRef.current?.click()}
+                        disabled={isUploadingImage}
+                        className="px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 text-xs font-bold hover:bg-blue-100 disabled:opacity-50"
+                      >
+                        {isUploadingImage ? 'Uploading Poster...' : imageUrl ? 'Change Cover Poster' : '+ Upload Cover Poster'}
+                      </button>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setVideoUrl('');
+                        setUploadedVideoInfo(null);
+                      }}
+                      className="px-3 py-1.5 rounded-xl bg-red-600 text-white text-xs font-bold hover:bg-red-700"
+                    >
+                      Remove Video
+                    </button>
+                  </div>
                 </div>
+              )}
+
+              {/* Video SEO & Accessibility Meta */}
+              <div className="p-4 rounded-2xl bg-neutral-50 dark:bg-neutral-950/70 border border-neutral-200 dark:border-neutral-800 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-neutral-800 dark:text-neutral-200">
+                    <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                    <span>Video SEO &amp; Accessibility Meta</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleSyncImageMetaFromTitle}
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline"
+                    title="Auto-fill Alt Text and File Name from the post title"
+                  >
+                    <RotateCcw className="w-3 h-3" />
+                    <span>Sync from Title</span>
+                  </button>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-neutral-600 dark:text-neutral-400 mb-1">
+                    Video Caption / Alt Text (Title Auto-Fill)
+                  </label>
+                  <input
+                    type="text"
+                    value={imageAlt}
+                    onChange={(e) => setImageAlt(e.target.value)}
+                    placeholder={title || 'e.g. Cinematic Slow Motion Cyberpunk Street Video...'}
+                    className="w-full px-3 py-2 text-xs rounded-xl bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-neutral-900 dark:text-white"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-neutral-600 dark:text-neutral-400 mb-1">
+                    Video File Name (Clean Slug)
+                  </label>
+                  <input
+                    type="text"
+                    value={videoFileName}
+                    onChange={(e) => setVideoFileName(e.target.value)}
+                    placeholder={generateVideoFileNameFromTitle(title || 'video-prompt')}
+                    className="w-full px-3 py-2 text-xs rounded-xl bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-neutral-900 dark:text-white font-mono text-[11px]"
+                  />
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="bg-white dark:bg-neutral-900 p-6 rounded-3xl border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-5">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-neutral-900 dark:text-white flex items-center gap-2">
+                  <ImageIcon className="w-4 h-4 text-blue-600" />
+                  <span>Featured Image &amp; Media</span>
+                </h3>
+                {imageUrl && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setImageUrl('');
+                      setLocalImageBase64('');
+                      setUploadedFileInfo(null);
+                    }}
+                    className="text-[11px] font-semibold text-red-500 hover:text-red-600 hover:underline"
+                  >
+                    Clear Image
+                  </button>
+                )}
+              </div>
+
+              {/* Upload Method Switcher Tabs (Only Manual Upload and Direct URL) */}
+              <div className="flex items-center p-1 bg-neutral-100 dark:bg-neutral-950 rounded-2xl border border-neutral-200 dark:border-neutral-800 text-xs font-semibold">
                 <button
                   type="button"
-                  onClick={handleSyncImageMetaFromTitle}
-                  className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline"
-                  title="Auto-fill Alt Text and File Name from the post title"
+                  onClick={() => setImageSourceTab('upload')}
+                  className={`flex-1 py-1.5 px-3 rounded-xl transition-all flex items-center justify-center gap-1.5 ${
+                    imageSourceTab === 'upload'
+                      ? 'bg-white dark:bg-neutral-800 text-blue-600 dark:text-blue-400 shadow-sm'
+                      : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
+                  }`}
                 >
-                  <RotateCcw className="w-3 h-3" />
-                  <span>Sync from Title</span>
+                  <Upload className="w-3.5 h-3.5" />
+                  <span>Manual Upload</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setImageSourceTab('url')}
+                  className={`flex-1 py-1.5 px-3 rounded-xl transition-all flex items-center justify-center gap-1.5 ${
+                    imageSourceTab === 'url'
+                      ? 'bg-white dark:bg-neutral-800 text-blue-600 dark:text-blue-400 shadow-sm'
+                      : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
+                  }`}
+                >
+                  <LinkIcon className="w-3.5 h-3.5" />
+                  <span>Image URL</span>
                 </button>
               </div>
 
-              {/* Alt Text Input */}
-              <div>
-                <div className="flex items-center justify-between mb-1">
-                  <label className="text-[11px] font-bold text-neutral-600 dark:text-neutral-400">
-                    Alt Text (Title Auto-Fill)
-                  </label>
-                  <span className="text-[10px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded">
-                    SEO Essential
-                  </span>
+              {/* TAB 1: Manual File Upload (Drag & Drop + File Picker) */}
+              {imageSourceTab === 'upload' && (
+                <div className="space-y-3">
+                  <input
+                    type="file"
+                    ref={fileInputRef}
+                    accept="image/png,image/jpeg,image/webp,image/gif,image/avif"
+                    onChange={(e) => {
+                      if (e.target.files && e.target.files[0]) {
+                        handleFileUpload(e.target.files[0]);
+                        e.target.value = '';
+                      }
+                    }}
+                    className="hidden"
+                    id="admin-image-file-input"
+                  />
+
+                  <div
+                    onDragOver={handleDragOver}
+                    onDragLeave={handleDragLeave}
+                    onDrop={handleDrop}
+                    onClick={() => !isUploadingImage && fileInputRef.current?.click()}
+                    className={`relative p-6 border-2 border-dashed rounded-2xl cursor-pointer transition-all flex flex-col items-center justify-center text-center group ${
+                      isDragging
+                        ? 'border-blue-500 bg-blue-50/50 dark:bg-blue-950/40 scale-[0.99]'
+                        : 'border-neutral-300 dark:border-neutral-700 bg-neutral-50/50 dark:bg-neutral-950/50 hover:border-blue-400 hover:bg-neutral-50 dark:hover:bg-neutral-950'
+                    } ${isUploadingImage ? 'opacity-70 cursor-wait' : ''}`}
+                  >
+                    {isUploadingImage ? (
+                      <div className="flex flex-col items-center justify-center py-2">
+                        <div className="w-10 h-10 rounded-full border-2 border-blue-500 border-t-transparent animate-spin mb-3" />
+                        <p className="text-xs font-bold text-neutral-900 dark:text-white">
+                          Converting to WebP &amp; Uploading to GitHub...
+                        </p>
+                        <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">
+                          Optimizing image in browser before pushing to GitHub CDN
+                        </p>
+                      </div>
+                    ) : (
+                      <>
+                        <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                          <FileUp className="w-6 h-6" />
+                        </div>
+                        <p className="text-xs font-bold text-neutral-900 dark:text-white mb-1">
+                          Click to browse or drag &amp; drop photo
+                        </p>
+                        <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
+                          PNG, JPG, WebP, AVIF or GIF — converts to WebP in browser &amp; uploads directly to GitHub
+                        </p>
+                        {uploadedFileInfo && (
+                          <div className="mt-3 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[11px] font-medium flex items-center gap-1.5">
+                            <CheckCircle2 className="w-3.5 h-3.5" />
+                            <span className="truncate max-w-[200px]">{uploadedFileInfo.name}</span>
+                            <span>({uploadedFileInfo.size})</span>
+                          </div>
+                        )}
+                      </>
+                    )}
+                  </div>
                 </div>
-                <input
-                  type="text"
-                  value={imageAlt}
-                  onChange={(e) => setImageAlt(e.target.value)}
-                  placeholder={title || 'e.g. Cinematic 8K Golden Hour Portrait...'}
-                  className="w-full px-3 py-2 text-xs rounded-xl bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-neutral-900 dark:text-white"
-                />
-                <p className="text-[10px] text-neutral-500 mt-0.5">
-                  Automatically set to prompt title prior to publishing for Google Image SEO.
+              )}
+
+              {/* TAB 2: Direct Image URL */}
+              {imageSourceTab === 'url' && (
+                <div className="space-y-2">
+                  <label className="block text-xs font-semibold text-neutral-600 dark:text-neutral-400">
+                    Direct Image Link (CDN, Unsplash, Imgur)
+                  </label>
+                  <input
+                    type="url"
+                    value={imageUrl}
+                    onChange={(e) => {
+                      setImageUrl(e.target.value);
+                      if (!imageAlt) setImageAlt(title);
+                      if (!imageFileName) setImageFileName(generateImageFileNameFromTitle(title));
+                    }}
+                    placeholder="https://images.unsplash.com/..."
+                    className="w-full px-3 py-2 text-xs rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-700 text-neutral-900 dark:text-white font-mono"
+                  />
+                </div>
+              )}
+
+              {/* Active Image Preview Card */}
+              {imageUrl && (
+                <div className="space-y-2 pt-2 border-t border-neutral-100 dark:border-neutral-800">
+                  <div className="flex items-center justify-between text-[11px] font-semibold text-neutral-500">
+                    <span>Current Preview</span>
+                    {imageUrl.startsWith('data:image/') ? (
+                      <span className="text-amber-600 dark:text-amber-400 font-bold">
+                        {isUploadingImage ? 'Uploading WebP to GitHub...' : 'WebP ready locally — will retry upload on Save'}
+                      </span>
+                    ) : (
+                      <span className="text-emerald-600 dark:text-emerald-400 font-bold">
+                        Uploaded to GitHub CDN (WebP)
+                      </span>
+                    )}
+                  </div>
+                  <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-neutral-950 border border-neutral-200 dark:border-neutral-800 shadow-inner group">
+                    <img
+                      src={imageUrl}
+                      alt={imageAlt || title || 'Preview'}
+                      className="w-full h-full object-cover"
+                      referrerPolicy="no-referrer"
+                    />
+                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => fileInputRef.current?.click()}
+                        className="px-3 py-1.5 rounded-xl bg-white text-neutral-900 text-xs font-bold shadow-md hover:bg-neutral-100"
+                      >
+                        Replace
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setImageUrl('');
+                          setLocalImageBase64('');
+                          setUploadedFileInfo(null);
+                        }}
+                        className="px-3 py-1.5 rounded-xl bg-red-600 text-white text-xs font-bold shadow-md hover:bg-red-700"
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Multi-Image Carousel / Slider Photos (Pinterest Style) */}
+              <div className="p-4 rounded-2xl bg-neutral-50 dark:bg-neutral-950/70 border border-neutral-200 dark:border-neutral-800 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-neutral-800 dark:text-neutral-200">
+                    <Layers className="w-3.5 h-3.5 text-[#E60023]" />
+                    <span>Pinterest Carousel / Slider Photos</span>
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-neutral-200 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 font-normal">
+                      {additionalImages.length} additional {additionalImages.length === 1 ? 'photo' : 'photos'}
+                    </span>
+                  </div>
+                </div>
+                <p className="text-[11px] text-neutral-500">
+                  Add more photos to make this a multi-photo carousel slider. Users can slide through all photos in prompt cards and in the opened prompt modal.
                 </p>
+
+                {/* Hidden file input for manual slider images upload */}
+                <input
+                  ref={additionalFileInputRef}
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  onChange={(e) => {
+                    if (e.target.files && e.target.files.length > 0) {
+                      handleAdditionalFileUpload(e.target.files);
+                      e.target.value = '';
+                    }
+                  }}
+                  className="hidden"
+                />
+
+                {/* Upload Slider Images Button & Dropzone */}
+                <div
+                  onClick={() => additionalFileInputRef.current?.click()}
+                  className="border-2 border-dashed border-neutral-300 dark:border-neutral-700 hover:border-[#E60023] dark:hover:border-[#E60023] rounded-2xl p-4 text-center cursor-pointer transition-all hover:bg-neutral-100 dark:hover:bg-neutral-900/60 flex flex-col items-center justify-center gap-2 group select-none"
+                >
+                  {isUploadingAdditional ? (
+                    <div className="flex items-center gap-2 text-xs font-semibold text-neutral-600 dark:text-neutral-400">
+                      <Loader2 className="w-4 h-4 animate-spin text-[#E60023]" />
+                      <span>Converting slide(s) to WebP &amp; uploading to GitHub...</span>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/60 text-[#E60023] flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <Upload className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-bold text-neutral-900 dark:text-white">
+                          Click to upload slider images
+                        </p>
+                        <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">
+                          Auto-converts to WebP in browser &amp; uploads directly to GitHub (up to 15MB)
+                        </p>
+                      </div>
+                    </>
+                  )}
+                </div>
+
+                {/* Slider Thumbnails Preview */}
+                {additionalImages.length > 0 && (
+                  <div className="space-y-3 pt-2">
+                    <div className="flex items-center justify-between text-[11px] font-semibold text-neutral-500">
+                      <span className="flex items-center gap-1.5 font-bold text-neutral-800 dark:text-neutral-200">
+                        <span>Uploaded Slides ({additionalImages.length})</span>
+                      </span>
+                      <div className="flex items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setAdditionalImages([]);
+                            showToast('All carousel slides cleared');
+                          }}
+                          className="text-red-500 hover:text-red-600 dark:text-red-400 dark:hover:text-red-300 font-bold hover:underline cursor-pointer"
+                        >
+                          Clear All Slides
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => additionalFileInputRef.current?.click()}
+                          className="text-[#E60023] hover:underline font-bold cursor-pointer"
+                        >
+                          + Add More Slides
+                        </button>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                      {additionalImages.map((imgUrl, idx) => (
+                        <div
+                          key={idx}
+                          className="relative rounded-2xl overflow-hidden bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-xs p-1 flex flex-col group"
+                        >
+                          <div className="relative aspect-square rounded-xl overflow-hidden bg-neutral-950">
+                            <img
+                              src={imgUrl}
+                              alt={`Slide ${idx + 2}`}
+                              className="w-full h-full object-cover"
+                              referrerPolicy="no-referrer"
+                            />
+                            <div className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-black/80 text-[10px] font-black text-white shadow-xs">
+                              Slide #{idx + 2}
+                            </div>
+                            {/* Prominent Always-Visible Circular Remove Button on Top Right */}
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setAdditionalImages((prev) => prev.filter((_, i) => i !== idx));
+                                showToast(`Removed Slide #${idx + 2}`);
+                              }}
+                              className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-red-600 hover:bg-red-700 active:scale-95 text-white flex items-center justify-center shadow-lg transition-transform cursor-pointer border border-white/60 z-10"
+                              title={`Remove Slide #${idx + 2}`}
+                              aria-label={`Remove Slide #${idx + 2}`}
+                            >
+                              <X className="w-4 h-4 stroke-[2.5]" />
+                            </button>
+                          </div>
+                          {/* Dedicated Bottom Remove Action Button */}
+                          <div className="pt-2 pb-1 px-1 flex items-center justify-between gap-1">
+                            <span className="text-[11px] font-semibold text-neutral-500 truncate">
+                              Photo #{idx + 2}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setAdditionalImages((prev) => prev.filter((_, i) => i !== idx));
+                                showToast(`Removed Slide #${idx + 2}`);
+                              }}
+                              className="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 dark:bg-red-950/60 dark:hover:bg-red-900/80 text-red-600 dark:text-red-400 text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer"
+                              title={`Remove Slide #${idx + 2}`}
+                            >
+                              <Trash2 className="w-3 h-3" />
+                              <span>Remove</span>
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
 
-              {/* Image File Name Input */}
-              <div>
-                <div className="flex items-center justify-between mb-1">
-                  <label className="text-[11px] font-bold text-neutral-600 dark:text-neutral-400">
-                    Image File Name (Clean Slug)
-                  </label>
-                  <span className="text-[10px] font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 px-1.5 py-0.5 rounded">
-                    Canonical
-                  </span>
+              {/* Image SEO: Alt Text & File Name (Auto-derived from Title) */}
+              <div className="p-4 rounded-2xl bg-neutral-50 dark:bg-neutral-950/70 border border-neutral-200 dark:border-neutral-800 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-neutral-800 dark:text-neutral-200">
+                    <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                    <span>Image SEO &amp; Accessibility Meta</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleSyncImageMetaFromTitle}
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline"
+                    title="Auto-fill Alt Text and File Name from the post title"
+                  >
+                    <RotateCcw className="w-3 h-3" />
+                    <span>Sync from Title</span>
+                  </button>
                 </div>
-                <input
-                  type="text"
-                  value={imageFileName}
-                  onChange={(e) => setImageFileName(e.target.value)}
-                  placeholder={generateImageFileNameFromTitle(title || 'photo-prompt')}
-                  className="w-full px-3 py-2 text-xs rounded-xl bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-neutral-900 dark:text-white font-mono text-[11px]"
-                />
-                <p className="text-[10px] text-neutral-500 mt-0.5">
-                  Normalized filename slug derived from title for optimal CDN indexing.
-                </p>
+
+                {/* Alt Text Input */}
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="text-[11px] font-bold text-neutral-600 dark:text-neutral-400">
+                      Alt Text (Title Auto-Fill)
+                    </label>
+                    <span className="text-[10px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded">
+                      SEO Essential
+                    </span>
+                  </div>
+                  <input
+                    type="text"
+                    value={imageAlt}
+                    onChange={(e) => setImageAlt(e.target.value)}
+                    placeholder={title || 'e.g. Cinematic 8K Golden Hour Portrait...'}
+                    className="w-full px-3 py-2 text-xs rounded-xl bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-neutral-900 dark:text-white"
+                  />
+                  <p className="text-[10px] text-neutral-500 mt-0.5">
+                    Automatically set to prompt title prior to publishing for Google Image SEO.
+                  </p>
+                </div>
+
+                {/* Image File Name Input */}
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="text-[11px] font-bold text-neutral-600 dark:text-neutral-400">
+                      Image File Name (Clean Slug)
+                    </label>
+                    <span className="text-[10px] font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 px-1.5 py-0.5 rounded">
+                      Canonical
+                    </span>
+                  </div>
+                  <input
+                    type="text"
+                    value={imageFileName}
+                    onChange={(e) => setImageFileName(e.target.value)}
+                    placeholder={generateImageFileNameFromTitle(title || 'photo-prompt')}
+                    className="w-full px-3 py-2 text-xs rounded-xl bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-neutral-900 dark:text-white font-mono text-[11px]"
+                  />
+                  <p className="text-[10px] text-neutral-500 mt-0.5">
+                    Normalized filename slug derived from title for optimal CDN indexing.
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
+          )}
 
           {/* Gemini AI Prompt Copilot Widget (Above Title) */}
           <div className="bg-gradient-to-br from-indigo-950/80 via-neutral-900 to-purple-950/80 p-6 rounded-3xl border border-indigo-800/60 shadow-xl text-white space-y-4">

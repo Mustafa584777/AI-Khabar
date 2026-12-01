@@ -261,5 +261,29 @@
     "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe",
     "count": 1,
     "sortOrder": 25
+  },
+  {
+    "id": "cat-vehicles-automotive",
+    "name": "Vehicles & Automotive",
+    "slug": "vehicles-automotive",
+    "iconName": "Sparkles",
+    "description": "Vehicles & Automotive AI image prompts and inspirations.",
+    "sortOrder": 25
+  },
+  {
+    "id": "cat-logos-graphic-design",
+    "name": "Logos & Graphic Design",
+    "slug": "logos-graphic-design",
+    "iconName": "Sparkles",
+    "description": "Logos & Graphic Design AI image prompts and inspirations.",
+    "sortOrder": 26
+  },
+  {
+    "id": "cat-cyberpunk-sci-fi",
+    "name": "Cyberpunk & Sci-Fi",
+    "slug": "cyberpunk-sci-fi",
+    "iconName": "Sparkles",
+    "description": "Cyberpunk & Sci-Fi AI image prompts and inspirations.",
+    "sortOrder": 27
   }
 ]

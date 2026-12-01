@@ -37,14 +37,15 @@ import {
   Send,
   Trash2,
   Info,
+  Video,
 } from 'lucide-react';
 import { MaleIcon, FemaleIcon } from '@/components/ui/GenderIcons';
 import Image from 'next/image';
 import Link from 'next/link';
 import { startRouteNavigation, pushPromptHistoryState } from '@/lib/navigation';
 import { PersonalizationEngine } from '@/lib/personalization';
-import { getPromptSlug, slugify, getOptimizedImageUrl, getImageFallbackCandidates, detectPostAspectRatio, getPromptMetaDescription, formatPromptForClipboard } from '@/lib/utils';
-import { isPromptVisibleOnFrontend } from '@/lib/post-visibility';
+import { getPromptSlug, slugify, getOptimizedImageUrl, getImageFallbackCandidates, getOptimizedVideoUrl, getVideoFallbackCandidates, detectPostAspectRatio, getPromptMetaDescription, formatPromptForClipboard } from '@/lib/utils';
+import { isPromptVisibleOnFrontend, isVideoPrompt } from '@/lib/post-visibility';
 import { resolvePostPreferredGenders } from '@/lib/gender-utils';
 import { getSeededCommentsForPost, mergeCommentsWithSeed } from '@/lib/seed-comments';
 import {
@@ -91,12 +92,13 @@ const RecommendedPinCard: React.FC<RecommendedPinCardProps> = ({
   onAspectRatioResolved,
 }) => {
   const pinImgRef = useRef<HTMLImageElement | null>(null);
+  const isVideoPin = isVideoPrompt(pin) && Boolean(pin.videoUrl);
   const [resolvedPinRatio, setResolvedPinRatio] = useState<string | null>(() =>
-    getCachedImageAspectRatio(pin.imageUrl)
+    pin.imageUrl ? getCachedImageAspectRatio(pin.imageUrl) : null
   );
   const detectedPinRatio = detectPostAspectRatio(pin);
   const effectivePinRatio =
-    resolvedPinRatio || getCachedImageAspectRatio(pin.imageUrl) || detectedPinRatio;
+    resolvedPinRatio || (pin.imageUrl ? getCachedImageAspectRatio(pin.imageUrl) : null) || detectedPinRatio;
 
   const allImages = useMemo(() => {
     const list: string[] = [];
@@ -115,8 +117,18 @@ const RecommendedPinCard: React.FC<RecommendedPinCardProps> = ({
 
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [pinFallbackAttempts, setPinFallbackAttempts] = useState<Record<string, number>>({});
-  const isMultiple = allImages.length > 1;
+  const [pinVideoFallbackAttempt, setPinVideoFallbackAttempt] = useState<number>(-1);
+  const isMultiple = !isVideoPin && allImages.length > 1;
   const pinSlug = getPromptSlug(pin);
+  const pinVideoUrl = isVideoPin ? getOptimizedVideoUrl(pin.videoUrl) : '';
+  const pinVideoCandidates = useMemo(
+    () => (isVideoPin ? getVideoFallbackCandidates(pinVideoUrl, pinSlug) : []),
+    [isVideoPin, pinVideoUrl, pinSlug]
+  );
+  const activePinVideoSrc =
+    pinVideoFallbackAttempt >= 0 && pinVideoFallbackAttempt < pinVideoCandidates.length
+      ? pinVideoCandidates[pinVideoFallbackAttempt]
+      : pinVideoUrl;
 
   const isVerticalSlide = useMemo(() => {
     if (!pin.id) return false;
@@ -208,8 +220,42 @@ const RecommendedPinCard: React.FC<RecommendedPinCardProps> = ({
         </div>
       )}
 
-      {/* Photo Pin Image or Multi-Image Slider matching Homepage PromptCard */}
-      {isMultiple ? (
+      {/* Video Badge */}
+      {isVideoPin && (
+        <div className="absolute top-2 right-2 z-20 flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/75 backdrop-blur-md text-white text-[9px] font-bold shadow-md border border-white/15 pointer-events-none">
+          <Video className="w-2.5 h-2.5 text-[#E60023]" />
+          <span>Video</span>
+        </div>
+      )}
+
+      {/* Photo Pin Image, Video Player, or Multi-Image Slider matching Homepage PromptCard */}
+      {isVideoPin ? (
+        <video
+          key={activePinVideoSrc}
+          src={activePinVideoSrc}
+          poster={pin.imageUrl ? getOptimizedImageUrl(pin.imageUrl, 360) : undefined}
+          muted
+          loop
+          playsInline
+          autoPlay
+          preload="metadata"
+          className="absolute inset-0 w-full h-full object-cover block select-none pointer-events-none bg-neutral-900"
+          onLoadedMetadata={(e) => {
+            const v = e.currentTarget;
+            if (v.videoWidth > 0 && v.videoHeight > 0) {
+              const ratioStr = `${v.videoWidth} / ${v.videoHeight}`;
+              setResolvedPinRatio((prev) => (prev === ratioStr ? prev : ratioStr));
+              onAspectRatioResolved?.(pin.id, v.videoHeight / v.videoWidth);
+            }
+          }}
+          onError={() => {
+            const nextAttempt = pinVideoFallbackAttempt + 1;
+            if (nextAttempt < pinVideoCandidates.length) {
+              setPinVideoFallbackAttempt(nextAttempt);
+            }
+          }}
+        />
+      ) : isMultiple ? (
         <div
           className={`absolute inset-0 flex ${
             isVerticalSlide ? 'flex-col' : 'flex-row'
@@ -506,6 +552,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
   const [loadedMediaMap, setLoadedMediaMap] = useState<Record<string, boolean>>({});
   const [erroredMediaMap, setErroredMediaMap] = useState<Record<string, boolean>>({});
   const [mediaFallbackMap, setMediaFallbackMap] = useState<Record<string, number>>({});
+  const [videoFallbackAttempt, setVideoFallbackAttempt] = useState<number>(-1);
   const mediaImgRefs = useRef<Record<number, HTMLImageElement | null>>({});
 
   // Reset active slide synchronously during render when switching posts so frame 1 has index 0
@@ -513,6 +560,9 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
     setPrevPostIdForSlider(selectedPost?.id ?? null);
     if (currentImageIndex !== 0) {
       setCurrentImageIndex(0);
+    }
+    if (videoFallbackAttempt !== -1) {
+      setVideoFallbackAttempt(-1);
     }
   }
 
@@ -916,15 +966,31 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
       e.preventDefault();
       e.stopPropagation();
     }
-    const rawUrl = overrideUrl || (allImages[currentImageIndex] || selectedPost?.imageUrl);
+    const isSelectedVideo = Boolean(selectedPost && isVideoPrompt(selectedPost) && selectedPost.videoUrl);
+    const isVideoDownload = Boolean(
+      isSelectedVideo && (!overrideUrl || overrideUrl === selectedPost?.videoUrl)
+    );
+    const rawUrl =
+      overrideUrl ||
+      (isVideoDownload
+        ? selectedPost?.videoUrl
+        : allImages[currentImageIndex] || selectedPost?.imageUrl);
     if (!rawUrl) return;
 
     const cleanSlug =
       selectedPost?.slug ||
       selectedPost?.title?.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) ||
-      'ai-photo-prompt';
-    const fileSuffix = allImages.length > 1 ? `-${currentImageIndex + 1}` : '';
+      (isVideoDownload ? 'ai-video-prompt' : 'ai-photo-prompt');
+    const fileSuffix = !isVideoDownload && allImages.length > 1 ? `-${currentImageIndex + 1}` : '';
     const baseFilename = `${cleanSlug}${fileSuffix}`;
+    const extMatch = rawUrl.split('?')[0].match(/\.(mp4|webm|mov|m4v|ogv|jpg|jpeg|png|webp)$/i);
+    const fileExt = isVideoDownload
+      ? extMatch
+        ? extMatch[1].toLowerCase()
+        : 'mp4'
+      : extMatch
+        ? extMatch[1].toLowerCase()
+        : 'jpg';
 
     setIsDownloadingImage(true);
     if (downloadResetTimerRef.current) {
@@ -936,8 +1002,10 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
     }, 600);
 
     try {
-      showToast('Downloading photo...');
-      const resolvedUrl = getOptimizedImageUrl(rawUrl, 1200) || rawUrl;
+      showToast(isVideoDownload ? 'Downloading video...' : 'Downloading photo...');
+      const resolvedUrl = isVideoDownload
+        ? getOptimizedVideoUrl(rawUrl) || rawUrl
+        : getOptimizedImageUrl(rawUrl, 1200) || rawUrl;
 
       if (resolvedUrl.startsWith('data:') || resolvedUrl.startsWith('blob:')) {
         let downloadHref = resolvedUrl;
@@ -947,7 +1015,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
           const parts = resolvedUrl.split(',');
           const header = parts[0] || '';
           const mimeMatch = header.match(/data:([^;]+);base64/i);
-          const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+          const mime = mimeMatch ? mimeMatch[1] : isVideoDownload ? 'video/mp4' : 'image/jpeg';
           const binary = atob(parts[1] || '');
           const bytes = new Uint8Array(binary.length);
           for (let i = 0; i < binary.length; i++) {
@@ -959,7 +1027,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
 
         const link = document.createElement('a');
         link.href = downloadHref;
-        link.download = `${baseFilename}.jpg`;
+        link.download = `${baseFilename}.${fileExt}`;
         link.rel = 'noopener';
         link.style.display = 'none';
         document.body.appendChild(link);
@@ -980,7 +1048,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
       const proxyUrl = `/api/download-image?url=${encodeURIComponent(resolvedUrl)}&filename=${encodeURIComponent(baseFilename)}`;
       const link = document.createElement('a');
       link.href = proxyUrl;
-      link.download = `${baseFilename}.jpg`;
+      link.download = `${baseFilename}.${fileExt}`;
       link.rel = 'noopener';
       link.style.display = 'none';
       document.body.appendChild(link);
@@ -1335,14 +1403,24 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
 
   if (!selectedPost) return null;
 
+  const isSelectedVideo = isVideoPrompt(selectedPost) && Boolean(selectedPost.videoUrl);
+  const selectedVideoUrl = isSelectedVideo ? getOptimizedVideoUrl(selectedPost.videoUrl) : '';
+  const selectedVideoCandidates = isSelectedVideo
+    ? getVideoFallbackCandidates(selectedVideoUrl, getPromptSlug(selectedPost))
+    : [];
+  const activeSelectedVideoSrc =
+    videoFallbackAttempt >= 0 && videoFallbackAttempt < selectedVideoCandidates.length
+      ? selectedVideoCandidates[videoFallbackAttempt]
+      : selectedVideoUrl;
+
   const detectedRatio = detectPostAspectRatio(selectedPost);
   const activeSlideRawUrl = allImages[currentImageIndex] || selectedPost.imageUrl;
   const leadSlideRawUrl = allImages[0] || selectedPost.imageUrl;
   const activeImageRatio =
     imageRatios[`${selectedPost.id}::${currentImageIndex}`] ||
-    getCachedImageAspectRatio(activeSlideRawUrl) ||
+    (activeSlideRawUrl ? getCachedImageAspectRatio(activeSlideRawUrl) : null) ||
     imageRatios[`${selectedPost.id}::0`] ||
-    getCachedImageAspectRatio(leadSlideRawUrl) ||
+    (leadSlideRawUrl ? getCachedImageAspectRatio(leadSlideRawUrl) : null) ||
     detectedRatio;
 
   const isBookmarked = bookmarkedIds.includes(selectedPost.id);
@@ -1404,7 +1482,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
     const shareUrl = typeof window !== 'undefined' ? `${window.location.origin}/${shareSlug}` : '';
     const shareData = {
       title: selectedPost.title,
-      text: `Check out this photo prompt: ${selectedPost.title}`,
+      text: `Check out this ${isSelectedVideo ? 'video' : 'photo'} prompt: ${selectedPost.title}`,
       url: shareUrl,
     };
 
@@ -1591,7 +1669,87 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
                 </div>
               )}
 
-              {allImages.length > 0 ? (
+              {isSelectedVideo ? (
+                <div className="relative w-full bg-black overflow-hidden flex flex-col items-center justify-center group/video">
+                  <div
+                    style={{ aspectRatio: imageRatios[`${selectedPost.id}::video`] || activeImageRatio }}
+                    className="relative w-full max-h-[82vh] bg-black flex items-center justify-center"
+                  >
+                    <video
+                      key={activeSelectedVideoSrc}
+                      src={activeSelectedVideoSrc}
+                      poster={selectedPost.imageUrl ? getOptimizedImageUrl(selectedPost.imageUrl, 1000) : undefined}
+                      controls
+                      autoPlay
+                      loop
+                      playsInline
+                      preload="metadata"
+                      onLoadedMetadata={(e) => {
+                        const v = e.currentTarget;
+                        if (v.videoWidth > 0 && v.videoHeight > 0) {
+                          const ratio = `${v.videoWidth} / ${v.videoHeight}`;
+                          const key = `${selectedPost.id}::video`;
+                          setImageRatios((prev) => (prev[key] === ratio ? prev : { ...prev, [key]: ratio }));
+                        }
+                      }}
+                      onError={() => {
+                        const nextAttempt = videoFallbackAttempt + 1;
+                        if (nextAttempt < selectedVideoCandidates.length) {
+                          setVideoFallbackAttempt(nextAttempt);
+                        }
+                      }}
+                      className="w-full h-full max-h-[82vh] object-contain bg-black block"
+                    />
+                  </div>
+
+                  {/* Top-Right Video Actions (kept away from bottom native video controls) */}
+                  <div className="absolute top-4 right-4 flex items-center gap-2 z-20">
+                    {selectedPost.imageUrl && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleDeconstructImage();
+                        }}
+                        data-action="decode-prompt"
+                        data-nav-href={isPromptGated ? '/pricing' : '/create'}
+                        data-nav-label={isPromptGated ? 'Loading Pro Plans...' : 'Opening Image-to-Prompt Studio...'}
+                        className="px-3 py-2 rounded-full bg-black/75 hover:bg-[#E60023] text-white backdrop-blur-md transition-all shadow-lg hover:scale-105 active:scale-95 flex items-center gap-1.5 text-xs font-bold cursor-pointer border border-white/10"
+                        title="Decode Cover Frame in AI Studio"
+                        aria-label="Decode Cover Frame in AI Studio"
+                      >
+                        <Sparkles className="w-3.5 h-3.5" />
+                        <span>Decode</span>
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={(e) => handleDownloadImage(e, selectedPost.videoUrl)}
+                      disabled={isDownloadingImage}
+                      className="p-2.5 rounded-full bg-black/75 hover:bg-black text-white backdrop-blur-md transition-all shadow-lg hover:scale-105 active:scale-95 flex items-center justify-center cursor-pointer border border-white/10"
+                      title="Download Video"
+                      aria-label="Download Video"
+                    >
+                      {isDownloadingImage ? (
+                        <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                      ) : (
+                        <Download className="w-4 h-4" />
+                      )}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setShowFullImageModal(true)}
+                      className="p-2.5 rounded-full bg-black/75 hover:bg-black text-white backdrop-blur-md transition-all shadow-lg hover:scale-105 active:scale-95 flex items-center justify-center cursor-pointer border border-white/10"
+                      title="View Fullscreen Video"
+                      aria-label="Enlarge Video"
+                    >
+                      <Maximize2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              ) : allImages.length > 0 ? (
                 <div
                   onContextMenu={(e) => e.preventDefault()}
                   onTouchStart={allImages.length > 1 ? handleTouchStart : undefined}
@@ -2449,17 +2607,17 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
         </section>
       </main>
 
-      {/* Full-Screen Image Lightbox Modal with Multi-Image Slider */}
-      {showFullImageModal && (allImages[currentImageIndex] || selectedPost.imageUrl) && (
+      {/* Full-Screen Media Lightbox Modal (Video or Multi-Image Slider) */}
+      {showFullImageModal && ((isSelectedVideo && selectedPost.videoUrl) || allImages[currentImageIndex] || selectedPost.imageUrl) && (
         <div
           onClick={() => setShowFullImageModal(false)}
           onContextMenu={(e) => e.preventDefault()}
-          onTouchStart={allImages.length > 1 ? handleTouchStart : undefined}
-          onTouchEnd={allImages.length > 1 ? handleTouchEnd : undefined}
+          onTouchStart={!isSelectedVideo && allImages.length > 1 ? handleTouchStart : undefined}
+          onTouchEnd={!isSelectedVideo && allImages.length > 1 ? handleTouchEnd : undefined}
           className="fixed inset-0 z-[75] bg-black/95 backdrop-blur-md flex items-center justify-center p-4 cursor-zoom-out animate-fade-in select-none"
         >
           {/* Lightbox Top Left: Counter */}
-          {allImages.length > 1 && (
+          {!isSelectedVideo && allImages.length > 1 && (
             <div className="absolute top-5 left-5 z-20">
               <span className="px-3.5 py-1.5 rounded-full bg-white/10 text-white text-xs font-bold backdrop-blur-md border border-white/10">
                 {currentImageIndex + 1} / {allImages.length}
@@ -2473,11 +2631,11 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
-                handleDownloadImage(e, allImages[currentImageIndex]);
+                handleDownloadImage(e, isSelectedVideo ? selectedPost.videoUrl : allImages[currentImageIndex]);
               }}
               className="p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all hover:scale-105 active:scale-95 shadow-md cursor-pointer"
-              title="Download Current Photo"
-              aria-label="Download Photo"
+              title={isSelectedVideo ? 'Download Video' : 'Download Current Photo'}
+              aria-label={isSelectedVideo ? 'Download Video' : 'Download Photo'}
             >
               <Download className="w-5 h-5" />
             </button>
@@ -2494,7 +2652,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
           </div>
 
           {/* Left Arrow in Lightbox */}
-          {allImages.length > 1 && (
+          {!isSelectedVideo && allImages.length > 1 && (
             <button
               type="button"
               onClick={(e) => {
@@ -2509,7 +2667,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
           )}
 
           {/* Right Arrow in Lightbox */}
-          {allImages.length > 1 && (
+          {!isSelectedVideo && allImages.length > 1 && (
             <button
               type="button"
               onClick={(e) => {
@@ -2528,18 +2686,31 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
             onContextMenu={(e) => e.preventDefault()}
             className="relative max-w-5xl max-h-[90vh] w-full h-full flex items-center justify-center select-none"
           >
-            <img
-              key={allImages[currentImageIndex] || selectedPost.imageUrl}
-              src={allImages[currentImageIndex] || selectedPost.imageUrl}
-              alt={`${selectedPost.imageAlt || selectedPost.title} - photo ${currentImageIndex + 1}`}
-              draggable={false}
-              className="max-w-full max-h-[90vh] object-contain rounded-2xl shadow-2xl select-none pointer-events-auto transition-all duration-200"
-              referrerPolicy="no-referrer"
-            />
+            {isSelectedVideo ? (
+              <video
+                key={activeSelectedVideoSrc}
+                src={activeSelectedVideoSrc}
+                poster={selectedPost.imageUrl ? getOptimizedImageUrl(selectedPost.imageUrl, 1200) : undefined}
+                controls
+                autoPlay
+                loop
+                playsInline
+                className="max-w-full max-h-[90vh] object-contain rounded-2xl shadow-2xl select-none pointer-events-auto bg-black"
+              />
+            ) : (
+              <img
+                key={allImages[currentImageIndex] || selectedPost.imageUrl}
+                src={allImages[currentImageIndex] || selectedPost.imageUrl}
+                alt={`${selectedPost.imageAlt || selectedPost.title} - photo ${currentImageIndex + 1}`}
+                draggable={false}
+                className="max-w-full max-h-[90vh] object-contain rounded-2xl shadow-2xl select-none pointer-events-auto transition-all duration-200"
+                referrerPolicy="no-referrer"
+              />
+            )}
           </div>
 
           {/* Dots in Lightbox */}
-          {allImages.length > 1 && (
+          {!isSelectedVideo && allImages.length > 1 && (
             <div className="absolute bottom-6 inset-x-0 flex items-center justify-center gap-1.5 z-20 pointer-events-none">
               {allImages.map((_, idx) => (
                 <button
