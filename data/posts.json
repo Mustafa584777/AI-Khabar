@@ -1007,7 +1007,7 @@
   },
   {
     "isPremium": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@732d6a8764dcdec3fb21a958a5dc9a209fc5279a/prompts/prompt-seen-gemini-boy.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@f62ae77b21d9da7d84aa34c666622e9d98f185b6/prompts/prompt-seen-gemini-boy.jpg",
     "imageFileName": "prompt-seen-gemini-boy.webp",
     "preferredAi": "Gemini",
     "imageAlt": "prompt seen gemini boy",
@@ -1068,7 +1068,7 @@
   },
   {
     "imageFileName": "prompt-seen-girl-prompt.webp",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@732d6a8764dcdec3fb21a958a5dc9a209fc5279a/prompts/prompt-seen-girl-prompt.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@f62ae77b21d9da7d84aa34c666622e9d98f185b6/prompts/prompt-seen-girl-prompt.jpg",
     "imageHeight": 1536,
     "imageAlt": "prompt seen girl prompt",
     "isNoIndex": false,
@@ -7846,7 +7846,7 @@
     "title": "Sun-Drenched Cinematic Lifestyle Portrait",
     "isFeatured": false,
     "isPremium": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1791271344386.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@5e5e04c8ce1f702ae6072b95abd8a79166b91ae6/prompts/sun-drenched-cinematic-lifestyle-portrait.webp",
     "tags": [
       "Candid Portrait",
       "Golden Hour",
@@ -7861,13 +7861,16 @@
     "imageAlt": "Sun-Drenched Cinematic Lifestyle Portrait",
     "additionalImages": [],
     "id": "prompt-1791271421330",
-    "updatedAt": "2026-11-05T12:06:23.880Z",
+    "updatedAt": "2026-12-01T05:20:48.072Z",
     "parameters": {
       "isPremium": false
     },
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "sun-drenched-cinematic-lifestyle-portrait.webp",
+    "isNoIndex": false,
+    "affiliateProducts": []
   },
   {
     "additionalImages": [],
@@ -7878,10 +7881,14 @@
     "category": "Lifestyle & Travel Photography",
     "tags": [
       "Airport Aesthetic",
+      "Travel Photography",
+      "Street Style",
+      "Candid Portrait",
       "Luxury Travel",
+      "Cinematic Photography",
+      "High-resolution",
       "Runway Portrait",
       "Candid Travel",
-      "Street Style",
       "Overcast Lighting"
     ],
     "isNoIndex": true,
@@ -7890,22 +7897,24 @@
     "isPremium": false,
     "id": "prompt-1791271077070",
     "isFeatured": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1791270993230.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@5ae5f771fa5e578c63f925f11e02713552951ccb/prompts/luxury-airport-tarmac-travel-portrait.webp",
     "variables": [],
     "imageWidth": 1024,
     "isTrending": false,
     "slug": "luxury-airport-tarmac-travel-portrait",
-    "updatedAt": "2026-11-05T12:06:20.140Z",
+    "updatedAt": "2026-12-01T05:19:17.420Z",
     "promptText": "A candid, high-resolution smartphone-style photograph of a user walking across a wet airport tarmac toward a large Emirates airplane, captured from a rear-three-quarter perspective. User is looking back over her shoulder at the camera with a joyful, genuine smile. User wears a sage green oversized hoodie with text on the back, patterned pink and grey trousers, a pink baseball cap, and oversized sunglasses. User holds a champagne-colored hard-shell carry-on suitcase with a smaller luxury travel bag resting on top, and has a bright pink shoulder bag. The setting is an overcast, rainy day with a moody, diffuse grey light. The ground is slick with standing water, reflecting the aircraft and the sky. The massive white jet engine and the boarding stairs loom in the background, with orange traffic cones and a faint silhouette of an airport control tower in the distance. The aesthetic is raw, authentic, and cinematic with a cool color palette and subtle natural film grain. No text, no watermark, no overlays, ultra-realistic, photorealistic, aspect ratio 3:4",
     "title": "Luxury Airport Tarmac Travel Portrait",
     "preferredGender": [
       "female"
-    ]
+    ],
+    "imageFileName": "luxury-airport-tarmac-travel-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "imageWidth": 1024,
     "title": "Sun-Kissed River Voyager Photography",
-    "updatedAt": "2026-11-02T07:42:37.931Z",
+    "updatedAt": "2026-12-01T05:22:38.698Z",
     "isFeatured": false,
     "imageAlt": "Sun-Kissed River Voyager Photography",
     "variables": [],
@@ -7914,7 +7923,7 @@
     "promptText": "Professional photography of user standing on a wooden boat in a dark navy blue hooded sweatshirt, caught in a dramatic pose with his torso leaning backward, his right arm reaching upward toward the blindingly bright sun, his left hand resting against his forehead, looking up in awe. The background is a dense, hyper-saturated tropical jungle filled with vibrant green palm trees and lush vegetation, cut through by a curving muddy-brown river. The sky is an intense, brilliant deep blue with scattered white, fluffy clouds. The sun is at the zenith, creating a prominent starburst flare and radiating light downward. The composition uses an extreme low-angle, tilted Dutch angle to create a sense of scale and awe. The lighting is harsh, high-contrast, and extremely saturated, emphasizing the vivid greens and the depth of the blue sky. Sharp focus throughout the entire frame, from the skin texture of the hand to the distant jungle canopy. The image has a clean, polished, surreal, and high-energy aesthetic, with no text, no watermarks, and no logos, aspect ratio 3:4",
     "id": "prompt-1791270542428",
     "slug": "sun-kissed-river-voyager-photography",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1791270448413.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@e3f338d47c996ca56ba6eee5614e3593bd9b513f/prompts/sun-kissed-river-voyager-photography.webp",
     "isPremium": true,
     "isNoIndex": true,
     "parameters": {
@@ -7934,14 +7943,16 @@
     "category": "Lifestyle & Travel Photography",
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "sun-kissed-river-voyager-photography.webp",
+    "affiliateProducts": []
   },
   {
     "parameters": {
       "isPremium": true
     },
     "variables": [],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1791270178777.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@93651476d5b05d2267f5324eabfcfcf7ee6e3f07/prompts/dramatic-dual-tone-studio-male-portrait.webp",
     "negativePrompt": "",
     "tags": [
       "Male Portrait",
@@ -7954,7 +7965,7 @@
     "isPremium": true,
     "imageAlt": "Dramatic Dual-Tone Studio Male Portrait",
     "id": "prompt-1791270381981",
-    "updatedAt": "2026-11-02T07:42:38.906Z",
+    "updatedAt": "2026-12-01T05:27:35.785Z",
     "imageHeight": 1536,
     "category": "Photorealistic & Portraits",
     "isFeatured": false,
@@ -7963,13 +7974,13 @@
     "title": "Dramatic Dual-Tone Studio Male Portrait",
     "isTrending": false,
     "isNoIndex": true,
-    "additionalImages": [
-      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/dramatic-dual-tone-studio-male-portrait-1791270366492-hw6r.jpg"
-    ],
+    "additionalImages": [],
     "promptText": "A professional high-end studio portrait of a young South Asian man, short textured dark hair with intentional messy volume, clean facial skin with realistic pores, focused and serene expression looking slightly off-camera. The subject is wearing a simple, high-quality black crew-neck sweater with subtle fabric texture. The composition is a tight close-up shot capturing head and shoulders, with the camera positioned at eye level. The lighting is masterfully crafted using a dramatic cinematic setup: a brilliant warm golden rim light strikes the top and side of his hair and face, casting long shadows, while a faint, moody cool teal backlight creates a subtle glow on the opposite shoulder. The background is a solid, deep charcoal black that provides maximum contrast. The image is captured with an 85mm f/1.4 lens, resulting in a buttery smooth background falloff and razor-sharp focus on the subject's eyes. The color grading is cinematic, balancing rich amber highlights against deep, ink-black shadows with a subtle teal tint, high-resolution textures, hyper-realistic, 8k, aspect ratio 3:4",
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "dramatic-dual-tone-studio-male-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "isPremium": true,
@@ -7977,19 +7988,17 @@
     "title": "Golden Hour Lakeview Sunset Portrait",
     "variables": [],
     "negativePrompt": "",
-    "updatedAt": "2026-11-02T07:42:39.781Z",
+    "updatedAt": "2026-12-01T05:28:59.257Z",
     "slug": "golden-hour-lakeview-sunset-portrait",
     "parameters": {
       "isPremium": true
     },
-    "additionalImages": [
-      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/golden-hour-lakeview-sunset-portrait-1791269151736-gxib.jpg"
-    ],
+    "additionalImages": [],
     "imageAlt": "Golden Hour Lakeview Sunset Portrait",
     "promptText": "A cinematic, wide-angle full-body shot of a young man standing on a rugged, winding dirt path that cuts through a lush green landscape by a lake. The subject is wearing a light-blue button-down denim-style shirt, dark tailored trousers, and clean white sneakers. He is captured in a pensive pose, one hand in his pocket. The scene is illuminated by dramatic, cinematic golden hour lighting, with the sky filled with intense, saturated streaks of fiery orange, glowing gold, and deep violet cloud formations. The lake reflects the brilliant sky, creating a high-contrast, surreal, and deeply atmospheric environment. The ground texture shows deep wheel ruts in the earth, leading the eye into the far distance. Every detail is rendered with sharp, high-fidelity clarity, featuring professional color grading that emphasizes the rich warmth of the sunset and the cool depth of the water. The composition is balanced and expansive, evoking a sense of profound solitude and wanderlust, captured with high-dynamic-range photography, aspect ratio 3:4.",
     "id": "prompt-1791269159647",
     "isTrending": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1791269085539.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@daf1282702ca220ee5f9ce873d8bcc22c337d27e/prompts/golden-hour-lakeview-sunset-portrait.webp",
     "tags": [
       "Golden Hour",
       "Sunset Portrait",
@@ -8004,23 +8013,27 @@
     "imageHeight": 1536,
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "golden-hour-lakeview-sunset-portrait.webp",
+    "affiliateProducts": []
   },
   {
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1793338800499.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@6f3adc90aef532443b477361080531090a9e86ac/prompts/golden-hour-solitude-portrait.webp",
     "imageHeight": 1536,
     "imageAlt": "Golden Hour Solitude Portrait",
-    "additionalImages": [
-      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/slide-1793338802345-tkb2.jpg"
-    ],
+    "additionalImages": [],
     "imageFileName": "golden-hour-solitude-portrait.webp",
     "id": "prompt-1791269060285",
     "isNoIndex": true,
     "negativePrompt": "",
     "tags": [
-      "Goldenhour",
-      "Cinematicportrait",
+      "Cinematic Portrait",
+      "Golden Hour",
+      "Lifestyle Photography",
       "Backlit",
+      "35mm Photography",
+      "Rim Lighting",
+      "Coastal Aesthetic",
       "Linenfashion",
       "Naturephotography",
       "Lensflare",
@@ -8038,7 +8051,7 @@
     "imageWidth": 1024,
     "isFeatured": false,
     "slug": "golden-hour-solitude-portrait",
-    "updatedAt": "2026-11-04T04:18:12.847Z",
+    "updatedAt": "2026-12-01T05:31:50.465Z",
     "affiliateProducts": [],
     "preferredGender": [
       "male"
@@ -8046,7 +8059,7 @@
   },
   {
     "negativePrompt": "",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1791173340746.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@3364bdfeb93501c9a518e27c6f36e4b336836d84/prompts/professional-studio-portrait-the-inviting-gesture.webp",
     "isTrending": false,
     "slug": "professional-studio-portrait-the-inviting-gesture",
     "isNoIndex": true,
@@ -8056,7 +8069,7 @@
     "imageWidth": 1024,
     "title": "Professional Studio Portrait: The Inviting Gesture",
     "additionalImages": [],
-    "updatedAt": "2026-11-05T12:06:12.764Z",
+    "updatedAt": "2026-12-01T05:33:10.647Z",
     "tags": [
       "Portrait Photography",
       "Studio Portrait",
@@ -8076,16 +8089,16 @@
     "variables": [],
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "professional-studio-portrait-the-inviting-gesture.webp",
+    "affiliateProducts": []
   },
   {
     "id": "prompt-1791171732939",
     "parameters": {
       "isPremium": true
     },
-    "additionalImages": [
-      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/ethereal-grassland-scooter-portrait-1791171722701-bjb6.jpg"
-    ],
+    "additionalImages": [],
     "negativePrompt": "",
     "isNoIndex": true,
     "category": "Lifestyle & Portrait Photography",
@@ -8095,7 +8108,7 @@
     "imageWidth": 1024,
     "isPremium": true,
     "title": "Ethereal Grassland Scooter Portrait",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1791171594932.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@eb0ec289b9b2878f58246781acf1bd60dfb838a3/prompts/ethereal-grassland-scooter-portrait.webp",
     "promptText": "Full body medium shot of a beautiful young South Asian woman with a friendly, radiant smile, sitting gracefully on a modern white scooter parked in the middle of a vast, dreamy field of tall swaying green grass and fluffy white feathery blooms. The woman is wearing a white feminine puffed-sleeve blouse with a sweetheart neckline and classic blue wide-leg jeans, her dark hair pulled back neatly. She has one hand resting softly against her face, body angled toward the lens. The background is a soft, out-of-focus meadow under an overcast, bright white sky. The lighting is ethereal, diffuse, and high-key, creating an airy and clean aesthetic. Shot on an 85mm lens, f/1.8 aperture, professional color grading, soft pastel tones, high-end photographic realism, sharp focus on the subject with creamy bokeh on the tall grass, 8k resolution, cinematic portraiture, aspect ratio 3:4",
     "tags": [
       "Portrait Photography",
@@ -8108,18 +8121,20 @@
       "Scooter Photography"
     ],
     "imageHeight": 1536,
-    "updatedAt": "2026-11-04T04:18:14.877Z",
+    "updatedAt": "2026-12-01T05:33:52.888Z",
     "isTrending": false,
     "imageAlt": "Ethereal Grassland Scooter Portrait",
     "preferredGender": [
       "female"
-    ]
+    ],
+    "imageFileName": "ethereal-grassland-scooter-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "isFeatured": false,
     "imageWidth": 1024,
     "imageAlt": "Natural Outdoor Portrait with Acid Wash Denim",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1791171473190.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@bc2b448543240ea6a34597859849d3a79ee0afb9/prompts/natural-outdoor-portrait-with-acid-wash-denim.webp",
     "isNoIndex": true,
     "promptText": "A natural realistic photo of a handsome young man with dark wavy hair and a defined jawline, wearing a light-wash acid-bleached denim jacket over a plain white t-shirt. The subject is posing outdoors, sitting and leaning his back against a teal painted metal structure, one arm raised with his hand resting against his forehead. He has an engaging, direct gaze into the lens. The background consists of sun-drenched, green trees, no blur. aspect ratio 3:4.\n\nphotorealistic, highly realistic photography, authentic real-life appearance, natural human anatomy, realistic body proportions, natural facial features, realistic skin texture, natural skin imperfections, authentic hair texture, realistic hair strands, natural fabric texture, realistic clothing folds, physically accurate lighting, natural directional light, realistic highlights, realistic shadows, soft natural shadows, accurate light falloff, realistic reflections, natural ambient light, realistic exposure, balanced dynamic range, natural contrast, realistic color reproduction, natural skin tones, cinematic but realistic color grading, subtle filmic color grade, natural colors, muted highlights, controlled saturation, realistic atmospheric depth, natural haze, realistic depth of field, natural lens blur, optical bokeh, realistic foreground blur, realistic background separation, natural perspective, realistic camera perspective, full-frame camera look, natural focal length, realistic lens characteristics, subtle lens imperfections, natural motion, realistic environmental details, authentic textures, fine photographic detail, subtle film grain, natural noise, realistic light diffusion, soft atmospheric falloff, realistic environmental reflections, believable integration with the environment, physically consistent shadows, natural contact shadows, realistic edge blending, authentic photographic imperfections, candid photography feel, spontaneous natural expression, unstaged appearance, documentary photography feel, real phone camera photography, natural smartphone camera processing, realistic exposure variation, non-perfect framing, natural composition, true-to-life appearance, no artificial beauty retouching, no plastic skin, no CGI appearance, no 3D render, no digital painting, no illustration, no excessive HDR, no oversharpening, no oversaturation, no artificial glow, no fake bokeh, no unrealistic skin smoothing",
     "tags": [
@@ -8135,7 +8150,7 @@
     "id": "prompt-1791171567901",
     "isTrending": false,
     "title": "Natural Outdoor Portrait with Acid Wash Denim",
-    "updatedAt": "2026-11-05T12:06:10.340Z",
+    "updatedAt": "2026-12-01T05:35:39.321Z",
     "parameters": {
       "isPremium": false
     },
@@ -8148,11 +8163,13 @@
     "negativePrompt": "",
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "natural-outdoor-portrait-with-acid-wash-denim.webp",
+    "affiliateProducts": []
   },
   {
     "isTrending": false,
-    "updatedAt": "2026-11-02T07:42:42.821Z",
+    "updatedAt": "2026-12-01T05:37:58.594Z",
     "promptText": "A professional fine-art triptych photography composition. Three vertically stacked panels featuring a user standing in a vast, dense wheat field during a breathtaking sunset. The subject is wearing their original uploaded clothes. In the top panel, he stands tall, back to the camera, overlooking the horizon. In the middle panel, he reaches a hand up to touch his forehead in a gesture of contemplation. In the bottom panel, he is bowed, head in hands in a deep, reflective posture. The lighting is strong backlighting, creating a sharp silhouette of the subject and golden rim-lighting on the wheat stalks. The color palette for each panel is stylized: the first a vivid lime green sunset, the second a rich amber-orange dusk, and the third a deep, surreal cyan and teal twilight. The camera uses a low-angle shot to elevate the wheat heads against the sky. Cinematic, high-contrast, artistic color grading, dreamy atmosphere, sharp focus on the immediate foreground stalks, soft bokeh in the distance, aspect ratio 3:4 --ar 3:4 --style raw --v 6.1 --s 250",
     "variables": [],
     "id": "prompt-1791170755138",
@@ -8166,14 +8183,11 @@
       "Atmospheric",
       "Contemplation"
     ],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1791170697864.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@cc699a1384e654e91bf25f66f9db519bff32bbfa/prompts/cinematic-silhouette-portraiture-the-contemplative-traveler.webp",
     "isFeatured": false,
     "imageAlt": "Cinematic Silhouette Portraiture: The Contemplative Traveler",
     "isPremium": true,
-    "additionalImages": [
-      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/cinematic-silhouette-contemplative-traveler-1791170744705-914n.jpg",
-      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/cinematic-silhouette-contemplative-traveler-1791170749836-4ydh.jpg"
-    ],
+    "additionalImages": [],
     "imageWidth": 1024,
     "title": "Cinematic Silhouette Portraiture: The Contemplative Traveler",
     "negativePrompt": "",
@@ -8186,7 +8200,9 @@
     "imageHeight": 1536,
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "cinematic-silhouette-portraiture-the-contemplative-traveler.webp",
+    "affiliateProducts": []
   },
   {
     "imageWidth": 1024,
@@ -8195,12 +8211,12 @@
     "isNoIndex": true,
     "title": "Golden Hour Cinematic Portrait Triptych",
     "promptText": "Subject & Presentation: A young man with dark, styled hair and a soft, contemplative facial expression. His skin tone is warm, reflecting the golden hour light, showing natural texture. Pose & Body Language: The triptych shows three variations of his movement: in the first, he is partially obscured by tall grass; in the second, he is looking up at the sky with his chin lifted; in the third, he is captured in a side profile, looking off into the distance. Composition & Framing: A vertical triptych layout consisting of three stacked landscape-oriented frames. Each frame utilizes rule-of-thirds composition, with tall, out-of-focus grass blades in the immediate foreground creating depth and a cinematic frame. Camera & Optical Physics: Shot with a 35mm lens, f/2.8 aperture, cinematic look, shallow depth of field, high-resolution digital photography. Lighting Dynamics: Warm, golden, directional light from the setting sun, creating a strong rim light effect on the subject and the grass. High contrast with deep shadows. Color Grading & Palette: Rich sunset palette: deep oranges, warm golds, soft teals in the shadows, and vibrant earthy greens, professionally color-graded for a filmic aesthetic, aspect ratio 9:16",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1791170291428.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@94fe6438357588dcfc47bf6b8618eb09557e6181/prompts/golden-hour-cinematic-portrait-triptych.webp",
     "negativePrompt": "",
     "imageAlt": "Golden Hour Cinematic Portrait Triptych",
     "slug": "golden-hour-cinematic-portrait-triptych",
     "isTrending": false,
-    "updatedAt": "2026-11-02T07:42:44.427Z",
+    "updatedAt": "2026-12-01T05:39:27.314Z",
     "parameters": {
       "isPremium": true
     },
@@ -8210,17 +8226,24 @@
     "isPremium": true,
     "imageHeight": 1536,
     "tags": [
-      "Goldenhour",
+      "Cinematic Photography",
+      "Golden Hour",
+      "Portrait Triptych",
+      "High-resolution",
+      "Filmic Aesthetic",
+      "Professional Portrait",
+      "35mm Len",
       "Cinematicportrait",
       "Photographytriptych",
       "85mmlen",
       "Filmgrain",
-      "Maleportrait",
-      "Naturallightphotography"
+      "Maleportrait"
     ],
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "golden-hour-cinematic-portrait-triptych.webp",
+    "affiliateProducts": []
   },
   {
     "slug": "golden-hour-serenity-ethereal-portrait-in-wildflower-field",
@@ -8231,7 +8254,7 @@
     },
     "imageAlt": "Golden Hour Serenity: Ethereal Portrait in Wildflower Field",
     "negativePrompt": "",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1791169798893.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@870b54bef6bb2b7449c1f1bc68a6906b3e80abd3/prompts/golden-hour-serenity-ethereal-portrait-in-wildflower-field.webp",
     "imageWidth": 1024,
     "tags": [
       "Golden-hour",
@@ -8243,11 +8266,9 @@
       "Nature-vibe"
     ],
     "isFeatured": false,
-    "updatedAt": "2026-11-05T12:06:06.972Z",
+    "updatedAt": "2026-12-01T05:42:25.716Z",
     "promptText": "A breathtaking fine-art portrait of a beautiful young person with tousled chestnut hair lying peacefully amidst a vibrant meadow of wild poppies, daisies, and purple cornflowers. They have their eyes closed, wearing a soft light-brown linen button-down shirt, one arm resting comfortably behind their head, their other hand gently holding a small wildflower bouquet against their chest. The lighting is pure golden hour, with warm, soft sunlight illuminating their smooth skin and casting delicate, dappled shadows across their face. Shot on 85mm portrait lens, wide aperture f/1.8, creating a gorgeous creamy bokeh effect in the background of rolling hills. The atmosphere is romantic, serene, and ethereal, with high-quality textures, hyper-realistic skin details, cinematic color grading, warm golden tones, soft filmic grain, nostalgic aesthetic, masterpiece composition --ar 3:4 --style raw --v 6.1 --s 250",
-    "additionalImages": [
-      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/golden-hour-serenity-wildflower-portrait-1791169891622-436r.jpg"
-    ],
+    "additionalImages": [],
     "variables": [],
     "category": "Photorealistic & Portraits",
     "id": "prompt-1791169903471",
@@ -8257,7 +8278,9 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "golden-hour-serenity-ethereal-portrait-in-wildflower-field.webp",
+    "affiliateProducts": []
   },
   {
     "isFeatured": false,
@@ -8270,56 +8293,63 @@
     "isNoIndex": true,
     "isTrending": false,
     "slug": "ethereal-rainbow-prism-portrait",
-    "additionalImages": [
-      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/ethereal-rainbow-prism-portrait-slide-1-muuo5tkz.jpg"
-    ],
+    "additionalImages": [],
     "variables": [],
     "parameters": {
       "isPremium": true
     },
     "isPremium": true,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1791169474304.jpg",
-    "updatedAt": "2026-11-02T07:42:45.953Z",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@ea1401b6c94e76f5bd0529e65898304e47522762/prompts/ethereal-rainbow-prism-portrait.webp",
+    "updatedAt": "2026-12-01T05:42:27.412Z",
     "tags": [
+      "Cinematic Portrait",
+      "Prism Lighting",
+      "Male Model Portrait",
+      "Artistic Photography",
+      "High Fashion Portrait",
+      "Film Grain Aesthetic",
+      "Creative Editorial",
       "Prism Photography",
       "Golden Hour",
       "Dramatic Lighting",
       "Male Portrait",
-      "Cinematic Aesthetic",
-      "Soft Glow",
-      "Editorial Photography",
-      "Hyperrealistic"
+      "Cinematic Aesthetic"
     ],
     "id": "prompt-1791169529055",
     "imageAlt": "Ethereal Rainbow Prism Portrait",
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "ethereal-rainbow-prism-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "slug": "golden-hour-leisure-portrait",
     "promptText": "A highly detailed, photorealistic depiction of a person with wavy, dark, tousled hair, sitting in a vibrant, lush field of daisies and yellow wildflowers, reading an open book in their lap, wearing a light blue vertical-striped button-up shirt, baggy light-wash denim jeans, and clean white sneakers. The subject's skin texture is highly realistic, showing natural pores and lighting. The background is a stunning, breathtaking anime-inspired landscape with a rolling green hill leading to a distant city under a massive, expansive blue sky filled with towering, majestic, painterly white cumulus clouds. The lighting is golden hour, with warm, radiant sunlight filtering through the sky, creating prominent lens flares and a soft, ethereal glow over the entire scene. Beside the subject on the grass lies a smartphone, a small vintage camera, and black over-ear headphones. The overall aesthetic combines realistic human character detail with a dreamlike, high-end 3D anime-style environment, featuring no 2D sketch lines, vibrant saturated colors, rich textures, high-contrast shadows, cinematic composition, and a serene, nostalgic atmosphere. Aspect ratio 3:4",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1791167974098.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@d4a3ad0605066b91a7015c3b618ab432fb809e20/prompts/golden-hour-leisure-portrait.webp",
     "imageAlt": "Golden Hour Leisure Portrait",
     "isTrending": false,
     "isNoIndex": true,
     "imageWidth": 1024,
     "isFeatured": false,
     "id": "prompt-1791168246728",
-    "updatedAt": "2026-11-05T12:06:01.885Z",
-    "category": "Lifestyle & Travel Photography",
+    "updatedAt": "2026-12-01T05:44:50.009Z",
+    "category": "Digital Art & Creative Portraiture",
     "tags": [
-      "Candid Photography",
       "Golden Hour",
+      "Anime Style",
+      "Photorealistic Portrait",
+      "Cinematic Lighting",
+      "Nostalgic Atmosphere",
+      "Creative Portraiture",
+      "Digital Art",
+      "Candid Photography",
       "Summer Aesthetic",
       "Lifestyle Portrait",
       "Scenic Landscape",
-      "Film Look",
-      "Travel Vibe"
+      "Film Look"
     ],
-    "additionalImages": [
-      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/golden-hour-leisure-portrait-1791168224200-7d73.jpg"
-    ],
+    "additionalImages": [],
     "imageHeight": 1536,
     "isPremium": false,
     "negativePrompt": "",
@@ -8331,11 +8361,13 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "golden-hour-leisure-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "imageAlt": "Golden Hour Editorial Portraiture",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1791083413682.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@0cd6e906e082faf4e75a128cab274903350aa779/prompts/golden-hour-editorial-portraiture.webp",
     "isNoIndex": true,
     "parameters": {
       "isPremium": false
@@ -8345,20 +8377,22 @@
     "id": "prompt-1791083458732",
     "isFeatured": false,
     "imageWidth": 1024,
-    "updatedAt": "2026-11-05T12:06:01.112Z",
-    "additionalImages": [
-      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/golden-hour-editorial-portraiture-1791086085616-rd7m.jpg"
-    ],
+    "updatedAt": "2026-12-01T05:45:04.548Z",
+    "additionalImages": [],
     "category": "Fashion & Editorial Photography",
     "tags": [
+      "Editorial Photography",
+      "Golden Hour Portrait",
+      "Cinematic Lighting",
+      "Triptych Collage",
+      "Fashion Portrait",
+      "Professional Model",
+      "High-end Photography",
       "Editorial",
       "Menswear",
       "Luxury",
       "Goldenhour",
-      "Portraitphotography",
-      "Triptych",
-      "Cinematic",
-      "Summerstyle"
+      "Portraitphotography"
     ],
     "promptText": "Professional editorial photography triptych collage of a stunning young man with olive skin and dark wavy hair, wearing a high-quality white linen button-down shirt with rolled-up sleeves. In the top panel, he is captured from the chest up, one hand gently placed in his hair, gaze directed at the camera, wearing a silver luxury wristwatch and thin metallic bracelet. The middle panel shows a tight close-up of his torso with arms crossed, highlighting the texture of the linen fabric, a delicate gold shell necklace, and a high-end black-faced diver watch on his wrist. The bottom panel features an intimate headshot with a downward head tilt. Background is a dramatic, moody beach at twilight, with deep indigo and blazing scarlet sunset hues reflecting on the dark, rhythmic ocean waves. The lighting is cinematic, combining the fading natural light with soft, professional fill on the subject's face, creating a strong silhouette against the vibrant horizon. Rich color palette, deep contrast, sharp details, organic skin texture, shot on 50mm lens, f/2.8, high resolution, filmic atmosphere. Aspect ratio 3:4",
     "negativePrompt": "",
@@ -8368,26 +8402,33 @@
     "variables": [],
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "golden-hour-editorial-portraiture.webp",
+    "affiliateProducts": []
   },
   {
     "id": "prompt-1791082589173",
     "isTrending": false,
-    "updatedAt": "2026-11-05T12:05:59.446Z",
+    "updatedAt": "2026-12-01T05:48:25.318Z",
     "negativePrompt": "",
     "promptText": "Professional cinematic portrait of a lone young man standing in a vast, expansive mountain field during a misty, overcast morning. The subject is wearing an stylish ombre-patterned button-down shirt and dark slim-fit denim jeans. His head is bowed in deep contemplation, dark messy hair obscuring his eyes, arms hanging limp by his sides, posture slumped with melancholy. The background features rolling hills leading to majestic, hazy blue-grey mountains in the far distance, creating a sense of scale and loneliness. High-end photography, 85mm lens, f/2.8, sharp focus on the subject with soft atmospheric compression of the distant landscape. Muted color palette with deep teals, cool greys, and desaturated earthy tones. Soft, even lighting with no harsh shadows. Hyper-realistic skin textures, organic clothing fabric detail, high resolution, cinematic film grain. Aspect ratio 3:4",
     "tags": [
+      "Cinematic Portrait",
+      "Moody Photography",
+      "Editorial Style",
+      "Melancholic Aesthetic",
+      "Nature Photography",
+      "Fashion Photography",
+      "85mm Portrait",
       "Moody Portrait",
       "Alpine Landscape",
       "Cinematic Photography",
       "Pensive Aesthetic",
-      "Mountain Photography",
-      "Editorial Fashion",
-      "Cold Tone"
+      "Mountain Photography"
     ],
     "isPremium": false,
     "imageWidth": 1024,
-    "category": "Lifestyle & Travel Photography",
+    "category": "Fashion & Editorial Photography",
     "variables": [],
     "isFeatured": false,
     "isNoIndex": true,
@@ -8399,14 +8440,16 @@
       "isPremium": false
     },
     "additionalImages": [],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1791082554058.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@ca74ec022a9ee67fd94acd3a71680ed12629d2ac/prompts/melancholic-alpine-editorial-portrait.webp",
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "melancholic-alpine-editorial-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "negativePrompt": "",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1791080834478.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@76b5943901295e7d72ac9222f996a789e859b3e1/prompts/autumnal-romance-golden-hour-portrait.webp",
     "isTrending": false,
     "slug": "autumnal-romance-golden-hour-portrait",
     "isNoIndex": true,
@@ -8416,15 +8459,20 @@
     "title": "Autumnal Romance: Golden Hour Portrait",
     "imageWidth": 1024,
     "additionalImages": [],
-    "updatedAt": "2026-11-05T12:05:57.037Z",
+    "updatedAt": "2026-12-01T05:48:28.673Z",
     "tags": [
+      "Autumn Portrait",
+      "Golden Hour Photography",
+      "Cinematic Couple Shot",
+      "Photorealistic",
+      "Romantic Aesthetic",
+      "35mm Film Style",
+      "Fall Foliage",
       "Couples Photography",
       "Golden Hour",
       "Autumn Leave",
       "Intimate Portrait",
-      "Cinematic Lighting",
-      "Candid Moment",
-      "Outdoor Lifestyle"
+      "Cinematic Lighting"
     ],
     "category": "Photorealistic & Portraits",
     "imageHeight": 1536,
@@ -8436,7 +8484,9 @@
     "variables": [],
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "autumnal-romance-golden-hour-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "imageAlt": "Golden Hour Urban Nomad Portrait",
@@ -8450,7 +8500,7 @@
     "isFeatured": false,
     "imageWidth": 1024,
     "id": "prompt-1791080626400",
-    "updatedAt": "2026-11-05T12:05:55.852Z",
+    "updatedAt": "2026-12-01T05:50:23.253Z",
     "negativePrompt": "",
     "tags": [
       "Goldenhour",
@@ -8468,14 +8518,15 @@
       "isPremium": false
     },
     "additionalImages": [],
+    "status": "trash",
     "preferredGender": [
       "male"
-    ]
+    ],
+    "previousStatus": "published",
+    "deletedAt": "2026-12-01T05:50:23.253Z"
   },
   {
-    "additionalImages": [
-      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/ethereal-dual-exposure-cinematic-portrait-1791086248584-ht3a.jpg"
-    ],
+    "additionalImages": [],
     "imageHeight": 1536,
     "isNoIndex": true,
     "category": "Photorealistic & Portraits",
@@ -8492,13 +8543,13 @@
       "Moody",
       "Volumetric-fog"
     ],
-    "updatedAt": "2026-11-02T07:42:51.910Z",
+    "updatedAt": "2026-12-01T05:49:50.200Z",
     "isTrending": false,
     "title": "Ethereal Dual-Exposure Cinematic Portrait",
     "promptText": "A hyper-realistic professional studio portrait of a man with curly hair wearing a black turtleneck, captured in a dramatic dual-tone lighting setup. The subject is illuminated by deep electric blue rim lighting on the right side and glowing crimson red light on the left, creating a split-color mood. A translucent, glowing red silhouette of the same subject appears as a phantom-like double exposure ghosting effect in the background smoke. Soft volumetric fog fills the frame, high-contrast chiaroscuro aesthetic, 8k resolution, cinematic color grading, sharp focus on facial features, shot on 85mm lens, f/1.8, shallow depth of field, sleek studio background, moody atmosphere. Aspect ratio 3:4",
     "isPremium": true,
     "negativePrompt": "",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/ethereal-dual-exposure-cinematic-portrait.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@c14a03c3487f90af131cebbf66b0844dbba24e70/prompts/ethereal-dual-exposure-cinematic-portrait.webp",
     "slug": "ethereal-dual-exposure-cinematic-portrait",
     "imageAlt": "Ethereal Dual-Exposure Cinematic Portrait",
     "isFeatured": false,
@@ -8506,7 +8557,9 @@
     "imageWidth": 1024,
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "ethereal-dual-exposure-cinematic-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "isFeatured": false,
@@ -8514,35 +8567,40 @@
     "isPremium": true,
     "variables": [],
     "imageAlt": "Minimalist Festive Birthday Portrait Concept",
-    "updatedAt": "2026-11-02T07:42:52.573Z",
+    "updatedAt": "2026-12-01T05:51:28.465Z",
     "promptText": "A professional high-quality graphic design poster in 9:16 aspect ratio. The central subject is a beautiful young woman smiling warmly, depicted in elegant monochrome, wearing a traditional Kerala off-white saree with gold zari borders. She is positioned over a large, solid mustard-yellow circular graphic. The background is a textured, vintage-feel off-white paper canvas. Surrounding the subject are artistic elements: abstract sweeping copper-colored wavy lines, stylized green botanical leaf illustrations, and soft semi-transparent digital cloud motifs. A large, hyper-realistic, vibrant yellow sunflower is prominently placed in the bottom left foreground, adding a pop of color. The overall style is a modern, artistic birthday greeting card, clean composition, high-end professional graphic design layout, soft studio lighting, balanced negative space, elegant typography at the bottom, crisp details, 8k resolution, minimalist aesthetic. Aspect ratio 2:3",
-    "additionalImages": [
-      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/minimalist-festive-birthday-portrait-1791086308034-76hm.jpg"
-    ],
+    "additionalImages": [],
     "id": "prompt-1791027100120",
     "slug": "minimalist-festive-birthday-portrait-concept",
     "isTrending": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1791027067286.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@961d9032b3b43bf077dc3ba0e579199f29b979c0/prompts/minimalist-festive-birthday-portrait-concept.webp",
     "parameters": {
       "isPremium": true
     },
     "imageHeight": 1536,
     "tags": [
+      "Minimalist Birthday Card",
+      "Kerala Saree Portrait",
+      "Graphic Design Poster",
+      "Festive Greeting Card",
+      "Artistic Portrait",
+      "Modern Graphic Art",
+      "Cultural Creative",
       "Birthday Portrait",
       "Minimalist Graphic Design",
       "Kasavu Saree",
       "Contemporary Portraiture",
-      "Sunflower Illustration",
-      "High-end Branding",
-      "Vector Style Element"
+      "Sunflower Illustration"
     ],
     "title": "Minimalist Festive Birthday Portrait Concept",
-    "category": "Digital Art & Creative Portraiture",
+    "category": "Digital Art & Creative Illustration",
     "isNoIndex": true,
     "negativePrompt": "",
     "preferredGender": [
       "female"
-    ]
+    ],
+    "imageFileName": "minimalist-festive-birthday-portrait-concept.webp",
+    "affiliateProducts": []
   },
   {
     "slug": "timeless-elegance-masculine-editorial-portrait",
@@ -8555,19 +8613,22 @@
     },
     "imageAlt": "Timeless Elegance: Masculine Editorial Portrait",
     "negativePrompt": "",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1791004528252.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@bcd2f24a999c49a19ea48258f7eee6562dc403c9/prompts/timeless-elegance-masculine-editorial-portrait.webp",
     "imageWidth": 1024,
     "tags": [
+      "Masculine Portrait",
       "Editorial Photography",
-      "Male Model",
       "Portrait Photography",
-      "Minimalist Fashion",
       "Cinematic Lighting",
+      "High Fashion",
+      "Male Model",
+      "Realistic Photography",
+      "Minimalist Fashion",
       "Street Style",
       "Hyper-realistic"
     ],
     "isFeatured": false,
-    "updatedAt": "2026-11-05T12:05:52.268Z",
+    "updatedAt": "2026-12-01T05:52:32.385Z",
     "promptText": "A professional portrait of a handsome young man leaning his forearms on a weathered, dark stone balustrade of a balcony. He wears a crisp white linen shirt, slightly open at the collar, featuring a minimal silver rectangular pendant necklace. His expression is calm, steady, and engaging, with direct eye contact. The background shows the slightly distressed, off-white facade of an old building with large, dark-framed windows. The composition is a medium shot, framed by out-of-focus green foliage in the immediate foreground, adding depth. The lighting is soft and natural, characteristic of an overcast day, providing subtle, flattering contouring on his face. Shot on an 85mm portrait lens at f/1.8, creating a beautiful bokeh effect. High-resolution, cinematic quality, realistic skin micro-textures, organic film grain, professional color grading with cool, muted tones in the environment and clean highlights on the white shirt. Natural bright sunlight. Aspect ratio 2:3",
     "additionalImages": [],
     "variables": [],
@@ -8578,21 +8639,28 @@
     "isPremium": false,
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "timeless-elegance-masculine-editorial-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "tags": [
+      "Streetwear",
+      "Neon-aesthetic",
+      "Fashion-editorial",
+      "Vintage-style",
+      "Portrait-photography",
+      "Cinematic-lighting",
+      "Street-style",
       "Neon Fashion",
       "Streetwear Editorial",
       "Vintage Car",
       "High Fashion Portrait",
-      "Urban Aesthetic",
-      "Cinematic Lighting",
-      "80s Retro Vibe"
+      "Urban Aesthetic"
     ],
     "imageAlt": "Neon Streetwear Editorial Portrait",
-    "updatedAt": "2026-11-02T07:43:20.567Z",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/neon-streetwear-editorial-portrait.jpg",
+    "updatedAt": "2026-12-01T05:53:07.229Z",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@3ea30faaf372573c12edab824242db618012d335/prompts/neon-streetwear-editorial-portrait.webp",
     "additionalImages": [],
     "negativePrompt": "",
     "isPremium": true,
@@ -8614,17 +8682,24 @@
     "isFeatured": false,
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "neon-streetwear-editorial-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "tags": [
+      "Black And White Photography",
+      "Fashion Editorial",
+      "Minimalist Portrait",
+      "Mens Fashion",
+      "High Fashion",
+      "Studio Lighting",
+      "Monochrome Style",
       "Monochrome",
       "Editorial",
       "Minimalist",
       "Studio-portrait",
-      "Fashion-photography",
-      "High-contrast",
-      "Classic-style"
+      "Fashion-photography"
     ],
     "promptText": "Black and white medium portrait of a young South Asian man with voluminous messy curly dark hair and round dark sunglasses. He wears a light-colored cotton tank top and an oversized black jacket sliding down off his right shoulder. Confident posture, tilted head, hands clasped low, looking down at the camera. Minimalist white wall background decorated with scattered monochrome portrait posters. Soft studio lighting with crisp shadows, 50mm lens perspective, f/2.2 aperture, sharp subject focus with shallow depth of field. Aspect ratio 3:4",
     "isNoIndex": true,
@@ -8635,28 +8710,30 @@
     "negativePrompt": "",
     "category": "Fashion & Editorial Photography",
     "additionalImages": [],
-    "updatedAt": "2026-11-02T07:43:21.170Z",
+    "updatedAt": "2026-12-01T05:55:28.678Z",
     "slug": "minimalist-black-and-white-fashion-editorial",
     "imageHeight": 1536,
     "imageAlt": "Minimalist Black and White Fashion Editorial",
     "isPremium": true,
     "id": "prompt-1790862446598",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1790862428893.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@645ad350cd2e03030baf23e1d69a516dcae838e9/prompts/minimalist-black-and-white-fashion-editorial.webp",
     "variables": [],
     "parameters": {
       "isPremium": true
     },
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "minimalist-black-and-white-fashion-editorial.webp",
+    "affiliateProducts": []
   },
   {
-    "category": "Lifestyle & Creative Portraiture",
+    "category": "Lifestyle & Portrait Photography",
     "isPremium": false,
     "additionalImages": [],
     "title": "Modern Urban Lifestyle Portrait",
     "variables": [],
-    "updatedAt": "2026-11-05T12:05:47.968Z",
+    "updatedAt": "2026-12-01T05:55:58.629Z",
     "slug": "modern-urban-lifestyle-portrait",
     "parameters": {
       "isPremium": false,
@@ -8664,30 +8741,37 @@
       "additionalImageFileNames": []
     },
     "promptText": "A professional medium shot of a handsome young man with thick, voluminous, wavy dark hair and a clean-shaven face. He is wearing a crisp black long-sleeved button-up shirt with sleeves slightly rolled up, and off-white chino trousers. A modern wristwatch is visible on his left wrist. The subject stands in the center of a sleek, brightly lit modern shopping mall corridor with polished reflective marble floors. The background features a glass storefront with the word 'ZARA' clearly visible in elegant black typography. Lighting is clean and balanced, consisting of soft ambient overhead lighting that creates smooth skin textures and subtle shadows. The shot is captured with an 85mm portrait lens, featuring a shallow depth of field that keeps the subject in sharp focus while softly blurring the distant environment. The atmosphere is calm and contemporary. High-resolution, cinematic quality, 8k, detailed skin pores, realistic textile folds, natural lighting. Aspect ratio 3:4",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1790862037440.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@884aa061b84a838e7582381a586982575d8e37b2/prompts/modern-urban-lifestyle-portrait.webp",
     "imageAlt": "Modern Urban Lifestyle Portrait",
     "isTrending": false,
     "imageWidth": 1024,
     "isFeatured": false,
     "negativePrompt": "",
     "tags": [
+      "Mens Fashion Portrait",
+      "Urban Lifestyle Photography",
+      "Street Style Editorial",
+      "Photorealistic Portrait",
+      "Commercial Fashion Shot",
+      "Modern Mall Aesthetic",
       "Menswear",
       "Streetstyle",
       "Portraitphotography",
       "Urbanfashion",
       "Minimalist",
-      "Candidportrait",
-      "Modernlifestyle"
+      "Candidportrait"
     ],
     "id": "prompt-1790862118337",
     "imageHeight": 1536,
     "isNoIndex": true,
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "modern-urban-lifestyle-portrait.webp",
+    "affiliateProducts": []
   },
   {
-    "promptText": "A cinematic high-resolution portrait of a stylish young South Asian man standing in a vast meadow of tall, golden-brown dried grass during a dramatic sunset. The subject has short, thick, voluminous dark hair styled upward and a well-groomed beard, wearing black-rimmed sunglasses and an oversized light-colored plaid button-down shirt. His expression is pensive and thoughtful, with one hand resting near his chin and the other tucked into his pocket. The environment is enveloped in a thick, ethereal ground mist that softens the landscape. In the far background, majestic mountain silhouettes rise against a glowing, amber-toned sky with soft, wispy clouds. The lighting is quintessential golden hour, creating a beautiful rim light effect on the edges of the subject's silhouette. Shot with an 85mm portrait lens, f/1.8 aperture, producing a soft, creamy bokeh and professional depth of field. The color grading is moody and cinematic, featuring rich warm highlights and deep, muted shadows. Organic film grain, sharp facial focus, hyper-realistic skin texture, 8k resolution, professional photography. Aspect ratio 3:4",
+    "promptText": "A cinematic high-resolution portrait of user standing in a vast meadow of tall, golden-brown dried grass during a dramatic sunset. The subject has sunglasses His expression is pensive and thoughtful, with one hand resting near his chin and the other tucked into his pocket. The environment is enveloped in a thick, ethereal ground mist that softens the landscape. In the far background, majestic mountain silhouettes rise against a glowing, amber-toned sky with soft, wispy clouds. The lighting is quintessential golden hour, creating a beautiful rim light effect on the edges of the subject's silhouette. Shot with an 85mm portrait lens, f/1.8 aperture, producing a soft, creamy bokeh and professional depth of field. The color grading is moody and cinematic, featuring rich warm highlights and deep, muted shadows. Organic film grain, sharp facial focus, hyper-realistic skin texture, 8k resolution, professional photography. Aspect ratio 3:4",
     "affiliateProducts": [],
     "imageHeight": 1536,
     "isTrending": false,
@@ -8695,28 +8779,31 @@
     "id": "prompt-1790861753711",
     "isFeatured": false,
     "additionalImages": [
-      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/cinematic-golden-hour-portrait-in-misty-meadows-1793681291506-ttqs.jpg",
-      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/cinematic-golden-hour-portrait-in-misty-meadows-1793681320880-p12e.jpg",
-      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/cinematic-golden-hour-portrait-in-misty-meadows-1793681442592-i4ds.webp"
+      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@9f21a17021fc2e53006a7253e048ed98110d6f72/prompts/cinematic-golden-hour-portrait-in-misty-meadows-slide-1.webp"
     ],
     "isNoIndex": true,
     "category": "Photorealistic & Portraits",
     "title": "Cinematic Golden Hour Portrait in Misty Meadows",
     "tags": [
+      "Cinematic Portrait",
+      "Golden Hour Photography",
+      "Misty Meadow",
+      "Hyper-realistic",
+      "8K Portrait",
+      "Depth of Field",
+      "Men's Editorial Style",
       "Goldenhour",
       "Portraitphotography",
       "Cinematiclighting",
       "Fashioneditorial",
-      "Softatmosphere",
-      "Outdoorportrait",
-      "Masculinestyle"
+      "Softatmosphere"
     ],
     "variables": [],
     "negativePrompt": "",
     "isPremium": true,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1790861712658.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@42298b237b934501afca2830c609af957385a63f/prompts/cinematic-golden-hour-portrait-in-misty-meadows.webp",
     "imageFileName": "cinematic-golden-hour-portrait-in-misty-meadows.webp",
-    "updatedAt": "2026-11-03T04:50:55.124Z",
+    "updatedAt": "2026-12-01T05:58:54.477Z",
     "preferredAi": "ChatGPT",
     "parameters": {
       "isPremium": true,
@@ -8738,7 +8825,7 @@
     "parameters": {
       "isPremium": true
     },
-    "updatedAt": "2026-11-02T07:43:23.039Z",
+    "updatedAt": "2026-12-01T05:59:09.677Z",
     "title": "Cinematic Dual-Tone Rim Light Portrait",
     "imageHeight": 1536,
     "isTrending": false,
@@ -8754,14 +8841,16 @@
     ],
     "additionalImages": [],
     "negativePrompt": "",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1790861643828.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@00a395864525f98591e6d29bf38569a846539fef/prompts/cinematic-dual-tone-rim-light-portrait.webp",
     "isNoIndex": true,
     "imageWidth": 1024,
     "imageAlt": "Cinematic Dual-Tone Rim Light Portrait",
     "isFeatured": false,
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "cinematic-dual-tone-rim-light-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "parameters": {
@@ -8771,19 +8860,24 @@
     },
     "category": "Photorealistic & Portraits",
     "tags": [
+      "South Indian Portrait",
+      "Traditional Indian Fashion",
+      "Cinematic Photography",
+      "Photorealistic Portrait",
+      "Cultural Heritage",
+      "85mm Portrait",
+      "Saree Fashion",
       "Indian Heritage",
       "Saree Photography",
       "Golden Hour",
       "Portrait Photography",
-      "Cultural Elegance",
-      "Traditional Jewelry",
-      "Candid Laughter"
+      "Cultural Elegance"
     ],
     "imageHeight": 1536,
     "id": "prompt-1790861342463",
     "isNoIndex": true,
     "isPremium": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1790861238430.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@29d0ccc006a4a16b023d2f5387d10b3e6cf89466/prompts/radiant-heritage-traditional-indian-portraiture.webp",
     "title": "Radiant Heritage: Traditional Indian Portraiture",
     "isFeatured": false,
     "negativePrompt": "",
@@ -8791,13 +8885,15 @@
     "imageAlt": "Radiant Heritage: Traditional Indian Portraiture",
     "imageWidth": 1024,
     "slug": "radiant-heritage-traditional-indian-portraiture",
-    "updatedAt": "2026-11-05T12:05:43.632Z",
+    "updatedAt": "2026-12-01T06:00:54.701Z",
     "isTrending": false,
     "additionalImages": [],
     "promptText": "Professional candid portrait of a stunning South Indian woman, radiant skin with visible micro-texture, joyful wide smile, laughing warmly, eyes sparkling. She is wearing a luxurious deep royal purple silk saree with intricate gold floral embroidery and a heavy gold border, draped elegantly. She wears traditional antique gold jewelry: a thick, ornate choker, jhumka earrings, and gold bangles. Her hair is styled in a thick, long braided ponytail, adorned with fresh white jasmine (gajra) flowers. She is sitting in a sun-drenched outdoor courtyard with stone paving. One hand is holding a yellow marigold flower over a silver bowl filled with more marigolds. 85mm lens, f/1.8, creamy bokeh background, soft morning sunlight, natural highlights, high-end fashion photography, sharp focus on face, vibrant colors, cinematic lighting, 8k resolution, photorealistic, elegant, timeless.",
     "preferredGender": [
       "female"
-    ]
+    ],
+    "imageFileName": "radiant-heritage-traditional-indian-portraiture.webp",
+    "affiliateProducts": []
   },
   {
     "promptText": "A hyper-realistic, cinematic portrait of a man standing amidst a bustling, crowded city street. He is wearing a minimalist, oversized black crew-neck t-shirt featuring a small, detailed graphic print of Michelangelo's 'Creation of Adam' on the chest. He wears sleek, narrow oval-framed black sunglasses, adding to a cool, stoic, and mysterious persona. His hair is styled in a modern, slicked-back look with natural texture. He is posed with one hand in his pocket, looking directly toward the camera with a calm, unwavering gaze. The background consists of a dense, busy crowd that is rendered in intense motion blur, emphasizing his stillness as a point of focus. Shot with an 85mm f/1.4 lens, creating a buttery soft bokeh and extreme depth of field separation. The lighting is natural, cool-toned daylight with subtle, soft rim lighting accentuating his silhouette. The color grade is cinematic, featuring deep shadows, desaturated cool blues and teals, with a slight warm pop on the chest graphic. High-end fashion photography, organic film grain, sharp focus on facial features, 8k resolution, impeccable detail, professional color correction.",
@@ -8811,19 +8907,24 @@
     "category": "Fashion & Editorial Photography",
     "title": "Urban Twilight Streetwear Portrait",
     "tags": [
+      "Streetwear Photography",
+      "Cinematic Portrait",
+      "Hyper-realistic",
+      "Urban Fashion",
+      "85mm Len",
+      "Fashion Editorial",
+      "Portrait Photography",
       "Streetwear Fashion",
       "Urban Editorial",
       "Street Portrait",
       "Shallow Depth of Field",
-      "Cinematic Lighting",
-      "City Crowd",
-      "Dusk Photography"
+      "Cinematic Lighting"
     ],
     "variables": [],
     "negativePrompt": "",
     "isPremium": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1790860737814.jpg",
-    "updatedAt": "2026-11-05T12:05:41.875Z",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@f62ae77b21d9da7d84aa34c666622e9d98f185b6/prompts/urban-twilight-streetwear-portrait.webp",
+    "updatedAt": "2026-12-01T06:00:57.183Z",
     "parameters": {
       "additionalImageFileNames": [],
       "isPremium": false,
@@ -8833,7 +8934,9 @@
     "slug": "urban-twilight-streetwear-portrait",
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "urban-twilight-streetwear-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "negativePrompt": "",
