@@ -1130,7 +1130,7 @@
   },
   {
     "isPremium": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@4f1b69ff3e0bb6dde45b1e53ac60aa80e696aaf5/prompts/prompt-seen-gemini-boy.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@179ecdd7210ff83a218bfa9f060aee150ea27071/prompts/prompt-seen-gemini-boy.jpg",
     "imageFileName": "prompt-seen-gemini-boy.webp",
     "preferredAi": "Gemini",
     "imageAlt": "prompt seen gemini boy",
@@ -1191,7 +1191,7 @@
   },
   {
     "imageFileName": "prompt-seen-girl-prompt.webp",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@4f1b69ff3e0bb6dde45b1e53ac60aa80e696aaf5/prompts/prompt-seen-girl-prompt.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@179ecdd7210ff83a218bfa9f060aee150ea27071/prompts/prompt-seen-girl-prompt.jpg",
     "imageHeight": 1536,
     "imageAlt": "prompt seen girl prompt",
     "isNoIndex": false,
@@ -12554,8 +12554,8 @@
     },
     "imageAlt": "Creative Shadow Doodle Couple Portrait",
     "id": "prompt-1788601285923",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788601235625.webp",
-    "updatedAt": "2026-11-02T07:47:39.300Z",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@bf445ecbac112b0588e88e2b9f4426e6cbea9e86/prompts/creative-shadow-doodle-couple-portrait.webp",
+    "updatedAt": "2026-12-02T05:08:40.816Z",
     "title": "Creative Shadow Doodle Couple Portrait",
     "variables": [],
     "isPremium": true,
@@ -12570,7 +12570,9 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "creative-shadow-doodle-couple-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "tags": [
@@ -12589,14 +12591,14 @@
       "isPremium": false
     },
     "imageHeight": 1536,
-    "promptText": "Try this in ChatGPT only\n\n\nIMPORTANT — FACE LOCK / IDENTITY PRESERVATION (ABSOLUTE):\n\nUse the uploaded user's image as the ONLY identity and subject reference. Preserve the user's exact recognizable facial identity, facial proportions, eyes, eyebrows, nose, lips, jawline, skin tone, hairstyle, facial hair, natural skin texture, authentic imperfections, body proportions, and overall appearance.\n\nIMPORTANT — POSE AND CLOTHES LOCK (ABSOLUTE):\nKeep the user's EXACT original posture, body position, head direction, gaze direction, arm position, hand position, leg position, body scale, camera angle, focal length perspective, and framing from the uploaded image. Do not reposition, rotate, redesign, or alter the user.\n\nDO NOT change the user's clothes or accessories. Preserve the exact original outfit with identical colors, fabric texture, patterns, fit, folds, footwear, jewelry, glasses, bags, watches, and all visible details.\n\nBACKGROUND REPLACEMENT:\nReplace only the original environment with a breathtaking cinematic mountain viewpoint: multiple layers of dark green rolling mountains, realistic valleys filled with a dense sea of soft white and gray clouds, distant mountain peaks emerging naturally through the clouds, atmospheric depth and realistic perspective.\n\nAbove the mountains, create a dramatic sunset sky transitioning naturally from deep blue and muted violet at the top into dusty purple, soft pink, peach, warm orange, and a subtle golden glow near the horizon. Add scattered realistic clouds catching the warm sunset light.\n\nPlace the user physically INSIDE the new environment — NOT as a pasted cutout, NOT as a separate foreground layer.\n\nCRITICAL NATURAL BLENDING / ENVIRONMENT INTEGRATION:\nRe-light the user's existing image according to the new scene while preserving facial identity and clothes. Match the exact direction of the sunset light across the user's face, hair, shoulders, arms, and clothing. Add realistic warm orange rim light on the side facing the sunset and subtle cool blue-violet ambient fill from the cloudy sky on the opposite side.\n\nNaturally adjust the user's exposure, white balance, highlights, shadows, contrast, saturation, and color temperature so the user and background look like they were photographed together at the exact same location and time.\n\nAdd subtle environmental color spill from the sunset and green grass onto the edges of the user's clothing and lower body. Create realistic contact shadows where the user's body meets the ground and grass.\n\nPlace tall foreground grass BOTH in front of and behind the user according to realistic depth. Some individual grass blades must naturally overlap the lower legs, shoes, and lower clothing edges, creating authentic foreground occlusion. Do not simply place the user on top of the grass.\n\nMatch depth of field precisely: keep the user naturally sharp according to the original camera focus while nearby foreground grass has realistic selective softness and distant mountains/clouds gradually fade with atmospheric haze.\n\nPreserve natural hair edges with fine realistic strands interacting with the surrounding light. Remove all cutout halos, artificial outlines, pasted edges, mismatched lighting, and separation between subject and background.\n\nThe final result must look like ONE authentic photograph captured in this exact mountain location with the user genuinely standing there. The user, grass, mountains, clouds, sky, lighting, shadows, color grading, atmospheric haze, and perspective must form one completely unified scene.\n\nUltra-photorealistic, seamless compositing, physically accurate environmental lighting, realistic atmospheric perspective, natural color harmony, cinematic sunset photography, DSLR realism.\n\nNegative prompt: pasted cutout effect, sticker effect, visible subject outline, halo around user, mismatched lighting, different color temperature on user and background, floating subject, fake contact shadow, flat grass overlay, grass only behind user, artificial edges, altered face, changed posture, changed clothes, different person, distorted anatomy, extra limbs, duplicate body parts, cartoon, anime, CGI, oversaturated HDR, text, watermark, logo.\n\nAspect ratio: preserve the exact original uploaded image aspect ratio.",
-    "updatedAt": "2026-11-05T12:03:08.780Z",
+    "promptText": "IMPORTANT — FACE LOCK / IDENTITY PRESERVATION (ABSOLUTE):\n\nUse the uploaded user's image as the ONLY identity and subject reference. Preserve the user's exact recognizable facial identity, facial proportions, eyes, eyebrows, nose, lips, jawline, skin tone, hairstyle, facial hair, natural skin texture, authentic imperfections, body proportions, and overall appearance.\n\nIMPORTANT — POSE AND CLOTHES LOCK (ABSOLUTE):\nKeep the user's EXACT original posture, body position, head direction, gaze direction, arm position, hand position, leg position, body scale, camera angle, focal length perspective, and framing from the uploaded image. Do not reposition, rotate, redesign, or alter the user.\n\nDO NOT change the user's clothes or accessories. Preserve the exact original outfit with identical colors, fabric texture, patterns, fit, folds, footwear, jewelry, glasses, bags, watches, and all visible details.\n\nBACKGROUND REPLACEMENT:\nReplace only the original environment with a breathtaking cinematic mountain viewpoint: multiple layers of dark green rolling mountains, realistic valleys filled with a dense sea of soft white and gray clouds, distant mountain peaks emerging naturally through the clouds, atmospheric depth and realistic perspective.\n\nAbove the mountains, create a dramatic sunset sky transitioning naturally from deep blue and muted violet at the top into dusty purple, soft pink, peach, warm orange, and a subtle golden glow near the horizon. Add scattered realistic clouds catching the warm sunset light.\n\nPlace the user physically INSIDE the new environment — NOT as a pasted cutout, NOT as a separate foreground layer.\n\nCRITICAL NATURAL BLENDING / ENVIRONMENT INTEGRATION:\nRe-light the user's existing image according to the new scene while preserving facial identity and clothes. Match the exact direction of the sunset light across the user's face, hair, shoulders, arms, and clothing. Add realistic warm orange rim light on the side facing the sunset and subtle cool blue-violet ambient fill from the cloudy sky on the opposite side.\n\nNaturally adjust the user's exposure, white balance, highlights, shadows, contrast, saturation, and color temperature so the user and background look like they were photographed together at the exact same location and time.\n\nAdd subtle environmental color spill from the sunset and green grass onto the edges of the user's clothing and lower body. Create realistic contact shadows where the user's body meets the ground and grass.\n\nPlace tall foreground grass BOTH in front of and behind the user according to realistic depth. Some individual grass blades must naturally overlap the lower legs, shoes, and lower clothing edges, creating authentic foreground occlusion. Do not simply place the user on top of the grass.\n\nMatch depth of field precisely: keep the user naturally sharp according to the original camera focus while nearby foreground grass has realistic selective softness and distant mountains/clouds gradually fade with atmospheric haze.\n\nPreserve natural hair edges with fine realistic strands interacting with the surrounding light. Remove all cutout halos, artificial outlines, pasted edges, mismatched lighting, and separation between subject and background.\n\nThe final result must look like ONE authentic photograph captured in this exact mountain location with the user genuinely standing there. The user, grass, mountains, clouds, sky, lighting, shadows, color grading, atmospheric haze, and perspective must form one completely unified scene.\n\nUltra-photorealistic, seamless compositing, physically accurate environmental lighting, realistic atmospheric perspective, natural color harmony, cinematic sunset photography, DSLR realism.\n\nNegative prompt: pasted cutout effect, sticker effect, visible subject outline, halo around user, mismatched lighting, different color temperature on user and background, floating subject, fake contact shadow, flat grass overlay, grass only behind user, artificial edges, altered face, changed posture, changed clothes, different person, distorted anatomy, extra limbs, duplicate body parts, cartoon, anime, CGI, oversaturated HDR, text, watermark, logo.\n\nAspect ratio: preserve the exact original uploaded image aspect ratio.",
+    "updatedAt": "2026-12-02T05:10:55.299Z",
     "slug": "golden-hour-mountain-summit-portrait",
     "id": "prompt-1788601270605",
     "isTrending": false,
     "imageWidth": 1024,
     "isPremium": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788601227866.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@20719ed15b9d0a31cb8f589b3d8dde92d7ff1b51/prompts/golden-hour-mountain-summit-portrait.webp",
     "isFeatured": false,
     "additionalImages": [],
     "imageAlt": "Golden Hour Mountain Summit Portrait",
@@ -12604,16 +12606,18 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "golden-hour-mountain-summit-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "additionalImages": [],
     "isTrending": false,
-    "updatedAt": "2026-11-05T12:03:04.848Z",
+    "updatedAt": "2026-12-02T05:10:49.414Z",
     "promptText": "Maintain the exact facial identity of the uploaded user photo and transform the user into a hyper-realistic fast bowler portrait wearing a full Gujarat Titans cricket jersey kit. The user stands facing the camera holding a cricket ball with fierce intensity. Behind the user is a pure coloured background with gujrat titan theme colours. A glowing Gujarat Titans logo appears large behind the user. Bright daytime lighting defines facial contours, jersey stitching, and muscular posture. The image feels like a premium sports campaign with realistic textures, sharp shadows, and elite athletic energy. Clear Sharp face. Quality: 8K. Aspect ratio 3:4.",
     "negativePrompt": "",
     "variables": [],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788507287581.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@00b59106a8f4adc8e658b115a38a63f2b0dcb2e7/prompts/elite-professional-cricket-athlete-portrait.webp",
     "isPremium": false,
     "isFeatured": false,
     "imageWidth": 1024,
@@ -12630,7 +12634,11 @@
     "tags": [
       "Cricket",
       "Sports Portrait",
-      "Hyperrealistic",
+      "Athlete",
+      "Custom Avatar",
+      "Hyper-realistic",
+      "Professional Sport",
+      "Portrait Photography",
       "Professional Athlete",
       "Stadium Vibe",
       "Cinematic Lighting",
@@ -12639,7 +12647,9 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "elite-professional-cricket-athlete-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "id": "prompt-1788507308371",
@@ -12649,19 +12659,24 @@
       "isPremium": false
     },
     "tags": [
+      "Anime Style",
+      "Tokyo Ghoul Aesthetic",
+      "Dark Fantasy Portrait",
+      "Character Transformation",
+      "Edgy Anime Art",
+      "Cinematic Lighting",
+      "Digital Illustration",
       "Dark Anime",
       "Gothic Style",
       "Character Concept",
       "Action Portrait",
-      "Digital Illustration",
-      "Sharp Lighting",
-      "Urban Fantasy"
+      "Sharp Lighting"
     ],
-    "updatedAt": "2026-11-05T12:03:03.745Z",
+    "updatedAt": "2026-12-02T05:12:10.105Z",
     "imageHeight": 1536,
     "variables": [],
     "imageAlt": "Dark Vengeance: Edgy Anime Warrior Portrait",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788507280281.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@23ca3c6740951a2c1e87dc99e76a54b6f523c42d/prompts/dark-vengeance-edgy-anime-warrior-portrait.webp",
     "isPremium": false,
     "isNoIndex": true,
     "isFeatured": false,
@@ -12674,7 +12689,9 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "dark-vengeance-edgy-anime-warrior-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "additionalImages": [],
@@ -12688,9 +12705,9 @@
     "imageWidth": 1024,
     "id": "prompt-1788507269455",
     "isFeatured": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788507238342.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@179ecdd7210ff83a218bfa9f060aee150ea27071/prompts/natural-elegance-casual-saree-mirror-selfie.webp",
     "imageHeight": 1536,
-    "updatedAt": "2026-11-05T12:03:02.361Z",
+    "updatedAt": "2026-12-02T05:13:59.546Z",
     "imageAlt": "Natural Elegance: Casual Saree Mirror Selfie",
     "variables": [],
     "parameters": {
@@ -12698,18 +12715,25 @@
     },
     "isPremium": false,
     "tags": [
+      "Saree Photography",
+      "Realistic Selfie",
+      "Indian Ethnic Wear",
+      "AI Portrait Transformation",
+      "Hyperrealistic AI",
+      "Garden Photoshoot",
+      "Digital Fashion",
       "Saree",
       "Candid",
       "Mirror-selfie",
       "Portrait",
-      "Natural-light",
-      "Lifestyle",
-      "Street-style"
+      "Natural-light"
     ],
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "natural-elegance-casual-saree-mirror-selfie.webp",
+    "affiliateProducts": []
   },
   {
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788507231441.webp",
