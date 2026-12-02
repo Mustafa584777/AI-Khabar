@@ -14,6 +14,7 @@ import {
   Check,
   Sliders,
   Shuffle,
+  Heart,
 } from 'lucide-react';
 import { getPromptSlug, getDynamicPopularTags, getOptimizedImageUrl } from '@/lib/utils';
 import { isPromptVisibleOnFrontend } from '@/lib/post-visibility';
@@ -25,9 +26,11 @@ export const HeroSection = () => {
     searchQuery,
     setSearchQuery,
     settings,
+    selectedCategory,
     setSelectedCategory,
     selectedSort,
     setSelectedSort,
+    reshuffleDiscovery,
     tasteProfile,
     setIsTasteModalOpen,
     setIsSearchModalOpen,
@@ -79,7 +82,7 @@ export const HeroSection = () => {
   }, [isSearchOpen, categories, posts]);
 
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
+    const handleTouchOrMouseDown = (event: MouseEvent | TouchEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setIsSortOpen(false);
       }
@@ -87,8 +90,12 @@ export const HeroSection = () => {
         setIsSearchOpen(false);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('mousedown', handleTouchOrMouseDown);
+    document.addEventListener('touchstart', handleTouchOrMouseDown, { passive: true });
+    return () => {
+      document.removeEventListener('mousedown', handleTouchOrMouseDown);
+      document.removeEventListener('touchstart', handleTouchOrMouseDown);
+    };
   }, []);
 
   const sortOptions = [
@@ -96,7 +103,13 @@ export const HeroSection = () => {
       id: 'random' as const,
       label: 'Discover (Random)',
       icon: Shuffle,
-      desc: 'Fresh randomized prompts on load',
+      desc: 'Fresh randomized prompts to explore',
+    },
+    {
+      id: 'trending' as const,
+      label: 'Trending Now',
+      icon: Flame,
+      desc: 'Top trending & viral prompts',
     },
     {
       id: 'newest' as const,
@@ -115,6 +128,18 @@ export const HeroSection = () => {
       label: 'Most Copied',
       icon: Copy,
       desc: 'Most copied prompts',
+    },
+    {
+      id: 'most-popular' as const,
+      label: 'Most Popular',
+      icon: Sparkles,
+      desc: 'Most viewed prompts',
+    },
+    {
+      id: 'most-liked' as const,
+      label: 'Most Liked',
+      icon: Heart,
+      desc: 'Most liked prompts',
     },
   ];
 
@@ -414,8 +439,24 @@ export const HeroSection = () => {
                         <button
                           key={opt.id}
                           onClick={() => {
+                            if (opt.id === 'random') {
+                              reshuffleDiscovery();
+                            }
                             setSelectedSort(opt.id);
+                            if (opt.id === 'newest') {
+                              setSelectedCategory('latest');
+                            } else if (selectedCategory === 'latest') {
+                              setSelectedCategory('');
+                            }
                             setIsSortOpen(false);
+                            setTimeout(() => {
+                              const el =
+                                document.getElementById('categories-filter-bar') ||
+                                document.getElementById('prompts-grid-section');
+                              if (el) {
+                                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                              }
+                            }, 80);
                           }}
                           className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                             isSelected
@@ -454,6 +495,14 @@ export const HeroSection = () => {
                             setSearchQuery(tag);
                             setSelectedCategory('all');
                             setIsSortOpen(false);
+                            setTimeout(() => {
+                              const el =
+                                document.getElementById('categories-filter-bar') ||
+                                document.getElementById('prompts-grid-section');
+                              if (el) {
+                                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                              }
+                            }, 80);
                           }}
                           className="w-full text-left px-3 py-1.5 text-xs font-medium text-neutral-600 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-800/60 rounded-xl transition-colors truncate cursor-pointer"
                         >

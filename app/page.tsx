@@ -32,11 +32,29 @@ export default async function Page() {
   // Sort newest first deterministically to match PromptGrid default SSR order and preload top 2 hero cards
   const newestSorted = [...posts]
     .filter((p) => isPromptVisibleOnFrontend(p))
-    .sort(
-      (a, b) =>
-        new Date(b.publishedAt || b.createdAt || 0).getTime() -
-        new Date(a.publishedAt || a.createdAt || 0).getTime()
-    );
+    .sort((a, b) => {
+      const getTs = (p: typeof a) => {
+        if (p.publishedAt) {
+          const t = new Date(p.publishedAt).getTime();
+          if (Number.isFinite(t) && t > 0) return t;
+        }
+        if (p.createdAt) {
+          const t = new Date(p.createdAt).getTime();
+          if (Number.isFinite(t) && t > 0) return t;
+        }
+        const match = typeof p.id === 'string' ? p.id.match(/^prompt-(\d{12,15})/) : null;
+        if (match) {
+          const ms = Number(match[1]);
+          if (Number.isFinite(ms) && ms > 0) return ms;
+        }
+        if (p.updatedAt) {
+          const t = new Date(p.updatedAt).getTime();
+          if (Number.isFinite(t) && t > 0) return t;
+        }
+        return 0;
+      };
+      return getTs(b) - getTs(a);
+    });
 
   for (let i = 0; i < Math.min(6, newestSorted.length); i++) {
     const img = newestSorted[i]?.imageUrl;

@@ -121,6 +121,8 @@ interface AppContextType {
   setSelectedTool: (tool: string) => void;
   selectedSort: 'random' | 'trending' | 'most-popular' | 'most-liked' | 'most-copied' | 'newest' | 'oldest';
   setSelectedSort: (sort: 'random' | 'trending' | 'most-popular' | 'most-liked' | 'most-copied' | 'newest' | 'oldest') => void;
+  discoverySeed: number;
+  reshuffleDiscovery: () => void;
 
   // Actions
   refreshData: () => void;
@@ -1991,10 +1993,24 @@ export const AppProvider = ({
   const [selectedSort, setSelectedSortState] = useState<
     'random' | 'trending' | 'most-popular' | 'most-liked' | 'most-copied' | 'newest' | 'oldest'
   >('random');
+  const [discoverySeed, setDiscoverySeed] = useState<number>(1);
+
+  useEffect(() => {
+    // Generate fresh per-visit discovery seed on client mount
+    setDiscoverySeed(Math.floor(Math.random() * 2_000_000_000) + 1);
+  }, []);
+
+  const reshuffleDiscovery = useCallback(() => {
+    setDiscoverySeed(Math.floor(Math.random() * 2_000_000_000) + 1);
+  }, []);
+
   const setSelectedSort = useCallback((sort: 'random' | 'trending' | 'most-popular' | 'most-liked' | 'most-copied' | 'newest' | 'oldest') => {
     setSelectedSortState(sort);
+    if (sort === 'random') {
+      reshuffleDiscovery();
+    }
     void ensureFullCatalogLoaded();
-  }, [ensureFullCatalogLoaded]);
+  }, [ensureFullCatalogLoaded, reshuffleDiscovery]);
 
   // Gemini AI Search State & Cache
   const [aiSearchResults, setAiSearchResults] = useState<AiSearchResult | null>(null);
@@ -3540,6 +3556,8 @@ export const AppProvider = ({
         setSelectedTool,
         selectedSort,
         setSelectedSort,
+        discoverySeed,
+        reshuffleDiscovery,
         refreshData,
         savePost,
         deletePost,

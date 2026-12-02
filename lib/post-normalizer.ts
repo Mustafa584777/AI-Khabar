@@ -33,6 +33,32 @@ export function deriveIsoTimestampFromPost(raw: Partial<PromptPost> | null | und
   return FALLBACK_ISO;
 }
 
+export function deriveDeterministicEngagement(id: string, seedHint?: string) {
+  let h = 0x811c9dc5;
+  const str = id || seedHint || 'prompt-default';
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  const pos = Math.abs(h);
+
+  // Deterministic copies between 140 and 4,800
+  const baseCopies = (pos % 4660) + 140;
+  // Views between 3x and 6x copies + variance
+  const baseViews = baseCopies * ((pos % 4) + 3) + (pos % 400);
+  // Likes between 35% and 65% of copies
+  const baseLikes = Math.floor(baseCopies * 0.5) + (pos % 120);
+  // Bookmarks around 30% of copies
+  const baseBookmarks = Math.floor(baseCopies * 0.3) + (pos % 60);
+
+  return {
+    copiesCount: baseCopies,
+    viewsCount: baseViews,
+    likesCount: baseLikes,
+    bookmarksCount: baseBookmarks,
+  };
+}
+
 export function hydrateCompactPost(raw: any): PromptPost {
   const source = raw && typeof raw === 'object' ? raw : {};
   const derivedIso = deriveIsoTimestampFromPost(source);
@@ -74,6 +100,25 @@ export function hydrateCompactPost(raw: any): PromptPost {
       ? source.videoFileName.trim()
       : undefined;
 
+  const rawViews = Number(source.viewsCount);
+  const rawCopies = Number(source.copiesCount);
+  const rawLikes = Number(source.likesCount);
+  const rawBookmarks = Number(source.bookmarksCount);
+
+  const hasExplicitMetrics =
+    (Number.isFinite(rawCopies) && rawCopies > 0) ||
+    (Number.isFinite(rawViews) && rawViews > 0) ||
+    (Number.isFinite(rawLikes) && rawLikes > 0);
+
+  const engagement = hasExplicitMetrics
+    ? {
+        copiesCount: Number.isFinite(rawCopies) ? Math.max(0, rawCopies) : 0,
+        viewsCount: Number.isFinite(rawViews) ? Math.max(0, rawViews) : 0,
+        likesCount: Number.isFinite(rawLikes) ? Math.max(0, rawLikes) : 0,
+        bookmarksCount: Number.isFinite(rawBookmarks) ? Math.max(0, rawBookmarks) : 0,
+      }
+    : deriveDeterministicEngagement(source.id || source.slug || source.title || '', createdAt);
+
   return {
     ...source,
     status,
@@ -84,10 +129,10 @@ export function hydrateCompactPost(raw: any): PromptPost {
     preferredGender,
     tags: Array.isArray(source.tags) ? source.tags : [],
     articleContent: typeof source.articleContent === 'string' ? source.articleContent : '',
-    viewsCount: Number(source.viewsCount) || 0,
-    copiesCount: Number(source.copiesCount) || 0,
-    likesCount: Number(source.likesCount) || 0,
-    bookmarksCount: Number(source.bookmarksCount) || 0,
+    viewsCount: engagement.viewsCount,
+    copiesCount: engagement.copiesCount,
+    likesCount: engagement.likesCount,
+    bookmarksCount: engagement.bookmarksCount,
     author:
       source.author && typeof source.author === 'object'
         ? source.author

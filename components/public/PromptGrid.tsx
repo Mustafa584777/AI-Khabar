@@ -37,6 +37,7 @@ export const PromptGrid = () => {
     selectedTool,
     setSelectedTool,
     selectedSort,
+    discoverySeed,
     tasteProfile,
     bookmarkedIds,
     isAiSearchEnabled,
@@ -54,18 +55,13 @@ export const PromptGrid = () => {
     catalogLoadError,
   } = useApp();
 
-  const currentFilterKey = `${searchQuery}_${selectedCategory}_${selectedTool}_${selectedSort}_${tasteProfile.genderVibe}`;
+  const activeSeed = discoverySeed || 1;
+  const currentFilterKey = `${searchQuery}_${selectedCategory}_${selectedTool}_${selectedSort}_${tasteProfile.genderVibe}_${activeSeed}`;
   const [displayedCount, setDisplayedCount] = useState<number>(INITIAL_BATCH_SIZE);
   const [prevFilterKey, setPrevFilterKey] = useState<string>(currentFilterKey);
   const [columnCount, setColumnCount] = useState<number>(2);
   const [measuredRatios, setMeasuredRatios] = useState<Record<string, number>>({});
-  const [randomSeed, setRandomSeed] = useState<number>(0);
   const bottomSentinelRef = useRef<HTMLDivElement>(null);
-
-  // Assign a fresh per-visit random seed immediately after client hydration (zero SSR mismatch)
-  useEffect(() => {
-    setRandomSeed(Math.floor(Math.random() * 2_000_000_000) + 1);
-  }, []);
 
   // Sync column count strictly to CSS viewport breakpoints (2 / 3 / 4 / 5 columns)
   useEffect(() => {
@@ -189,35 +185,103 @@ export const PromptGrid = () => {
           return rankA - rankB;
         });
       }
-    } else {
-      if (
-        selectedCategory === 'latest' ||
-        selectedSort === 'newest' ||
-        (selectedCategory === 'video-prompts' && selectedSort === 'random')
-      ) {
+    }
+
+    // Helper to extract reliable numeric timestamp for every post
+    const getPostTimestamp = (p: PromptPost): number => {
+      if (p.publishedAt) {
+        const t = new Date(p.publishedAt).getTime();
+        if (Number.isFinite(t) && t > 0) return t;
+      }
+      if (p.createdAt) {
+        const t = new Date(p.createdAt).getTime();
+        if (Number.isFinite(t) && t > 0) return t;
+      }
+      const match = typeof p.id === 'string' ? p.id.match(/^prompt-(\d{12,15})/) : null;
+      if (match) {
+        const ms = Number(match[1]);
+        if (Number.isFinite(ms) && ms > 0) return ms;
+      }
+      if (p.updatedAt) {
+        const t = new Date(p.updatedAt).getTime();
+        if (Number.isFinite(t) && t > 0) return t;
+      }
+      return 0;
+    };
+
+    // Robust multi-criteria sort pipeline
+    const hasAiMatches = Boolean(
+      searchQuery.trim() &&
+      aiSearchResults &&
+      aiSearchResults.query.toLowerCase() === searchQuery.toLowerCase().trim() &&
+      aiSearchResults.matchedPostIds.length > 0
+    );
+
+    if (hasAiMatches && selectedSort === 'random') {
+      // Default sort for AI semantic search queries
+      const orderMap = new Map<string, number>();
+      aiSearchResults!.matchedPostIds.forEach((id, index) => orderMap.set(id, index));
+      list = [...list].sort((a, b) => {
+        const rankA = orderMap.has(a.id) ? orderMap.get(a.id)! : 9999;
+        const rankB = orderMap.has(b.id) ? orderMap.get(b.id)! : 9999;
+        return rankA - rankB;
+      });
+    } else if (
+      selectedSort === 'newest' ||
+      (selectedCategory === 'latest' && selectedSort === 'random')
+    ) {
+      list = [...list].sort((a, b) => {
+        const timeB = getPostTimestamp(b);
+        const timeA = getPostTimestamp(a);
+        if (timeB !== timeA) return timeB - timeA;
+        return (b.createdAt || '').localeCompare(a.createdAt || '') || b.id.localeCompare(a.id);
+      });
+    } else if (selectedSort === 'oldest') {
+      list = [...list].sort((a, b) => {
+        const timeB = getPostTimestamp(b);
+        const timeA = getPostTimestamp(a);
+        if (timeB !== timeA) return timeA - timeB;
+        return (a.createdAt || '').localeCompare(b.createdAt || '') || a.id.localeCompare(b.id);
+      });
+    } else if (selectedSort === 'most-copied') {
+      list = [...list].sort((a, b) => {
+        const diff = (b.copiesCount || 0) - (a.copiesCount || 0);
+        if (diff !== 0) return diff;
+        return getPostTimestamp(b) - getPostTimestamp(a);
+      });
+    } else if (selectedSort === 'most-liked') {
+      list = [...list].sort((a, b) => {
+        const diff = (b.likesCount || 0) - (a.likesCount || 0);
+        if (diff !== 0) return diff;
+        return getPostTimestamp(b) - getPostTimestamp(a);
+      });
+    } else if (selectedSort === 'most-popular') {
+      list = [...list].sort((a, b) => {
+        const diff = (b.viewsCount || 0) - (a.viewsCount || 0);
+        if (diff !== 0) return diff;
+        return getPostTimestamp(b) - getPostTimestamp(a);
+      });
+    } else if (selectedSort === 'trending') {
+      list = [...list].sort((a, b) => {
+        const scoreB = (b.copiesCount || 0) * 2 + (b.likesCount || 0) * 1.5 + (b.viewsCount || 0) * 0.1;
+        const scoreA = (a.copiesCount || 0) * 2 + (a.likesCount || 0) * 1.5 + (a.viewsCount || 0) * 0.1;
+        const diff = scoreB - scoreA;
+        if (diff !== 0) return diff;
+        return getPostTimestamp(b) - getPostTimestamp(a);
+      });
+    } else if (activeSeed !== 0) {
+      if (selectedCategory === 'video-prompts' && selectedSort === 'random') {
+        // Video prompts in default view: sort newest first so fresh video prompts show on top
         list = [...list].sort((a, b) => {
-          const timeB = new Date(b.publishedAt || b.createdAt || 0).getTime();
-          const timeA = new Date(a.publishedAt || a.createdAt || 0).getTime();
-          if (timeB !== timeA && !isNaN(timeB) && !isNaN(timeA)) return timeB - timeA;
+          const timeB = getPostTimestamp(b);
+          const timeA = getPostTimestamp(a);
+          if (timeB !== timeA) return timeB - timeA;
           return (b.createdAt || '').localeCompare(a.createdAt || '') || b.id.localeCompare(a.id);
         });
-      } else if (selectedSort === 'oldest') {
-        list = [...list].sort((a, b) => {
-          const timeB = new Date(b.publishedAt || b.createdAt || 0).getTime();
-          const timeA = new Date(a.publishedAt || a.createdAt || 0).getTime();
-          if (timeB !== timeA && !isNaN(timeB) && !isNaN(timeA)) return timeA - timeB;
-          return (a.createdAt || '').localeCompare(b.createdAt || '') || a.id.localeCompare(b.id);
-        });
-      } else if (selectedSort === 'most-copied' || selectedSort === 'most-popular' || selectedSort === 'most-liked') {
-        list = [...list].sort((a, b) => {
-          const diff = (b.copiesCount || 0) - (a.copiesCount || 0);
-          if (diff !== 0) return diff;
-          return (b.createdAt || '').localeCompare(a.createdAt || '') || a.id.localeCompare(b.id);
-        });
-      } else if (randomSeed !== 0) {
-        // Default discovery order: randomized per visit until user explicitly selects Latest/other sort
+      } else {
+        // Default discovery order: randomized per visit / reshuffled on demand
         list = [...list].sort(
-          (a, b) => seededHash(randomSeed, a.id) - seededHash(randomSeed, b.id)
+          (a, b) => seededHash(activeSeed, a.id) - seededHash(activeSeed, b.id)
         );
       }
     }
@@ -238,7 +302,7 @@ export const PromptGrid = () => {
     }
 
     return uniqueList;
-  }, [posts, selectedCategory, selectedTool, searchQuery, selectedSort, aiSearchResults, randomSeed]);
+  }, [posts, selectedCategory, selectedTool, searchQuery, selectedSort, aiSearchResults, activeSeed]);
 
   // Infinite Scroll: Dual-Layer (IntersectionObserver + Scroll Window Event) + Full Catalog Lazy Hydration
   useEffect(() => {
