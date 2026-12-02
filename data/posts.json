@@ -1130,7 +1130,7 @@
   },
   {
     "isPremium": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@33d65a33ee92f7b5efbe8e5bc75eed9c2aef29ce/prompts/prompt-seen-gemini-boy.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@4f1b69ff3e0bb6dde45b1e53ac60aa80e696aaf5/prompts/prompt-seen-gemini-boy.jpg",
     "imageFileName": "prompt-seen-gemini-boy.webp",
     "preferredAi": "Gemini",
     "imageAlt": "prompt seen gemini boy",
@@ -1191,7 +1191,7 @@
   },
   {
     "imageFileName": "prompt-seen-girl-prompt.webp",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@33d65a33ee92f7b5efbe8e5bc75eed9c2aef29ce/prompts/prompt-seen-girl-prompt.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@4f1b69ff3e0bb6dde45b1e53ac60aa80e696aaf5/prompts/prompt-seen-girl-prompt.jpg",
     "imageHeight": 1536,
     "imageAlt": "prompt seen girl prompt",
     "isNoIndex": false,
@@ -10432,10 +10432,10 @@
     },
     "imageAlt": "Serene Lotus Lake Portrait",
     "isPremium": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789793212673.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@c416950f36dea113a360e04acaf255fd9fb52281/prompts/serene-lotus-lake-portrait.webp",
     "variables": [],
     "negativePrompt": "",
-    "updatedAt": "2026-11-05T12:04:48.834Z",
+    "updatedAt": "2026-12-02T04:20:36.266Z",
     "tags": [
       "Water Lily Lake",
       "Traditional Saree",
@@ -10448,12 +10448,15 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "serene-lotus-lake-portrait.webp",
+    "isNoIndex": false,
+    "affiliateProducts": []
   },
   {
     "additionalImages": [],
     "imageAlt": "Ethereal Wheat Field Cinematic Portrait",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789793122252.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@7b99fbb4ecfe4775786e63156830f2457c066895/prompts/ethereal-wheat-field-cinematic-portrait.webp",
     "isNoIndex": true,
     "parameters": {
       "isPremium": true
@@ -10461,18 +10464,23 @@
     "imageHeight": 1536,
     "title": "Ethereal Wheat Field Cinematic Portrait",
     "tags": [
+      "AI Portraiture",
+      "Cinematic Photography",
+      "Face Swap",
+      "Environmental Portrait",
+      "Photorealistic AI",
+      "Wheat Field Photography",
+      "Portrait Reference",
       "Cinematic-portrait",
       "Outdoor-fashion",
       "Golden-hour-alternative",
       "Film-aesthetic",
-      "Serenity",
-      "Minimalist-composition",
-      "Moody-photography"
+      "Serenity"
     ],
     "isFeatured": false,
     "imageWidth": 1024,
-    "updatedAt": "2026-11-02T07:46:44.065Z",
-    "category": "Lifestyle & Travel Photography",
+    "updatedAt": "2026-12-02T04:21:25.991Z",
+    "category": "Photorealistic & Portraits",
     "isPremium": true,
     "promptText": "Use the uploaded USER PHOTO as the PRIMARY IDENTITY AND CLOTHING REFERENCE.\n\nUse the provided reference image ONLY for environment, pose, composition, lighting, camera perspective, sky and photographic style.\n\nIDENTITY:\nPreserve the user's exact recognizable face, facial structure, skin tone, natural skin texture, hairstyle, facial hair, body proportions and authentic characteristics.\n\nCLOTHING — EXACT USER CLOTHES:\nKeep the user's original clothes exactly as shown in the USER PHOTO.\n\nDo not copy the beige graphic T-shirt from the reference.\n\nDo not change the user's clothing color, material, pattern, fit or design.\n\nPOSE — EXACT REFERENCE POSE:\nRecreate the reference's expressive pose.\n\nThe user stands deep inside tall green crops with both arms stretched outward horizontally.\n\nThe torso leans slightly backward.\n\nThe chest is open.\n\nBoth palms and hands extend outward naturally.\n\nThe head tilts upward toward the sky.\n\nThe face is directed upward with a relaxed, liberated expression.\n\nPreserve the same arm extension, torso angle, head tilt and body silhouette.\n\nENVIRONMENT:\nPlace the user in a vast field of tall green wheat/grass.\n\nDense green blades occupy the entire lower half and foreground.\n\nThe grass should reach around the user's lower torso/waist.\n\nCreate a flat rural horizon in the far background.\n\nSKY:\nA huge pale beige-gray cloudy sky dominates most of the frame.\n\nUse soft overcast clouds with subtle warm gray and cream tones.\n\nThe horizon should remain low.\n\nLIGHTING:\nSoft diffused natural daylight under heavy cloud cover.\n\nNo harsh direct sunlight.\n\nCreate soft illumination across the user's face and clothing.\n\nVery gentle shadows.\n\nCOLOR GRADING:\nMuted earthy green field.\n\nWarm gray-beige sky.\n\nSoft natural skin tones.\n\nSlightly vintage/nostalgic photographic color treatment.\n\nLow-to-moderate contrast.\n\nAvoid bright saturated colors.\n\nCAMERA:\nVertical environmental portrait.\n\nCamera positioned at approximately waist/chest height.\n\nThe subject is relatively small within the huge landscape.\n\nUse a natural wide-angle environmental perspective.\n\nForeground grass may be slightly softer while the subject remains recognizable.\n\nREALISM:\nNatural wind movement through grass.\n\nRealistic plant texture.\n\nAuthentic outdoor exposure.\n\nPhotorealistic. Aspect ratio 3:4. Low angle from side\n\nNEGATIVE:\nreference T-shirt, beige shirt, graphic shirt, changed clothes, changed face, different pose, arms down, standing on road, mountains, trees dominating background, blue sky, sunset, cinematic lighting, excessive saturation, CGI, cartoon, artificial grass, distorted anatomy, extra arms, extra fingers, text, watermark.",
     "slug": "ethereal-wheat-field-cinematic-portrait",
@@ -10483,21 +10491,28 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "ethereal-wheat-field-cinematic-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "imageHeight": 1536,
     "tags": [
+      "AI Portrait Generator",
+      "Editorial Photography",
+      "Alpine Landscape",
+      "Identity Preservation",
+      "Outdoor Portrait",
+      "Photorealistic AI",
+      "High-end Fashion",
       "Alpine",
       "Menswear",
       "Travel Photography",
       "Candid",
-      "Cinematic",
-      "Nature Portrait",
-      "Outdoor"
+      "Cinematic"
     ],
-    "category": "Lifestyle & Travel Photography",
-    "updatedAt": "2026-11-02T07:46:44.712Z",
+    "category": "Fashion & Editorial Photography",
+    "updatedAt": "2026-12-02T04:22:25.923Z",
     "id": "prompt-1789793148057",
     "parameters": {
       "isPremium": true
@@ -10509,20 +10524,18 @@
     "isTrending": false,
     "imageAlt": "Alpine Solitude Editorial Portrait",
     "slug": "alpine-solitude-editorial-portrait",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789793110895.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@8d21465936a55cc721dcd36ba1c5d9058cd31db0/prompts/alpine-solitude-editorial-portrait.webp",
     "promptText": "Use the uploaded USER PHOTO as the PRIMARY IDENTITY AND CLOTHING REFERENCE.\n\nUse the reference image ONLY for environment, pose, composition, lighting, sky, mountain landscape and photographic style.\n\nIDENTITY:\nPreserve the user's exact recognizable face, facial structure, skin tone, natural skin texture, hairstyle, facial hair, body proportions and authentic physical appearance.\n\nCLOTHING — ABSOLUTE LOCK:\nKeep the user's EXACT ORIGINAL CLOTHES from the USER PHOTO.\n\nDo not copy the beige overshirt, white T-shirt, blue jeans or white sneakers shown in the reference.\n\nPreserve the user's exact original outfit, colors, patterns, fabric, fit, sleeves, footwear and accessories.\n\nPOSE:\nRecreate the reference's seated pose.\n\nThe user sits on top of a large dark rugged rock formation.\n\nBoth legs are bent and spread naturally in front.\n\nBoth feet rest on different portions of the rock.\n\nThe torso leans slightly forward.\n\nOne hand rests on or near the top/back of the head.\n\nThe other arm rests naturally on the thigh.\n\nThe head is lowered toward the ground.\n\nThe face is partially obscured by the hair due to the downward angle.\n\nPreserve the exact relaxed introspective body language.\n\nENVIRONMENT:\nPlace the user on a massive rugged dark-gray/black rock formation high above a forested mountainous landscape.\n\nThe rock contains natural cracks, rough surfaces, uneven edges and weathered textures.\n\nAdd clusters of vivid pink wildflowers growing naturally from cracks in the rock.\n\nBehind the subject is a large green forest-covered mountain slope.\n\nSKY:\nEnormous deep blue daytime sky.\n\nFill the sky with dramatic white cumulus clouds and thin wispy cirrus formations.\n\nClouds should have detailed realistic volume.\n\nLIGHTING:\nBright natural daylight from above and slightly to the side.\n\nStrong sunlight illuminates portions of the rock, flowers, vegetation and user's clothing.\n\nCreate realistic shadows within rock cracks and beneath the subject.\n\nMaintain strong but natural outdoor contrast.\n\nCOLOR:\nDeep blue sky.\n\nNatural rich green forest.\n\nDark charcoal-gray rock.\n\nVivid pink flowers.\n\nExact original clothing colors.\n\nNatural skin tones.\n\nRealistic outdoor color reproduction.\n\nCAMERA:\nVertical wide-angle environmental portrait.\n\nLow camera angle looking slightly upward toward the seated subject and enormous sky.\n\nThe sky occupies a very large portion of the composition.\n\nThe subject remains clearly visible against the sky.\n\nPHOTOGRAPHIC CHARACTER:\nHigh-resolution outdoor adventure photography.\n\nNatural atmospheric depth.\n\nRealistic cloud detail.\n\nNatural shadows and textures. Aspect ratio 3:4\n\nNEGATIVE:\nreference clothing, beige overshirt, white T-shirt, blue jeans, copied outfit, changed clothes, changed face, different person, standing pose, different sitting position, flat rock, no flowers, sunset, artificial sky, cinematic orange grading, CGI, cartoon, distorted hands, extra limbs, fake mountains, text, watermark.",
     "negativePrompt": "",
-    "additionalImages": [
-      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/alpine-solitude-editorial-portrait-slide-2.jpg",
-      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/alpine-solitude-editorial-portrait-slide-3.jpg",
-      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/alpine-solitude-editorial-portrait-slide-4.jpg"
-    ],
+    "additionalImages": [],
     "isFeatured": false,
     "imageWidth": 1024,
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "alpine-solitude-editorial-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "isNoIndex": true,
@@ -10531,34 +10544,40 @@
     "title": "Candid Romantic Couple Heart Gesture Portrait",
     "slug": "candid-romantic-couple-heart-gesture-portrait",
     "imageAlt": "Candid Romantic Couple Heart Gesture Portrait",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789793033667.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@259c4e21fe23bd19a823ae149aba93e2df6f8839/prompts/candid-romantic-couple-heart-gesture-portrait.webp",
     "parameters": {
       "isPremium": true
     },
     "id": "prompt-1789793085301",
     "promptText": "Use the uploaded reference image as the MASTER VISUAL REFERENCE.\n\nRecreate the photograph as closely as possible, preserving the same couple composition, camera angle, perspective, framing, pose, clothing, hairstyle, facial expressions, lighting, sky, colors, shadows and natural smartphone-photography character.\n\nSUBJECTS:\nA young Indian couple standing very close together and looking directly into the camera.\n\nCOMPOSITION:\nVertical smartphone photograph captured from a low camera angle, as if the camera is being held slightly below the subjects and pointed upward.\n\nThe couple fills most of the lower and middle portion of the frame while the bright blue sky occupies the entire background.\n\nTheir heads are close together, with the woman's head slightly toward the left and the man's head toward the right.\n\nPOSE — EXACT:\nThe couple extends their hands toward the camera and creates a large heart shape together using their fingers.\n\nTheir hands are positioned prominently in the foreground, closer to the camera than their faces.\n\nThe woman's hand comes from the left side and the man's hand comes from the right side.\n\nTheir thumbs and index fingers meet naturally in the center to form one continuous heart shape.\n\nPreserve the exact hand positioning, finger orientation, arm extension and perspective distortion caused by the hands being close to the camera.\n\nBoth subjects smile naturally toward the camera.\n\nCLOTHING — EXACT REFERENCE OUTFITS:\n\nWOMAN:\nShe wears a traditional Indian salwar-kameez style outfit.\n\nThe main garment is a pale yellow/cream kurta with subtle printed detailing.\n\nA rich purple/violet dupatta is draped around the neck and falls naturally down the front.\n\nThe outfit contains delicate traditional printed patterns and decorative detailing.\n\nPreserve the exact yellow-and-purple color combination, fabric appearance, print placement, folds, sleeve design and dupatta draping visible in the reference.\n\nShe wears multiple purple/silver bangles on her wrist.\n\nShe also wears large traditional silver jhumka earrings.\n\nMAN:\nHe wears a plain white crew-neck T-shirt underneath a dark charcoal/black casual overshirt.\n\nThe dark overshirt is open at the front with the white T-shirt clearly visible underneath.\n\nSleeves are casually rolled/folded around the forearms.\n\nPreserve the exact dark shirt texture, collar, buttons, sleeves and relaxed fit.\n\nHe wears a dark smartwatch with a rectangular face on his wrist.\n\nHAIR:\nWoman: long dark black/brown hair, naturally loose and slightly windblown, with a few strands moving around her face.\n\nMan: thick naturally messy dark black hair with soft volume and individual strands.\n\nEXPRESSIONS:\nBoth subjects have relaxed genuine smiles.\n\nThe expressions should feel spontaneous and affectionate rather than posed like a studio advertisement.\n\nBACKGROUND:\nBright open blue daytime sky with soft natural white clouds.\n\nNo buildings or distracting objects.\n\nThe sky should feel expansive and occupy most of the upper frame.\n\nLIGHTING:\nBright natural outdoor daylight.\n\nSoft direct sunlight illuminates both faces and hands.\n\nMaintain natural highlights on the skin and subtle shadows under the chin, hair and clothing.\n\nThe sunlight should feel like ordinary outdoor afternoon daylight rather than studio lighting.\n\nThe woman's purple dupatta and yellow clothing should receive natural sunlight highlights.\n\nThe man's white T-shirt should remain naturally bright without becoming completely blown out.\n\nCAMERA:\nSmartphone front-camera/selfie aesthetic.\n\nSlight wide-angle perspective.\n\nThe foreground hands appear larger because they are extended toward the lens.\n\nNatural slight lens distortion around the edges.\n\nModerate image sharpness with realistic smartphone processing.\n\nCOLOR:\nNatural bright blue sky.\n\nWarm natural skin tones.\n\nPale yellow/cream traditional outfit.\n\nRich purple dupatta.\n\nDark charcoal overshirt.\n\nNeutral white T-shirt.\n\nKeep colors vivid but realistic.\n\nDo not use cinematic teal-orange grading.\n\nSHADOWS:\nNatural soft daylight shadows.\n\nSubtle shadows on faces, necks, hands and clothing folds.\n\nNo artificial studio shadows.\n\nFINAL LOOK:\nAn authentic spontaneous Indian couple selfie taken outdoors under a bright blue sky, with both people forming a heart with their hands toward the camera.\n\nNEGATIVE PROMPT:\ndifferent clothes, different colors, missing dupatta, missing bangles, missing earrings, different shirt, jacket, blazer, changed pose, hands away from camera, broken heart shape, malformed fingers, extra fingers, fused fingers, distorted hands, different camera angle, sunset, cinematic lighting, studio background",
     "isTrending": false,
-    "updatedAt": "2026-11-02T07:46:45.744Z",
+    "updatedAt": "2026-12-02T04:22:27.175Z",
     "tags": [
+      "Couple Photography",
+      "Candid Portrait",
+      "Smartphone Aesthetic",
+      "Indian Culture",
+      "Romance",
+      "Heart Gesture",
+      "Authentic Lifestyle",
       "Romantic Portrait",
       "Selfie Style",
       "Candid Couple",
       "Natural Light",
-      "Ethnic Aesthetic",
-      "Mobile Photography",
-      "Heart Gesture",
-      "Youthful Love"
+      "Ethnic Aesthetic"
     ],
     "isFeatured": false,
     "variables": [],
     "imageWidth": 1024,
     "negativePrompt": "",
     "isPremium": true,
-    "category": "Photorealistic & Portraits",
+    "category": "Lifestyle & Portrait Photography",
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "candid-romantic-couple-heart-gesture-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "slug": "authentic-nighttime-couple-portrait",
@@ -10571,20 +10590,25 @@
     "id": "prompt-1789793071519",
     "isNoIndex": true,
     "isFeatured": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789793007963.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@69ce6d8f196fc71d97de924b29f7285be89feb94/prompts/authentic-nighttime-couple-portrait.webp",
     "tags": [
+      "AI Portraiture",
+      "Couple Photography",
+      "Nighttime Selfie",
+      "Photorealistic AI",
+      "Cultural Portrait",
+      "Flash Photography",
+      "Realistic Human",
       "Candid Photography",
       "South Asian Aesthetic",
       "Night Street Style",
       "Flash Portrait",
-      "Couples Photography",
-      "RAW Aesthetic",
-      "Realistic Portraiture"
+      "Couples Photography"
     ],
     "isPremium": true,
     "title": "Authentic Nighttime Couple Portrait",
     "variables": [],
-    "updatedAt": "2026-11-02T07:46:48.998Z",
+    "updatedAt": "2026-12-02T04:24:58.648Z",
     "parameters": {
       "isPremium": true
     },
@@ -10593,7 +10617,9 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "authentic-nighttime-couple-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "id": "prompt-1789691454681",
@@ -10602,26 +10628,30 @@
     },
     "isNoIndex": true,
     "tags": [
+      "Motorcycle Adventure",
+      "Cinematic Landscape",
+      "Off-road Photography",
+      "Travel Photography",
+      "Scenic Moto Trip",
+      "Adventure Travel",
+      "Wide Angle Landscape",
       "Motorcycle Photography",
       "Outdoor Adventure",
-      "Cinematic Landscape",
       "Golden Hour",
       "Travel Wanderlust",
-      "Offroad",
-      "Dramatic Skie",
-      "Nature Photography"
+      "Offroad"
     ],
-    "category": "Lifestyle & Travel Photography",
+    "category": "Vehicles & Automotive",
     "additionalImages": [],
     "negativePrompt": "",
-    "updatedAt": "2026-11-05T12:04:42.362Z",
+    "updatedAt": "2026-12-02T04:24:57.608Z",
     "imageWidth": 1024,
     "imageHeight": 1536,
     "slug": "epic-moto-adventure-cinematic-landscape",
     "isFeatured": false,
     "isPremium": false,
     "title": "Epic Moto-Adventure Cinematic Landscape",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789691397780.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@1ce67f0610ea7c51e7c2f8194bf8a776ed662d8b/prompts/epic-moto-adventure-cinematic-landscape.webp",
     "isTrending": false,
     "variables": [],
     "promptText": "Use the uploaded reference image as the MASTER VISUAL REFERENCE.\n\nRecreate the photograph as closely as possible while preserving the exact composition, environment, camera perspective, subject placement, motorcycle placement, lighting, sky, colors, shadows and photographic character.\n\nSUBJECT:\nA person sitting naturally on a black and yellow off-road motorcycle in the middle of a vast open grassy landscape.\n\nCOMPOSITION:\nVertical portrait frame. The camera is positioned relatively far from the subject, creating a large environmental landscape photograph. The motorcycle and person occupy the lower-center portion of the frame while the enormous sky dominates the upper half.\n\nKeep the exact scale relationship between the person, motorcycle, grassland, mountains and sky.\n\nPOSE:\nPreserve the exact seated posture from the reference. The person sits sideways/naturally on the motorcycle with both hands positioned naturally around the motorcycle controls/body. Preserve the exact torso angle, leg placement, head direction and body orientation.\n\nMOTORCYCLE:\nPreserve the black-and-yellow dirt/off-road motorcycle exactly as shown, including its proportions, front wheel, handlebars, frame, seat, yellow body panels, black components and visible license plate.\n\nCLOTHING:\nPreserve the exact clothing from the reference:\na loose pale/light sage-green short-sleeve T-shirt, dark black trousers and white Crocs-style footwear.\n\nPreserve fabric texture, folds, fit and colors.\n\nHEAD/HELMET:\nPreserve the motorcycle helmet completely. Keep its dark protective shell, visor, red/orange graphic elements and overall shape exactly as visible.\n\nENVIRONMENT:\nCreate a huge open field covered with dense bright yellow-green wild grass. Scattered large dark gray natural rocks are distributed throughout the field.\n\nIn the distant background, create a horizontal range of dark green mountains with multiple overlapping ridges.\n\nSKY:\nThe sky is the dominant visual element. Reproduce the dramatic enormous blue sky filled with dense, highly detailed natural cloud formations.\n\nUse deep blue around the upper-left areas and lighter blue toward the horizon. Large textured white, gray and bluish storm clouds occupy most of the sky.\n\nA bright opening of sunlight is visible toward the upper-left corner behind the clouds.\n\nLIGHTING:\nNatural outdoor daylight under partly cloudy conditions.\n\nBright sunlight breaks through the clouds and illuminates portions of the grass and landscape while other areas remain naturally shadowed.\n\nCreate realistic atmospheric illumination, not studio lighting.\n\nSHADOWS:\nPreserve natural soft-to-medium shadows across the grass, motorcycle and person. Rocks should cast subtle directional shadows onto the grass.\n\nCOLOR:\nHighly realistic natural colors with strong environmental contrast:\ndeep atmospheric blue sky,\nwhite/gray clouds,\nvivid yellow-green grass,\ndark green mountains,\ncharcoal-black rocks,\nblack and yellow motorcycle.\n\nKeep the colors slightly rich but still photographic.\n\nCAMERA:\nLarge environmental portrait captured with a wide-angle lens from a distance.\n\nNatural perspective, realistic atmospheric depth, high environmental detail and slightly compressed distant mountains.\n\nREALISM:\nAuthentic outdoor photography. Real grass texture, realistic rocks, believable mountain haze, natural cloud detail and physically plausible lighting.\n\nNEGATIVE:\ndifferent motorcycle, different motorcycle color, changed helmet, changed clothes, altered pose, closer camera, portrait close-up, artificial sky, fantasy landscape, excessive HDR, oversaturated colors, CGI, illustration, cartoon, anime, fake clouds, studio lighting, artificial glow, distorted anatomy, extra limbs, duplicate person, text, watermark, logo.",
@@ -10629,7 +10659,9 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "epic-moto-adventure-cinematic-landscape.webp",
+    "affiliateProducts": []
   },
   {
     "additionalImages": [],
@@ -10641,7 +10673,7 @@
     "imageAlt": "Golden Hour Mountain Vista Editorial Portrait",
     "imageHeight": 1536,
     "isNoIndex": true,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789691330425.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@829a400abe24f19bac35eb31c1d785ff0583ff1f/prompts/golden-hour-mountain-vista-editorial-portrait.webp",
     "promptText": "Use the uploaded reference image as the MASTER VISUAL REFERENCE.\n\nRecreate this photograph with maximum visual fidelity.\n\nPRESERVE:\nexact composition, camera angle, camera height, framing, crop, subject scale, posture, head direction, clothing, hairstyle, accessories, railing, wooden deck, mountains, sky, sunlight, shadows, atmospheric haze, color palette and depth of field.\n\nSUBJECT:\nA young man standing casually on a wooden mountain viewpoint deck.\n\nPOSE:\nPreserve the exact pose:\nthe subject stands centered behind the wooden railing, both arms extended outward and resting naturally on the railing, torso slightly angled, head turned toward the left side of the image, looking into the distance.\n\nOne leg is relaxed and crossed slightly in front of the other.\n\nDo not straighten, redesign or change the posture.\n\nCLOTHING:\nExact all-white outfit:\na loose white long-sleeve button-up shirt with the collar open and several upper buttons naturally undone, sleeves rolled up around the forearms, paired with loose white trousers.\n\nPreserve the fabric texture, folds, wrinkles, relaxed fit and natural draping.\n\nFootwear:\nwhite and gray low-top sneakers with visible darker sole/details.\n\nACCESSORIES:\nPreserve the visible wristwatch and bracelet/accessories exactly.\n\nHAIR:\nPreserve the thick naturally curly/wavy dark hairstyle with individual strands and realistic volume.\n\nBACKGROUND:\nA dramatic tropical mountain valley.\n\nLarge densely forested mountains rise immediately behind the subject, with deep green vegetation covering the slopes.\n\nMultiple overlapping mountain ridges extend toward the far distance.\n\nA hazy valley and distant landscape are visible through the opening between the mountains.\n\nWOODEN VIEWPOINT:\nPreserve the rustic wooden observation deck and horizontal wooden railing.\n\nKeep the natural brown wood grain, weathering, joints, vertical posts and diagonal support beams.\n\nSKY:\nA bright partly cloudy sky with enormous white cumulus clouds.\n\nThe clouds are highly detailed, volumetric and naturally illuminated by sunlight.\n\nBlue sky remains visible between the cloud masses.\n\nSUN:\nBright sunlight enters from the upper-right portion of the frame.\n\nVisible sun rays stream diagonally downward through openings in the clouds toward the valley.\n\nLIGHTING:\nNatural late-afternoon/bright daylight.\n\nStrong directional sunlight illuminates the right side of the landscape and subject while maintaining realistic softer shadows on the opposite side.\n\nThe white clothing should naturally reflect the sunlight without becoming blown-out or glowing.\n\nSHADOWS:\nPreserve realistic directional shadows on the wooden deck and subtle shadows beneath the subject.\n\nMountain slopes contain natural variations of sunlight and shade.\n\nCOLOR:\nNatural high-dynamic-range outdoor photography.\n\nDeep forest greens, natural sky blue, warm wooden browns, neutral white clothing and subtle golden sunlight.\n\nDo not use artificial teal-orange grading.\n\nCAMERA:\nVertical full-body environmental portrait.\n\nModerate wide-angle lens.\n\nSubject remains relatively small within the large mountain environment.\n\nNatural perspective and realistic atmospheric depth.\n\nFINAL RESULT:\nIt must look like an authentic photograph taken at a real mountain viewpoint, not an AI-generated fantasy landscape.\n\nNEGATIVE:\nchanged pose, different clothes, colored clothes, jacket, different shoes, changed mountains, different railing, sunset, cinematic orange grading, artificial sun rays, excessive HDR, oversaturation, fake clouds, CGI, illustration, plastic skin, distorted hands, extra limbs, duplicate person, text, watermark, logo.",
     "parameters": {
       "isPremium": true
@@ -10650,20 +10682,27 @@
     "isPremium": true,
     "variables": [],
     "tags": [
+      "Editorial Portrait",
+      "Mountain Vista",
+      "Golden Hour Photography",
+      "Travel Portraiture",
+      "Lifestyle Photography",
+      "High Fashion Outdoor",
+      "Scenic Portrait",
+      "Mens Fashion Editorial",
+      "Natural Landscape",
+      "Photorealistic",
       "Travel Photography",
-      "Linen Aesthetic",
-      "Mens Fashion",
-      "Mountain Landscape",
-      "Cinematic Portrait",
-      "Golden Hour",
-      "Lifestyle Photography"
+      "Linen Aesthetic"
     ],
     "negativePrompt": "",
-    "updatedAt": "2026-11-02T07:46:52.363Z",
+    "updatedAt": "2026-12-02T04:27:02.583Z",
     "category": "Fashion & Editorial Photography",
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "golden-hour-mountain-vista-editorial-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "title": "Indian Ethnic Saree Fashion Lookbook Portrait",
@@ -10673,7 +10712,7 @@
     "parameters": {
       "isPremium": false
     },
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789691261616.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@4148e9221f39c5ed2335bcf0195c2636bb1345b2/prompts/indian-ethnic-saree-fashion-lookbook-portrait.webp",
     "imageHeight": 1536,
     "isPremium": false,
     "promptText": "Use the uploaded reference image as the MASTER VISUAL REFERENCE.\n\nRecreate the exact editorial fashion-poster composition.\n\nSUBJECT:\nA young Indian woman standing in a graceful fashion pose, positioned slightly right of center.\n\nPOSE:\nPreserve the exact standing posture:\nbody facing generally toward the camera,\nshoulders relaxed,\none arm hanging naturally along the body,\nother hand positioned near the waist/hip area beneath the saree drape.\n\nPreserve the exact body angle, hand placement, head position and facial direction.\n\nCLOTHING — EXACT:\nReproduce the exact saree visible in the reference.\n\nThe saree is a very light cream/off-white translucent fabric featuring delicate blue floral, botanical and paisley-inspired printed motifs distributed across the entire saree.\n\nThe saree has a soft, airy, lightweight appearance with a subtle translucent quality.\n\nThe pallu falls over the subject's right shoulder and flows vertically down the front/right side of the body.\n\nPreserve the exact pale cream base, blue floral/paisley patterns, fabric transparency, folds, pleats and draping style.\n\nBLOUSE:\nDark navy/royal-blue fitted short-sleeve blouse with a deep V-shaped neckline.\n\nPreserve its exact color, neckline, sleeve length and fitted silhouette.\n\nJEWELRY:\nTraditional statement Indian jewelry:\nlarge ornate earrings,\nheavy decorative necklace/choker,\nmatching traditional jewelry details.\n\nPreserve the overall jewelry styling.\n\nHAIR:\nLong dark brown/black hair, styled with volume and flowing naturally over one side of the shoulder.\n\nBACKGROUND:\nMinimal editorial graphic composition.\n\nA large solid golden-yellow circular shape occupies the central background behind the woman.\n\nThe remaining background is textured warm white/off-white paper.\n\nInclude subtle paper grain and imperfect handmade texture.\n\nGRAPHIC ELEMENT:\nLarge black/dark-brown handwritten brush-script lettering behind the subject reading “Sun”.\n\nThe lettering should feel hand-painted, expressive and slightly irregular.\n\nSmall minimalist “MK DESIGN” branding appears near the upper-right corner.\n\nLIGHTING:\nSoft studio fashion lighting.\n\nEven illumination across the woman's face and saree.\n\nVery soft shadows with clean editorial separation from the background.\n\nNo harsh directional shadows.\n\nCOLOR:\nWarm golden-yellow circle,\ncream-white paper,\ndark navy blouse,\npale cream saree,\ndelicate muted blue prints,\nnatural warm skin tones,\ndark brown/black hair.\n\nMaintain a refined editorial palette.\n\nCAMERA:\nVertical fashion editorial portrait.\n\nFull/three-quarter body composition.\n\nClean sharp subject separation with realistic fabric detail.\n\nFINAL LOOK:\nPremium Indian fashion magazine/editorial poster combined with minimalist graphic design.\n\nNEGATIVE:\ndifferent saree, different saree pattern, red saree, colorful saree, different blouse, western clothing, changed pose, excessive jewelry, realistic outdoor background, cinematic landscape, neon colors, oversaturation, CGI, cartoon, distorted hands, duplicate subject, text errors except specified design text.",
@@ -10690,17 +10729,19 @@
       "Fashion Editorial"
     ],
     "imageWidth": 1024,
-    "updatedAt": "2026-11-05T12:04:39.995Z",
+    "updatedAt": "2026-12-02T04:27:37.187Z",
     "id": "prompt-1789691320250",
     "negativePrompt": "",
     "category": "Fashion & Editorial Photography",
     "preferredGender": [
       "female"
-    ]
+    ],
+    "imageFileName": "indian-ethnic-saree-fashion-lookbook-portrait.webp",
+    "affiliateProducts": []
   },
   {
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789691222149.webp",
-    "updatedAt": "2026-11-02T07:46:53.331Z",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@f1a7ba1310e116d2092aa9118a22937c7e4527fc/prompts/floral-elegance-creative-portrait.webp",
+    "updatedAt": "2026-12-02T04:28:20.905Z",
     "parameters": {
       "isPremium": true
     },
@@ -10730,21 +10771,27 @@
     "promptText": "Use the uploaded reference image as the MASTER VISUAL REFERENCE.\n\nRecreate the exact visual style, composition and editorial artwork.\n\nSUBJECT:\nA young Indian woman in a close three-quarter portrait.\n\nPOSE:\nPreserve the exact pose:\nher head is turned slightly toward the upper-left,\neyes looking upward and to the left,\nsoft subtle smile,\nleft cheek resting gently against her left hand,\nelbow positioned below the frame,\nright shoulder naturally angled toward the camera.\n\nPreserve exact facial direction, hand position, shoulder angle and expression.\n\nHAIR:\nLong, naturally wavy dark brown/black hair falling freely around both shoulders.\n\nA bright orange hibiscus flower is tucked behind the subject's right ear.\n\nCLOTHING:\nA bright warm yellow sleeveless floral dress.\n\nThe dress has delicate pink, peach and green floral prints distributed across the fabric.\n\nPreserve the square/rounded neckline, sleeveless design, fitted upper portion and visible gathered fabric around the waist/lower section.\n\nJEWELRY:\nMinimal delicate gold jewelry:\nsmall earrings,\nthin necklace,\nand a decorative ring on the hand near the face.\n\nBACKGROUND:\nDreamy illustrated floral editorial backdrop.\n\nBase background is warm cream/beige.\n\nLarge pale-blue circular shape occupies the upper-right background.\n\nThe blue circle contains tiny delicate star-like sparkles.\n\nLarge white daisy flowers appear on the left side.\n\nSmall blue flowers and delicate white baby's-breath-like flowers surround the subject.\n\nLarge metallic gold decorative flowers appear in the lower-left and lower-right foreground.\n\nUse layered floral elements with varying scales.\n\nCOMPOSITION:\nThe woman's face and upper torso dominate the center-right portion of the composition.\n\nLarge flowers frame the subject from both sides without obscuring her face.\n\nTEXT:\nAt the top-left, elegant editorial typography reads:\n\n“QUEEN”\n\nin large refined gold serif lettering.\n\nBelow it, handwritten/script text reads:\n\n“PALLAVI”\n\nin a delicate coral/pink-red script.\n\nPreserve the typography placement and hierarchy.\n\nLIGHTING:\nSoft warm beauty lighting.\n\nEven flattering illumination on the face with gentle highlights on the cheeks, nose and forehead.\n\nVery soft shadows.\n\nNatural skin texture should remain visible.\n\nCOLOR:\nWarm cream background,\npowder/light blue circular element,\ngold decorative flowers,\nwhite daisies,\nyellow floral dress,\ncoral/pink typography,\nnatural warm skin tones.\n\nSoft pastel editorial palette.\n\nFINAL LOOK:\nA premium romantic Indian fashion/editorial poster with a dreamy floral magazine aesthetic.\n\nNEGATIVE:\ndifferent pose, hand removed, eyes facing camera, changed dress, different dress color, different flowers, photorealistic outdoor landscape, harsh lighting, excessive makeup, plastic skin, oversaturation, neon colors, CGI, cartoon, distorted fingers, duplicate subject, incorrect text placement.",
     "preferredGender": [
       "female"
-    ]
+    ],
+    "imageFileName": "floral-elegance-creative-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "tags": [
+      "Romantic Poster",
+      "Music Poster Design",
+      "Cinematic Portrait",
+      "Editorial Photography",
+      "Indian Aesthetic",
+      "Digital Illustration",
+      "Warm Portraiture",
       "Cinematic",
       "Romantic",
       "Editorial",
       "Poster-design",
-      "Floral",
-      "Portrait",
-      "Ethereal",
-      "Soft-lighting"
+      "Floral"
     ],
-    "updatedAt": "2026-11-04T04:19:34.185Z",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/dreamy-romantic-cinematographic-poster-art.webp",
+    "updatedAt": "2026-12-02T04:28:55.378Z",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@016759f090df1c196c66fa1c6a87d0c463784335/prompts/dreamy-romantic-cinematographic-poster-art.webp",
     "isTrending": false,
     "negativePrompt": "",
     "promptText": "Use the uploaded reference image as the MASTER VISUAL REFERENCE.\n\nRecreate the exact romantic music-poster composition and visual atmosphere.\n\nCOMPOSITION:\nVertical square-like editorial poster composition.\n\nThree-person layered composition:\na large woman's portrait in the upper background,\na couple embracing in the lower foreground.\n\nPreserve the exact relative scale and positioning of all subjects.\n\nBACKGROUND WOMAN:\nA young woman appears as a large soft portrait occupying the upper half.\n\nShe looks slightly toward the upper-left with a gentle thoughtful expression.\n\nHer long dark brown hair falls naturally over her shoulders.\n\nShe wears a blue sleeveless/camisole-style top with thin straps and a soft blue scarf/dupatta wrapped loosely around the neck and shoulders.\n\nPreserve the exact facial expression, head angle, hairstyle, clothing and scale.\n\nFOREGROUND COUPLE:\nA young man and young woman embrace closely.\n\nThe man is positioned on the left.\n\nHe leans his forehead/nose gently toward the woman's forehead/nose.\n\nHe has dark textured hair and short facial hair/beard.\n\nHe wears a light beige/off-white casual shirt with a relaxed fit.\n\nHis arm wraps naturally around the woman's shoulder/back.\n\nThe woman is positioned on the right.\n\nShe smiles naturally while looking toward the man.\n\nShe wears a deep teal/blue sleeveless outfit with thin straps.\n\nHer long dark hair falls naturally behind and around her shoulders.\n\nPreserve the intimate forehead-to-forehead pose, arm positions, hand placement and natural expressions.\n\nFLOWERS:\nSurround the couple and edges of the poster with soft-focus flowers.\n\nInclude:\npink flowers,\nred/coral flowers,\ncream/white flowers,\npeach flowers,\nlarge decorative floral elements.\n\nFlowers should overlap the foreground naturally and create a romantic frame.\n\nBACKGROUND:\nWarm pale cream/off-white paper-like backdrop.\n\nSubtle painterly/photographic texture.\n\nLarge soft floral elements around the edges.\n\nAdd a large soft-focus portrait of the woman in the background.\n\nLIGHTING:\nSoft warm diffused portrait lighting.\n\nFaces are evenly illuminated with gentle warm highlights.\n\nVery soft shadows and natural skin transitions.\n\nThe overall image should feel warm, intimate and romantic.\n\nCOLOR PALETTE:\nwarm cream/beige background,\nsoft blue scarf,\ndeep teal foreground outfit,\nlight beige man's shirt,\nnatural warm skin tones,\npink, coral, red, peach and cream flowers.\n\nMuted pastel warmth rather than highly saturated colors.\n\nPOSTER TYPOGRAPHY:\nNear the center/lower portion, small white uppercase text reads:\n\n“SAIABHYANKKAR & BHAGYASHRI BORSE”\n\nLarge elegant serif title reads:\n\n“Radhimaa”\n\nin white/cream.\n\nBelow the title are small music-platform style elements including a Spotify icon and “think indie” branding.\n\nPreserve the hierarchy, approximate placement and scale of the typography.\n\nCAMERA / IMAGE CHARACTER:\nPhotographic romantic editorial poster blended with subtle artistic poster design.\n\nNatural skin texture.\n\nSoft focus around the background portrait and flowers.\n\nForeground couple remains the primary emotional focus.\n\nREALISM:\nFaces, hands, hair and clothing must remain anatomically realistic.\n\nNo artificial plastic skin.\n\nNo exaggerated beauty filters.\n\nFINAL LOOK:\nA sophisticated Indian romantic music-poster aesthetic, intimate, warm, soft and premium.\n\nNEGATIVE:\ndifferent couple pose, separated couple, different clothing, different scarf, different background woman, harsh lighting, dark horror mood, neon colors, excessive saturation, CGI, cartoon, anime, plastic skin, distorted faces, distorted hands, extra fingers, duplicate people, random text, incorrect typography, watermark.",
@@ -10755,7 +10802,7 @@
     "imageWidth": 1024,
     "isFeatured": false,
     "slug": "dreamy-romantic-cinematographic-poster-art",
-    "category": "Photorealistic & Portraits",
+    "category": "Digital Art & Creative Portraiture",
     "imageHeight": 1536,
     "isNoIndex": true,
     "title": "Dreamy Romantic Cinematographic Poster Art",
@@ -10766,41 +10813,50 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "dreamy-romantic-cinematographic-poster-art.webp",
+    "affiliateProducts": []
   },
   {
     "imageHeight": 1536,
     "isNoIndex": true,
     "title": "Serene Mountain Lookout Portrait",
     "tags": [
+      "Photorealistic Portrait",
+      "Environmental Photography",
+      "Mountain Landscape",
+      "Travel Photography",
+      "Cinematic Lighting",
+      "High-resolution Photography",
+      "Outdoor Lifestyle",
       "Adventure",
       "Wanderlust",
       "Serenity",
       "Mountain-view",
-      "Candid-portrait",
-      "Nature-escape",
-      "Minimalist-fashion"
+      "Candid-portrait"
     ],
     "id": "prompt-1789653264792",
     "parameters": {
       "isPremium": true
     },
     "imageAlt": "Serene Mountain Lookout Portrait",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789653202654.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@ba965f6bfc9d8e33ebb4f964fe03a3795b335d38/prompts/serene-mountain-lookout-portrait.webp",
     "imageWidth": 1024,
     "isFeatured": false,
     "slug": "serene-mountain-lookout-portrait",
-    "updatedAt": "2026-11-02T07:46:55.488Z",
+    "updatedAt": "2026-12-02T04:30:12.456Z",
     "additionalImages": [],
     "promptText": "Use the uploaded reference image as the MASTER VISUAL REFERENCE.\n\nRecreate the photograph as closely as possible while preserving the exact composition, subject placement, posture, clothing, environment, camera perspective, lighting, shadows, atmospheric mist, colors, depth of field and overall photographic character.\n\nSUBJECT:\nA young man sitting alone on the edge of a weathered concrete/cliff structure overlooking a vast lush tropical mountain forest.\n\nPOSE — EXACT:\nPreserve the exact posture from the reference.\n\nThe subject is seated sideways on the concrete ledge, positioned in the lower-left/center portion of the frame.\n\nHis torso is turned slightly away from the camera and he is looking toward the distant mountains and valley.\n\nOne hand rests naturally on the concrete surface beside his body.\n\nThe other arm rests naturally around his bent knee/thigh.\n\nOne leg is bent and positioned on the ledge while the other leg extends downward over the edge.\n\nBoth white sneakers hang naturally beyond the concrete edge.\n\nPreserve the exact head direction, shoulder angle, arm placement, hand position, knee position, leg placement and relaxed body language.\n\nDo not make him face the camera.\n\nDo not change the sitting position.\n\nCLOTHING — EXACT:\nPreserve the exact outfit visible in the reference.\n\nThe subject wears a dark navy/very deep blue casual long-sleeve button-up shirt, worn open over a plain light/white inner T-shirt.\n\nThe shirt has natural folds and slightly relaxed sleeves.\n\nHe wears loose light beige/khaki trousers with realistic wrinkles and natural fabric draping around the bent legs.\n\nHe wears clean white high-top/ankle sneakers with subtle gray detailing.\n\nPreserve the exact clothing colors, proportions, fabric texture, folds and fit.\n\nHAIR:\nShort, thick, naturally messy black hair with soft textured strands.\n\nPreserve the hairstyle and natural silhouette.\n\nENVIRONMENT:\nA breathtaking dense tropical rainforest mountain valley.\n\nThe foreground is covered with lush dark green leaves and vegetation.\n\nThe subject sits on a weathered gray concrete/stone ledge protruding above the forest.\n\nBehind him are multiple layers of densely forested mountains covered in rich green tropical vegetation.\n\nThe mountain layers gradually become lighter and more atmospheric toward the distance.\n\nA deep forest valley extends downward on the right side of the composition.\n\nATMOSPHERIC MIST:\nA major visual feature is the soft white-blue mist/fog floating between the mountain ridges.\n\nCreate realistic low clouds and valley fog wrapping around the forested hills.\n\nThe mist should partially obscure distant mountains while remaining transparent enough to reveal their silhouettes.\n\nUse multiple atmospheric layers for realistic depth.\n\nDo not make the fog look like smoke or artificial CGI.\n\nSKY:\nThe upper half of the image contains a large open blue sky.\n\nUse a bright natural cyan/azure-blue sky with subtle wispy white clouds.\n\nThe sky gradually becomes lighter toward the horizon.\n\nLarge soft white cloud masses sit above and behind the distant mountains.\n\nPreserve the peaceful humid tropical atmosphere.\n\nLIGHTING:\nNatural soft daylight.\n\nThe scene appears to be photographed during bright but diffused daytime conditions.\n\nSoft sunlight illuminates the upper surfaces of the vegetation, concrete ledge, trousers and white sneakers.\n\nThe light is gentle rather than harsh.\n\nMaintain subtle cool blue-green ambient light caused by the surrounding forest and mist.\n\nNo studio lighting.\n\nNo artificial spotlight.\n\nNo dramatic sunset.\n\nSHADOWS:\nPreserve soft natural shadows.\n\nThe foreground vegetation contains layered shadows from overlapping leaves.\n\nThe subject casts subtle natural shadow onto the concrete ledge.\n\nThe clothing contains realistic folds and gentle directional shading.\n\nThe forested mountains have natural variations between illuminated and shaded areas.\n\nCOLOR PALETTE:\nNatural tropical color palette.\n\nRich but realistic deep greens in the vegetation.\n\nCool blue-green atmospheric haze.\n\nSoft cyan-blue sky.\n\nWhite-blue mist.\n\nMuted gray concrete.\n\nDeep navy shirt.\n\nLight beige trousers.\n\nClean white sneakers.\n\nKeep the image vibrant but naturally photographic.\n\nAvoid excessive saturation.\n\nCAMERA & COMPOSITION:\nVertical portrait photograph.\n\nWide environmental composition.\n\nThe camera is positioned slightly behind and to the side of the subject.\n\nThe subject occupies approximately the lower-left quarter of the frame while the enormous mountain landscape and sky dominate the image.\n\nMaintain the same camera height, perspective, subject scale and framing.\n\nUse a wide-angle environmental photography perspective.\n\nCreate strong foreground-to-background depth.\n\nDEPTH OF FIELD:\nForeground leaves near the camera are slightly soft and blurred.\n\nThe subject remains relatively detailed.\n\nMiddle-distance forest remains clear but atmospheric.\n\nDistant mountains gradually become softer because of natural mist and atmospheric perspective.\n\nDo not use excessive artificial blur.\n\nPHOTOGRAPHIC CHARACTER:\nHigh-resolution realistic outdoor photography.\n\nNatural skin and hair texture.\n\nRealistic fabric texture.\n\nPhysically believable vegetation, mist, clouds and lighting.\n\nSubtle atmospheric perspective.\n\nThe final image should look like a genuine photograph captured at a remote tropical mountain viewpoint.\n\nABSOLUTE PRESERVATION:\nDo not alter the subject's pose.\nDo not change the camera angle.\nDo not change the subject's scale.\nDo not change the clothing.\nDo not change the environment composition.\nDo not add people.\nDo not remove the concrete ledge.\nDo not move the mountains.\nDo not replace the sky with sunset.\nDo not introduce cinematic color grading.\n\nNEGATIVE PROMPT:\nfront-facing pose, looking at camera, standing, different sitting position, changed arm placement, changed legs, different clothes, jacket, sweater, different trousers, different shoes, sandals, boots, changed hairstyle, extra people, buildings, city, road, ocean, waterfall, sunset, sunrise, dramatic orange lighting, neon colors, excessive teal-orange grading, excessive HDR, oversaturation, artificial fog, smoke, CGI, fantasy landscape, cartoon, anime, plastic skin, unrealistic vegetation, distorted anatomy, extra limbs, extra fingers, duplicate subject, text, watermark, logo.",
     "variables": [],
-    "category": "Lifestyle & Travel Photography",
+    "category": "Photorealistic & Portraits",
     "isTrending": false,
     "negativePrompt": "",
     "isPremium": true,
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "serene-mountain-lookout-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "slug": "elegant-midnight-saree-portrait",
@@ -10812,18 +10868,23 @@
     "id": "prompt-1789653243369",
     "variables": [],
     "imageAlt": "Elegant Midnight Saree Portrait",
-    "updatedAt": "2026-11-05T12:04:34.022Z",
-    "promptText": "Gemini Prompt ✨\n\nUse the uploaded reference image as the MASTER VISUAL REFERENCE for the entire photographic style, composition, lighting, camera perspective, framing, atmosphere and background.\n\nTransform the subject into a young Indian woman wearing an elegant dark navy-blue saree while keeping the overall visual character of the reference image.\n\nSUBJECT:\nA young Indian woman, photographed in a realistic candid nighttime portrait. Preserve natural facial proportions, realistic skin texture, authentic imperfections and a believable human appearance.\n\nPOSE & COMPOSITION:\nRecreate the same overall portrait composition and camera positioning as the reference.\n\nThe woman is standing relatively close to the camera, occupying most of the vertical frame. Use a slightly low-to-eye-level portrait perspective.\n\nHer upper body and torso dominate the frame, with the composition cropped around the lower torso similar to the reference. Keep a relaxed, natural standing posture with both arms resting naturally near the sides/body.\n\nHer head is slightly tilted and turned subtly toward the camera, with a calm, confident, slightly serious expression.\n\nDo not create a glamorous studio pose. The image should feel like an authentic spontaneous nighttime photograph.\n\nCLOTHING — DARK BLUE SAREE:\nDress the woman in a beautiful deep navy-blue saree.\n\nThe saree should be a rich, dark midnight/navy blue with a subtle realistic fabric texture and very minimal elegant detailing.\n\nUse a matching dark navy-blue blouse with a simple, contemporary neckline and natural fitted construction.\n\nThe saree should be draped traditionally over one shoulder, with realistic pleats, folds and fabric weight.\n\nThe pallu should fall naturally over the shoulder and torso, following gravity realistically.\n\nKeep the saree sophisticated and understated rather than heavily embellished.\n\nAdd subtle silver-toned detailing along the saree border, extremely restrained and realistic.\n\nThe fabric should react naturally to the harsh camera flash, producing slight highlights on the folds while remaining predominantly dark blue.\n\nHAIR:\nNatural dark black/brown hair with slightly tousled texture.\n\nKeep individual strands visible around the face and shoulders. Avoid overly perfect salon styling.\n\nLIGHTING — VERY IMPORTANT:\nReproduce the EXACT TYPE OF LIGHTING seen in the reference.\n\nThis is a nighttime photograph captured with a direct on-camera flash.\n\nUse a strong frontal camera flash illuminating the woman's face and front of the saree.\n\nThe flash should create bright highlights on the skin and clothing while leaving the surrounding environment significantly darker.\n\nCreate a subtle bright rim/halo around the edges of the hair and shoulders caused by the flash interacting with the dark background.\n\nThe face should have realistic direct-flash exposure: slightly bright highlights, natural skin texture, gentle falloff toward the sides, and realistic shadow areas.\n\nDo NOT use soft studio lighting.\n\nDo NOT use cinematic sunset lighting.\n\nDo NOT use golden-hour lighting.\n\nDo NOT use beauty-dish lighting.\n\nThe lighting must feel like a real consumer-camera or smartphone flash photograph taken outdoors at night.\n\nBACKGROUND:\nKeep a very dark nighttime outdoor environment.\n\nThe background should be mostly deep black/very dark green-black with extremely limited visible environmental detail.\n\nInclude a subtle metal railing/barrier behind the subject, positioned similarly to the reference.\n\nKeep the distant background largely invisible because of darkness.\n\nAdd a few tiny distant warm lights/bokeh points in the background.\n\nDo not add a city skyline, buildings, dramatic scenery or artificial studio background.\n\nCAMERA CHARACTER:\nAuthentic nighttime flash photography.\n\nSlightly imperfect exposure.\n\nNatural digital-camera texture with subtle high-ISO grain/noise in the dark areas.\n\nThe flash should make the subject noticeably brighter than the background.\n\nUse realistic lens rendering and natural depth of field.\n\nThe photograph should NOT look like a polished fashion campaign.\n\nIt should look like a genuine photograph taken casually at night.\n\nCOLOUR:\nPredominantly dark, low-key color palette.\n\nDeep black background.\n\nVery dark green/black environmental tones.\n\nRich midnight navy-blue saree.\n\nNatural warm skin tones under direct flash.\n\nSmall warm-yellow distant lights.\n\nAvoid excessive color saturation.\n\nAvoid teal-orange cinematic grading.\n\nAvoid artificial HDR.\n\nAvoid excessive contrast.\n\nKeep the slightly raw, imperfect color response of a real nighttime flash photograph.\n\nSHADOWS:\nPreserve realistic direct-flash shadows.\n\nSubtle hard-edged shadows should appear behind the woman and around the folds of the saree.\n\nThe underside of the saree folds should remain naturally dark.\n\nHair should contain deep shadows with bright flash highlights along some strands.\n\nDo not remove natural shadow detail.\n\nDo not create artificial glowing skin.\n\nTEXTURE:\nRealistic skin pores.\n\nNatural hair strands.\n\nRealistic saree fabric fibers and folds.\n\nNatural flash reflections.\n\nSubtle digital-camera grain, especially in the dark background.\n\nNo plastic skin, excessive smoothing or AI beauty retouching.\n\nOVERALL RESULT:\nA photorealistic nighttime portrait of a young Indian woman in a dark navy-blue saree, photographed with the same raw direct-flash aesthetic, dark background, metal railing, framing, exposure behavior, shadows, grain, color response and candid photographic character as the uploaded reference.\n\nThe result must look like a real photograph rather than an AI-generated fashion portrait.\n\nNEGATIVE PROMPT:\nstudio lighting, softbox, beauty lighting, cinematic lighting, golden hour, sunset, daylight, excessive bokeh, colorful background, city lights, glamorous fashion shoot, excessive jewelry, heavily embroidered saree, bright blue saree, neon blue, plastic skin, airbrushed face, excessive makeup, unrealistic skin, CGI, 3D render, illustration, anime, cartoon, HDR, teal-orange grading, oversaturation, excessive sharpening, artificial glow, fantasy background, distorted hands, extra fingers, extra limbs, malformed anatomy, duplicate body parts, unnatural saree folds, floating fabric, text, watermark, logo.",
+    "updatedAt": "2026-12-02T04:30:20.411Z",
+    "promptText": "Use the uploaded reference image as the MASTER VISUAL REFERENCE for the entire photographic style, composition, lighting, camera perspective, framing, atmosphere and background.\n\nTransform the subject into a young Indian woman wearing an elegant dark navy-blue saree while keeping the overall visual character of the reference image.\n\nSUBJECT:\nA young Indian woman, photographed in a realistic candid nighttime portrait. Preserve natural facial proportions, realistic skin texture, authentic imperfections and a believable human appearance.\n\nPOSE & COMPOSITION:\nRecreate the same overall portrait composition and camera positioning as the reference.\n\nThe woman is standing relatively close to the camera, occupying most of the vertical frame. Use a slightly low-to-eye-level portrait perspective.\n\nHer upper body and torso dominate the frame, with the composition cropped around the lower torso similar to the reference. Keep a relaxed, natural standing posture with both arms resting naturally near the sides/body.\n\nHer head is slightly tilted and turned subtly toward the camera, with a calm, confident, slightly serious expression.\n\nDo not create a glamorous studio pose. The image should feel like an authentic spontaneous nighttime photograph.\n\nCLOTHING — DARK BLUE SAREE:\nDress the woman in a beautiful deep navy-blue saree.\n\nThe saree should be a rich, dark midnight/navy blue with a subtle realistic fabric texture and very minimal elegant detailing.\n\nUse a matching dark navy-blue blouse with a simple, contemporary neckline and natural fitted construction.\n\nThe saree should be draped traditionally over one shoulder, with realistic pleats, folds and fabric weight.\n\nThe pallu should fall naturally over the shoulder and torso, following gravity realistically.\n\nKeep the saree sophisticated and understated rather than heavily embellished.\n\nAdd subtle silver-toned detailing along the saree border, extremely restrained and realistic.\n\nThe fabric should react naturally to the harsh camera flash, producing slight highlights on the folds while remaining predominantly dark blue.\n\nHAIR:\nNatural dark black/brown hair with slightly tousled texture.\n\nKeep individual strands visible around the face and shoulders. Avoid overly perfect salon styling.\n\nLIGHTING — VERY IMPORTANT:\nReproduce the EXACT TYPE OF LIGHTING seen in the reference.\n\nThis is a nighttime photograph captured with a direct on-camera flash.\n\nUse a strong frontal camera flash illuminating the woman's face and front of the saree.\n\nThe flash should create bright highlights on the skin and clothing while leaving the surrounding environment significantly darker.\n\nCreate a subtle bright rim/halo around the edges of the hair and shoulders caused by the flash interacting with the dark background.\n\nThe face should have realistic direct-flash exposure: slightly bright highlights, natural skin texture, gentle falloff toward the sides, and realistic shadow areas.\n\nDo NOT use soft studio lighting.\n\nDo NOT use cinematic sunset lighting.\n\nDo NOT use golden-hour lighting.\n\nDo NOT use beauty-dish lighting.\n\nThe lighting must feel like a real consumer-camera or smartphone flash photograph taken outdoors at night.\n\nBACKGROUND:\nKeep a very dark nighttime outdoor environment.\n\nThe background should be mostly deep black/very dark green-black with extremely limited visible environmental detail.\n\nInclude a subtle metal railing/barrier behind the subject, positioned similarly to the reference.\n\nKeep the distant background largely invisible because of darkness.\n\nAdd a few tiny distant warm lights/bokeh points in the background.\n\nDo not add a city skyline, buildings, dramatic scenery or artificial studio background.\n\nCAMERA CHARACTER:\nAuthentic nighttime flash photography.\n\nSlightly imperfect exposure.\n\nNatural digital-camera texture with subtle high-ISO grain/noise in the dark areas.\n\nThe flash should make the subject noticeably brighter than the background.\n\nUse realistic lens rendering and natural depth of field.\n\nThe photograph should NOT look like a polished fashion campaign.\n\nIt should look like a genuine photograph taken casually at night.\n\nCOLOUR:\nPredominantly dark, low-key color palette.\n\nDeep black background.\n\nVery dark green/black environmental tones.\n\nRich midnight navy-blue saree.\n\nNatural warm skin tones under direct flash.\n\nSmall warm-yellow distant lights.\n\nAvoid excessive color saturation.\n\nAvoid teal-orange cinematic grading.\n\nAvoid artificial HDR.\n\nAvoid excessive contrast.\n\nKeep the slightly raw, imperfect color response of a real nighttime flash photograph.\n\nSHADOWS:\nPreserve realistic direct-flash shadows.\n\nSubtle hard-edged shadows should appear behind the woman and around the folds of the saree.\n\nThe underside of the saree folds should remain naturally dark.\n\nHair should contain deep shadows with bright flash highlights along some strands.\n\nDo not remove natural shadow detail.\n\nDo not create artificial glowing skin.\n\nTEXTURE:\nRealistic skin pores.\n\nNatural hair strands.\n\nRealistic saree fabric fibers and folds.\n\nNatural flash reflections.\n\nSubtle digital-camera grain, especially in the dark background.\n\nNo plastic skin, excessive smoothing or AI beauty retouching.\n\nOVERALL RESULT:\nA photorealistic nighttime portrait of a young Indian woman in a dark navy-blue saree, photographed with the same raw direct-flash aesthetic, dark background, metal railing, framing, exposure behavior, shadows, grain, color response and candid photographic character as the uploaded reference.\n\nThe result must look like a real photograph rather than an AI-generated fashion portrait.\n\nNEGATIVE PROMPT:\nstudio lighting, softbox, beauty lighting, cinematic lighting, golden hour, sunset, daylight, excessive bokeh, colorful background, city lights, glamorous fashion shoot, excessive jewelry, heavily embroidered saree, bright blue saree, neon blue, plastic skin, airbrushed face, excessive makeup, unrealistic skin, CGI, 3D render, illustration, anime, cartoon, HDR, teal-orange grading, oversaturation, excessive sharpening, artificial glow, fantasy background, distorted hands, extra fingers, extra limbs, malformed anatomy, duplicate body parts, unnatural saree folds, floating fabric, text, watermark, logo.",
     "isTrending": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789653146643.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@628223224e86855b740ccce487ac88f1b58274c4/prompts/elegant-midnight-saree-portrait.webp",
     "tags": [
+      "Candid Portrait",
+      "Night Photography",
+      "Flash Photography",
+      "Indian Fashion",
+      "Saree",
+      "Realistic Portrait",
+      "Nighttime Aesthetic",
       "Portrait Photography",
       "Traditional Attire",
       "Saree Aesthetic",
       "South Asian Beauty",
-      "Night Portrait",
-      "Flash Photography",
-      "Candid Elegance"
+      "Night Portrait"
     ],
     "imageHeight": 1536,
     "parameters": {
@@ -10834,7 +10895,10 @@
     "category": "Photorealistic & Portraits",
     "preferredGender": [
       "female"
-    ]
+    ],
+    "imageFileName": "elegant-midnight-saree-portrait.webp",
+    "preferredAi": "Gemini",
+    "affiliateProducts": []
   },
   {
     "isFeatured": false,
@@ -10843,10 +10907,10 @@
     "imageWidth": 1024,
     "id": "prompt-1789469972304",
     "variables": [],
-    "updatedAt": "2026-11-04T04:19:35.498Z",
+    "updatedAt": "2026-12-02T04:31:44.788Z",
     "promptText": "Use the uploaded reference image as the MASTER VISUAL REFERENCE.\n\nRecreate this photograph as faithfully as possible while preserving every important visual characteristic of the reference.\n\nIMPORTANT — EVERYTHING MUST MATCH:\nPreserve the same subject placement, posture, head position, body orientation, clothing, hairstyle, environment, grass arrangement, camera perspective, framing, lighting, shadows, color grading, contrast, atmosphere, depth of field, blur, lens characteristics, and overall photographic mood.\n\nSUBJECT:\nA young man sitting/positioned low within a dense field of tall wild grass.\n\nPOSE — EXACT:\nPreserve the reference's exact body position.\n\nThe subject is seated or crouched low among the grass with the torso leaning slightly forward.\n\nThe head is lowered significantly toward the ground.\n\nThe face is mostly hidden by the downward angle and dark hair.\n\nBoth arms remain relaxed close to the body.\n\nPreserve the exact shoulder angle, torso position, arm placement, hand placement, leg position, and overall silhouette.\n\nDo not make the subject stand.\n\nDo not raise the head.\n\nDo not turn the face toward the camera.\n\nDo not create a conventional portrait pose.\n\nCLOTHING — EXACT:\nReproduce the exact clothing from the reference:\n\nA loose, oversized plain white long-sleeve button-up shirt.\n\nPreserve:\n- bright/off-white natural shirt color\n- loose relaxed fit\n- open collar\n- visible collar structure\n- front button placket\n- long sleeves\n- natural fabric wrinkles\n- realistic fabric weight\n- subtle folds around the chest, shoulders and arms\n- slightly oversized silhouette\n\nDo not add a T-shirt underneath that becomes visible.\n\nDo not replace the shirt with another garment.\n\nHAIR:\nPreserve the dark, thick, slightly messy medium-length hairstyle.\n\nThe hair should naturally fall forward over the face because the head is lowered.\n\nKeep realistic individual strands and natural volume.\n\nENVIRONMENT:\nSurround the subject completely with tall, soft, wild green grass.\n\nThe grass should be dense and layered, extending from the extreme foreground to the far background.\n\nForeground grass should partially overlap the lower portion of the white shirt and body.\n\nCreate natural grass movement and variation in blade direction.\n\nDo not create a manicured lawn.\n\nDo not create flowers or other vegetation.\n\nCAMERA & COMPOSITION:\nUse the same vertical composition as the reference.\n\nThe subject occupies the central portion of the frame.\n\nLeave substantial grass surrounding the subject on every side.\n\nCamera positioned slightly above the subject, looking downward.\n\nPreserve the reference's intimate, isolated composition.\n\nLIGHTING:\nUse the same soft, subdued natural outdoor lighting as the reference.\n\nThe scene should appear photographed under diffused daylight with no harsh direct sunlight.\n\nCreate gentle illumination across the white shirt and grass.\n\nMaintain soft low-contrast shadows.\n\nNo studio lights.\n\nNo hard flash.\n\nNo dramatic spotlight.\n\nNo artificial rim light.\n\nSHADOWS:\nPreserve the soft, diffuse shadows created by the dense grass and overcast/diffused natural illumination.\n\nThe white shirt should contain subtle realistic shadow gradients and fabric shading.\n\nGrass blades should cast delicate overlapping shadows across the shirt and surrounding vegetation.\n\nCOLOR GRADING:\nMatch the reference's muted earthy green color palette.\n\nUse:\n- subdued olive green grass\n- muted dark green background\n- slightly warm/off-white shirt\n- dark natural black hair\n- restrained overall contrast\n\nThe image should have a subtle vintage/analog photographic character.\n\nMaintain slightly muted colors and soft tonal transitions.\n\nDo not use bright saturated greens.\n\nDo not use modern HDR processing.\n\nDo not use orange-teal cinematic grading.\n\nDo not make the image overly warm.\n\nDo not make the white shirt unnaturally pure or glowing white.\n\nDEPTH OF FIELD:\nCreate a strong shallow-to-moderate depth of field.\n\nForeground grass should be softly blurred.\n\nGrass around the subject should remain partially recognizable.\n\nThe distant grass should become increasingly soft and atmospheric.\n\nThe subject's hair and shirt should retain realistic photographic detail.\n\nLENS / IMAGE CHARACTER:\nNatural portrait photography with a slightly dreamy analog-camera character.\n\nSubtle optical softness.\n\nNatural lens falloff.\n\nVery mild edge softness.\n\nRealistic depth compression.\n\nDo not make the blur look digitally generated.\n\nFINAL LOOK:\nThe final image should look like an authentic candid photograph captured in a real tall-grass field.\n\nIt should feel quiet, natural, slightly nostalgic and understated.\n\nNo fantasy effects.\n\nNo artificial environmental elements.\n\nNo excessive cinematic treatment.\n\nABSOLUTE PRIORITY:\n1. Exact posture\n2. Exact white shirt\n3. Exact head-down position\n4. Exact grass environment\n5. Same muted green color palette\n6. Same soft natural lighting\n7. Same shadows\n8. Same framing and camera perspective\n9. Same photographic softness\n\nNEGATIVE:\nstanding subject, raised head, face looking at camera, changed pose, different shirt, T-shirt, jacket, sweater, patterned clothing, colorful clothing, tight shirt, different hairstyle, flowers, trees, bright sunny lighting, harsh shadows, studio lighting, flash, cinematic lighting, orange-teal grading, oversaturated green, HDR, artificial glow, CGI, cartoon, anime, excessive sharpening, plastic fabric, distorted anatomy, extra limbs, extra fingers, duplicate person, text, watermark, logo.",
     "slug": "moody-melancholy-portrait-in-tall-grass",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789468437400.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@fbbbc424f3ba5f15121fe99f072dcb2d7ca11816/prompts/moody-melancholy-portrait-in-tall-grass.webp",
     "imageAlt": "Moody Melancholy Portrait in Tall Grass",
     "isTrending": false,
     "negativePrompt": "",
@@ -10855,20 +10919,27 @@
     },
     "category": "Photorealistic & Portraits",
     "tags": [
+      "Moody Portrait",
+      "Analog Photography",
+      "Candid Photography",
+      "Nature Portrait",
+      "Melancholy Aesthetic",
+      "Fine Art Portrait",
+      "Cinematic Realism",
       "Candid Portrait",
       "Mens Fashion",
       "Cinematic Lighting",
       "Film Grain",
-      "Moody Photography",
-      "Soft Focus",
-      "Minimalist Style"
+      "Moody Photography"
     ],
     "title": "Moody Melancholy Portrait in Tall Grass",
     "isNoIndex": true,
     "imageHeight": 1536,
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "moody-melancholy-portrait-in-tall-grass.webp",
+    "affiliateProducts": []
   },
   {
     "imageWidth": 1024,
@@ -10890,41 +10961,48 @@
     "isNoIndex": true,
     "slug": "ethereal-south-asian-wedding-portrait",
     "isPremium": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789467865252.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@f3f727423639d828e09463f0f2b821c980c48b81/prompts/ethereal-south-asian-wedding-portrait.webp",
     "variables": [],
     "imageAlt": "Ethereal South Asian Wedding Portrait",
     "parameters": {
       "isPremium": false
     },
-    "updatedAt": "2026-11-05T12:04:32.461Z",
+    "updatedAt": "2026-12-02T04:31:48.137Z",
     "additionalImages": [],
     "id": "prompt-1789467949764",
     "negativePrompt": "",
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "ethereal-south-asian-wedding-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "isTrending": false,
     "negativePrompt": "",
-    "updatedAt": "2026-11-05T12:04:30.894Z",
+    "updatedAt": "2026-12-02T04:32:19.393Z",
     "additionalImages": [],
     "promptText": "A candid, nostalgic editorial portrait of a handsome young man with thick hair, wearing a white ribbed tank top, unbuttoned black shirt, and dark trousers. He is leaning casually against a vintage black Royal Enfield motorcycle on a sun-drenched dusty road. Background includes a weathered wall with faint graffiti reading 'BETTER THINGS AHEAD' and soft-focus greenery. The image is captured in a 1990s film aesthetic with authentic grain, slight sepia-toned color grading, aged paper texture, soft golden hour lighting, cinematic film quality, shot on 35mm lens, f/2.8, depth of field.",
     "variables": [],
     "id": "prompt-1789467867632",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789467842081.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@86fc37a6563f84bea8554e8d6e12eb0c175a1f1d/prompts/1990s-nostalgic-cinematic-portrait.webp",
     "isFeatured": false,
     "imageAlt": "1990s Nostalgic Cinematic Portrait",
     "isPremium": false,
     "tags": [
       "90s Aesthetic",
+      "Film Photography",
+      "Cinematic Portrait",
+      "Nostalgic Vibe",
+      "Vintage Fashion",
+      "Editorial Style",
+      "35mm Film Grain",
       "Vintage Portrait",
       "Film Grain",
       "Nostalgia",
       "Cinematic Lighting",
-      "Analog Photography",
-      "Street Style"
+      "Analog Photography"
     ],
     "imageWidth": 1024,
     "imageHeight": 1536,
@@ -10932,12 +11010,15 @@
     "parameters": {
       "isPremium": false
     },
-    "category": "Vintage Editorial Photography",
+    "category": "Vintage & Retro Photography",
     "title": "1990s Nostalgic Cinematic Portrait",
     "slug": "1990s-nostalgic-cinematic-portrait",
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "1990s-nostalgic-cinematic-portrait.webp",
+    "preferredAi": "ChatGPT",
+    "affiliateProducts": []
   },
   {
     "slug": "90s-nostalgia-campus-portrait",
@@ -10949,18 +11030,23 @@
     "id": "prompt-1789467829828",
     "variables": [],
     "imageAlt": "90s Nostalgia Campus Portrait",
-    "updatedAt": "2026-11-05T12:04:22.305Z",
+    "updatedAt": "2026-12-02T04:34:18.424Z",
     "promptText": "Use the uploaded photo and recreate the same person as if photographed in India in the late 1980s. Preserve the face, skin tone, body shape, smile and overall identity very accurately. Style them in a fashionable 80s outfit like high-waisted jeans, printed shirt/denim jacket, retro accessories and voluminous hair. Use a realistic Indian college/home/street background with warm faded film colors, grain, soft focus and a vintage 1988 photo feel",
     "isTrending": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789467774272.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@33b2a16ebb4161bc2c4cea6153829075ff01af43/prompts/90s-nostalgia-campus-portrait.webp",
     "tags": [
-      "90s Aesthetic",
       "Vintage Portrait",
+      "90s Nostalgia",
+      "Retro Aesthetic",
+      "Film Photography",
+      "Nostalgic Style",
+      "Vintage Fashion",
+      "80s Retro",
+      "90s Aesthetic",
       "Analog Film",
       "Campus Lifestyle",
       "Retro Fashion",
-      "Candid Photography",
-      "Nostalgia"
+      "Candid Photography"
     ],
     "imageHeight": 1536,
     "parameters": {
@@ -10968,11 +11054,13 @@
     },
     "additionalImages": [],
     "isNoIndex": true,
-    "category": "Photorealistic & Portraits",
+    "category": "Vintage & Retro Photography",
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "90s-nostalgia-campus-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "isPremium": false,
@@ -10980,8 +11068,8 @@
     "variables": [],
     "imageHeight": 1536,
     "slug": "90s-bollywood-retro-couple-portrait",
-    "updatedAt": "2026-11-05T12:04:21.096Z",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789467780867.webp",
+    "updatedAt": "2026-12-02T04:34:13.754Z",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@f74efc7dae55b8111ffc8dae6dc7faa1164ab8db/prompts/90s-bollywood-retro-couple-portrait.webp",
     "imageAlt": "90s Bollywood Retro Couple Portrait",
     "parameters": {
       "isPremium": false
@@ -10992,22 +11080,29 @@
     "isTrending": false,
     "imageWidth": 1024,
     "isFeatured": false,
-    "category": "Photorealistic & Portraits",
+    "category": "Vintage & Retro Photography",
     "title": "90s Bollywood Retro Couple Portrait",
     "tags": [
+      "90s Bollywood",
+      "Retro Aesthetic",
+      "Vintage Portrait",
+      "Nostalgic Photography",
+      "Film Grain Effect",
+      "Retro Makeover",
+      "Vintage Fashion",
       "90s Aesthetic",
       "Vintage Photography",
       "Nostalgia",
       "Film Grain",
-      "Retro Fashion",
-      "Analog Style",
-      "Couple Portrait"
+      "Retro Fashion"
     ],
     "isNoIndex": true,
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "90s-bollywood-retro-couple-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "isPremium": false,
@@ -11015,9 +11110,9 @@
     "variables": [],
     "slug": "golden-hour-sunflower-field-portrait",
     "imageAlt": "Golden Hour Sunflower Field Portrait",
-    "updatedAt": "2026-11-05T12:04:20.383Z",
+    "updatedAt": "2026-12-02T04:41:55.598Z",
     "additionalImages": [],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789467714220.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@6eb5cfd5dcc534b7e2ebdfdea896c230a929656a/prompts/golden-hour-sunflower-field-portrait.webp",
     "imageHeight": 1536,
     "parameters": {
       "isPremium": false
@@ -11029,44 +11124,55 @@
     "isFeatured": false,
     "title": "Golden Hour Sunflower Field Portrait",
     "tags": [
-      "Summer Vibe",
       "Portrait Photography",
       "Golden Hour",
+      "Nature Portrait",
       "Sunflower Field",
+      "Face Swap",
+      "Photorealistic",
+      "Cinematic Lighting",
+      "Summer Vibe",
       "Fashion Editorial",
       "Outdoor Portrait",
       "Sun-kissed"
     ],
     "isNoIndex": true,
-    "category": "Photorealistic & Portraits",
+    "category": "Lifestyle & Portrait Photography",
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "golden-hour-sunflower-field-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "isNoIndex": true,
     "category": "Fashion & Editorial Photography",
     "id": "prompt-1789467744657",
     "tags": [
+      "Long-exposure Photography",
+      "Cinematic Portrait",
       "Motion Blur",
+      "Editorial Aesthetic",
+      "Identity Preservation",
+      "Ethereal Portrait",
+      "Professional Photography",
       "Cinematic",
       "Ethnic Fashion",
       "Editorial Photography",
       "Golden Hour",
-      "Cultural Elegance",
-      "Dynamic Portrait"
+      "Cultural Elegance"
     ],
     "title": "Ethereal Motion Ethnic Portraiture",
     "parameters": {
       "isPremium": false
     },
     "additionalImages": [],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789467694497.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@2b6fb6af311518cb42e6457804b4c59e433dd61c/prompts/ethereal-motion-ethnic-portraiture.webp",
     "promptText": "IMPORTANT — SUBJECT & IDENTITY LOCK:\n\nUse the uploaded person's image as the ONLY identity reference.\n\nPreserve the person's exact recognizable facial identity, facial proportions, eyes, eyebrows, nose, lips, jawline, skin tone, natural skin texture, hairstyle, facial structure, body proportions and authentic appearance.\n\nDo NOT replace the person.\nDo NOT redesign the face.\nDo NOT beautify or reshape the face.\nDo NOT change the person's identity.\n\nIMPORTANT — POSE & OUTFIT LOCK:\n\nPreserve the person's original body posture, body position, head angle, gaze direction, hand placement, arm position and overall pose exactly as shown in the uploaded image.\n\nPreserve the person's exact clothing and accessories. Do not change the outfit, colors, fabric, patterns, jewelry or styling.\n\nCreate a cinematic editorial photograph inspired by the concept “STILLNESS IN CHAOS”.\n\nPlace the subject sharply in the center of the frame while several duplicated visual impressions of the SAME person move around them in the background. The central subject remains perfectly still and extremely sharp, while the surrounding duplicate figures appear naturally motion-blurred as if captured during a slow shutter-speed exposure.\n\nThe central subject should have a calm, peaceful, introspective expression, with the face and eyes remaining extremely detailed and sharp.\n\nSurround the subject with approximately four to five motion-blurred repetitions of the same person positioned toward the left and right sides of the frame. These surrounding figures must look like natural long-exposure movement trails, NOT separate people. Their facial details should be intentionally soft and blurred because of motion.\n\nCreate strong horizontal directional motion blur around the moving figures, especially along their bodies, clothing and edges.\n\nSet the scene inside a large atmospheric interior with pale gray-green / muted teal architectural surroundings. Add soft translucent curtains, fabric-like structures and abstract flowing architectural forms in the background.\n\nCreate a subtle glowing halo of warm cream-white light directly behind the central subject, separating the subject from the cool background.\n\nLighting:\nsoft diffused cinematic light,\nwarm subtle rim light around the central subject,\ncool muted ambient light in the surroundings,\ngentle skin highlights,\nsoft shadows,\nlow-to-medium contrast.\n\nColor palette:\nmuted sage green,\ngray-green,\nsoft cream,\nwarm beige,\ndeep muted red from the outfit,\nsubtle teal,\nslightly desaturated cinematic tones.\n\nCamera:\nvertical editorial portrait,\nmedium-full portrait composition,\nsubject centered,\neye-level camera,\nshallow depth of field,\nsharp central subject,\nbackground gradually softer,\nlong-exposure motion effect,\nprofessional fashion photography.\n\nThe central person must remain completely stable and sharp while the surrounding movement creates the visual contrast between stillness and chaos.\n\nPhotorealistic, cinematic editorial photography, realistic skin texture, realistic fabric, realistic motion blur, natural lens rendering, subtle film grain, premium magazine photography, atmospheric depth.\n\nDo NOT add text, logos, typography or watermarks.",
     "imageHeight": 1536,
     "slug": "ethereal-motion-ethnic-portraiture",
-    "updatedAt": "2026-11-05T12:04:10.949Z",
+    "updatedAt": "2026-12-02T04:41:57.333Z",
     "isTrending": false,
     "imageAlt": "Ethereal Motion Ethnic Portraiture",
     "isFeatured": false,
@@ -11077,13 +11183,15 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "ethereal-motion-ethnic-portraiture.webp",
+    "affiliateProducts": []
   },
   {
     "imageAlt": "Sun-Drenched Editorial Portrait in Cotton Fields",
     "title": "Sun-Drenched Editorial Portrait in Cotton Fields",
     "isNoIndex": true,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789467653553.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@5736da2147a3bf9bb12928faa93dbc0ee2d196a8/prompts/sun-drenched-editorial-portrait-in-cotton-fields.webp",
     "id": "prompt-1789467699383",
     "additionalImages": [],
     "slug": "sun-drenched-editorial-portrait-in-cotton-fields",
@@ -11091,7 +11199,7 @@
       "isPremium": false
     },
     "promptText": "A hyper-realistic medium shot of a handsome man with sharp facial features and neatly styled dark hair, standing in the middle of a sprawling sunlit cotton field. He is wearing a crisp, white linen button-down shirt with rolled-up sleeves, hands tucked into his pocket. The composition features a shallow depth of field with soft, out-of-focus cotton blossoms in the foreground creating a natural frame. Natural bright daylight, clear blue sky, high-fashion editorial aesthetic, captured on 85mm lens, f/1.8, cinematic lighting, sharp focus on eyes, clean skin texture, professional color grading.",
-    "updatedAt": "2026-11-05T12:04:07.048Z",
+    "updatedAt": "2026-12-02T04:36:25.987Z",
     "negativePrompt": "",
     "category": "Fashion & Editorial Photography",
     "isTrending": false,
@@ -11100,18 +11208,25 @@
     "isPremium": false,
     "imageHeight": 1536,
     "tags": [
-      "Editorial Photography",
-      "Masculine Portrait",
-      "Minimalist Fashion",
-      "Outdoor Photoshoot",
-      "Natural Light",
-      "High Resolution",
-      "Clean Aesthetic"
+      "Editorial Portrait",
+      "Male Fashion Photography",
+      "Hyper-realistic",
+      "Portrait Photography",
+      "Sunlit Photography",
+      "High-fashion Aesthetic",
+      "Cinematic Portrait",
+      "High Fashion",
+      "Cotton Field",
+      "Photorealistic",
+      "Male Model",
+      "Golden Hour"
     ],
     "variables": [],
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "sun-drenched-editorial-portrait-in-cotton-fields.webp",
+    "affiliateProducts": []
   },
   {
     "isPremium": false,
@@ -11119,9 +11234,9 @@
     "variables": [],
     "slug": "ethereal-lotus-lake-portrait",
     "imageAlt": "Ethereal Lotus Lake Portrait",
-    "updatedAt": "2026-11-05T12:04:06.778Z",
+    "updatedAt": "2026-12-02T04:36:27.424Z",
     "additionalImages": [],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789467568756.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@3dfd8eeb18ead3c3e5a7592a834224e333fd15b2/prompts/ethereal-lotus-lake-portrait.webp",
     "imageHeight": 1536,
     "parameters": {
       "isPremium": false
@@ -11133,20 +11248,27 @@
     "title": "Ethereal Lotus Lake Portrait",
     "isFeatured": false,
     "tags": [
+      "Photorealistic Portrait",
+      "Face Swap",
+      "Identity Preservation",
+      "Custom Photography",
+      "Lotus Pond",
+      "High Resolution Portrait",
+      "AI Photography",
       "Portrait",
       "Golden-hour",
       "Cultural-fashion",
       "Serene",
-      "Nature-photography",
-      "Travel-vibe",
-      "Cinematic-lighting"
+      "Nature-photography"
     ],
     "isNoIndex": true,
     "category": "Photorealistic & Portraits",
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "ethereal-lotus-lake-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "category": "Photorealistic & Portraits",
@@ -11154,8 +11276,13 @@
     "imageHeight": 1536,
     "isFeatured": false,
     "tags": [
-      "Goldenhour",
-      "Portraitphotography",
+      "Portrait Photography",
+      "Golden Hour",
+      "AI Photo Editing",
+      "Mustard Field",
+      "Photorealistic",
+      "Depth of Field",
+      "Custom Avatar",
       "Naturallight",
       "Cinematic",
       "Outdoorportrait",
@@ -11168,20 +11295,22 @@
     "isNoIndex": true,
     "slug": "golden-hour-portrait-in-mustard-fields",
     "isPremium": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789467511010.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@98080dc90c62d7d2aceeae97c7a5d7d078dc3f40/prompts/golden-hour-portrait-in-mustard-fields.webp",
     "imageAlt": "Golden Hour Portrait in Mustard Fields",
     "variables": [],
     "parameters": {
       "isPremium": false
     },
-    "updatedAt": "2026-11-05T12:04:05.627Z",
+    "updatedAt": "2026-12-02T04:44:07.823Z",
     "additionalImages": [],
     "id": "prompt-1789467536899",
     "negativePrompt": "",
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "golden-hour-portrait-in-mustard-fields.webp",
+    "affiliateProducts": []
   },
   {
     "isFeatured": false,
@@ -11191,36 +11320,43 @@
     "negativePrompt": "",
     "promptText": "Prompt ✨\n\nUse the uploaded user's photo as the PRIMARY identity reference and use the provided first reference image ONLY as the clothing and visual-scene reference.\n\nIDENTITY LOCK:\nPreserve the user's exact recognizable facial identity, facial structure, facial proportions, eyes, eyebrows, nose, lips, jawline, ears, skin tone, natural skin texture, hairstyle, facial hair, age, expression, and authentic physical appearance.\n\nDo not replace the user with another person. Do not redesign, beautify, reshape, smooth, age, de-age, or alter the user's face.\n\nCLOTHING — ABSOLUTE SAREE LOCK:\nRecreate the EXACT saree from the first reference image.\n\nThe saree must be a lightweight pale powder-blue/light sky-blue saree with the same delicate translucent fabric appearance, the same fine white floral motifs distributed across the fabric, and the same narrow metallic silver border running along the edges.\n\nPreserve the exact visual relationship between the light-blue saree fabric, white floral embroidery/printed motifs, and thin silver metallic border.\n\nInclude the matching plain white sleeveless blouse visible underneath the saree, with the same simple clean appearance and neckline style as the reference.\n\nThe saree should be draped naturally around the user's body with realistic pleats, folds, fabric weight, translucency, edge behavior, and natural tension.\n\nDo NOT substitute the saree with another blue saree.\nDo NOT change the shade to dark blue, royal blue, cyan, turquoise, or purple.\nDo NOT add heavy embroidery, zari, sequins, patterns, or a different border.\n\nKeep the saree elegant, lightweight, realistic, and visually identical to the reference.\n\nACCESSORIES:\nRecreate the overall traditional styling from the reference where appropriate: delicate silver-toned jewelry, traditional earrings, necklace, black bangles, and the small traditional bindi. Keep accessories natural and proportional.\n\nHAIR:\nCreate a neat center-parted hairstyle gathered into a low bun, decorated with a cluster of small white jasmine flowers, matching the reference styling.\n\nSCENE:\nPlace the user outdoors beside a light-colored architectural wall/veranda with lush green foliage behind them. Create a bright open blue sky visible in the upper-right background and softly blurred distant greenery/buildings.\n\nCOMPOSITION:\nCreate a vertical half-body/three-quarter portrait. Keep the user as the primary subject, positioned centrally. Preserve a natural downward gaze and relaxed expression if compatible with the user's original identity.\n\nThe user should hold a small natural bouquet of delicate white and pale pink flowers in front of the torso, similar to the reference.\n\nLIGHTING:\nUse bright natural daytime sunlight. Soft sunlight should illuminate the face, hair, saree, and flowers. Create realistic soft shadows and natural highlights.\n\nUse ordinary real-world outdoor daylight rather than studio lighting or dramatic cinematic illumination.\n\nCOLOR:\nNatural photographic colors. Clear pale-blue sky, realistic green foliage, warm natural skin tones, pale powder-blue saree, crisp white blouse, silver border, white/pink flowers.\n\nAvoid excessive saturation, artificial glow, HDR, teal-orange grading, or fantasy color treatment.\n\nCAMERA:\nRealistic DSLR portrait photography, approximately 50–85mm lens, natural perspective, moderate shallow depth of field, sharp face and clothing details, softly blurred background.\n\nFINAL RESULT:\nA believable real-life outdoor portrait of the user wearing the EXACT pale-blue floral saree from the reference image, with natural daylight, realistic fabric, authentic skin texture, and seamless photographic integration. Aspect ratio 3:4. No background blur\n\nNEGATIVE:\ndifferent face, different person, altered identity, face reshaping, beauty filter, plastic skin, different saree, dark blue saree, different border, heavy embroidery, different blouse, changed clothing design, synthetic fabric, unrealistic saree folds, distorted hands, extra fingers, extra limbs, CGI, cartoon, anime, excessive HDR, artificial lighting, cinematic grading, text, watermark, logo. Blur",
     "isTrending": false,
-    "category": "Fashion & Editorial Photography",
+    "category": "Photorealistic & Portraits",
     "id": "prompt-1789467493635",
-    "updatedAt": "2026-11-05T12:03:55.883Z",
+    "updatedAt": "2026-12-02T04:45:25.995Z",
     "additionalImages": [],
     "parameters": {
       "isPremium": false
     },
     "imageAlt": "Ethereal South Asian Elegance Portrait",
     "tags": [
+      "AI Portrait",
+      "Face Swap",
+      "Saree Photography",
+      "Identity Preservation",
+      "Photorealistic",
       "South Asian Fashion",
+      "Custom Portrait",
       "Saree Portrait",
       "Soft Natural Light",
       "Cultural Elegance",
       "Editorial Portrait",
-      "Minimalist Aesthetic",
-      "Jasmine Flower"
+      "Minimalist Aesthetic"
     ],
     "title": "Ethereal South Asian Elegance Portrait",
     "isPremium": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789467360673.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@af08e7a9530ad097f915be6089e5b87733a50282/prompts/ethereal-south-asian-elegance-portrait.webp",
     "imageHeight": 1536,
     "variables": [],
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "ethereal-south-asian-elegance-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "isTrending": false,
-    "updatedAt": "2026-11-05T12:03:55.190Z",
+    "updatedAt": "2026-12-02T04:36:05.890Z",
     "promptText": "Use the uploaded mountain-view image as the PRIMARY ENVIRONMENT AND BACKGROUND REFERENCE.\n\nUse the uploaded user's photo as the PRIMARY IDENTITY, FACE, BODY, AND POSE REFERENCE.\n\nUse the previously provided pale-blue floral saree image ONLY as the CLOTHING REFERENCE.\n\nCRITICAL EDITING INSTRUCTION:\n\nCompletely replace the original person in the mountain reference image with the user from the uploaded user photo.\n\nThe original person must NOT remain in the final image.\n\nPlace the user naturally in exactly the same physical location within the scene where the original person is standing.\n\nRecreate the mountain reference image as faithfully as possible. The environment, camera perspective, framing, composition, railing, thatched roof, mountains, valley, mist, sky, sunset, lighting direction, atmospheric depth, and overall color appearance should remain visually consistent with the reference.\n\nThe final image should look as if the user's photograph was genuinely captured at this exact mountain viewpoint at the same time of day.\n\n━━━━━━━━━━━━━━━━━━━━\nUSER IDENTITY — ABSOLUTE LOCK\n━━━━━━━━━━━━━━━━━━━━\n\nPreserve the user's exact recognizable facial identity from the uploaded user image.\n\nPreserve:\n- exact face shape\n- facial proportions\n- eyes\n- eyebrows\n- nose\n- lips\n- jawline\n- ears\n- skin tone\n- natural skin texture\n- hairstyle\n- facial hair, if present\n- age\n- authentic physical characteristics\n\nDo not replace the user with another person.\n\nDo not feminize or masculinize the user's face.\n\nDo not beautify, reshape, smooth, de-age, age, or modify the user's identity.\n\nThe user's face must remain unmistakably the same person as in the uploaded user photo.\n\n━━━━━━━━━━━━━━━━━━━━\nPOSE AND BODY — PRESERVE USER\n━━━━━━━━━━━━━━━━━━━━\n\nUse the user's original body posture and pose from the uploaded user image.\n\nPreserve the user's:\n- head position\n- head angle\n- gaze direction\n- facial expression\n- shoulder orientation\n- torso position\n- arm positions\n- hand positions\n- body proportions\n- natural stance\n\nDo not copy the original person's body or pose from the mountain reference unless necessary only for natural spatial placement.\n\nThe mountain image is primarily the environment reference.\n\nThe user's own pose and body should remain recognizable.\n\n━━━━━━━━━━━━━━━━━━━━\nSAREE — EXACT CLOTHING TRANSFER\n━━━━━━━━━━━━━━━━━━━━\n\nReplace the user's original clothing with the EXACT saree shown in the provided saree reference image.\n\nThe saree must be the same pale powder-blue/light sky-blue saree.\n\nReproduce the exact:\n- pale blue color\n- delicate small white floral motifs\n- motif placement and density\n- narrow metallic silver border\n- lightweight fabric\n- subtle translucent quality\n- fabric texture\n- edge finishing\n- natural folds\n- pleats\n- draping style\n\nAlso reproduce the matching plain white blouse from the saree reference.\n\nDo not invent a new saree.\n\nDo not use a generic blue saree.\n\nDo not change the saree to turquoise, cyan, royal blue, navy, lavender, pink, or any other shade.\n\nDo not add heavy embroidery, zari, sequins, decorative patterns, or a different border.\n\nThe saree should be physically draped around the user's actual body and existing pose, with realistic fabric tension, gravity, folds, pleats, and contact points.\n\nIMPORTANT:\nThe saree reference controls ONLY the clothing.\n\nDo NOT copy the saree reference person's face, hairstyle, body, pose, skin tone, or identity.\n\n━━━━━━━━━━━━━━━━━━━━\nBACKGROUND — PRESERVE EXACTLY\n━━━━━━━━━━━━━━━━━━━━\n\nKeep the mountain reference environment visually unchanged.\n\nPreserve the large rustic thatched/palm-leaf roof entering from the upper-left corner.\n\nPreserve its dark brown dried palm leaves, irregular hanging strands, texture, shape, and position.\n\nPreserve the wooden railing across the lower portion of the image.\n\nKeep the same dark natural brown wood, cylindrical railing structure, perspective, weathering, and placement.\n\nPreserve the expansive layered green mountain landscape behind the user.\n\nKeep the same distant mountain ridges, valley vegetation, atmospheric haze, and mist.\n\nDo not replace the mountains with a generic mountain landscape.\n\nDo not move the horizon.\n\nDo not redesign the location.\n\n━━━━━━━━━━━━━━━━━━━━\nSKY — SAME AS REFERENCE\n━━━━━━━━━━━━━━━━━━━━\n\nPreserve the exact visual character of the mountain reference sky.\n\nCreate the same soft sunset transition:\n\nmuted pale blue-gray upper sky\n→ soft pastel peach\n→ pale yellow\n→ warm orange\n→ subtle pink near the horizon.\n\nPreserve the scattered natural clouds and their irregular shapes.\n\nClouds should retain their soft gray shadows with subtle peach, pink, and orange sunlight on their illuminated portions.\n\nDo not create a different sky.\n\nDo not create a dramatic fantasy sunset.\n\n━━━━━━━━━━━━━━━━━━━━\nLIGHTING — MATCH THE BACKGROUND\n━━━━━━━━━━━━━━━━━━━━\n\nMatch the user's lighting to the exact sunset lighting visible in the mountain reference.\n\nThe light source should remain low on the horizon behind the distant landscape.\n\nCreate the same warm sunset illumination across the entire environment.\n\nThe user's face, hair, skin, saree, and body must receive physically believable lighting from the same direction as the environment.\n\nAdd subtle warm highlights to the edges of the hair and shoulders where the sunset would naturally hit them.\n\nThe pale-blue saree must remain pale blue while naturally reflecting the warm sunset light.\n\nThe silver border should catch subtle warm highlights without glowing.\n\nMaintain realistic exposure and shadow intensity.\n\nDo not use studio lighting.\n\nDo not add artificial rim lighting.\n\nDo not create an artificial glow around the user.\n\n━━━━━━━━━━━━━━━━━━━━\nCOLOR AND ATMOSPHERE\n━━━━━━━━━━━━━━━━━━━━\n\nMatch the original mountain reference's natural sunset color palette.\n\nPreserve:\n- muted blue-gray sky\n- pastel pink clouds\n- warm orange-yellow horizon\n- subdued green mountains\n- gray-green mist\n- dark brown wooden railing\n- dark brown thatched roof\n- natural skin tones\n\nKeep the saree itself pale blue despite the warm environment.\n\nDo not recolor the saree because of the sunset.\n\nDo not use excessive orange grading.\n\nDo not use teal-orange Hollywood grading.\n\nDo not oversaturate the image.\n\n━━━━━━━━━━━━━━━━━━━━\nREALISTIC COMPOSITING\n━━━━━━━━━━━━━━━━━━━━\n\nThe user must look physically present at the location.\n\nMatch:\n- scale\n- perspective\n- camera height\n- focal length appearance\n- depth\n- atmospheric haze\n- light direction\n- shadow softness\n- exposure\n- sharpness\n\nThe user should not look pasted onto the background.\n\nCreate realistic environmental interaction between the user and the scene.\n\nThe user's skin and saree should naturally reflect the same ambient sunset light as the surrounding railing and landscape.\n\nAdd subtle realistic contact and ambient shadows where appropriate.\n\nMaintain atmospheric perspective between the foreground user, railing, middle-ground vegetation, mist, and distant mountains.\n\n━━━━━━━━━━━━━━━━━━━━\nFINAL IMAGE\n━━━━━━━━━━━━━━━━━━━━\n\nThe final result must look like a genuine real-life photograph of the SAME USER standing at the exact mountain viewpoint shown in the reference image, wearing the EXACT pale-blue floral saree from the saree reference.\n\nThe original person from the mountain reference must be completely removed.\n\nThe mountain environment must remain visually faithful to the uploaded reference.\n\nOnly the person is replaced and the user's clothing is changed to the referenced saree.\n\nPRIORITY ORDER:\n\n1. Exact user identity\n2. User's natural face\n3. User's body and pose\n4. Exact pale-blue floral saree\n5. Exact mountain environment\n6. Same railing and thatched roof\n7. Same sunset sky\n8. Same lighting direction\n9. Same atmospheric mist\n10. Photorealistic integration\n11. No blur or background blur\n12. Aspect ratio 3:4\n\nNEGATIVE PROMPT:\n\noriginal reference person remaining, two people, duplicate person, different person, face swap, altered identity, feminized face, beautified face, changed face, changed hairstyle, changed expression, changed pose, changed body proportions, generic mountain background, different mountains, different railing, different roof, different sunset, different sky, different lighting, different camera angle, different composition, pasted-on person, cutout effect, artificial shadow, incorrect perspective, floating person, blue dress, generic blue saree, turquoise saree, cyan saree, dark blue saree, pink saree, different floral pattern, heavy bridal saree, heavy embroidery, different border, incorrect saree draping, plastic skin, excessive smoothing, CGI, cartoon, anime, fantasy lighting, artificial glow, oversaturated colors, HDR, text, watermark, logo. Blur",
     "tags": [
       "Saree",
@@ -11232,7 +11368,7 @@
       "Candid-lifestyle"
     ],
     "variables": [],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789467326232.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@e08a1a75a31ba88580b751728cca37310acfe287/prompts/ethereal-mountain-sunset-portrait.webp",
     "additionalImages": [],
     "imageAlt": "Ethereal Mountain Sunset Portrait",
     "isFeatured": false,
@@ -11249,22 +11385,23 @@
     "category": "Lifestyle & Travel Photography",
     "imageHeight": 1536,
     "preferredGender": [
-      "male",
       "female"
-    ]
+    ],
+    "imageFileName": "ethereal-mountain-sunset-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "parameters": {
       "isPremium": true
     },
     "variables": [],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789467258952.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@8b6d3965483be5e668cfee089c26b0ada96e2227/prompts/rustic-minimalist-male-fashion-portrait.webp",
     "isPremium": true,
     "additionalImages": [],
     "imageAlt": "Rustic Minimalist Male Fashion Portrait",
     "slug": "rustic-minimalist-male-fashion-portrait",
     "title": "Rustic Minimalist Male Fashion Portrait",
-    "updatedAt": "2026-11-02T07:47:04.616Z",
+    "updatedAt": "2026-12-02T04:39:25.112Z",
     "negativePrompt": "",
     "category": "Fashion & Editorial Photography",
     "isFeatured": false,
@@ -11272,28 +11409,35 @@
     "id": "prompt-1789467305722",
     "isTrending": false,
     "tags": [
+      "Male Fashion",
+      "Minimalist Style",
+      "Outdoor Portrait",
+      "Rustic Aesthetic",
+      "Menswear",
+      "Fashion Photography",
+      "Street Style",
       "Minimalism",
       "Streetwear",
       "Male-model",
       "Golden-hour",
-      "Outdoor-fashion",
-      "Linen-style",
-      "Portrait-photography"
+      "Outdoor-fashion"
     ],
     "isNoIndex": true,
     "promptText": "Use the uploaded reference image as the MASTER VISUAL REFERENCE.\n\nRecreate the image as closely as possible, preserving the complete visual identity of the reference scene.\n\nIMPORTANT — PRESERVE EVERYTHING:\nKeep the same overall composition, camera angle, camera height, framing, crop, subject scale, body posture, head position, facial direction, expression, clothing, accessories, environment, lighting, shadows, colors, atmosphere, depth of field, and photographic character.\n\nSUBJECT:\nA young man standing naturally in the middle of a lush green agricultural field.\n\nPOSE:\nPreserve the exact reference posture:\n- standing upright on the narrow dirt path\n- body facing generally toward the camera\n- head turned toward the right side\n- looking toward the right\n- one hand raised behind/around the back of the neck\n- opposite hand placed casually inside the trouser pocket\n- shoulders relaxed\n- natural relaxed stance\n- feet positioned naturally on the narrow path\n- exact body proportions and pose geometry\n\nDo not redesign or stylize the posture.\n\nCLOTHING — EXACT:\nReproduce the exact outfit shown in the reference:\n- dark chocolate-brown long-sleeve button-up shirt\n- relaxed fit\n- open collar\n- visible front buttons\n- natural fabric folds and creases\n- sleeves naturally rolled/folded around the forearms\n- light beige/cream wide-leg trousers\n- white low-top sneakers\n\nPreserve the exact clothing colors, materials, folds, fit, button placement, sleeve position, and overall styling.\n\nAlso preserve the visible wristwatch, bracelets, and necklace/accessories exactly as shown.\n\nHAIR:\nPreserve the reference hairstyle: medium-length dark black hair with naturally messy textured strands and soft volume.\n\nENVIRONMENT:\nRecreate the expansive green agricultural field.\n\nDense tall green crops should extend from the foreground around the subject toward the horizon. Preserve the narrow dirt/soil path running directly beneath the subject.\n\nIn the far background, retain scattered mature trees, low rural structures, and the distant long horizontal architectural/urban structure visible near the horizon.\n\nSKY:\nPreserve the large open pale blue sky occupying a significant portion of the upper frame.\n\nUse the same soft thin high-altitude cloud formations and slightly hazy horizon.\n\nLIGHTING:\nReproduce the same natural outdoor daylight.\n\nThe light should come from the same general direction as the reference, creating warm sunlight on the subject's face, hair, shirt and trousers.\n\nPreserve the gentle highlights on the clothing and natural shadows falling across the body and vegetation.\n\nNo studio lighting.\n\nNo dramatic artificial lighting.\n\nSHADOWS:\nMaintain realistic natural daylight shadows beneath and around the subject, within the crops and on the dirt path.\n\nShadows should remain soft and directionally consistent with the reference sunlight.\n\nCOLOR:\nPreserve the reference's natural photographic color palette:\nnatural green crops,\nmuted blue sky,\nwarm natural skin,\ndeep brown shirt,\ncream/beige trousers,\nwhite shoes,\nsubtle warm sunlight.\n\nDo not oversaturate the greens.\nDo not apply cinematic teal-orange grading.\nDo not introduce a different color palette.\n\nCAMERA:\nAuthentic real-life smartphone/DSLR photography.\n\nVertical portrait composition.\n\nNatural perspective with moderate wide-to-normal lens characteristics.\n\nMaintain the same camera distance and subject scale as the reference.\n\nNatural depth of field with the subject relatively sharp and distant background slightly softer.\n\nREALISM:\nThe final image must look like a genuine photograph taken outdoors in the same agricultural field.\n\nPreserve realistic skin texture, hair strands, fabric texture, vegetation, soil, atmospheric haze, natural exposure and believable shadows.\n\nNEGATIVE:\ndifferent pose, changed posture, different clothes, different shirt, different trousers, different shoes, altered accessories, different hairstyle, different camera angle, different framing, different background, different field, different sky, cinematic lighting, studio lighting, artificial glow, excessive HDR, oversaturation, teal-orange grading, CGI, cartoon, anime, plastic skin, unrealistic anatomy, extra fingers, extra limbs, duplicate person, text, watermark, logo.",
     "imageHeight": 1536,
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "rustic-minimalist-male-fashion-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "imageHeight": 1536,
     "imageAlt": "Vintage Scrapbook Saree Portrait Collage",
-    "updatedAt": "2026-11-04T04:19:50.178Z",
+    "updatedAt": "2026-12-02T04:40:29.335Z",
     "promptText": "Try this in ChatGPT 👇 \n\n\nCreate an ultra realistic vintage collage portrait using the uploaded user photo while preserving exact facial identity, hairstyle, body proportions, expression, and realistic skin texture naturally.Arrange the image into a stylish three-panel vertical scrapbook collage layout featuring different candid saree poses. Surround the collage with torn paper textures, handwritten notes, vintage stamp marks, dried flowers, old postcard textures, soft tape overlays, aesthetic journal elements, and warm scrapbook decorations.The subject should wear a soft elegant red saree with dreamy natural sunlight and realistic candid expressions. Maintain soft feminine Pinterest aesthetics with creamy warm tones and nostalgic vintage mood.Background textures should include floral paper overlays, faded beige paper textures, old photo print aesthetics, and subtle handwritten typography placement.Ultra realistic scrapbook collage, Pinterest aesthetic, vintage paper textures, dreamy sunlight photography, cinematic nostalgic atmosphere, soft editorial color grading, premium Instagram aesthetic, 4K ultra HD.",
     "isTrending": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789120166190.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@863ce949c0a8ec34e2f8d52fca41ac4fc112e396/prompts/vintage-scrapbook-saree-portrait-collage.webp",
     "slug": "vintage-scrapbook-saree-portrait-collage",
     "additionalImages": [],
     "isFeatured": false,
@@ -11320,14 +11464,16 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "vintage-scrapbook-saree-portrait-collage.webp",
+    "affiliateProducts": []
   },
   {
     "isNoIndex": true,
     "slug": "nostalgic-1990s-south-asian-portraiture",
     "id": "prompt-1789120128560",
     "imageAlt": "Nostalgic 1990s South Asian Portraiture",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789120097799.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@5552392af9780fa84844556f81f830d74813872c/prompts/nostalgic-1990s-south-asian-portraiture.webp",
     "parameters": {
       "isPremium": false
     },
@@ -11337,15 +11483,20 @@
     "promptText": "IMPORTANT — TWO-PERSON IDENTITY LOCK:\n\nUse the uploaded male and female photos as the ONLY identity references for the two people.\n\nPreserve BOTH individuals' exact recognizable facial identities, including facial proportions, eyes, eyebrows, nose, lips, jawline, cheek structure, skin tone, natural skin texture, facial hair and distinctive facial characteristics.\n\nDo NOT merge their identities.\nDo NOT replace either person.\nDo NOT beautify or reshape their faces.\n\nCreate an authentic late-1980s / early-1990s couple portrait that looks like a genuine photograph taken during that era.\n\nThe result must NOT look like a modern photograph with a retro colour filter. Reconstruct the visual characteristics of an actual analog family/studio photograph from the 90s.\n\nCOUPLE STYLING:\n\nDress both people in believable late-80s / 90s Indian-inspired fashion.\n\nUse era-appropriate hairstyles, natural grooming, classic silhouettes, vintage fabrics and understated accessories.\n\nThe styling should feel like an authentic couple photographed in the 1990s—not exaggerated costume styling.\n\nCreate a natural romantic but slightly posed studio interaction:\nboth standing close together,\ncomfortable body language,\nsubtle natural smiles,\nrelaxed shoulders,\ngentle eye contact or looking slightly toward the camera.\n\nKeep realistic height differences and natural body proportions.\n\nVINTAGE STUDIO:\n\nPlace them against a simple 1990s studio backdrop with a softly painted neutral brown, beige, dusty blue or muted grey texture.\n\nUse a seamless vintage photographic background with subtle uneven tonal variation.\n\nLIGHTING:\n\nRecreate classic 90s studio flash photography.\n\nUse a single large direct-but-softened camera-axis flash positioned slightly above the lens.\n\nThe flash should illuminate both faces evenly while producing gentle, realistic shadows beneath the chin, nose and jaw.\n\nKeep the background slightly darker than the subjects.\n\nAdd a subtle warm ambient tone around the edges of the frame.\n\nAvoid modern cinematic rim lighting, neon lighting or dramatic movie lighting.\n\nANALOG FILM LOOK:\n\nSimulate genuine 35mm colour negative film.\n\nWarm natural skin tones.\nSlightly faded reds and yellows.\nMuted blues.\nSoft highlights.\nSlightly lifted blacks.\nModerate low-to-medium contrast.\nSubtle film grain.\nFine photographic noise.\nVery mild colour shifts.\nGentle highlight halation.\nSlight softness from an older consumer camera lens.\n\nPreserve realistic skin pores and facial details underneath the analog texture.\n\nPHOTO FINISH:\n\nAdd extremely subtle signs of an old printed photograph: slight paper texture, tiny exposure irregularities and delicate edge fading.\n\nDo NOT add excessive scratches, heavy dust or fake damage.\n\nThe photograph should feel naturally aged rather than artificially distressed.\n\nCOMPOSITION:\n\nClassic centered couple portrait.\nBoth subjects clearly visible.\nBalanced spacing.\nChest-up to waist-up framing.\nAuthentic 1990s family-studio photography composition.\nVertical 3:4 frame.\n\nFINAL RESULT:\n\nA believable genuine 90s couple photograph that looks as though it was actually captured on film decades ago and preserved in a family album.\n\nNEGATIVE PROMPT:\nmodern clothing, modern hairstyle, modern studio, cinematic lighting, teal-orange grading, excessive sepia, fake vintage filter, excessive grain, heavy scratches, extreme blur, plastic skin, beauty retouching, distorted hands, merged faces, changed identity, CGI, 3D, cartoon, illustration, AI-looking faces.\n\nASPECT RATIO: 3:4",
     "isTrending": false,
     "tags": [
+      "Vintage Portrait",
+      "Analog Photography",
+      "1990s Aesthetic",
+      "Nostalgic Photography",
+      "Film Simulation",
+      "Couples Portrait",
+      "Authentic Vintage Style",
       "Vintage-film",
       "Nostalgia",
-      "1990s-aesthetic",
       "Classic-portrait",
       "South-asian-fashion",
-      "Film-grain",
-      "Retro-photography"
+      "Film-grain"
     ],
-    "updatedAt": "2026-11-05T12:03:49.243Z",
+    "updatedAt": "2026-12-02T04:40:25.435Z",
     "isFeatured": false,
     "variables": [],
     "imageWidth": 1024,
@@ -11355,7 +11506,9 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "nostalgic-1990s-south-asian-portraiture.webp",
+    "affiliateProducts": []
   },
   {
     "isNoIndex": true,
@@ -11395,7 +11548,7 @@
     ]
   },
   {
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789084496535.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@6e876eceea6b36250a265ff4620a2d51c79634e4/prompts/retro-1980s-bollywood-cinematic-couple-portrait.webp",
     "parameters": {
       "isPremium": false
     },
@@ -11405,8 +11558,8 @@
     "imageAlt": "Retro 1980s Bollywood Cinematic Couple Portrait",
     "imageHeight": 1536,
     "slug": "retro-1980s-bollywood-cinematic-couple-portrait",
-    "updatedAt": "2026-11-05T12:03:46.892Z",
-    "category": "Photorealistic & Portraits",
+    "updatedAt": "2026-12-02T04:46:33.761Z",
+    "category": "Vintage & Retro Photography",
     "imageWidth": 1024,
     "negativePrompt": "",
     "isFeatured": false,
@@ -11415,31 +11568,41 @@
     "variables": [],
     "promptText": "Create a picture of this person unchanged her/his feature face Subject: Retro 1980s studio portrait of a stylish couple, confident expression, natural skin texture with micro-pores. Hair: Voluminous blow-dried 80s feathered hair. Dress & Style: High-waisted 80s acid-wash denim jeans with broad black belt, magenta shirt tucked in, black shirt with off-white blazer. Accessories: Red hoop earrings, tinted aviators, gold chain. Vibe & Emotion: Nostalgic 80s Bollywood glamour. Lighting: Warm studio key light and rim light. Colors: Magenta, acid wash blue, black contrasts. Background: Muted vintage studio backdrop. Camera Angle & Composition: Medium close-up, eye-level framing. Photography Style: High resolution, sharp optical focus, 35mm film grain.",
     "tags": [
+      "1980s Bollywood",
+      "Retro Portrait",
       "Vintage Fashion",
+      "Cinematic Photography",
+      "Couple Photoshoot",
+      "Film Grain",
+      "80s Aesthetic",
       "1980s Aesthetic",
       "Film Photography",
       "Nostalgia",
       "Bollywood",
-      "Couple Portrait",
-      "Studio Lighting",
-      "Analog Style"
+      "Couple Portrait"
     ],
     "additionalImages": [],
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "retro-1980s-bollywood-cinematic-couple-portrait.webp",
+    "affiliateProducts": []
   },
   {
-    "updatedAt": "2026-11-05T12:03:46.062Z",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789084418854.webp",
+    "updatedAt": "2026-12-02T04:48:06.024Z",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@af679d0da5f0eaf0d6b4cf6aaa158eb49449ede0/prompts/80s-golden-hour-vintage-portrait.webp",
     "imageAlt": "80s Golden Hour Vintage Portrait",
     "tags": [
+      "80s Retro",
+      "Vintage Portrait",
+      "Golden Hour",
+      "Film Photography",
+      "Retro Fashion",
+      "Portrait Photography",
+      "Nostalgic Style",
       "1980s Aesthetic",
       "Vintage Photography",
-      "Golden Hour",
-      "Portrait Photography",
-      "Retro Fashion",
       "Film Grain",
       "Nostalgia"
     ],
@@ -11461,9 +11624,11 @@
     "imageHeight": 1536,
     "isTrending": false,
     "preferredGender": [
-      "male",
       "female"
-    ]
+    ],
+    "imageFileName": "80s-golden-hour-vintage-portrait.webp",
+    "preferredAi": "ChatGPT",
+    "affiliateProducts": []
   },
   {
     "isPremium": false,
@@ -11471,18 +11636,22 @@
     "isFeatured": false,
     "tags": [
       "Golden Hour",
+      "Summer Portrait",
+      "Hyperrealistic",
       "Cinematic Lighting",
+      "AI Photography",
+      "Midjourney",
+      "Portrait Photography",
       "Soft Focus",
       "Summer Aesthetic",
-      "Portrait Photography",
       "High Fashion",
       "Dreamy Atmosphere"
     ],
     "imageWidth": 1024,
     "negativePrompt": "",
     "variables": [],
-    "updatedAt": "2026-11-05T12:03:45.129Z",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789017369801.webp",
+    "updatedAt": "2026-12-02T04:50:07.117Z",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@f7e42857873567c0fa2281a8851377830bbfa2de/prompts/golden-hour-summer-portrait-master-prompt.webp",
     "promptText": "A hyper-realistic cinematic portrait of a beautiful young woman standing in a lush wildflower meadow during the golden hour. She is wearing a vibrant yellow off-the-shoulder summer dress with delicate white lace trim and a matching wide-brimmed straw hat adorned with a daisy. A single yellow flower is tucked behind her ear, and she wears daisy-shaped earrings. The background features a soft-focus bokeh of tall grass and sunset light. Warm, ethereal backlighting catches the edges of her hair and shoulders, creating a glowing halo effect. Shot on 85mm prime lens, f/1.8, high-resolution photography, highly detailed skin texture, sun-drenched atmosphere, peaceful and serene mood, 8k resolution, professional color grading.",
     "isTrending": false,
     "imageAlt": "Golden Hour Summer Portrait Master Prompt",
@@ -11497,7 +11666,9 @@
     "isNoIndex": true,
     "preferredGender": [
       "female"
-    ]
+    ],
+    "imageFileName": "golden-hour-summer-portrait-master-prompt.webp",
+    "affiliateProducts": []
   },
   {
     "title": "Ethereal Sunset Rider: Cinematic Portraiture",
@@ -11508,8 +11679,8 @@
     "slug": "ethereal-sunset-rider-cinematic-portraiture",
     "variables": [],
     "imageHeight": 1536,
-    "updatedAt": "2026-11-05T12:03:44.262Z",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789017311551.webp",
+    "updatedAt": "2026-12-02T04:48:52.979Z",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@ce0007af886b7c324ee81f392607d79d9b9068e2/prompts/ethereal-sunset-rider-cinematic-portraiture.webp",
     "imageAlt": "Ethereal Sunset Rider: Cinematic Portraiture",
     "id": "prompt-1789017357756",
     "negativePrompt": "",
@@ -11531,7 +11702,9 @@
     "isNoIndex": true,
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "ethereal-sunset-rider-cinematic-portraiture.webp",
+    "affiliateProducts": []
   },
   {
     "isNoIndex": true,
@@ -11613,21 +11786,26 @@
   },
   {
     "tags": [
+      "Minimalist Portrait",
+      "Editorial Photography",
+      "Doodle Art",
+      "Creative Concept",
+      "Fashion Illustration",
+      "Modern Design",
+      "Vector Art Overlay",
       "Creative-portrait",
-      "Doodle-art",
       "Minimalist-aesthetic",
       "Graphic-overlay",
       "Studio-photography",
-      "Modern-fashion",
-      "Conceptual-art"
+      "Modern-fashion"
     ],
     "isPremium": false,
     "additionalImages": [],
     "imageWidth": 1024,
     "variables": [],
     "isFeatured": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789017173017.webp",
-    "updatedAt": "2026-11-05T12:03:41.845Z",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a0340f854f92f1e8a443e44804374469a6ced848/prompts/creative-minimalist-mindset-portrait.webp",
+    "updatedAt": "2026-12-02T04:51:12.756Z",
     "isTrending": false,
     "id": "prompt-1789017194495",
     "imageHeight": 1536,
@@ -11643,23 +11821,30 @@
     "isNoIndex": true,
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "creative-minimalist-mindset-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "negativePrompt": "",
-    "category": "Fashion & Editorial Photography",
+    "category": "Photorealistic & Portraits",
     "imageWidth": 1024,
-    "updatedAt": "2026-11-05T12:03:40.295Z",
+    "updatedAt": "2026-12-02T04:52:57.498Z",
     "isFeatured": false,
     "isTrending": false,
     "tags": [
+      "Golden Hour Photography",
+      "Photorealistic Portrait",
+      "Cinematic Lighting",
+      "AI Portrait Restoration",
+      "Outdoor Editorial",
+      "High Fidelity Photography",
+      "Backlit Portrait",
       "Editorial-portrait",
       "Golden-hour",
-      "Cinematic-lighting",
       "Mens-fashion",
       "Outdoor-photography",
-      "Film-look",
-      "Lifestyle"
+      "Film-look"
     ],
     "variables": [],
     "promptText": "IMPORTANT — USER IDENTITY & ORIGINAL CLOTHES LOCK:\n\nUse the uploaded user's photo as the ONLY reference for the person.\n\nPreserve the user's exact recognizable facial identity, natural body proportions, hairstyle, hair texture and authentic appearance.\n\nMOST IMPORTANT — KEEP THE USER'S ORIGINAL CLOTHES EXACTLY AS THEY APPEAR IN THE UPLOADED PHOTO.\n\nDo NOT copy the clothing from the reference image.\n\nDo NOT change the user's shirt, T-shirt, jacket, trousers, jeans, shoes, colours, patterns, fabric, sleeves, collar, fit, accessories or any other clothing details.\n\nThe user's original outfit must remain 100% recognizable and physically consistent with the uploaded photo.\n\nOnly transform the ENVIRONMENT, CAMERA ANGLE, LIGHTING, ATMOSPHERE and overall photographic treatment to match the reference.\n\nCREATE:\n\nA highly realistic cinematic outdoor photograph of the uploaded user standing naturally beside a calm body of water surrounded by tall wild grasses and delicate reed plants.\n\nThe composition should closely recreate the visual feeling of the supplied reference image.\n\nCAMERA / COMPOSITION:\n\nUse a dramatic low-angle camera positioned close to the ground, looking upward toward the user.\n\nThe user should appear naturally tall against the enormous sky.\n\nFrame the person from approximately full body / three-quarter body depending on the original user's photograph, while keeping the entire environment visible.\n\nThe user is positioned slightly right of center.\n\nLeave a large amount of open sky above the user's head.\n\nThe camera should feel like a real handheld/full-frame camera photograph taken from a low position among the grass.\n\nUse a natural wide-angle cinematic perspective, approximately 28–35mm full-frame equivalent.\n\nDo NOT make the perspective excessively distorted.\n\nThe user's body must remain anatomically realistic.\n\nPOSE:\n\nPreserve the user's natural body proportions and clothing.\n\nAdapt the user's pose naturally into the scene without making the person look artificially posed.\n\nCreate a relaxed standing posture with the body naturally facing slightly sideways.\n\nThe user's head is tilted slightly upward toward the sky, creating a calm, contemplative silhouette.\n\nArms and hands must remain anatomically correct and naturally positioned.\n\nDo not create exaggerated fashion-model posing.\n\nENVIRONMENT:\n\nCreate a peaceful natural riverside/lakeside landscape.\n\nThe foreground is densely filled with tall wild grass and slender reed-like plants.\n\nSome grass blades rise into the lower and middle portions of the frame.\n\nSeveral delicate tall grass plumes/reeds are visible around the user's body, especially on the right side.\n\nThe vegetation should have natural variation in height, shape, density and direction.\n\nBehind the user is a wide calm body of water extending toward the horizon.\n\nThe water should have subtle realistic ripples and soft reflections of the sky.\n\nThe distant horizon should be low and unobtrusive.\n\nNo buildings.\nNo roads.\nNo city.\nNo people.\nNo mountains.\nNo artificial objects.\n\nSKY:\n\nCreate an enormous open daytime sky occupying roughly the upper two-thirds of the composition.\n\nThe sky is a rich turquoise/cyan-blue, gradually becoming slightly lighter and more washed-out toward the horizon.\n\nAdd large naturally shaped fluffy white cumulus clouds.\n\nThe clouds must have extremely detailed, soft cotton-like edges and realistic internal shadows.\n\nInclude several smaller scattered clouds throughout the sky.\n\nThe clouds should appear naturally illuminated from behind by the sun.\n\nSUN:\n\nPlace a very bright real sun in the upper-right portion of the frame.\n\nThe sun is partially intense/overexposed, creating a believable photographic highlight rather than a graphic glowing circle.\n\nStrong sunlight radiates outward naturally.\n\nCreate subtle real-camera lens flare extending diagonally downward from the sun.\n\nInclude several faint translucent lens flare artifacts and soft circular flare reflections.\n\nDo NOT create artificial neon rays.\n\nLIGHTING — EXTREMELY IMPORTANT:\n\nUse REALISTIC NATURAL BACKLIGHTING.\n\nThe sun is positioned behind and slightly to the right of the user.\n\nThis creates a strong warm backlight around the person's hair, shoulders and outer body edges.\n\nCreate a subtle golden-white rim light along the edges of the user's hair and clothing.\n\nThe user's front-facing side should naturally fall into slightly darker exposure because the camera is shooting toward the sun.\n\nHowever, do NOT turn the user into a completely black silhouette.\n\nPreserve visible details in the face, hair, clothing and body through natural ambient skylight.\n\nThe sky provides cool cyan ambient fill while the sun provides warm golden backlight.\n\nThis creates a realistic complementary lighting balance:\n\nCOOL cyan-blue ambient light on the shadow side\n+\nWARM golden sunlight around the rim and illuminated edges.\n\nThe sunlight should visibly pass through and around individual strands of hair.\n\nFine hair strands should become semi-translucent near the brightest rim-lit edges.\n\nThe user's original clothing should physically react to the sunlight:\n\nsubtle warm highlights on sun-facing folds,\nsoft shadows in fabric creases,\nrealistic fabric texture,\nnatural specular response depending on the original material.\n\nDo NOT recolour the clothing.\n\nDo NOT add artificial glowing outlines around the person.\n\nDo NOT use studio lighting.\n\nDo NOT use artificial cinematic orange-and-teal lighting.\n\nEverything must look like it was illuminated by ONE REAL SUN in the actual environment.\n\nATMOSPHERIC LIGHT:\n\nAdd very subtle humid atmospheric haze near the horizon.\n\nCreate soft volumetric sunlight passing through thin areas of cloud and atmospheric moisture.\n\nThe distant landscape and water should become slightly lighter and lower contrast due to natural atmospheric perspective.\n\nThe foreground grass should have stronger texture and contrast.\n\nThe air should feel warm, humid and peaceful.\n\nFOREGROUND:\n\nPlace several grass blades extremely close to the camera lens.\n\nSome foreground vegetation should be slightly soft because of natural depth of field, while important grass around the user remains detailed.\n\nDo NOT blur the entire foreground.\n\nThe grass should have realistic green/yellow tones with warm sunlight hitting selected blades.\n\nSome grass blades should catch bright golden highlights along their edges.\n\nWATER:\n\nThe water should look completely photographic.\n\nSubtle horizontal ripples.\n\nSoft reflection of the cyan sky.\n\nWarm sunlight reflection near the direction of the sun.\n\nNo artificial mirror-like water.\n\nNo fantasy glow.\n\nCOLOUR GRADING:\n\nUse a natural cinematic film colour grade inspired by high-end outdoor photography.\n\nDominant palette:\n\ncyan-blue sky\nsoft turquoise atmosphere\nwarm golden sunlight\nnatural green vegetation\nslightly warm neutral skin tones\nsoft white clouds.\n\nKeep skin tones natural.\n\nDo not make the user's skin cyan or orange.\n\nUse gentle highlight roll-off around the sun.\n\nPreserve deep but detailed shadows.\n\nSlightly muted cinematic contrast.\n\nNatural filmic dynamic range.\n\nSubtle fine film grain.\n\nNo excessive HDR.\n\nNo excessive saturation.\n\nNo artificial teal-orange blockbuster grade.\n\nPHOTOGRAPHIC REALISM:\n\nThe final image must look like a genuine photograph captured outdoors with a professional full-frame camera.\n\nRealistic skin pores.\nIndividual hair strands.\nRealistic fabric fibers.\nNatural wrinkles in clothing.\nPhysically accurate sunlight.\nRealistic lens flare.\nNatural atmospheric haze.\nRealistic water reflections.\nNatural grass translucency.\nRealistic shadows.\nRealistic depth and perspective.\n\nThe user must look physically present inside the environment, NOT cut out and pasted onto a generated background.\n\nIMPORTANT COMPOSITING:\n\nThe environment's light must physically interact with the user.\n\nThe user's edges must contain natural backlit rim light.\n\nSome nearby grass should overlap the lower body naturally.\n\nGrass should occasionally pass in front of parts of the clothing where physically appropriate.\n\nThe user should cast a subtle realistic shadow into the surrounding vegetation.\n\nThe colour temperature of the user and environment must match perfectly.\n\nThere must be NO visible cutout halo, artificial outline, mismatched sharpness, different camera quality or background replacement artifacts.\n\nThe final image should look as though the user was ACTUALLY photographed at this exact riverside location at this exact time of day.\n\nSTYLE:\n\nUltra-realistic professional outdoor photography.\nNatural cinematic realism.\nLow-angle environmental portrait.\nReal camera optics.\nNatural sunlight.\nAuthentic atmospheric depth.\nSubtle analog film character.\n\nNO TEXT.\nNO LOGOS.\nNO WATERMARKS.\n\nNEGATIVE PROMPT:\n\nfake background, pasted person, cutout effect, background replacement artifacts, artificial outline, halo around subject, CGI, 3D render, illustration, cartoon, anime, plastic skin, AI skin, excessive HDR, oversaturated colours, neon lighting, artificial rim light, fake sun, fake lens flare, excessive glow, completely black silhouette, crushed shadows, orange skin, blue skin, changed clothes, reference clothes, white outfit, altered outfit, different hairstyle, distorted body, bad anatomy, extra fingers, deformed hands, blurry subject, excessive bokeh, blurry environment, unrealistic grass, fantasy landscape, artificial water, mountains, buildings, text, logo, watermark.",
@@ -11670,7 +11855,7 @@
     "parameters": {
       "isPremium": false
     },
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789017117595.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@9433397a74853c44d1c11d3534168e6eb9cdcbcb/prompts/golden-hour-editorial-portrait.webp",
     "slug": "golden-hour-editorial-portrait",
     "imageHeight": 1536,
     "additionalImages": [],
@@ -11678,27 +11863,34 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "golden-hour-editorial-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "isTrending": false,
     "negativePrompt": "",
     "additionalImages": [],
-    "updatedAt": "2026-11-05T12:03:35.876Z",
+    "updatedAt": "2026-12-02T04:52:59.836Z",
     "promptText": "Use the uploaded user's image as the ONLY facial identity reference. Preserve the exact recognizable facial identity, facial proportions, eyes, eyebrows, nose, lips, jawline, skin tone, hairstyle and natural facial imperfections. A medium portrait shot of a young woman with long dark hair, wearing a deep teal sleeveless blouse and a sheer light green saree with delicate gold floral embroidery. She is standing on a rooftop, looking off to the right with a soft, gentle smile, her left hand raised to her forehead to shade her eyes from the sun. The background is a soft-focus urban cityscape during the golden hour, with warm, glowing sunlight illuminating her from the upper right. Photographic quality, soft natural skin texture, golden hour lighting, cinematic portraiture, shot on mirrorless camera, 85mm aesthetic, shallow depth of field, realistic lighting and shadows. Aspect ratio 3:4",
     "imageHeight": 1536,
     "variables": [],
     "imageAlt": "Golden Hour Ethnic Elegance Portrait",
     "tags": [
+      "Portrait Photography",
+      "Golden Hour Portrait",
+      "Ethnic Elegance",
+      "Saree Photoshoot",
+      "Cinematic Lighting",
+      "Photorealistic Portrait",
+      "AI Face Swap",
       "Saree",
       "Golden-hour",
       "Ethnic-fashion",
-      "Portrait-photography",
       "Soft-lighting",
-      "Cinematic-portrait",
-      "Elegant-style"
+      "Cinematic-portrait"
     ],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789017083721.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@ad62a14127d9199016462bdffec9fd1ff7590ca1/prompts/golden-hour-ethnic-elegance-portrait.webp",
     "isFeatured": false,
     "isPremium": false,
     "imageWidth": 1024,
@@ -11708,11 +11900,13 @@
       "isPremium": false
     },
     "slug": "golden-hour-ethnic-elegance-portrait",
-    "category": "Fashion & Editorial Photography",
+    "category": "Photorealistic & Portraits",
     "title": "Golden Hour Ethnic Elegance Portrait",
     "preferredGender": [
       "female"
-    ]
+    ],
+    "imageFileName": "golden-hour-ethnic-elegance-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "promptText": "IMPORTANT — TWO-PERSON FACE & IDENTITY LOCK:\n\nUse the uploaded male and female photos as the ONLY identity references. Preserve both users’ exact recognizable facial features, proportions, eyes, eyebrows, nose, lips, jawline, hairstyle, facial hair, and natural imperfections. Do not beautify, reshape, or replace either face.\n\nTransform the uploaded couple into a charming hand-drawn black-and-white notebook doodle illustration matching the reference image exactly.\n\nBACKGROUND:\nUse a clean white ruled notebook-paper background with thin horizontal light-blue lines running across the entire page and one thin vertical red/pink margin line near the left edge. Keep realistic paper texture, subtle grain, and slightly imperfect printed lines.\n\nCOUPLE ILLUSTRATION:\nConvert both people into detailed realistic pencil/ink sketches while retaining their exact facial identities. Place them close together in a cute natural couple pose, with their heads and upper bodies overlapping slightly. Use expressive black pencil outlines, fine cross-hatching, layered scribble shading, realistic hair strokes, facial contours, clothing folds, and hand-drawn imperfections.\n\nCreate a thick irregular black hand-drawn outline around the entire couple like a sticker border.\n\nDOODLE ELEMENTS:\nSurround the couple with playful handwritten notebook doodles: hearts, stars, arrows, tiny flowers, speech bubbles, curved arrows, small decorative symbols, and casual handwritten notes. Make every doodle look manually drawn with a black pen.\n\nTEXT:\nAdd small handwritten phrases such as “Today…!”, “BEST DAY!”, “GOOD VIBES ONLY!”, “MY PERSON!”, “ALWAYS”, “ALWAYS TOGETHER!”, and “Adventures”. Keep typography casual, uneven, playful, and handwritten.\n\nOverall appearance: authentic hand-drawn notebook sketch, monochrome graphite/black ink, youthful romantic scrapbook aesthetic, highly detailed pencil texture, natural imperfections, vertical composition, no color except the notebook’s blue/red ruling. Aspect ratio 3:4",
@@ -11724,21 +11918,26 @@
     "variables": [],
     "slug": "doodle-journal-couple-sketch-portrait",
     "imageWidth": 1024,
-    "updatedAt": "2026-11-05T12:03:34.960Z",
+    "updatedAt": "2026-12-02T04:54:37.103Z",
     "isFeatured": false,
-    "imageAlt": "Doodle Journal Couple Sketch Portrait",
+    "imageAlt": "Doodle Journal Sketch Portrait",
     "additionalImages": [],
     "tags": [
+      "Sketch Portrait",
+      "Couple Illustration",
+      "Doodle Art",
+      "Notebook Sketch",
+      "Hand-drawn Aesthetic",
+      "Custom Portrait",
+      "Journal Art",
       "Pencil Sketch",
       "Couple Portrait",
       "Journal Aesthetic",
       "Hand Drawn",
-      "Romantic Illustration",
-      "Graphite Art",
-      "Doodle Art"
+      "Romantic Illustration"
     ],
     "imageHeight": 1536,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789016488535.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@f746983b0162d318a31da3fefd8ebfa0d0bc21ca/prompts/doodle-journal-couple-sketch-portrait.webp",
     "title": "Doodle Journal Couple Sketch Portrait",
     "isNoIndex": true,
     "parameters": {
@@ -11747,7 +11946,9 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "doodle-journal-couple-sketch-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "slug": "pop-art-sticker-vector-portrait",
@@ -11756,7 +11957,7 @@
       "isPremium": true
     },
     "additionalImages": [],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1789016361941.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@db82cc3def497495f53d8da96b7aef6b285b0cdf/prompts/pop-art-sticker-vector-portrait.webp",
     "imageAlt": "Pop Art Sticker Vector Portrait",
     "isNoIndex": true,
     "imageWidth": 1024,
@@ -11766,21 +11967,26 @@
       "Pop Art",
       "Vector Illustration",
       "Sticker Art",
+      "Graphic Design",
+      "Minimalist Portrait",
+      "Screenprint Style",
+      "Flat Design",
       "Ukiyo-e",
-      "Monochrome Portrait",
-      "Graphic Design"
+      "Monochrome Portrait"
     ],
     "isFeatured": false,
     "title": "Pop Art Sticker Vector Portrait",
     "variables": [],
-    "updatedAt": "2026-11-02T07:47:23.591Z",
+    "updatedAt": "2026-12-02T04:54:47.523Z",
     "promptText": "A graphic vector pop-art portrait of a young man wearing retro black sunglasses and a black-and-white vertically striped collared shirt with a yellow wave-patterned pocket. High-contrast monochrome cel-shaded subject encased in a thick white sticker outline. Flat mustard yellow background filled with traditional Japanese ukiyo-e wave line art, doodle lightning bolts, and question marks. Clean lines, screenprint aesthetic, minimalist color palette.",
     "category": "Digital Art & Creative Illustration",
     "imageHeight": 1536,
     "isTrending": false,
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "pop-art-sticker-vector-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "imageWidth": 1024,
@@ -11790,7 +11996,7 @@
     "additionalImages": [],
     "title": "Cinematic Urban Editorial Poster",
     "id": "prompt-1788945247024",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788945215420.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@6919309cc34e6eb46e87d5481b05a9b5067597fb/prompts/cinematic-urban-editorial-poster.webp",
     "imageAlt": "Cinematic Urban Editorial Poster",
     "negativePrompt": "",
     "slug": "cinematic-urban-editorial-poster",
@@ -11801,7 +12007,7 @@
     "parameters": {
       "isPremium": true
     },
-    "updatedAt": "2026-11-02T07:47:25.873Z",
+    "updatedAt": "2026-12-02T04:57:43.711Z",
     "category": "Fashion & Editorial Photography",
     "tags": [
       "Editorial",
@@ -11815,7 +12021,9 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "cinematic-urban-editorial-poster.webp",
+    "affiliateProducts": []
   },
   {
     "slug": "ethereal-butterfly-goddess-portrait",
@@ -11824,7 +12032,7 @@
       "isPremium": false
     },
     "additionalImages": [],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788941196103.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@5631b586f1ac1e54f6c071fcd5fe7ec6c1402941/prompts/ethereal-butterfly-goddess-portrait.webp",
     "imageAlt": "Ethereal Butterfly Goddess Portrait",
     "isNoIndex": true,
     "imageWidth": 1024,
@@ -11844,13 +12052,15 @@
     "variables": [],
     "category": "Digital Art & Creative Portraiture",
     "promptText": "IMPORTANT — FACE & IDENTITY LOCK:\n\nUse the uploaded user's image as the ONLY identity reference.\n\nPreserve the user's exact recognizable facial identity, facial proportions, eyes, eyebrows, nose, lips, jawline, skin tone, natural skin texture, facial structure and authentic imperfections.\n\nDo not replace the face with another person.\nDo not beautify, reshape, smooth, or alter the facial identity.\n\nTRANSFORM THE ENTIRE IMAGE INTO THE FOLLOWING VISUAL CONCEPT:\n\nCreate a dreamy, ultra-realistic fashion-editorial portrait with a soft magical pink-and-sky-blue aesthetic.\n\nSUBJECT:\n\nTransform the uploaded user into a beautiful, elegant editorial portrait while maintaining the exact recognizable face.\n\nThe subject is positioned centrally, shown approximately from the waist/chest upward.\n\nNatural relaxed posture with a slight elegant turn of the body.\n\nThe expression should be naturally happy and radiant, with a genuine open smile and realistic facial expression.\n\nKeep realistic human anatomy, realistic skin pores, natural hair strands and authentic photographic texture.\n\nOUTFIT:\n\nUse an elegant feminine fashion outfit inspired by the reference:\n\nA dreamy pastel outfit with a white/off-white upper section, soft pink fabric details and a pale aqua/sky-blue central fabric section.\n\nThe clothing should have soft flowing fabric, subtle folds and realistic textile texture.\n\nDo not make the clothing look like CGI or plastic.\n\nBACKGROUND:\n\nCreate a bright dreamy sky-blue background.\n\nThe background should transition very subtly between:\n\nsoft baby blue,\npale cyan,\nwhite,\nvery light pastel blue.\n\nAdd a large hand-drawn butterfly-wing illustration behind the subject.\n\nThe butterfly wings should extend symmetrically from behind the subject's shoulders.\n\nIMPORTANT:\n\nThe wings are NOT physical wings attached to the body.\n\nThey are delicate graphic/illustrated butterfly wings placed behind the subject as a fashion-poster design element.\n\nWINGS:\n\nLarge pastel-pink butterfly wings.\n\nThin pink hand-drawn outlines.\n\nVisible internal wing segments and delicate sketch-like detailing.\n\nThe wing design should resemble a sophisticated fashion illustration rather than a realistic insect wing.\n\nKeep the wing outlines crisp but slightly artistic.\n\nFLOWERS:\n\nPlace a dense foreground layer of beautiful pink, magenta, lavender and soft-purple flowers across the bottom portion of the image.\n\nThe flowers should partially overlap the lower body.\n\nUse realistic flowers with natural petals, leaves and depth.\n\nSome foreground flowers should be slightly closer to the camera, creating subtle natural depth.\n\nDo not make the flowers cartoon-like.\n\nLIGHTING:\n\nBright soft dreamy daylight.\n\nLarge diffused frontal illumination across the face.\n\nSoft warm-white highlights on the skin.\n\nExtremely gentle shadows.\n\nA subtle pastel glow around the subject caused by bright atmospheric light.\n\nThe lighting should feel like a high-end fashion photograph photographed outdoors under bright soft daylight.\n\nNo harsh shadows.\n\nNo dramatic contrast.\n\nNo artificial neon glow.\n\nCOLOUR GRADING:\n\nDominant palette:\n\npastel pink,\nbubblegum pink,\nsoft magenta,\nbaby blue,\npale cyan,\nwhite,\nlavender.\n\nKeep the colours bright, airy and slightly dreamy.\n\nSkin tones must remain natural and realistic rather than becoming pink.\n\nAdd a very subtle soft-focus pastel atmosphere around the environment while keeping the face sharp.\n\nTYPOGRAPHY:\n\nAt the very TOP of the poster, place the large word:\n\n“RUMINI”\n\nUse oversized playful rounded display typography.\n\nThe letters should be:\n\nbold,\nvery thick,\nrounded,\nsoft-edged,\nslightly irregular,\nfriendly,\nfashion-editorial,\nbubble-like.\n\nColour: vivid hot pink / bright fuchsia.\n\nThe word should stretch almost across the entire width of the frame.\n\nPosition it behind the subject so portions of the typography can visually sit behind the head/hair where appropriate.\n\nThe typography must be clean, correctly spelled and highly legible.\n\nDo NOT use thin fonts.\nDo NOT use serif fonts.\nDo NOT use metallic typography.\nDo NOT use 3D text.\n\nADDITIONAL TYPOGRAPHY:\n\nOn the RIGHT side, vertically place small uppercase text:\n\n“PXLZARTZ”\n\nUse a narrow condensed sans-serif font.\n\nBright pink colour.\n\nSmall size with generous letter spacing.\n\nOVERALL STYLE:\n\nLuxury Instagram editorial poster + dreamy fashion photography + hand-drawn butterfly illustration.\n\nPhotorealistic human subject combined with tasteful graphic-design elements.\n\nThe person must remain genuinely photographic while the wings and typography remain intentional graphic elements.\n\nCAMERA:\n\nProfessional portrait photography.\nNatural lens perspective.\nHigh-resolution full-frame camera.\nSharp facial details.\nRealistic skin pores.\nNatural hair strands.\nSubtle depth separation.\n\nAspect ratio: 4:5 vertical.\n\nNEGATIVE PROMPT:\n\ncartoon person, anime, 3D character, CGI human, plastic skin, doll face, artificial beauty filter, altered identity, different person, distorted face, unrealistic anatomy, fake smile, neon background, oversaturated skin, harsh shadows, excessive glow, realistic butterfly wings attached to body, messy typography, thin typography, metallic text, 3D text, misspelled text, blurry face, low resolution, excessive bokeh.",
-    "updatedAt": "2026-11-05T12:03:30.788Z",
+    "updatedAt": "2026-12-02T04:56:54.748Z",
     "imageHeight": 1536,
     "isTrending": false,
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "ethereal-butterfly-goddess-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "imageWidth": 1024,
@@ -11860,7 +12070,7 @@
     "additionalImages": [],
     "title": "Romantic Sunset Scooter Portrait",
     "id": "prompt-1788938292831",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788938151094.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@8b32604b271777c1a718521cb95514adb26c5539/prompts/romantic-sunset-scooter-portrait.webp",
     "negativePrompt": "",
     "imageAlt": "Romantic Sunset Scooter Portrait",
     "slug": "romantic-sunset-scooter-portrait",
@@ -11872,7 +12082,7 @@
       "isPremium": true
     },
     "category": "Photorealistic & Portraits",
-    "updatedAt": "2026-11-02T07:47:27.678Z",
+    "updatedAt": "2026-12-02T04:57:10.130Z",
     "tags": [
       "Couples Photography",
       "Golden Hour",
@@ -11884,14 +12094,22 @@
     ],
     "preferredGender": [
       "female"
-    ]
+    ],
+    "imageFileName": "romantic-sunset-scooter-portrait.webp",
+    "affiliateProducts": []
   },
   {
-    "updatedAt": "2026-11-05T12:03:28.657Z",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788914943780.webp",
+    "updatedAt": "2026-12-02T04:59:20.492Z",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@89d68118a22358db875769396fbf8283bffe5e28/prompts/golden-hour-adventure-rider-portrait-prompt.webp",
     "imageAlt": "Golden Hour Adventure Rider Portrait Prompt",
     "tags": [
+      "Golden Hour Portrait",
+      "Motorcycle Photography",
+      "Cinematic Lifestyle",
       "Adventure Rider",
+      "Outdoor Portrait",
+      "Travel Photography",
+      "Sunset Lighting",
       "Golden Hour",
       "Motorcycle Portrait",
       "Male Fashion",
@@ -11904,7 +12122,7 @@
     "isPremium": false,
     "variables": [],
     "id": "prompt-1788914980200",
-    "category": "Lifestyle & Travel Photography",
+    "category": "Lifestyle & Portrait Photography",
     "imageWidth": 1024,
     "isFeatured": false,
     "slug": "golden-hour-adventure-rider-portrait-prompt",
@@ -11917,7 +12135,9 @@
     "isTrending": false,
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "golden-hour-adventure-rider-portrait-prompt.webp",
+    "affiliateProducts": []
   },
   {
     "additionalImages": [],
@@ -11925,12 +12145,18 @@
     "negativePrompt": "",
     "title": "Editorial Magazine Portrait in Sunlit Yellow Dress",
     "tags": [
+      "Editorial Photography",
+      "Magazine Cover",
+      "Portrait Design",
+      "Swiss Graphic Design",
+      "Minimalist Editorial",
+      "Photo Manipulation",
+      "Fashion Layout",
       "Fashion Portrait",
       "Yellow Summer Dress",
       "Editorial Style",
       "Natural Light Portrait",
-      "Candid Photography",
-      "Magazine Cover Look"
+      "Candid Photography"
     ],
     "isTrending": false,
     "imageWidth": 1024,
@@ -11942,8 +12168,8 @@
     "isPremium": false,
     "slug": "editorial-magazine-portrait-in-sunlit-yellow-dress",
     "id": "prompt-1788841781686",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788841734254.webp",
-    "updatedAt": "2026-11-05T12:03:28.011Z",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@c41b1b9493218cde5a899968f082d5fad6c18e01/prompts/editorial-magazine-portrait-in-sunlit-yellow-dress.webp",
+    "updatedAt": "2026-12-02T04:59:55.492Z",
     "imageAlt": "Editorial Magazine Portrait in Sunlit Yellow Dress",
     "parameters": {
       "isPremium": false
@@ -11951,7 +12177,11 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "editorial-magazine-portrait-in-sunlit-yellow-dress.webp",
+    "affiliateProducts": [],
+    "previousImageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788841734254.webp",
+    "previousAdditionalImages": []
   },
   {
     "parameters": {
@@ -11976,28 +12206,35 @@
       "Outdoor Photography",
       "Blue Sky Cloud"
     ],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788671796632.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a7b76a7ccb9ab117d318c63fc5994f11f4af0b76/prompts/sunlit-yellow-sundress-summer-portrait.webp",
     "promptText": "A low-angle selfie-style portrait of a smiling young woman wearing a bright yellow wide-brim straw hat adorned with a daisy flower, daisy earrings, and a ruffled off-the-shoulder yellow summer dress with delicate white lace trim. Vivid blue sky with fluffy white clouds behind her, natural bright sunlight, realistic skin textures, joyful summer vibe, shot on 24mm wide lens.",
     "imageHeight": 1536,
-    "updatedAt": "2026-11-05T12:03:25.691Z",
+    "updatedAt": "2026-12-02T04:59:59.180Z",
     "isTrending": false,
     "imageAlt": "Sunlit Yellow Sundress Summer Portrait",
     "preferredGender": [
       "female"
-    ]
+    ],
+    "imageFileName": "sunlit-yellow-sundress-summer-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "tags": [
+      "Photorealistic Portrait",
+      "Identity Preservation",
+      "Cinematic Photography",
+      "Golden Hour",
+      "Rural Fashion",
+      "Low Angle Photography",
+      "AI Portrait Generation",
       "Editorial",
-      "Golden-hour",
       "Lifestyle",
       "Portrait-photography",
       "Fashion",
-      "Cinematic-lighting",
-      "Minimalist"
+      "Cinematic-lighting"
     ],
     "variables": [],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788601581562.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@245d418a4b6a5e67e988d1230bc383c9f1978c75/prompts/golden-hour-rural-portraiture.webp",
     "isFeatured": false,
     "imageAlt": "Golden Hour Rural Portraiture",
     "negativePrompt": "",
@@ -12006,25 +12243,27 @@
     "isTrending": false,
     "title": "Golden Hour Rural Portraiture",
     "imageHeight": 1536,
-    "updatedAt": "2026-11-05T12:03:24.184Z",
+    "updatedAt": "2026-12-02T05:01:36.694Z",
     "additionalImages": [],
     "promptText": "IMPORTANT — FACE LOCK / IDENTITY PRESERVATION (ABSOLUTE):\n\nUse the uploaded user's photo as the ONLY facial identity reference. Preserve the user's exact recognizable face, facial proportions, eyes, eyebrows, nose, lips, jawline, skin tone, natural skin texture, hairstyle, facial hair if present, and authentic imperfections. Do not replace the face with another person. Do not beautify, reshape, smooth, age, de-age, or alter facial identity. Maintain 100% facial accuracy and realistic natural appearance.\n\nCreate an ultra-realistic cinematic outdoor fashion portrait matching the reference composition.\n\nShow the user sitting casually on top of a weathered white wooden fence in an open countryside landscape. Use a dramatic low-angle camera perspective from near ground level, making the sky appear enormous and visually dominant.\n\nThe user should sit confidently on the center fence post, with one knee raised naturally and one leg extending downward toward the camera. Make the lower shoe slightly larger in perspective due to the low-angle lens effect. One hand should rest casually on the raised knee.\n\nOutfit: monochromatic light cream/beige oversized jacket, plain white or off-white T-shirt, loose wide-leg cream trousers, and blue-and-white casual sneakers.\n\nPreserve the user's exact face and natural hairstyle. The user should look slightly upward and toward the left side of the frame with a calm, thoughtful expression.\n\nBACKGROUND AND SKY — VERY IMPORTANT:\n\nCreate a vast bright blue sky occupying approximately 70% of the composition. Fill the sky with dramatic, long, wispy feather-like cirrus clouds stretching outward in multiple directions. The clouds should create a powerful sweeping pattern and cinematic depth.\n\nBelow the fence, show dry natural grass, small wild plants, rocks, and an open distant landscape near the horizon.\n\nLIGHTING AND COLOUR GRADING:\n\nUse warm late-afternoon sunlight from a low side angle, creating soft golden highlights on the clothes, hair, fence, and grass. Keep the entire scene bright and naturally exposed. Use soft warm cream tones, natural earthy browns, deep sky blue, and bright white clouds. Add realistic HDR-level detail without artificial oversaturation.\n\nUltra-realistic DSLR photography, cinematic low-angle composition, realistic perspective, detailed clothing fabric, natural skin texture, atmospheric depth.\n\nAspect ratio: 9:16 vertical.\n\nNegative prompt: different person, blurred/distorted/altered face, face swap, changed identity, cartoon, anime, CGI, 3D render, dark image, underexposed subject, distorted body, extra limbs, unrealistic shoes, warped fence, blurry face, text, watermark, logo",
     "parameters": {
       "isPremium": false
     },
-    "category": "Lifestyle Photography",
+    "category": "Photorealistic & Portraits",
     "slug": "golden-hour-rural-portraiture",
     "id": "prompt-1788601621463",
     "isNoIndex": true,
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "golden-hour-rural-portraiture.webp",
+    "affiliateProducts": []
   },
   {
     "category": "Photorealistic & Portraits",
     "id": "prompt-1788601607595",
-    "updatedAt": "2026-11-02T07:47:31.611Z",
+    "updatedAt": "2026-12-02T05:01:38.171Z",
     "imageHeight": 1536,
     "negativePrompt": "",
     "variables": [],
@@ -12033,7 +12272,7 @@
     },
     "slug": "ethereal-moonlit-saree-portrait-prompt",
     "isPremium": true,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788601575611.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@709cd1c9df15656a5e759b3e66054f0571b32b68/prompts/ethereal-moonlit-saree-portrait-prompt.webp",
     "isTrending": false,
     "isNoIndex": true,
     "imageAlt": "Ethereal Moonlit Saree Portrait Prompt",
@@ -12054,11 +12293,13 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "ethereal-moonlit-saree-portrait-prompt.webp",
+    "affiliateProducts": []
   },
   {
-    "updatedAt": "2026-11-05T12:03:18.435Z",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788601516389.webp",
+    "updatedAt": "2026-12-02T05:02:44.371Z",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@7d9da71b2b7711bfe5fbb82ddf2716e3ac88fea5/prompts/ethereal-crimson-floral-portrait.webp",
     "isTrending": false,
     "id": "prompt-1788601566415",
     "additionalImages": [],
@@ -12067,13 +12308,18 @@
     "imageAlt": "Ethereal Crimson Floral Portrait",
     "isPremium": false,
     "tags": [
+      "Fashion Editorial",
+      "Portrait Photography",
+      "Traditional Indian Attire",
+      "Graphic Poster Design",
+      "Luxury Beauty Campaign",
+      "Minimalist Aesthetic",
+      "High Fashion Typography",
       "Editorial",
       "Ethereal",
       "Portraiture",
       "Fashion Photography",
-      "Cultural Fusion",
-      "Cinematic",
-      "Golden Hour"
+      "Cultural Fusion"
     ],
     "imageWidth": 1024,
     "variables": [],
@@ -12089,12 +12335,14 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "ethereal-crimson-floral-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "additionalImages": [],
     "isTrending": false,
-    "updatedAt": "2026-11-02T07:47:32.700Z",
+    "updatedAt": "2026-12-02T05:03:11.334Z",
     "promptText": "IMPORTANT — FACE LOCK / IDENTITY PRESERVATION (ABSOLUTE):\n\nUse the uploaded user's photo as the ONLY facial identity reference. Preserve the user's exact recognizable face, facial proportions, eyes, eyebrows, nose, lips, jawline, skin tone, hairstyle, facial hair, natural skin texture, and authentic imperfections. Do not replace the face with another person. Do not beautify, reshape, smooth, age, de-age, or alter facial identity. Maintain 100% facial accuracy and make the drawn portrait clearly recognizable as the exact uploaded user.\n\nCreate a highly detailed realistic hand-drawn ballpoint pen portrait on a white spiral-bound notebook page.\n\nCOMPOSITION:\n\nShow the notebook page filling the entire vertical frame. The black metal spiral binding must be clearly visible running vertically along the extreme left edge of the image.\n\nThe user’s hand-drawn portrait should be positioned centrally on the notebook page, shown from approximately the chest upward. Maintain the user's exact face from the uploaded image, with the head slightly tilted naturally and a calm, confident expression.\n\nDRAWING STYLE:\n\nThe portrait must look genuinely drawn by hand using a dark green ballpoint pen. Use extremely fine pen strokes, realistic cross-hatching, delicate contour lines, sketch marks, and layered shading. The drawing must NOT look digitally illustrated or like a clean vector image.\n\nUse varied pen pressure: darker, denser strokes in the hair, eyebrows, eyes, jawline, beard/facial hair, collar folds, and shadowed areas; lighter sparse strokes across the cheeks, forehead, neck, and shirt.\n\nDraw highly detailed realistic eyes with tiny line-based iris details and natural highlights created by leaving small areas of the paper white. Preserve the user's exact hairstyle using hundreds of fine flowing pen strokes. Show realistic facial texture through subtle hatching rather than smooth airbrushing.\n\nNOTEBOOK DETAILS:\n\nUse a white ruled notebook page with evenly spaced thin horizontal grey-blue lines running across the entire page. Add one subtle vertical red margin line near the left side, just after the spiral binding.\n\nThe paper must have realistic notebook texture, slight off-white variation, and visible physical paper grain.\n\nCLOTHING:\n\nDraw the user's upper clothing naturally using fine green pen outlines and cross-hatched shading. Show realistic folds, collar details, seams, buttons, and fabric texture.\n\nINTERACTION:\n\nIn the lower-right foreground, show a realistic human hand holding a green pen. The pen tip should touch the notebook near the lower collar/chest area of the portrait, as if the artist is actively completing the drawing.\n\nThe hand and pen should be photorealistic and in focus, while the portrait itself remains a realistic hand-drawn green ink sketch.\n\nLIGHTING:\n\nSoft natural indoor lighting, evenly illuminating the white notebook page. Slight realistic shadows from the hand and pen falling naturally onto the paper. Keep the entire scene bright, clean, and clearly visible.\n\nCOLOUR PALETTE:\n\nWhite and slightly warm paper,\ndark green ink drawing,\nsubtle grey-blue notebook lines,\nthin muted red margin line,\nblack spiral binding,\nnatural skin tones for the real hand,\ndeep green pen.\n\nFINAL STYLE:\n\nHyper-realistic photograph of a real notebook containing an extremely detailed hand-drawn ballpoint pen portrait, authentic sketchbook aesthetic, intricate cross-hatching, realistic pen texture, visible notebook lines, photorealistic artist hand in foreground, natural imperfections, no digital illustration appearance.\n\nASPECT RATIO: 1:1 square.\n\nNEGATIVE PROMPT:\n\ndifferent person, altered face, face swap, changed identity, cartoon, anime, CGI, 3D render, vector art, digital painting, smooth airbrushed drawing, colored portrait, pencil drawing, charcoal drawing, messy unreadable face, distorted facial features, extra eyes, extra fingers, missing spiral binding, blank paper, no notebook lines, incorrect pen colour, unrealistic hand, watermark, logo, text.",
     "variables": [],
     "tags": [
@@ -12105,7 +12353,7 @@
       "Portrait Illustration",
       "Green Monochrome"
     ],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788601500475.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@37863ba35b7458413ee6678530df4314b204c100/prompts/green-ballpoint-pen-notebook-portrait-sketch-prompt.webp",
     "isFeatured": false,
     "isPremium": true,
     "title": "Green Ballpoint Pen Notebook Portrait Sketch Prompt",
@@ -12123,14 +12371,16 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "green-ballpoint-pen-notebook-portrait-sketch-prompt.webp",
+    "affiliateProducts": []
   },
   {
     "imageAlt": "Minimalist Layered Papercraft Desert Portrait",
     "title": "Minimalist Layered Papercraft Desert Portrait",
     "additionalImages": [],
     "slug": "minimalist-layered-papercraft-desert-portrait",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788601363886.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@142ca8f7d97fa0504a6f2dc08d7f0cab7b40a095/prompts/minimalist-layered-papercraft-desert-portrait.webp",
     "imageHeight": 1536,
     "isNoIndex": true,
     "parameters": {
@@ -12140,12 +12390,17 @@
     "variables": [],
     "tags": [
       "Papercraft",
+      "Layered Illustration",
+      "Paper-cut Art",
+      "Creative Portrait",
+      "Dimensional Art",
+      "Minimalist Design",
+      "Handmade Aesthetic",
       "Minimalist",
       "Luxury-lifestyle",
       "Vector-style",
       "3d-illustration",
-      "Desert-aesthetic",
-      "Graphic-design"
+      "Desert-aesthetic"
     ],
     "category": "Digital Art & Creative Illustration",
     "isPremium": false,
@@ -12153,12 +12408,14 @@
     "imageWidth": 1024,
     "isFeatured": false,
     "id": "prompt-1788601493029",
-    "updatedAt": "2026-11-05T12:03:16.235Z",
+    "updatedAt": "2026-12-02T05:04:47.131Z",
     "negativePrompt": "",
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "minimalist-layered-papercraft-desert-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "parameters": {
@@ -12169,7 +12426,7 @@
     "isPremium": false,
     "slug": "sun-kissed-aesthetic-magazine-style-portrait-sheet",
     "category": "Fashion & Editorial Photography",
-    "updatedAt": "2026-11-05T12:03:12.223Z",
+    "updatedAt": "2026-12-02T05:04:49.394Z",
     "imageHeight": 1536,
     "negativePrompt": "",
     "isFeatured": false,
@@ -12184,7 +12441,7 @@
     ],
     "imageWidth": 1024,
     "id": "prompt-1788601481658",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788601357037.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@0be5eba986635e2c7dbef9b6861873a7b71e5150/prompts/sun-kissed-aesthetic-magazine-style-portrait-sheet.webp",
     "isTrending": false,
     "isNoIndex": true,
     "title": "Sun-Kissed Aesthetic Magazine Style Portrait Sheet",
@@ -12193,7 +12450,9 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "sun-kissed-aesthetic-magazine-style-portrait-sheet.webp",
+    "affiliateProducts": []
   },
   {
     "isTrending": false,
@@ -12205,16 +12464,21 @@
     "imageWidth": 1024,
     "title": "Real-Life meets Anime Fusion Portrait",
     "tags": [
-      "Digital Fusion",
-      "Anime Style",
-      "Golden Hour",
-      "Conceptual Photography",
-      "Character Design",
-      "Desert Aesthetic",
-      "Hybrid Art"
+      "Anime Fusion",
+      "Photo to Anime",
+      "Creative Portraiture",
+      "AI Character Transformation",
+      "Identity Preservation",
+      "Side-by-side Edit",
+      "Anime Style Art",
+      "Anime Transformation",
+      "Face Swap",
+      "Fusion Portrait",
+      "AI Photography",
+      "Creative Editing"
     ],
     "isFeatured": false,
-    "updatedAt": "2026-11-02T07:47:37.976Z",
+    "updatedAt": "2026-12-02T05:05:08.961Z",
     "category": "Digital Art & Creative Portraiture",
     "negativePrompt": "",
     "isNoIndex": true,
@@ -12222,13 +12486,15 @@
       "isPremium": true
     },
     "imageAlt": "Real-Life meets Anime Fusion Portrait",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788601298618.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@ad2813c496b7a6c726bb119cd7189cb55eacbdc3/prompts/real-life-meets-anime-fusion-portrait.webp",
     "slug": "real-life-meets-anime-fusion-portrait",
     "additionalImages": [],
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "real-life-meets-anime-fusion-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "imageAlt": "Vintage Editorial Saree Portrait Poster",
@@ -12236,15 +12502,20 @@
     "title": "Vintage Editorial Saree Portrait Poster",
     "imageWidth": 1024,
     "id": "prompt-1788601334912",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788601293283.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@4f1b69ff3e0bb6dde45b1e53ac60aa80e696aaf5/prompts/vintage-editorial-saree-portrait-poster.webp",
     "tags": [
+      "Vintage Editorial",
+      "Saree Portrait",
+      "Bollywood Style",
+      "Poster Design",
+      "Identity Preservation",
+      "Fashion Photography",
+      "Minimalist Typography",
       "Vintage Portrait",
       "Saree Editorial",
       "Retro Poster",
       "Botanical Fashion",
-      "South Asian Aesthetic",
-      "Magazine Cover",
-      "Film Grain"
+      "South Asian Aesthetic"
     ],
     "isNoIndex": true,
     "promptText": "IMPORTANT — FACE LOCK / IDENTITY PRESERVATION (ABSOLUTE):\n\nUse the uploaded user's photo as the ONLY facial identity reference. Preserve the user's exact recognizable face, facial proportions, eyes, eyebrows, nose, lips, jawline, skin tone, natural skin texture, hairstyle, facial details, and authentic imperfections. Do not replace the face with another person. Do not beautify, reshape, smooth, age, de-age, or alter the user's facial identity.\n\nCreate an ultra-realistic premium Bollywood-style fashion poster inspired by the exact composition and visual design of the reference image.\n\nUse a vertical 9:16 composition with a soft pale mint-green and warm cream textured background. Add a subtle vintage editorial paper texture and gentle grain throughout the background.\n\nPlace the user prominently in the center as a close-up waist-up portrait. The face should occupy the central focus, with the user looking slightly toward the side with a playful, cute expression and softly pursed lips. Preserve the uploaded user's original facial identity exactly.\n\nDress the user in an elegant rich emerald-green traditional saree with a luxurious golden border and intricate small gold embroidered motifs. The saree should have realistic fabric folds, rich texture, and warm golden detailing.\n\nAdd a small delicate bindi on the forehead and a single white daisy flower tucked naturally into the hair on one side. Keep the hairstyle elegant and natural, matching the user's original hair as closely as possible.\n\nBehind the user's head, create the huge word:\n\n“YELENA”\n\nin extremely large, tall, condensed, bold uppercase typography. Use deep forest-green lettering. The letters should stretch across the upper and middle background, creating a powerful editorial poster effect. Position the text behind the user's head so the face and hair naturally overlap and partially hide the letters. The typography must be clean, sharp, vertically tall, bold, and highly readable.\n\nAt the very top center, add the small elegant text:\n\n“Face Of A Golden Era”\n\nusing a thin refined serif font, dark muted brown/olive color, small size with subtle letter spacing.\n\nAdd a simple black minimalist back-arrow icon in the top-left corner.\n\nSurround the lower sides of the portrait with beautiful floral arrangements: large soft blush-pink and cream peony flowers on the left, delicate white flowers and small rosebuds on the right, green leaves integrated naturally behind and around the shoulders. Add one large pink-purple flower in the bottom-right foreground.\n\nMaintain the exact poster hierarchy: huge SHONA typography in the background, centered close-up portrait in front, floral framing around the lower edges, clean minimal vintage-fashion editorial aesthetic.\n\nUse warm soft portrait lighting with natural skin highlights, slightly golden tones, gentle shadows, realistic depth, subtle film grain, premium magazine-cover finish. Overall colors must remain dominated by emerald green, forest green, pale mint, cream, blush pink, white flowers, and muted gold.\n\nNo extra text, no watermark, no logo, no distorted face, no different person, no cartoon, no CGI, no plastic skin, no excessive makeup.\n\nAspect ratio: 1:1",
@@ -12259,11 +12530,13 @@
     },
     "isPremium": true,
     "slug": "vintage-editorial-saree-portrait-poster",
-    "updatedAt": "2026-11-02T07:47:38.812Z",
+    "updatedAt": "2026-12-02T05:06:17.802Z",
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "vintage-editorial-saree-portrait-poster.webp",
+    "affiliateProducts": []
   },
   {
     "isNoIndex": true,
