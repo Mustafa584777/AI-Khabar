@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import {
   Upload,
@@ -44,7 +44,6 @@ import type {
 import { useApp } from '@/context/AppContext';
 import { startRouteNavigation } from '@/lib/navigation';
 import { WatermarkRemoverSEO } from '@/components/public/WatermarkRemoverSEO';
-import { isPromptVisibleOnFrontend, hasKnownMissingImage } from '@/lib/post-visibility';
 import { clearWatermarkHandoff, peekWatermarkHandoff } from '@/lib/watermark-handoff';
 
 interface BulkWatermarkItem {
@@ -60,7 +59,6 @@ interface BulkWatermarkItem {
 
 export const WatermarkRemoverTool = () => {
   const {
-    posts,
     showToast,
     userAccount,
     isProUser,
@@ -116,22 +114,10 @@ export const WatermarkRemoverTool = () => {
     };
   }, [isLangMenuOpen]);
 
-  // Windows Frame Before/After Showcase
-  const [demoSliderPos, setDemoSliderPos] = useState<number>(52);
+  // Windows Frame Before/After Showcase (defaults to watermarked.jpg; sliding reveals non-watermark.jpg)
+  const [demoSliderPos, setDemoSliderPos] = useState<number>(100);
   const [demoImageError, setDemoImageError] = useState(false);
-
-  const latestHomepagePost = useMemo(() => {
-    const published = (posts || []).filter(
-      (p) => isPromptVisibleOnFrontend(p) && !hasKnownMissingImage(p)
-    );
-    if (published.length === 0) return null;
-    const sorted = [...published].sort((a, b) => {
-      const ta = new Date(a.publishedAt || a.createdAt || 0).getTime();
-      const tb = new Date(b.publishedAt || b.createdAt || 0).getTime();
-      return tb - ta;
-    });
-    return sorted[0];
-  }, [posts]);
+  const [isSavePreviewOpen, setIsSavePreviewOpen] = useState(false);
 
   // Bulk Upload Queue (Premium-only feature)
   const [bulkItems, setBulkItems] = useState<BulkWatermarkItem[]>([]);
@@ -151,6 +137,8 @@ export const WatermarkRemoverTool = () => {
   const lastPointRef = useRef<{ x: number; y: number } | null>(null);
   const beforeDataUrlRef = useRef<string>('');
   const afterDataUrlRef = useRef<string>('');
+  const afterPngBlobRef = useRef<Blob | null>(null);
+  const afterJpegBlobRef = useRef<Blob | null>(null);
 
   const [beforePreviewUrl, setBeforePreviewUrl] = useState<string>('');
   const [afterPreviewUrl, setAfterPreviewUrl] = useState<string>('');
@@ -242,6 +230,10 @@ export const WatermarkRemoverTool = () => {
       // Automatically mark the fixed bottom-right Gemini watermark spot right after upload
       drawGeminiWatermarkMask(mCtx, w, h);
 
+      afterPngBlobRef.current = null;
+      afterJpegBlobRef.current = null;
+      afterDataUrlRef.current = '';
+      setIsSavePreviewOpen(false);
       try {
         const url = imgCanvas.toDataURL('image/png');
         beforeDataUrlRef.current = url;
@@ -497,9 +489,24 @@ export const WatermarkRemoverTool = () => {
         const url = imgCanvas.toDataURL('image/png');
         afterDataUrlRef.current = url;
         setAfterPreviewUrl(url);
+        afterPngBlobRef.current = null;
+        afterJpegBlobRef.current = null;
         if (undoSnapshotsRef.current.length === 0) {
           setHasProcessedResult(false);
           setShowCompareMode(false);
+        } else {
+          try {
+            imgCanvas.toBlob((blob) => {
+              if (blob) afterPngBlobRef.current = blob;
+            }, 'image/png');
+            imgCanvas.toBlob(
+              (blob) => {
+                if (blob) afterJpegBlobRef.current = blob;
+              },
+              'image/jpeg',
+              0.95
+            );
+          } catch {}
         }
         syncHistoryFlags();
         showToast('Reverted last watermark removal pass.');
@@ -537,6 +544,20 @@ export const WatermarkRemoverTool = () => {
         const url = imgCanvas.toDataURL('image/png');
         afterDataUrlRef.current = url;
         setAfterPreviewUrl(url);
+        afterPngBlobRef.current = null;
+        afterJpegBlobRef.current = null;
+        try {
+          imgCanvas.toBlob((blob) => {
+            if (blob) afterPngBlobRef.current = blob;
+          }, 'image/png');
+          imgCanvas.toBlob(
+            (blob) => {
+              if (blob) afterJpegBlobRef.current = blob;
+            },
+            'image/jpeg',
+            0.95
+          );
+        } catch {}
         setHasProcessedResult(true);
         syncHistoryFlags();
         showToast('Redid watermark removal pass.');
@@ -622,6 +643,20 @@ export const WatermarkRemoverTool = () => {
         const cleanUrl = imgCanvas.toDataURL('image/png');
         afterDataUrlRef.current = cleanUrl;
         setAfterPreviewUrl(cleanUrl);
+        afterPngBlobRef.current = null;
+        afterJpegBlobRef.current = null;
+        try {
+          imgCanvas.toBlob((blob) => {
+            if (blob) afterPngBlobRef.current = blob;
+          }, 'image/png');
+          imgCanvas.toBlob(
+            (blob) => {
+              if (blob) afterJpegBlobRef.current = blob;
+            },
+            'image/jpeg',
+            0.95
+          );
+        } catch {}
         setLastProcessMs(result.durationMs);
         setHasMaskStrokes(false);
         setHasProcessedResult(true);
@@ -661,7 +696,7 @@ export const WatermarkRemoverTool = () => {
       const imgCanvas = imageCanvasRef.current;
       if (imgCanvas && imgCanvas.width > 0 && imgCanvas.height > 0) {
         try {
-          return imgCanvas.toDataURL(mime, 0.96);
+          return imgCanvas.toDataURL(mime, 0.95);
         } catch {}
       }
       if (afterDataUrlRef.current) {
@@ -675,53 +710,159 @@ export const WatermarkRemoverTool = () => {
     [afterPreviewUrl]
   );
 
-  const triggerSyncDownload = useCallback(
-    (dataUrl: string, format: 'png' | 'jpeg' = 'png', toastMsg?: string) => {
-      const ext = format === 'jpeg' ? 'jpg' : 'png';
-      const filename = `zeenaprompt-clean-${Date.now()}.${ext}`;
-      const blob = dataUrlToBlob(dataUrl);
+  const isInAppWebView = useCallback((): boolean => {
+    if (typeof navigator === 'undefined') return false;
+    const ua = navigator.userAgent || '';
+    return /;\s*wv\)|FBAN|FBAV|Instagram|Line\/|MicroMessenger|GSA\/|Snapchat/i.test(ua);
+  }, []);
 
-      if (blob) {
-        const blobUrl = URL.createObjectURL(blob);
+  const triggerBlobDownload = useCallback(
+    (blob: Blob, filename: string): boolean => {
+      try {
+        const navAny = navigator as Navigator & {
+          msSaveOrOpenBlob?: (b: Blob, defaultName?: string) => boolean;
+        };
+        if (typeof navAny?.msSaveOrOpenBlob === 'function') {
+          navAny.msSaveOrOpenBlob(blob, filename);
+          return true;
+        }
+
+        const mime = blob.type || 'image/png';
+        const typedBlob = blob.type ? blob : new Blob([blob], { type: mime });
+        const blobUrl = URL.createObjectURL(typedBlob);
+
         const link = document.createElement('a');
         link.href = blobUrl;
         link.download = filename;
-        link.rel = 'noopener';
-        link.style.display = 'none';
+        link.type = mime;
+        link.style.position = 'fixed';
+        link.style.left = '-9999px';
+        link.style.top = '0';
+        link.style.width = '1px';
+        link.style.height = '1px';
+        link.style.opacity = '0';
+        link.style.pointerEvents = 'none';
         document.body.appendChild(link);
         link.click();
+
         setTimeout(() => {
           if (link.parentNode) link.parentNode.removeChild(link);
-        }, 300);
+        }, 1500);
         setTimeout(() => {
           URL.revokeObjectURL(blobUrl);
-        }, 30000);
-      } else {
-        const link = document.createElement('a');
-        link.href = dataUrl;
-        link.download = filename;
-        link.rel = 'noopener';
-        link.style.display = 'none';
-        document.body.appendChild(link);
-        link.click();
-        setTimeout(() => {
-          if (link.parentNode) link.parentNode.removeChild(link);
-        }, 300);
+        }, 60000);
+        return true;
+      } catch {
+        return false;
       }
-
-      showToast(toastMsg || 'Clean photo downloaded directly from your device!');
     },
-    [dataUrlToBlob, showToast]
+    []
   );
 
-  const handleDownloadClean = (format: 'png' | 'jpeg' = 'png') => {
-    const dataUrl = getCleanDataUrl(format);
-    if (!dataUrl) {
-      showToast('No processed photo available to download yet.');
+  const triggerSyncDownload = useCallback(
+    (dataUrl: string, format: 'png' | 'jpeg' = 'png', toastMsg?: string, customFilename?: string) => {
+      const ext = format === 'jpeg' ? 'jpg' : 'png';
+      const filename = customFilename || `zeenaprompt-clean-${Date.now()}.${ext}`;
+      const blob = dataUrlToBlob(dataUrl);
+
+      if (blob && triggerBlobDownload(blob, filename)) {
+        showToast(toastMsg || 'Clean photo downloaded directly to your device!');
+        return;
+      }
+
+      const link = document.createElement('a');
+      link.href = dataUrl;
+      link.download = filename;
+      link.style.position = 'fixed';
+      link.style.left = '-9999px';
+      link.style.top = '0';
+      link.style.opacity = '0';
+      link.style.pointerEvents = 'none';
+      document.body.appendChild(link);
+      link.click();
+      setTimeout(() => {
+        if (link.parentNode) link.parentNode.removeChild(link);
+      }, 1500);
+
+      showToast(toastMsg || 'Clean photo downloaded directly to your device!');
+    },
+    [dataUrlToBlob, showToast, triggerBlobDownload]
+  );
+
+  const handleDownloadClean = async (format: 'png' | 'jpeg' = 'png') => {
+    const ext = format === 'jpeg' ? 'jpg' : 'png';
+    const mime = format === 'jpeg' ? 'image/jpeg' : 'image/png';
+    const filename = `zeenaprompt-clean-${Date.now()}.${ext}`;
+
+    // 1. Prefer pre-encoded Blob for instant synchronous download inside user click gesture
+    let blob: Blob | null =
+      format === 'jpeg' ? afterJpegBlobRef.current : afterPngBlobRef.current;
+
+    // 2. Fallback to synchronous DataURL -> Blob conversion
+    if (!blob) {
+      const fallbackUrl =
+        format === 'png'
+          ? afterDataUrlRef.current || afterPreviewUrl || getCleanDataUrl('png')
+          : getCleanDataUrl('jpeg');
+      if (fallbackUrl) {
+        blob = dataUrlToBlob(fallbackUrl);
+      }
+    }
+
+    // 3. Last-resort canvas.toBlob if needed
+    if (!blob && imageCanvasRef.current && imageCanvasRef.current.width > 0) {
+      blob = await new Promise<Blob | null>((resolve) => {
+        try {
+          imageCanvasRef.current?.toBlob((b) => resolve(b), mime, 0.95);
+        } catch {
+          resolve(null);
+        }
+      });
+    }
+
+    if (!blob) {
+      const dataUrl = getCleanDataUrl(format);
+      if (!dataUrl) {
+        showToast('No processed photo available to download yet.');
+        return;
+      }
+      triggerSyncDownload(dataUrl, format, undefined, filename);
       return;
     }
 
-    triggerSyncDownload(dataUrl, format);
+    // In-app Android/iOS WebViews often ignore blob <a download>; use Share Sheet or preview modal when available
+    if (isInAppWebView()) {
+      const file = new File([blob], filename, { type: mime });
+      if (
+        typeof navigator !== 'undefined' &&
+        typeof navigator.share === 'function' &&
+        typeof navigator.canShare === 'function' &&
+        navigator.canShare({ files: [file] })
+      ) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: 'Clean Photo - Zeenaprompt',
+          });
+          showToast('Saved / shared clean photo!');
+          return;
+        } catch (err: any) {
+          if (err?.name === 'AbortError') return;
+        }
+      }
+      triggerBlobDownload(blob, filename);
+      setIsSavePreviewOpen(true);
+      showToast('Tap & hold the preview image to save if your in-app browser blocked auto-download.');
+      return;
+    }
+
+    const ok = triggerBlobDownload(blob, filename);
+    if (ok) {
+      showToast('Clean photo downloaded directly to your device!');
+    } else {
+      setIsSavePreviewOpen(true);
+      showToast('Automatic download blocked by browser — save directly from the preview.');
+    }
   };
 
   const handleShareClean = async () => {
@@ -975,18 +1116,10 @@ export const WatermarkRemoverTool = () => {
     const blob = dataUrlToBlob(url);
     const filename = `clean-${baseName}.png`;
 
-    if (blob) {
-      const blobUrl = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = blobUrl;
-      link.download = filename;
-      link.style.display = 'none';
-      document.body.appendChild(link);
-      link.click();
-      setTimeout(() => link.parentNode?.removeChild(link), 300);
-      setTimeout(() => URL.revokeObjectURL(blobUrl), 30000);
+    if (blob && triggerBlobDownload(blob, filename)) {
+      showToast(`Saved "${filename}"!`);
     } else {
-      triggerSyncDownload(url, 'png');
+      triggerSyncDownload(url, 'png', undefined, filename);
     }
   };
 
@@ -1009,15 +1142,7 @@ export const WatermarkRemoverTool = () => {
     });
 
     const zipBlob = await zip.generateAsync({ type: 'blob' });
-    const zipUrl = URL.createObjectURL(zipBlob);
-    const link = document.createElement('a');
-    link.href = zipUrl;
-    link.download = `zeenaprompt-bulk-clean-${Date.now()}.zip`;
-    link.style.display = 'none';
-    document.body.appendChild(link);
-    link.click();
-    setTimeout(() => link.parentNode?.removeChild(link), 300);
-    setTimeout(() => URL.revokeObjectURL(zipUrl), 30000);
+    triggerBlobDownload(zipBlob, `zeenaprompt-bulk-clean-${Date.now()}.zip`);
     showToast(`Downloaded ${doneItems.length} clean images as ZIP!`);
   };
 
@@ -1617,6 +1742,16 @@ export const WatermarkRemoverTool = () => {
                       <span>Download Clean Image (HD PNG)</span>
                     </button>
 
+                    <button
+                      type="button"
+                      onClick={() => void handleDownloadClean('jpeg')}
+                      className="w-full py-2.5 px-4 rounded-2xl bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-black dark:text-white font-bold text-xs shadow-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                      id="download-clean-image-jpg-btn"
+                    >
+                      <Download className="w-3.5 h-3.5 text-[#E60023]" />
+                      <span>Download JPG (Fast &amp; Smaller File)</span>
+                    </button>
+
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       <button
                         type="button"
@@ -1638,6 +1773,16 @@ export const WatermarkRemoverTool = () => {
                         <span>Share This Tool</span>
                       </button>
                     </div>
+
+                    {afterPreviewUrl && (
+                      <button
+                        type="button"
+                        onClick={() => setIsSavePreviewOpen(true)}
+                        className="w-full py-1.5 text-[11px] font-semibold text-neutral-500 hover:text-[#E60023] dark:text-neutral-400 dark:hover:text-red-400 transition-colors cursor-pointer text-center"
+                      >
+                        Download didn&apos;t start? Tap here to preview &amp; save image
+                      </button>
+                    )}
                   </div>
                 )}
               </div>
@@ -1920,86 +2065,142 @@ export const WatermarkRemoverTool = () => {
         </section>
       )}
 
-      {/* White Windows Frame Showcase (Image Only with Interactive Before/After Slider) */}
-      {latestHomepagePost && (
-        <section
-          aria-label="Live Before and After Watermark Removal Showcase"
-          className="mt-8"
-        >
-          <div className="mx-auto max-w-md sm:max-w-lg rounded-2xl sm:rounded-3xl bg-white p-2.5 sm:p-4 shadow-[0_20px_60px_rgba(0,0,0,0.12)] border border-neutral-200">
-            {/* Minimal White Window Top Bar (dots only, zero text/buttons) */}
-            <div className="pb-2.5 px-1 flex items-center gap-1.5" aria-hidden="true">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#E60023]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-neutral-300" />
-              <span className="w-2.5 h-2.5 rounded-full bg-black" />
-            </div>
+      {/* White Windows Frame Showcase (Default: watermarked.jpg; sliding reveals non-watermark.jpg) */}
+      <section
+        aria-label="Live Before and After Watermark Removal Showcase"
+        className="mt-8"
+      >
+        <div className="mx-auto max-w-md sm:max-w-lg rounded-2xl sm:rounded-3xl bg-white p-2.5 sm:p-4 shadow-[0_20px_60px_rgba(0,0,0,0.12)] border border-neutral-200">
+          {/* Minimal White Window Top Bar (dots only, zero text/buttons) */}
+          <div className="pb-2.5 px-1 flex items-center gap-1.5" aria-hidden="true">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#E60023]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-neutral-300" />
+            <span className="w-2.5 h-2.5 rounded-full bg-black" />
+          </div>
 
-            <div className="relative w-full aspect-[3/4] rounded-xl overflow-hidden bg-neutral-100 select-none">
-              {!demoImageError ? (
-                <>
-                  {/* After Layer (Base Clean HD Photo) */}
+          <div className="relative w-full min-h-[260px] rounded-xl overflow-hidden bg-neutral-100 select-none">
+            {!demoImageError ? (
+              <>
+                {/* Base Layer: Clean / Non-Watermarked Image (revealed as user slides) */}
+                <img
+                  src="/non-watermark.jpg"
+                  alt="Photo after Gemini watermark removal"
+                  loading="lazy"
+                  decoding="async"
+                  onError={() => setDemoImageError(true)}
+                  className="w-full h-auto block pointer-events-none select-none"
+                />
+
+                {/* Overlay Layer: Watermarked Image (100% visible by default; wiped away on slide) */}
+                <div
+                  className="absolute inset-0 overflow-hidden pointer-events-none select-none"
+                  style={{ clipPath: `inset(0 ${100 - demoSliderPos}% 0 0)` }}
+                >
                   <img
-                    src={latestHomepagePost.imageUrl}
-                    alt={latestHomepagePost.title}
+                    src="/watermarked.jpg"
+                    alt="Original photo with watermark before removal"
                     loading="lazy"
                     decoding="async"
-                    referrerPolicy="no-referrer"
                     onError={() => setDemoImageError(true)}
-                    className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
+                    className="w-full h-full object-cover block select-none"
                   />
-
-                  {/* Before Layer (Left Clipped Region Showing Simulated Watermark Sparkle) */}
-                  <div
-                    className="absolute inset-0 overflow-hidden pointer-events-none select-none"
-                    style={{ clipPath: `inset(0 ${100 - demoSliderPos}% 0 0)` }}
-                  >
-                    <img
-                      src={latestHomepagePost.imageUrl}
-                      alt=""
-                      aria-hidden="true"
-                      loading="lazy"
-                      decoding="async"
-                      referrerPolicy="no-referrer"
-                      className="absolute inset-0 w-full h-full object-cover select-none"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="absolute bottom-3 right-3 flex items-center justify-center p-1.5 rounded-md bg-black/40"
-                    >
-                      <Sparkles className="w-4 h-4 text-white drop-shadow" />
-                    </div>
-                  </div>
-
-                  {/* Vertical Divider & Thumb */}
-                  <div
-                    aria-hidden="true"
-                    className="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_12px_rgba(0,0,0,0.85)] z-20 pointer-events-none"
-                    style={{ left: `${demoSliderPos}%` }}
-                  >
-                    <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white text-black shadow-xl flex items-center justify-center">
-                      <MoveHorizontal className="w-4 h-4" />
-                    </div>
-                  </div>
-
-                  {/* Accessible Interactive Range Control */}
-                  <input
-                    type="range"
-                    min={0}
-                    max={100}
-                    value={demoSliderPos}
-                    onChange={(e) => setDemoSliderPos(Number(e.target.value))}
-                    aria-label="Slide to compare watermarked photo before and after removal"
-                    className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-30"
-                  />
-                </>
-              ) : (
-                <div className="w-full h-full flex items-center justify-center bg-neutral-100">
-                  <Images className="w-8 h-8 text-neutral-400" />
                 </div>
-              )}
+
+                {/* Vertical Divider */}
+                <div
+                  aria-hidden="true"
+                  className="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_12px_rgba(0,0,0,0.85)] z-20 pointer-events-none"
+                  style={{ left: `clamp(1px, ${demoSliderPos}%, calc(100% - 1px))` }}
+                />
+
+                {/* Draggable Circular Handle */}
+                <div
+                  aria-hidden="true"
+                  className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white text-black shadow-xl ring-2 ring-black/10 flex items-center justify-center z-20 pointer-events-none"
+                  style={{ left: `clamp(20px, ${demoSliderPos}%, calc(100% - 20px))` }}
+                >
+                  <MoveHorizontal className="w-4 h-4" />
+                </div>
+
+                {/* Accessible Interactive Range Control */}
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  value={demoSliderPos}
+                  onChange={(e) => setDemoSliderPos(Number(e.target.value))}
+                  aria-label="Slide to compare watermarked photo before and after removal"
+                  className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-30"
+                />
+              </>
+            ) : (
+              <div className="w-full aspect-[3/4] flex items-center justify-center bg-neutral-100">
+                <Images className="w-8 h-8 text-neutral-400" />
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Fallback Save Preview Modal (for restricted mobile WebViews / iframes) */}
+      {isSavePreviewOpen && afterPreviewUrl && (
+        <div
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Save Clean Image Preview"
+          onClick={() => setIsSavePreviewOpen(false)}
+        >
+          <div
+            className="w-full max-w-md rounded-3xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 p-4 sm:p-5 space-y-4 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-sm sm:text-base font-black text-black dark:text-white">
+                Save Clean Image
+              </h3>
+              <button
+                type="button"
+                onClick={() => setIsSavePreviewOpen(false)}
+                aria-label="Close save preview"
+                className="p-1.5 rounded-full bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-black dark:text-white cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="rounded-2xl overflow-hidden bg-neutral-100 dark:bg-neutral-950 max-h-[55vh] flex items-center justify-center">
+              <img
+                src={afterPreviewUrl}
+                alt="Clean photo ready to save"
+                className="max-h-[55vh] w-auto h-auto object-contain block"
+              />
+            </div>
+
+            <p className="text-xs text-neutral-600 dark:text-neutral-400 text-center">
+              Press and hold (or right-click) the image above and choose <strong>Save Image</strong>, or use the buttons below.
+            </p>
+
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => void handleDownloadClean('png')}
+                className="py-2.5 px-3 rounded-xl bg-black dark:bg-white text-white dark:text-black text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Download PNG</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleShareClean()}
+                className="py-2.5 px-3 rounded-xl bg-[#E60023] text-white text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <Share2 className="w-3.5 h-3.5" />
+                <span>Share / Save</span>
+              </button>
             </div>
           </div>
-        </section>
+        </div>
       )}
 
       {/* Comprehensive On-Page SEO Guide */}
