@@ -1130,7 +1130,7 @@
   },
   {
     "isPremium": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@179ecdd7210ff83a218bfa9f060aee150ea27071/prompts/prompt-seen-gemini-boy.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@0ad8c1b7b8a5a9a9fcf8e6ad687b7e129a3001d5/prompts/prompt-seen-gemini-boy.jpg",
     "imageFileName": "prompt-seen-gemini-boy.webp",
     "preferredAi": "Gemini",
     "imageAlt": "prompt seen gemini boy",
@@ -1191,7 +1191,7 @@
   },
   {
     "imageFileName": "prompt-seen-girl-prompt.webp",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@179ecdd7210ff83a218bfa9f060aee150ea27071/prompts/prompt-seen-girl-prompt.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@0ad8c1b7b8a5a9a9fcf8e6ad687b7e129a3001d5/prompts/prompt-seen-girl-prompt.jpg",
     "imageHeight": 1536,
     "imageAlt": "prompt seen girl prompt",
     "isNoIndex": false,
@@ -12736,7 +12736,7 @@
     "affiliateProducts": []
   },
   {
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788507231441.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a77366c64e1b1e0c1a69981413593f0754f1e545/prompts/elegant-traditional-indian-saree-mirror-selfie.webp",
     "isTrending": false,
     "additionalImages": [],
     "negativePrompt": "",
@@ -12756,7 +12756,7 @@
       "Minimalist-aesthetic"
     ],
     "imageWidth": 1024,
-    "updatedAt": "2026-11-02T07:47:44.441Z",
+    "updatedAt": "2026-12-07T02:26:52.670Z",
     "category": "Fashion & Editorial Photography",
     "imageHeight": 1536,
     "parameters": {
@@ -12768,19 +12768,21 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "elegant-traditional-indian-saree-mirror-selfie.webp",
+    "affiliateProducts": []
   },
   {
     "category": "Lifestyle & Fitness Photography",
     "parameters": {
       "isPremium": true
     },
-    "updatedAt": "2026-11-02T07:47:47.838Z",
+    "updatedAt": "2026-12-07T02:26:56.442Z",
     "variables": [],
     "slug": "aesthetic-gym-mirror-selfie-portrait",
     "isPremium": true,
     "isFeatured": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788507192605.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@7bb58f70e933268c24177044b1fdd5e38efdb30c/prompts/aesthetic-gym-mirror-selfie-portrait.webp",
     "imageWidth": 1024,
     "isNoIndex": true,
     "negativePrompt": "",
@@ -12788,14 +12790,18 @@
     "imageAlt": "Aesthetic Gym Mirror Selfie Portrait",
     "imageHeight": 1536,
     "tags": [
+      "Gym Selfie",
+      "Fitness Portrait",
+      "Mirror Selfie",
+      "Hyper-realistic",
+      "Athletic Aesthetic",
+      "Face Swap",
+      "Fitness Motivation",
       "Fitness",
       "Gymlife",
       "Physique",
-      "Mirror-selfie",
       "Bodybuilding",
-      "High-end-gym",
-      "Athletic-lifestyle",
-      "Modern-minimalist"
+      "High-end-gym"
     ],
     "title": "Aesthetic Gym Mirror Selfie Portrait",
     "promptText": "Maintain the exact facial identity of the uploaded user photo and transform the user into a hyper-realistic luxury gym mirror selfie scene where the user stands confidently in front of a large clean gym mirror lifting their shirt slightly to reveal defined abs. The user wears premium gym shorts and wrist bands, with natural sweat texture on skin under bright daylight entering through large glass windows. The gym is fully visible with modern machines, weights, and benches clearly in the background without blur. The camera angle is handheld mirror selfie style with natural lighting and reflections. The user looks focused and confident toward the mirror. Ultra-realistic casual phone capture feel. Clear Sharp face. Quality: 8K. Aspect ratio 3:4.",
@@ -12804,7 +12810,9 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "aesthetic-gym-mirror-selfie-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "id": "prompt-1788507206377",
@@ -12821,13 +12829,13 @@
     ],
     "promptText": "Maintain the exact facial identity of the uploaded user photo and transform the user into a hyper-realistic gym setting where the user sits casually on a workout bench after a session, holding the phone slightly downward for a relaxed selfie. The user wears a fitted t-shirt and gym joggers, showing subtle muscle definition. Bright daylight fills the gym, making all surroundings clearly visible including dumbbells, benches, racks, and flooring without blur. The pose feels natural and unposed, like a real casual capture. The user looks slightly into the camera with a relaxed expression. Skin texture and lighting remain completely natural. Clear Sharp face. Quality: 8K. Aspect ratio 3:4.",
     "isTrending": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788507184749.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@8bb2bc18dc198dee17f354a6585425fefc8cdd93/prompts/modern-fitness-influencer-gym-mirror-selfie.webp",
     "negativePrompt": "",
     "isPremium": false,
     "isFeatured": false,
     "imageHeight": 1536,
     "imageWidth": 1024,
-    "updatedAt": "2026-11-05T12:02:59.741Z",
+    "updatedAt": "2026-12-07T02:28:55.780Z",
     "slug": "modern-fitness-influencer-gym-mirror-selfie",
     "category": "Photorealistic & Portraits",
     "isNoIndex": true,
@@ -12839,11 +12847,13 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "modern-fitness-influencer-gym-mirror-selfie.webp",
+    "affiliateProducts": []
   },
   {
     "additionalImages": [],
-    "category": "Fantasy Characters",
+    "category": "Fantasy & Concept Art",
     "parameters": {
       "isPremium": false
     },
@@ -12856,29 +12866,35 @@
     "imageAlt": "Fiery Wizard Portrait Masterpiece",
     "isFeatured": false,
     "negativePrompt": "",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788507119709.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@04e886b054fc3256e637f53b521680d433942288/prompts/fiery-wizard-portrait-masterpiece.webp",
     "variables": [],
     "promptText": "A hyper-detailed oil painting portrait of a young wizard with tousled dark hair and circular glasses, holding a weathered wooden wand, wearing a maroon and gold wizard robe and necktie. The background is a thick, impasto-style vortex of swirling golden and fiery red flames. The artwork features visible heavy brushstrokes, rich textures, chiaroscuro lighting, intense gaze, cinematic fantasy aesthetic, vibrant color palette, master-level composition, reminiscent of classical fantasy concept art.",
     "tags": [
-      "Wizard",
+      "Wizard Portrait",
       "Fantasy Art",
+      "Oil Painting Style",
+      "Magical Character",
+      "Concept Art",
+      "Digital Fantasy Illustration",
+      "Chiaroscuro",
+      "Wizard",
       "Oil Painting",
       "Impasto",
       "Magical",
-      "Cinematic Lighting",
-      "Character Design"
+      "Cinematic Lighting"
     ],
-    "updatedAt": "2026-11-05T12:02:58.224Z",
+    "updatedAt": "2026-12-07T02:28:53.725Z",
     "id": "prompt-1788507170826",
     "isTrending": false,
     "preferredGender": [
-      "male",
-      "female"
-    ]
+      "male"
+    ],
+    "imageFileName": "fiery-wizard-portrait-masterpiece.webp",
+    "affiliateProducts": []
   },
   {
     "additionalImages": [],
-    "category": "Photorealistic & Portraits",
+    "category": "Lifestyle & Fitness Photography",
     "parameters": {
       "isPremium": true
     },
@@ -12890,47 +12906,59 @@
     "imageAlt": "Hyper-Realistic Gym Fitness Selfie Portrait",
     "isFeatured": false,
     "negativePrompt": "",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788507126602.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@879ab8015cd00c0db7f2ab608f8c9fa924fa6702/prompts/hyper-realistic-gym-fitness-selfie-portrait.webp",
     "variables": [],
     "promptText": "Maintain the exact facial identity of the uploaded user photo and transform the user into a hyper-realistic gym selfie after an intense workout. The user stands in front of a mirror with visible sweat on face and arms. The user wears a fitted gym t-shirt slightly wet from sweat, showing natural body contours. Bright daylight illuminates the gym, making all equipment, mirrors, and surroundings clearly visible without blur. The user looks slightly tired but satisfied, giving a realistic gym vibe. Skin texture, sweat, and lighting remain natural. Clear Sharp face. Quality: 8K. Aspect ratio 3:4.",
     "tags": [
+      "Gym Selfie",
+      "Fitness Portrait",
+      "Hyper-realistic",
+      "Face Swap",
+      "Workout Aesthetic",
+      "Photorealistic",
+      "AI Photography",
       "Fitness",
       "Gym",
       "Lifestyle",
       "Selfie",
-      "Athletic",
-      "Candid",
-      "Portrait",
-      "Mens-fashion"
+      "Athletic"
     ],
-    "updatedAt": "2026-10-29T06:10:38.534Z",
+    "updatedAt": "2026-12-07T02:30:18.813Z",
     "id": "prompt-1788507166614",
     "isTrending": false,
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "hyper-realistic-gym-fitness-selfie-portrait.webp",
+    "isNoIndex": false,
+    "affiliateProducts": []
   },
   {
     "slug": "young-seeker-magic-portrait",
     "parameters": {
       "isPremium": false
     },
-    "updatedAt": "2026-11-05T12:02:56.625Z",
+    "updatedAt": "2026-12-07T02:30:44.843Z",
     "imageAlt": "Young Seeker Magic Portrait",
     "variables": [],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788507090320.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@c5299aa73d3742826b122d0186ae5ec22b71ae2c/prompts/young-seeker-magic-portrait.webp",
     "additionalImages": [],
     "title": "Young Seeker Magic Portrait",
     "isPremium": false,
     "tags": [
+      "Magical Portrait",
+      "Fantasy Character",
+      "Quidditch Aesthetic",
+      "Wizard Student",
+      "Cinematic Photography",
+      "Photorealistic Fantasy",
+      "Seeker",
       "Wizarding World",
       "Fantasy Portrait",
       "Cinematic Lighting",
       "Golden Snitch",
-      "Magical Sport",
-      "Character Concept",
-      "Fantasy Realism"
+      "Magical Sport"
     ],
     "imageHeight": 1536,
     "isFeatured": false,
@@ -12940,37 +12968,44 @@
     "promptText": "A cinematic medium close-up shot of a young male student in magical sports attire, wearing a crimson and gold robe with a prominent school crest and leather protective gauntlets. He is reaching out his hand toward a small, golden, winged ball that is hovering in mid-air in front of him, captured with slight motion blur on the wings. The character has messy dark hair and wears small circular spectacles. The background shows a soft-focus grassy quidditch field with tall goal posts and blurred forest trees in the distance. The lighting is bright, natural afternoon sunlight, creating a gentle highlight on the skin and metallic texture of the golden ball. Photorealistic, high detail, 8k resolution, captured on a 85mm lens with a shallow depth of field.",
     "isTrending": false,
     "negativePrompt": "",
-    "category": "Fantasy Characters",
+    "category": "Fantasy & Concept Art",
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "young-seeker-magic-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "promptText": "Transform the uploaded photo into a cute aesthetic Korean inspired poster while preserving the user’s exact real face identity, hairstyle, skin tone, outfit colors, and overall appearance. Keep the main subject realistic in the center of the frame with soft glowing skin and natural lighting.Create 4 to 5 tiny chibi cartoon clones of the same person around the main subject. The mini clones should have oversized expressive eyes, fluffy detailed hair, adorable facial expressions, tiny body proportions, and the exact same outfit as the main person. Each clone should be doing different cute poses like waving, sitting, winking, blowing a kiss, holding bubble tea, jumping happily, or making heart gestures.Add hand drawn white doodle elements around the entire composition including stars, sparkles, tiny hearts, smiley faces, arrows, motion lines, swirls, clouds, and cute decorative icons. Add a soft glowing white outline around the main body and each mini clone.Include aesthetic handwritten text in white doodle style such as: “shine” “bright day” “happy” “smile”Use warm pastel color grading, soft dreamy lighting, clean shadows, kawaii social media aesthetic, ultra detailed cartoon styling for the mini clones while keeping the main subject realistic. Vertical Instagram poster composition, ultra HD quality.",
     "id": "prompt-1788507107526",
     "title": "Chibi-Infused Lifestyle Mirror Selfie Portrait",
     "isTrending": false,
-    "updatedAt": "2026-11-05T12:02:55.712Z",
+    "updatedAt": "2026-12-07T02:31:53.865Z",
     "negativePrompt": "",
     "imageAlt": "Chibi-Infused Lifestyle Mirror Selfie Portrait",
     "imageWidth": 1024,
     "isFeatured": false,
     "variables": [],
     "slug": "chibi-infused-lifestyle-mirror-selfie-portrait",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788507071995.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@183979fe7a7201f22f21f95ca550c4bfbf0a277b/prompts/chibi-infused-lifestyle-mirror-selfie-portrait.webp",
     "isPremium": false,
     "isNoIndex": true,
     "imageHeight": 1536,
     "category": "Digital Art & Creative Portraiture",
     "additionalImages": [],
     "tags": [
+      "Chibi Art",
+      "Kawaii Aesthetic",
+      "Korean Photo Style",
+      "Custom Character Art",
+      "Digital Illustration",
+      "Social Media Poster",
+      "Doodle Art Style",
       "Chibi",
       "Lifestyle",
       "Mirror-selfie",
       "Anime-fusion",
-      "Social-media-aesthetic",
-      "Digital-collage",
-      "Pop-art-portrait"
+      "Social-media-aesthetic"
     ],
     "parameters": {
       "isPremium": false
@@ -12978,10 +13013,12 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "chibi-infused-lifestyle-mirror-selfie-portrait.webp",
+    "affiliateProducts": []
   },
   {
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788507030483.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@8793100c4e6893624323ace3d40b90e53f34d17d/prompts/cinematic-motion-blur-editorial-portrait.webp",
     "isFeatured": false,
     "id": "prompt-1788507064516",
     "title": "Cinematic Motion Blur Editorial Portrait",
@@ -12993,13 +13030,18 @@
     "isTrending": false,
     "variables": [],
     "tags": [
+      "Cinematic Motion Blur",
+      "Editorial Portrait",
+      "Fashion Campaign",
+      "Long Exposure Effect",
+      "Photorealistic",
+      "Premium Streetwear",
+      "High-end Photography",
       "Motion Blur",
       "Cinematic",
       "Editorial",
       "Urban Photography",
-      "Surrealism",
-      "Conceptual Portrait",
-      "Minimalist Fashion"
+      "Surrealism"
     ],
     "category": "Fashion & Editorial Photography",
     "isPremium": false,
@@ -13007,12 +13049,15 @@
       "isPremium": false
     },
     "additionalImages": [],
-    "updatedAt": "2026-11-05T12:02:54.123Z",
+    "updatedAt": "2026-12-07T02:32:26.221Z",
     "imageHeight": 1536,
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "cinematic-motion-blur-editorial-portrait.webp",
+    "isNoIndex": false,
+    "affiliateProducts": []
   },
   {
     "isPremium": false,
@@ -13020,23 +13065,27 @@
     "negativePrompt": "",
     "variables": [],
     "additionalImages": [],
-    "updatedAt": "2026-11-05T12:02:53.524Z",
+    "updatedAt": "2026-12-07T02:34:41.701Z",
     "title": "Luxury Bathroom Mirror Selfie Cinematic Portrait",
     "tags": [
+      "Cinematic Portrait",
+      "Rim Lighting",
+      "Low Light Photography",
+      "DSLR Portrait",
+      "Realistic Portrait",
+      "Backlit Photography",
+      "Night Aesthetic",
       "Cinematic",
-      "Rim-lighting",
       "Portrait",
       "Mirror-selfie",
       "Lifestyle",
-      "Luxury",
-      "Moody",
-      "Editorial"
+      "Luxury"
     ],
     "parameters": {
       "isPremium": false
     },
     "promptText": "Transform the uploaded user photo into an ultra realistic cinematic night portrait with a hidden powerful backlight placed directly behind the subject’s head and upper body, but the actual light source itself must NEVER be visible in the frame. The light should only be visible indirectly through the glow it creates around the subject’s edges.Preserve the user’s exact real identity with absolutely no changes to: • Face structure • Skin tone • Hairstyle • Expression • Body proportions • Outfit details • Pose • Camera angleThe subject must remain fully realistic and naturally recognizable.IMPORTANT LIGHTING RULE: The hidden backlight should create a strong glowing rim light ONLY around: • Hair edges • Face outline • Shoulders • Arms • Clothes borders • Body silhouetteThe glow must behave like real light spill from behind the subject and should NOT look like an artificial neon outline.The brightest exposure in the entire image should be ONLY the subject and the glowing edge lighting around them.BACKGROUND & EXPOSURE: Everything except the subject should fall into deep cinematic shadow and low exposure.Background elements such as: • Walls • Furniture • Tables • Elevator panels • Room corners • Ceiling • Objects • Environmentshould remain dark, faded, underexposed, and partially hidden in shadow exactly like real low-light DSLR photography.Do NOT brighten the environment. Do NOT make the room evenly exposed. Do NOT create cinematic teal-orange grading. Do NOT over-edit shadows.The image should feel naturally captured using: • A hidden practical backlight • Low ambient exposure • DSLR portrait settings • Real low-light photographyRIM LIGHT DETAILS: The edge lighting around the subject should: • Glow strongest near the head and shoulders • Fade softly downward • Illuminate tiny hair strands naturally • Create subtle highlights on clothing folds • Produce realistic skin edge highlights • Wrap softly around the silhouetteThe glow should be: • Warm white • Slightly golden • Soft bloom effect • Diffused naturally • Bright near edges • Fading gradually into darknessThe subject’s skin should receive slight reflected glow from the backlight, especially: • Jawline • Cheeks edges • Nose edge • Neck outline • Hair strands • Shoulder linesEXPOSURE STYLE: The subject should appear separated from the dark background because of the rim light, exactly like viral cinematic night portraits shot with hidden backlighting.Only the subject should remain properly exposed. Everything else should stay: • Dark • Moody • Cinematic • Low visibility • Shadow-heavyATMOSPHERE: Add: • Very subtle floating dust particles • Tiny illuminated particles near the light spill • Soft cinematic haze • Slight volumetric diffusion • Natural bloom around bright edgesDo NOT add: • Fake lens flares • Neon glow • Artificial outlines • HDR effects • Over-sharpeningCAMERA STYLE: • DSLR portrait photography • Realistic night exposure • 85mm cinematic lens look • Shallow depth of field • Soft low-light grain • Natural dynamic range • Realistic contrast rolloff • Premium portrait sharpness only on subjectCOLOR GRADING: Keep colors natural and realistic: • Deep blacks • Warm highlights • Neutral skin tones • Soft contrast • Slight cinematic warmth • No oversaturation • No fake AI polishFINAL LOOK: The final image should look exactly like: “A real DSLR night portrait where a hidden bright light behind the subject creates a glowing border around the person while the surrounding environment disappears into cinematic darkness.”Ultra realistic. Natural practical lighting. Viral Instagram cinematic portrait aesthetic. Hidden backlight realism. No visible light source. 4K ultra HD quality.",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788506971115.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@6122bd0e946b72ebd8d1a9f03d839ce3f6c9a3ce/prompts/luxury-bathroom-mirror-selfie-cinematic-portrait.webp",
     "imageAlt": "Luxury Bathroom Mirror Selfie Cinematic Portrait",
     "isTrending": false,
     "imageWidth": 1024,
@@ -13048,7 +13097,9 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "luxury-bathroom-mirror-selfie-cinematic-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "category": "Photorealistic & Portraits",
@@ -13062,19 +13113,24 @@
     "isTrending": false,
     "id": "prompt-1788506992258",
     "promptText": "Transform the uploaded male photo into an ultra realistic dark cinematic monochrome Instagram poster while preserving 100% exact facial identity, hairstyle, beard details, jawline, body proportions, expression, pose, accessories, and natural masculine appearance perfectly. Convert the entire subject into dramatic black and white greyscale tones with deep shadows, rich contrast, realistic skin texture, and sharp facial details.Behind the subject, create gigantic bold dark red 3D typography displaying the user’s name 'ZEENA' in massive slightly tilted vertical cinematic letters exactly like a luxury movie poster. The red text must appear deep, matte, textured, and slightly shadowed with realistic depth and perspective blending naturally into the dark background.The male subject should face slightly toward the right side wearing stylish black sunglasses with realistic glossy reflections. Add strong cinematic white sunlight rays entering diagonally from the top left corner, softly illuminating parts of the hair, cheek, sunglasses, shoulders, and shirt folds naturally. Lighting should feel realistic and raw, not artificial.Add floating smoke, dust particles, atmospheric grain, soft fog near the lower body, subtle film texture, and cinematic haze around the subject. Background must remain extremely dark with minimal visible details so the red typography and subject stand out dramatically.Maintain: • Dark luxury masculine vibe• Viral Instagram poster aesthetic• Cinematic monochrome look• DSLR realism• Natural skin texture• Sharp clothing folds• Deep black shadows• High contrast lighting• Premium editorial gradingDo not beautify the face, do not smooth skin, do not alter facial structure, do not add extra accessories. Keep the image realistic and gritty like a professional cinematic poster.Aspect ratio 4:5, ultra HD, realistic monochrome tones, dramatic red typography, cinematic smoke atmosphere, premium Instagram fashion poster aesthetic.",
-    "updatedAt": "2026-11-05T12:02:51.282Z",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788506962559.webp",
+    "updatedAt": "2026-12-07T02:34:53.817Z",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@e613c31f9e8e75110a5e9c0256e6838e279232b1/prompts/cinematic-noir-mirror-selfie-portrait.webp",
     "title": "Cinematic Noir Mirror Selfie Portrait",
     "variables": [],
     "imageWidth": 1024,
     "tags": [
+      "Cinematic Portrait",
+      "Noir Photography",
+      "Monochrome Aesthetic",
+      "3D Typography",
+      "Instagram Poster",
+      "Dark Luxury",
+      "Streetwear Style",
       "Noir Portrait",
       "Cinematic Lighting",
       "High Contrast",
       "Monochrome With Red Accent",
-      "Studio Photography",
-      "Fashion Editorial",
-      "Urban Aesthetic"
+      "Studio Photography"
     ],
     "isPremium": false,
     "additionalImages": [],
@@ -13082,7 +13138,10 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "cinematic-noir-mirror-selfie-portrait.webp",
+    "isNoIndex": false,
+    "affiliateProducts": []
   },
   {
     "isTrending": false,
@@ -13113,20 +13172,25 @@
     },
     "imageAlt": "Urban Streetwear Anime Aesthetic Portrait",
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788506918332.webp",
-    "updatedAt": "2026-11-02T07:47:59.191Z",
+    "updatedAt": "2026-12-07T02:34:59.218Z",
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "status": "trash",
+    "previousStatus": "published",
+    "deletedAt": "2026-12-07T02:34:59.218Z"
   },
   {
     "imageAlt": "Anime-to-Real Digital Transformation Portrait",
-    "updatedAt": "2026-10-29T06:10:44.117Z",
+    "updatedAt": "2026-12-07T02:38:02.815Z",
     "negativePrompt": "",
     "title": "Anime-to-Real Digital Transformation Portrait",
-    "additionalImages": [],
+    "additionalImages": [
+      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@4fbc3e559d3f14cae7c8d699113046bd3c730177/prompts/anime-to-real-digital-transformation-portrait-slide-1.webp"
+    ],
     "isFeatured": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788506910994.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@70873ee0a2a8f63a7cea8ff41fd7096c427d5986/prompts/anime-to-real-digital-transformation-portrait.webp",
     "imageWidth": 1024,
     "isTrending": false,
     "isPremium": true,
@@ -13140,18 +13204,26 @@
     },
     "category": "Digital Art & Creative Portraiture",
     "tags": [
-      "Split-view",
-      "Anime-transformation",
-      "Digital-illustration",
-      "Character-design",
-      "Mixed-media",
-      "Photorealistic-blend",
-      "Artistic-portrait"
+      "Anime Transformation",
+      "Mixed Reality Art",
+      "Creative Portrait",
+      "Anime Filter",
+      "Viral Instagram Trend",
+      "AI Portrait Art",
+      "Surreal Photography",
+      "Anime Style",
+      "Digital Portrait",
+      "Custom Avatar",
+      "Cinematic Artwork",
+      "Social Media Trend"
     ],
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "anime-to-real-digital-transformation-portrait.webp",
+    "isNoIndex": false,
+    "affiliateProducts": []
   },
   {
     "isTrending": false,
@@ -13168,12 +13240,12 @@
       "Lifestyle",
       "Summer-fashion"
     ],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788506869581.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@0ad8c1b7b8a5a9a9fcf8e6ad687b7e129a3001d5/prompts/natural-beauty-golden-hour-mountain-portrait.webp",
     "imageAlt": "Natural Beauty: Golden Hour Mountain Portrait",
     "imageWidth": 1024,
     "isFeatured": false,
     "additionalImages": [],
-    "updatedAt": "2026-11-05T12:02:47.997Z",
+    "updatedAt": "2026-12-07T03:04:33.641Z",
     "category": "Lifestyle & Travel Photography",
     "variables": [],
     "id": "prompt-1788506901012",
@@ -13186,7 +13258,9 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "natural-beauty-golden-hour-mountain-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "imageWidth": 1024,
@@ -13196,17 +13270,22 @@
     "imageHeight": 1536,
     "promptText": "IMPORTANT – FACE LOCK / IDENTITY PRESERVATION:\n\nUse the uploaded user's photo as the ONLY facial identity reference. Preserve the exact recognizable facial identity, facial proportions, eyes, eyebrows, nose, lips, jawline, skin tone, hairstyle and natural facial imperfections. Do not replace, beautify, reshape, smooth, age, de-age or alter the identity.\n\nCreate an ultra-realistic full-body nighttime street photograph of the user standing confidently directly in front of a large black off-road SUV.\n\nPOSE:\nThe user stands centered directly in front of the SUV grille. Body faces the camera naturally. Head is straight toward the camera with a calm, confident expression and subtle closed-mouth smile. One hand is placed casually inside the front trouser pocket while the opposite arm hangs naturally downward holding a small brown leather handbag by its strap. Legs are crossed casually at the ankles, with one foot positioned slightly in front of the other. Maintain relaxed fashion-editorial body language without an exaggerated model pose.\n\nHAIR:\nLong dark brown wavy hair falling naturally over the shoulders and down the upper back. Soft volume and individual strands visible around the face.\n\nOUTFIT:\nReplace the original white T-shirt and jeans with a sophisticated fitted black ribbed long-sleeve top tucked into high-waisted dark charcoal wide-leg trousers. Add a camel-brown structured leather handbag, small silver hoop earrings, delicate bracelet and minimalist wristwatch. Finish with clean white-and-grey contemporary sneakers.\n\nVEHICLE:\nLarge black rugged off-road SUV positioned directly behind the user, facing the camera. The front grille, round headlights, hood, side mirrors, front bumper and large all-terrain tires should be clearly visible. Maintain realistic vehicle proportions and glossy black paint reflecting surrounding lights.\n\nLOCATION:\nUpscale urban commercial street at night. Wide paved pedestrian/parking area in the foreground. Modern restaurants, cafés and retail buildings visible on both sides of the street.\n\nBACKGROUND:\nWarm illuminated storefronts and architectural lighting, streetlights along the road, a few distant cars with headlights, subtle pedestrians far in the background. Keep the background slightly defocused but recognizable.\n\nLIGHTING:\nNighttime mixed practical lighting. Warm amber storefront lights illuminate the right and background architecture. Cool white streetlights illuminate the road and vehicle. Soft frontal fill light keeps the user's face naturally visible. Subtle warm highlights on hair and shoulders. Realistic reflections from street lighting visible across the SUV's glossy black hood, grille and headlights.\n\nDo NOT use dramatic Hollywood lighting. The scene should look like a real photograph taken on a modern smartphone at night.\n\nCAMERA:\nVertical 4:5 full-body composition. Camera positioned at approximately chest height, directly facing the subject and SUV. Moderate wide-to-normal smartphone perspective, enough distance to include the complete SUV front and the user's entire body. Natural perspective without extreme wide-angle distortion. Subject and vehicle remain sharp enough to show realistic details.\n\nCOLOR GRADING:\nNatural nighttime smartphone photography. Deep neutral blacks, warm amber storefront highlights, cool blue-grey shadows, realistic skin tones, controlled highlights and moderate contrast. Slightly warm overall white balance while preserving cool ambient night tones. Realistic HDR exposure with visible detail in both shadows and illuminated storefronts.\n\nENVIRONMENTAL DETAILS:\nSubtle reflections on the paved surface, realistic tire shadows, natural vehicle reflections, small distant headlights and softly glowing storefront signs.\n\nREALISM:\nPhotorealistic real-life photograph, authentic skin pores, realistic hair, natural fabric texture, accurate hands and fingers, physically correct vehicle scale, realistic shadows, reflections and perspective.\n\nNEGATIVE PROMPT:\ncartoon, anime, CGI, 3D render, plastic skin, artificial face, altered identity, face swap, beauty filter, distorted hands, extra fingers, extra limbs, deformed feet, unrealistic SUV, incorrect vehicle proportions, floating subject, excessive neon, extreme cinematic lighting, oversaturated colors, fake reflections, excessive blur, unrealistic bokeh, watermark, text.\n\nASPECT RATIO: 4:5 vertical.",
     "tags": [
+      "Lifestyle Photography",
+      "Urban Fashion",
+      "Photorealistic Portrait",
+      "Identity Preservation",
+      "Street Style",
+      "Luxury Automotive",
+      "Night Photography",
       "Luxurylifestyle",
       "G-wagon",
       "Streetportrait",
       "Minimalistfashion",
-      "Nightphotography",
-      "Cinematicportrait",
-      "Highfashion"
+      "Cinematicportrait"
     ],
-    "category": "Lifestyle & Travel Photography",
+    "category": "Photorealistic & Portraits",
     "isTrending": false,
-    "updatedAt": "2026-11-04T04:20:45.644Z",
+    "updatedAt": "2026-12-07T03:06:57.896Z",
     "id": "prompt-1788506887734",
     "parameters": {
       "isPremium": true
@@ -13216,52 +13295,66 @@
     "isNoIndex": true,
     "additionalImages": [],
     "negativePrompt": "",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788506862600.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@d71fa2c7f5a71c13fd9aa676890f4073d6bc66bf/prompts/urban-luxury-lifestyle-portrait.webp",
     "title": "Urban Luxury Lifestyle Portrait",
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "urban-luxury-lifestyle-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "negativePrompt": "",
     "imageAlt": "Dark Elegance: Cinematic Supernatural Portrait",
     "tags": [
+      "Solo Leveling",
+      "Sung Jinwoo",
+      "Shadow Monarch",
+      "Cinematic Portrait",
+      "Dark Fantasy",
+      "Live Action AI",
+      "Character Transformation",
       "Cinematic",
-      "Dark-fantasy",
       "Supernatural",
       "Noir",
       "Moody",
-      "Portraiture",
-      "Ethereal"
+      "Portraiture"
     ],
     "variables": [],
     "additionalImages": [],
     "isFeatured": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788506815581.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@63e6bace5357979758efbe9ab43b19f30b563a00/prompts/dark-elegance-cinematic-supernatural-portrait.webp",
     "imageWidth": 1024,
     "isPremium": true,
     "isTrending": false,
     "imageHeight": 1536,
     "id": "prompt-1788506854509",
-    "updatedAt": "2026-10-29T06:10:47.050Z",
+    "updatedAt": "2026-12-07T03:07:04.888Z",
     "promptText": "Transform the uploaded user into Sung Jinwoo, the Shadow Monarch, while preserving the user's facial identity, facial structure, hairstyle texture, and recognizable features. Create an ultra-realistic live-action cinematic portrait with a dark supernatural atmosphere.\nThe user is wearing a black formal suit jacket over a slightly unbuttoned white dress shirt with a loosened black necktie. One hand is gripping the tie near the collar while the head is slightly tilted downward. Expression is calm, cold, confident, and intimidating, with a subtle dangerous smile.\nOne eye is blue like electric glow. Dark smoke and shadow particles swirl around the user's body. Rain droplets fall through the frame while mist and darkness consume the background.\nUse deep blue-black color grading, dramatic low-key lighting, strong rim lighting around the hair and shoulders, cinematic shadows, wet skin highlights, atmospheric fog, floating ash particles, and volumetric light rays piercing through darkness. Movie-poster quality realism, ultra detailed skin texture, premium live-action Solo Leveling aesthetic.\nAspect ratio 3:4. Extremely IMPORTANT: Aesthetically keep right half body completely dark with shadow.",
     "slug": "dark-elegance-cinematic-supernatural-portrait",
     "parameters": {
       "isPremium": true
     },
-    "category": "Photorealistic & Portraits",
+    "category": "Fantasy Characters",
     "title": "Dark Elegance: Cinematic Supernatural Portrait",
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "dark-elegance-cinematic-supernatural-portrait.webp",
+    "isNoIndex": false,
+    "affiliateProducts": []
   },
   {
     "tags": [
-      "Golden-hour",
-      "Portrait-photography",
-      "Nature-portrait",
+      "Portrait Photography",
+      "Golden Hour",
+      "Nature Portrait",
+      "Sun-drenched",
+      "Flower Field",
+      "Realistic Portrait",
+      "Photorealistic",
       "Floral-background",
       "Bokeh-effect",
       "Summer-aesthetic",
@@ -13272,9 +13365,9 @@
     "promptText": "Maintain the exact facial identity of the uploaded photo and Create a vibrant daytime half body portrait in a blooming yellow cosmos flower field. The woman stands surrounded by flowers wearing a light coral summer top. Bright sunshine creates natural highlights while the flower field stretches toward the horizon. Captured on a Nikon Z8 at 105mm, professional outdoor portrait angle. Realistic seasonal colors, authentic outdoor atmosphere, and detailed flower textures throughout the image. Color tone stays true to life, no over-grading, skin tone natural and warm. Clear sharp face. Quality: 8K. Aspect ratio 3:4. A large beautiful calligraphy text in white gradient behind her above the flower field at horizon behind user with user's name 'Yelena'. Text should have a horizontal fading effect and naturally appear rising from flower field",
     "variables": [],
     "isTrending": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788506822925.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@96b2dc6c22454cbc1cbef2fbc0c5d179c41a426a/prompts/sun-drenched-golden-hour-portrait.webp",
     "imageWidth": 1024,
-    "updatedAt": "2026-11-04T04:20:49.225Z",
+    "updatedAt": "2026-12-07T03:08:56.006Z",
     "additionalImages": [],
     "isFeatured": false,
     "id": "prompt-1788506842772",
@@ -13289,14 +13382,16 @@
     },
     "preferredGender": [
       "female"
-    ]
+    ],
+    "imageFileName": "sun-drenched-golden-hour-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "isNoIndex": true,
     "isTrending": false,
     "imageHeight": 1536,
     "promptText": "A high-fashion portrait of a young man wearing a sheer white hoodie, dynamic motion blur, glowing neon light trails wrapping horizontally across the eyes, split-tone background with soft yellow and cyan gradients, editorial lighting, shot on 35mm lens, f/1.8, ethereal atmosphere, cinematic color grading, hyper-detailed skin texture, soft studio lighting, dreamlike aesthetic.",
-    "category": "Fashion & Editorial Photography",
+    "category": "Digital Art & Creative Portraiture",
     "title": "Ethereal Neon Glitch Portrait",
     "id": "prompt-1788506808745",
     "imageWidth": 1024,
@@ -13304,26 +13399,34 @@
     "slug": "ethereal-neon-glitch-portrait",
     "imageAlt": "Ethereal Neon Glitch Portrait",
     "additionalImages": [],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788506782046.webp",
-    "updatedAt": "2026-11-02T07:48:08.931Z",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@6e8ab6e6b022e5179173fec50936d65f4b30430c/prompts/ethereal-neon-glitch-portrait.webp",
+    "updatedAt": "2026-12-07T03:09:30.600Z",
     "variables": [],
     "parameters": {
       "isPremium": true
     },
     "tags": [
+      "Neon Glitch Portrait",
+      "Ethereal Aesthetic",
+      "Cyberpunk Fashion",
+      "Creative Editorial Photography",
+      "Glowing Light Trail",
+      "High Fashion Portrait",
+      "Cinematic Lighting",
       "Motion-blur",
       "Neon-light",
       "Minimalist-portrait",
       "Editorial-style",
-      "Sheer-fabric",
-      "Cinematic-lighting",
-      "Modern-fashion"
+      "Sheer-fabric"
     ],
     "isPremium": true,
     "negativePrompt": "",
     "preferredGender": [
-      "male"
-    ]
+      "male",
+      "female"
+    ],
+    "imageFileName": "ethereal-neon-glitch-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "parameters": {
@@ -13331,22 +13434,27 @@
     },
     "slug": "digital-glitch-dispersion-portrait",
     "variables": [],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788506788934.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@5c795bfce738dae2f7b15ae9258ee4707574fd1c/prompts/digital-glitch-dispersion-portrait.webp",
     "title": "Digital Glitch Dispersion Portrait",
     "imageAlt": "Digital Glitch Dispersion Portrait",
     "isPremium": false,
     "id": "prompt-1788506805874",
-    "updatedAt": "2026-11-05T12:02:39.549Z",
+    "updatedAt": "2026-12-07T03:09:02.870Z",
     "additionalImages": [],
-    "category": "Digital Art & Creative Portraiture",
+    "category": "Fashion & Editorial Photography",
     "tags": [
-      "Glitch-art",
+      "Glitch Art",
+      "Futuristic Fashion",
+      "Digital Dispersion",
+      "Editorial Portrait",
+      "Cybernetic",
+      "High Fashion",
+      "Avant-garde",
       "Pixel-sorting",
       "Minimalism",
       "Fashion-photography",
       "Digital-surrealism",
-      "Portrait-concept",
-      "Motion-smear"
+      "Portrait-concept"
     ],
     "isFeatured": false,
     "imageWidth": 1024,
@@ -13358,7 +13466,9 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "digital-glitch-dispersion-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "isFeatured": false,
@@ -13367,16 +13477,20 @@
     "title": "Ethereal Motion: Long Exposure Light Trails Portrait",
     "imageHeight": 1536,
     "tags": [
-      "Long Exposure",
-      "Light Painting",
       "Motion Blur",
+      "Light Painting",
+      "Art Portrait",
+      "Film Photography",
+      "Kodak Portra",
+      "Creative Photography",
       "Ethereal",
+      "Long Exposure",
       "Dreamy Aesthetic",
       "Fashion Photography",
       "Creative Portraiture"
     ],
     "isNoIndex": true,
-    "category": "Photorealistic & Portraits",
+    "category": "Fashion & Editorial Photography",
     "promptText": "Maintain the exact facial identity of the uploaded photo and create an art photography, motion blur with strong long exposure light trace, light painting lines over his eyes, shot in a middle of the motion. Add whit motion blur and pastel colors, captured in the style of Richard Avedon's photography. The composition does not include any other person, adding to the dynamic feel of movement. Shot with a retro color filter, the scene captures a lively atmosphere filled with color. Shot from a low angle using Kodak Portra film stock, in the style of Peter Lindbergh-chaos 10-ar 3:4- -profile d45vod of a man in a white hoodie, soft pastel lighting, translucent white shirt, minimal background in yellow and light blue tones, dreamy and atmospheric mood, ultra-soft focus with diffused light and subtle glow edges-chaos 10-ar 3:4",
     "isTrending": false,
     "variables": [],
@@ -13386,13 +13500,15 @@
     "slug": "ethereal-motion-long-exposure-light-trails-portrait",
     "isPremium": false,
     "additionalImages": [],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788506729908.webp",
-    "updatedAt": "2026-11-05T12:02:37.033Z",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@329c7e5225d1d06e25499b43311f50be04a766dc/prompts/ethereal-motion-long-exposure-light-trails-portrait.webp",
+    "updatedAt": "2026-12-07T03:12:45.994Z",
     "imageAlt": "Ethereal Motion: Long Exposure Light Trails Portrait",
     "id": "prompt-1788506772570",
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "ethereal-motion-long-exposure-light-trails-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "parameters": {
@@ -13401,23 +13517,28 @@
     "variables": [],
     "imageAlt": "Golden Hour Beach Selfie Aesthetic",
     "tags": [
-      "Goldenhour",
+      "Golden Hour",
+      "Face Swap",
+      "Identity Preservation",
+      "Cinematic Portrait",
+      "Sunset Photography",
+      "Candid Lifestyle",
+      "Beach Aesthetic",
       "Lifestyleportrait",
       "Beachphotography",
       "Sunsetaesthetic",
       "Candidphotography",
-      "Summervibe",
-      "Fashionportrait"
+      "Summervibe"
     ],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788506721664.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@7e0b8a6246f0094226daa5cd1471d594af7ef226/prompts/golden-hour-beach-selfie-aesthetic.webp",
     "imageHeight": 1536,
     "negativePrompt": "",
     "isPremium": false,
-    "updatedAt": "2026-11-05T12:02:34.782Z",
+    "updatedAt": "2026-12-07T03:12:41.179Z",
     "isFeatured": false,
     "slug": "golden-hour-beach-selfie-aesthetic",
     "imageWidth": 1024,
-    "category": "Lifestyle & Travel Photography",
+    "category": "Photorealistic & Portraits",
     "title": "Golden Hour Beach Selfie Aesthetic",
     "isNoIndex": true,
     "isTrending": false,
@@ -13427,13 +13548,15 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "golden-hour-beach-selfie-aesthetic.webp",
+    "affiliateProducts": []
   },
   {
-    "updatedAt": "2026-11-05T12:02:30.783Z",
+    "updatedAt": "2026-12-07T03:12:35.364Z",
     "imageWidth": 1024,
     "additionalImages": [],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788506655686.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@1cdffa9082641d9f3036e70da6cb8ca560b44f44/prompts/cinematic-solitude-the-lone-traveler-portrait.webp",
     "isFeatured": false,
     "imageAlt": "Cinematic Solitude: The Lone Traveler Portrait",
     "tags": [
@@ -13460,7 +13583,10 @@
     "negativePrompt": "",
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "cinematic-solitude-the-lone-traveler-portrait.webp",
+    "isNoIndex": false,
+    "affiliateProducts": []
   },
   {
     "imageAlt": "Neon Mirror Reflection Fashion Portrait",
@@ -13469,21 +13595,25 @@
     },
     "slug": "neon-mirror-reflection-fashion-portrait",
     "isNoIndex": true,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788506681932.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@5b2c62cd0e887d7f42086529ecb2fd5c8824ddd1/prompts/neon-mirror-reflection-fashion-portrait.webp",
     "negativePrompt": "",
     "imageHeight": 1536,
     "title": "Neon Mirror Reflection Fashion Portrait",
     "tags": [
       "Editorial Photography",
-      "Monochrome",
-      "Neon Lighting",
-      "Symmetry",
       "Fashion Portrait",
+      "Monochrome Aesthetic",
+      "Neon Lighting",
+      "Minimalist Fashion",
+      "High Fashion",
+      "Surreal Photography",
+      "Monochrome",
+      "Symmetry",
       "Minimalist",
       "Studio Photography"
     ],
     "id": "prompt-1788506709479",
-    "updatedAt": "2026-11-02T07:48:18.166Z",
+    "updatedAt": "2026-12-07T03:15:34.531Z",
     "imageWidth": 1024,
     "category": "Fashion & Editorial Photography",
     "isFeatured": false,
@@ -13493,13 +13623,14 @@
     "promptText": "A high-end editorial fashion photograph of a stylish [subject] wearing a minimalist black button-up shirt and clean white trousers. The composition features a symmetrical multi-mirror effect with four reflected silhouettes of the same person in different subtle poses. The subject stands on a reflective dark water surface with ripple effects. The scene is framed by glowing neon rectangular light frames behind the subject. Elegant ethereal glowing hand-drawn leaf sketches float in the mid-air. The entire image is rendered in a sharp, cinematic monochrome black and white aesthetic with deep contrast, dramatic rim lighting, 8k resolution, professional studio photography style, vogue aesthetic, sleek modern atmosphere.",
     "variables": [],
     "preferredGender": [
-      "male",
-      "female"
-    ]
+      "male"
+    ],
+    "imageFileName": "neon-mirror-reflection-fashion-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "isNoIndex": true,
-    "promptText": "Maintain the exact facial identity of the uploaded user photo and transform the user into a hyper-realistic cinematic portrait standing near the giant observation wheel Ain Dubai, with the skyline and waterfront clearly visible. The user wears a premium casual luxury outfit, relaxed yet confident. The camera angle is slightly low and from the side, creating a strong 3D perspective with the massive wheel rising behind. Bright natural sunlight enhances reflections on water and structures while keeping facial details sharp. Behind the user, add elegant white calligraphy text “Ain Dubai” with a soft fading effect blending into the sky. No blur, ultra-detailed realism.Clear Sharp face. Quality: 8K. Aspect ratio 3:4.",
+    "promptText": "Create an ultra realistic futuristic fashion editorial portrait featuring the uploaded user standing naturally in a relaxed luxury streetwear pose with both hands inside pockets and body slightly turned sideways. Preserve the user’s exact real facial identity perfectly including face shape, hairstyle, skin texture, jawline, body proportions, expression, and natural appearance with 100% facial accuracy. Maintain a calm confident attitude and premium editorial body language exactly like a high-end fashion magazine campaign.\n\nCreate a bright minimal studio environment with a clean white background and soft cinematic daylight illumination. Apply an advanced horizontal digital displacement effect across parts of the user’s clothing and body, creating the illusion that the image is partially dissolving into abstract motion fragments. Blend the distortion naturally into the surrounding white background using layered transparent streaks, stretched textures, fragmented paint trails, scanline artifacts, and soft glitch-wave transitions.\n\nThe distortion effect should automatically adapt to the uploaded user’s outfit colors and fabric textures, creating smooth color-matched smears and futuristic motion trails without changing the original clothing style. Add subtle pixel diffusion, translucent tearing effects, abstract brush distortions, and fluid digital warping while preserving realistic anatomy, fabric folds, shadows, and natural proportions.\n\nMaintain the exact facial identity of the uploaded user photo and transform the user into a hyper-realistic cinematic portrait standing near the giant observation wheel Ain Dubai, with the skyline and waterfront clearly visible. The user wears a premium casual luxury outfit, relaxed yet confident. The camera angle is slightly low and from the side, creating a strong 3D perspective with the massive wheel rising behind. Bright natural sunlight enhances reflections on water and structures while keeping facial details sharp. Behind the user, add elegant white calligraphy text “Ain Dubai” with a soft fading effect blending into the sky. No blur, ultra-detailed realism.Clear Sharp face. Quality: 8K. Aspect ratio 3:4.",
     "category": "Lifestyle & Travel Photography",
     "isTrending": false,
     "isFeatured": false,
@@ -13508,19 +13639,24 @@
     "title": "Elegant Travel Portrait with Iconic Landmark",
     "negativePrompt": "",
     "imageAlt": "Elegant Travel Portrait with Iconic Landmark",
-    "updatedAt": "2026-11-05T12:02:26.084Z",
+    "updatedAt": "2026-12-07T03:14:54.886Z",
     "imageHeight": 1536,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788506640772.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@5e9ca9b4085608679e128990db7eeab45ac26008/prompts/elegant-travel-portrait-with-iconic-landmark.webp",
     "id": "prompt-1788506666908",
     "variables": [],
     "tags": [
-      "Travel-photography",
+      "Travel Photography",
+      "Hyper-realistic Portrait",
+      "Ain Dubai",
+      "Face Swap",
+      "Cinematic Lighting",
+      "Luxury Lifestyle",
+      "Landmark Portrait",
       "Lifestyle-portrait",
       "Golden-hour",
       "Editorial-fashion",
       "Dubai-landmark",
-      "Elegant-style",
-      "Cinematic-lighting"
+      "Elegant-style"
     ],
     "parameters": {
       "isPremium": false
@@ -13530,7 +13666,9 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "elegant-travel-portrait-with-iconic-landmark.webp",
+    "affiliateProducts": []
   },
   {
     "tags": [
@@ -13559,12 +13697,14 @@
     "isPremium": false,
     "imageAlt": "Dubai Landmark Travel Portrait",
     "isFeatured": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788506605461.webp",
-    "updatedAt": "2026-11-05T12:02:24.291Z",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@79b370141569356f2af3711f838a837aa567466b/prompts/dubai-landmark-travel-portrait.webp",
+    "updatedAt": "2026-12-07T03:16:30.642Z",
     "imageWidth": 1024,
     "preferredGender": [
       "female"
-    ]
+    ],
+    "imageFileName": "dubai-landmark-travel-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "parameters": {
@@ -13573,18 +13713,23 @@
     "id": "prompt-1788506622748",
     "slug": "luxury-dubai-high-rise-lifestyle-portrait",
     "negativePrompt": "",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788506598938.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@1dec94d2b151056f1c6e2f5ccceb67be80dd6b24/prompts/luxury-dubai-high-rise-lifestyle-portrait.webp",
     "isNoIndex": true,
     "imageAlt": "Luxury Dubai High-Rise Lifestyle Portrait",
     "isPremium": true,
     "tags": [
+      "Hyper-realistic Portrait",
+      "Dubai Luxury Lifestyle",
+      "Face Swap",
+      "Travel Photography",
+      "High-end Portrait",
+      "Palm Jumeirah",
+      "8K Photography",
       "Luxury Travel",
       "Dubai Skyline",
       "Lifestyle Editorial",
       "High-end Fashion",
-      "Travel Photography",
-      "Portrait Photography",
-      "Urban Aesthetic"
+      "Portrait Photography"
     ],
     "title": "Luxury Dubai High-Rise Lifestyle Portrait",
     "isFeatured": false,
@@ -13592,19 +13737,21 @@
     "imageWidth": 1024,
     "imageHeight": 1536,
     "isTrending": false,
-    "updatedAt": "2026-11-02T07:48:21.982Z",
-    "category": "Lifestyle & Travel Photography",
+    "updatedAt": "2026-12-07T03:17:36.443Z",
+    "category": "Lifestyle & Portrait Photography",
     "additionalImages": [],
     "promptText": "Maintain the exact facial identity of the uploaded user photo and transform the user into a hyper-realistic portrait standing on a luxury balcony overlooking Palm Jumeirah, with ocean and villas clearly visible. The user wears a white luxury resort outfit, relaxed yet confident. The camera angle is slightly behind the user, capturing both the face turned back toward camera and vast scenery for a strong 3D feel. Lighting is bright, natural, and evenly spread with no blur. Add subtle sunlight reflections on glass railing. Ultra-detailed environment and textures.Clear Sharp face. Quality: 8K. Aspect ratio 3:4.",
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "luxury-dubai-high-rise-lifestyle-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "isNoIndex": true,
     "isFeatured": false,
-    "category": "Lifestyle Photography",
+    "category": "Photorealistic & Portraits",
     "imageHeight": 1536,
     "imageWidth": 1024,
     "additionalImages": [],
@@ -13617,24 +13764,30 @@
     },
     "imageAlt": "Dubai Marina Night Portrait with Prism Flare",
     "id": "prompt-1788506590520",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788506557418.webp",
-    "updatedAt": "2026-11-05T12:02:23.083Z",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@0ad8c1b7b8a5a9a9fcf8e6ad687b7e129a3001d5/prompts/dubai-marina-night-portrait-with-prism-flare.webp",
+    "updatedAt": "2026-12-07T03:17:29.014Z",
     "title": "Dubai Marina Night Portrait with Prism Flare",
     "variables": [],
     "isPremium": false,
     "tags": [
-      "Dubaimarina",
+      "Dubai Marina",
+      "Hyperrealistic Portrait",
+      "Cinematic Lighting",
+      "Luxury Lifestyle",
+      "Night Photography",
+      "Face Swap",
+      "High-end Editorial",
       "Citynightscape",
       "Prismaticflare",
       "Cinematicportrait",
-      "Luxurylifestyle",
-      "Nightphotography",
       "Urbanvibe"
     ],
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "dubai-marina-night-portrait-with-prism-flare.webp",
+    "affiliateProducts": []
   },
   {
     "tags": [
