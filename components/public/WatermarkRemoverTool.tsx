@@ -17,8 +17,6 @@ import {
   WifiOff,
   CheckCircle2,
   SlidersHorizontal,
-  CornerDownRight,
-  CornerDownLeft,
   Layers,
   Share2,
   Link2,
@@ -137,11 +135,16 @@ export const WatermarkRemoverTool = () => {
   const lastPointRef = useRef<{ x: number; y: number } | null>(null);
   const beforeDataUrlRef = useRef<string>('');
   const afterDataUrlRef = useRef<string>('');
+  const afterJpegDataUrlRef = useRef<string>('');
   const afterPngBlobRef = useRef<Blob | null>(null);
   const afterJpegBlobRef = useRef<Blob | null>(null);
+  const afterPngUrlRef = useRef<string>('');
+  const afterJpegUrlRef = useRef<string>('');
 
   const [beforePreviewUrl, setBeforePreviewUrl] = useState<string>('');
   const [afterPreviewUrl, setAfterPreviewUrl] = useState<string>('');
+  const [afterPngObjectUrl, setAfterPngObjectUrl] = useState<string>('');
+  const [afterJpegObjectUrl, setAfterJpegObjectUrl] = useState<string>('');
 
   const pendingUploadRef = useRef<{ img: HTMLImageElement; objectUrl: string } | null>(null);
 
@@ -230,9 +233,24 @@ export const WatermarkRemoverTool = () => {
       // Automatically mark the fixed bottom-right Gemini watermark spot right after upload
       drawGeminiWatermarkMask(mCtx, w, h);
 
+      if (afterPngUrlRef.current) {
+        try {
+          URL.revokeObjectURL(afterPngUrlRef.current);
+        } catch {}
+        afterPngUrlRef.current = '';
+      }
+      if (afterJpegUrlRef.current) {
+        try {
+          URL.revokeObjectURL(afterJpegUrlRef.current);
+        } catch {}
+        afterJpegUrlRef.current = '';
+      }
       afterPngBlobRef.current = null;
       afterJpegBlobRef.current = null;
       afterDataUrlRef.current = '';
+      afterJpegDataUrlRef.current = '';
+      setAfterPngObjectUrl('');
+      setAfterJpegObjectUrl('');
       setIsSavePreviewOpen(false);
       try {
         const url = imgCanvas.toDataURL('image/png');
@@ -487,21 +505,50 @@ export const WatermarkRemoverTool = () => {
         if (imageRedoRef.current.length > 8) imageRedoRef.current.shift();
         ctx.putImageData(prevImg, 0, 0);
         const url = imgCanvas.toDataURL('image/png');
+        let jpgUrl = '';
+        try {
+          jpgUrl = imgCanvas.toDataURL('image/jpeg', 0.95);
+        } catch {}
         afterDataUrlRef.current = url;
+        afterJpegDataUrlRef.current = jpgUrl;
         setAfterPreviewUrl(url);
+        if (afterPngUrlRef.current) {
+          try {
+            URL.revokeObjectURL(afterPngUrlRef.current);
+          } catch {}
+          afterPngUrlRef.current = '';
+        }
+        if (afterJpegUrlRef.current) {
+          try {
+            URL.revokeObjectURL(afterJpegUrlRef.current);
+          } catch {}
+          afterJpegUrlRef.current = '';
+        }
         afterPngBlobRef.current = null;
         afterJpegBlobRef.current = null;
+        setAfterPngObjectUrl('');
+        setAfterJpegObjectUrl('');
         if (undoSnapshotsRef.current.length === 0) {
           setHasProcessedResult(false);
           setShowCompareMode(false);
         } else {
           try {
             imgCanvas.toBlob((blob) => {
-              if (blob) afterPngBlobRef.current = blob;
+              if (blob) {
+                afterPngBlobRef.current = blob;
+                const objUrl = URL.createObjectURL(blob);
+                afterPngUrlRef.current = objUrl;
+                setAfterPngObjectUrl(objUrl);
+              }
             }, 'image/png');
             imgCanvas.toBlob(
               (blob) => {
-                if (blob) afterJpegBlobRef.current = blob;
+                if (blob) {
+                  afterJpegBlobRef.current = blob;
+                  const objUrl = URL.createObjectURL(blob);
+                  afterJpegUrlRef.current = objUrl;
+                  setAfterJpegObjectUrl(objUrl);
+                }
               },
               'image/jpeg',
               0.95
@@ -542,17 +589,46 @@ export const WatermarkRemoverTool = () => {
         if (undoSnapshotsRef.current.length > 8) undoSnapshotsRef.current.shift();
         ctx.putImageData(nextImg, 0, 0);
         const url = imgCanvas.toDataURL('image/png');
+        let jpgUrl = '';
+        try {
+          jpgUrl = imgCanvas.toDataURL('image/jpeg', 0.95);
+        } catch {}
         afterDataUrlRef.current = url;
+        afterJpegDataUrlRef.current = jpgUrl;
         setAfterPreviewUrl(url);
+        if (afterPngUrlRef.current) {
+          try {
+            URL.revokeObjectURL(afterPngUrlRef.current);
+          } catch {}
+          afterPngUrlRef.current = '';
+        }
+        if (afterJpegUrlRef.current) {
+          try {
+            URL.revokeObjectURL(afterJpegUrlRef.current);
+          } catch {}
+          afterJpegUrlRef.current = '';
+        }
         afterPngBlobRef.current = null;
         afterJpegBlobRef.current = null;
+        setAfterPngObjectUrl('');
+        setAfterJpegObjectUrl('');
         try {
           imgCanvas.toBlob((blob) => {
-            if (blob) afterPngBlobRef.current = blob;
+            if (blob) {
+              afterPngBlobRef.current = blob;
+              const objUrl = URL.createObjectURL(blob);
+              afterPngUrlRef.current = objUrl;
+              setAfterPngObjectUrl(objUrl);
+            }
           }, 'image/png');
           imgCanvas.toBlob(
             (blob) => {
-              if (blob) afterJpegBlobRef.current = blob;
+              if (blob) {
+                afterJpegBlobRef.current = blob;
+                const objUrl = URL.createObjectURL(blob);
+                afterJpegUrlRef.current = objUrl;
+                setAfterJpegObjectUrl(objUrl);
+              }
             },
             'image/jpeg',
             0.95
@@ -565,8 +641,8 @@ export const WatermarkRemoverTool = () => {
     }
   };
 
-  // Smart Corner Preset Masks (Bottom-Right Gemini sparkle / Bottom-Left text watermark)
-  const applyCornerPreset = (corner: 'bottom-right' | 'bottom-left') => {
+  // Smart Corner Preset Mask (Bottom-Right Gemini sparkle logo)
+  const applyGeminiLogoPreset = () => {
     const maskCanvas = maskCanvasRef.current;
     if (!maskCanvas || !maskCanvas.width) return;
     const mCtx = maskCanvas.getContext('2d', { willReadFrequently: true });
@@ -578,13 +654,8 @@ export const WatermarkRemoverTool = () => {
     const w = maskCanvas.width;
     const h = maskCanvas.height;
 
-    if (corner === 'bottom-right') {
-      drawGeminiWatermarkMask(mCtx, w, h);
-      showToast('Marked Bottom-Right Gemini Watermark zone. Click "Remove Watermark Now"!');
-    } else {
-      drawBottomLeftWatermarkMask(mCtx, w, h);
-      showToast('Marked Bottom-Left Watermark zone. Click "Remove Watermark Now"!');
-    }
+    drawGeminiWatermarkMask(mCtx, w, h);
+    showToast('Auto-marked Gemini logo! Click "Remove Watermark Now".');
 
     setHasMaskStrokes(true);
     setShowCompareMode(false);
@@ -641,22 +712,43 @@ export const WatermarkRemoverTool = () => {
         maskRedoHistoryRef.current = [];
 
         const cleanUrl = imgCanvas.toDataURL('image/png');
-        afterDataUrlRef.current = cleanUrl;
-        setAfterPreviewUrl(cleanUrl);
-        afterPngBlobRef.current = null;
-        afterJpegBlobRef.current = null;
+        let cleanJpgUrl = '';
         try {
-          imgCanvas.toBlob((blob) => {
-            if (blob) afterPngBlobRef.current = blob;
-          }, 'image/png');
-          imgCanvas.toBlob(
-            (blob) => {
-              if (blob) afterJpegBlobRef.current = blob;
-            },
-            'image/jpeg',
-            0.95
-          );
+          cleanJpgUrl = imgCanvas.toDataURL('image/jpeg', 0.95);
         } catch {}
+        afterDataUrlRef.current = cleanUrl;
+        afterJpegDataUrlRef.current = cleanJpgUrl;
+        setAfterPreviewUrl(cleanUrl);
+
+        if (afterPngUrlRef.current) {
+          try {
+            URL.revokeObjectURL(afterPngUrlRef.current);
+          } catch {}
+          afterPngUrlRef.current = '';
+        }
+        if (afterJpegUrlRef.current) {
+          try {
+            URL.revokeObjectURL(afterJpegUrlRef.current);
+          } catch {}
+          afterJpegUrlRef.current = '';
+        }
+
+        const syncPngBlob = dataUrlToBlob(cleanUrl);
+        afterPngBlobRef.current = syncPngBlob;
+        if (syncPngBlob) {
+          const objUrl = URL.createObjectURL(syncPngBlob);
+          afterPngUrlRef.current = objUrl;
+          setAfterPngObjectUrl(objUrl);
+        }
+
+        const syncJpgBlob = cleanJpgUrl ? dataUrlToBlob(cleanJpgUrl) : null;
+        afterJpegBlobRef.current = syncJpgBlob;
+        if (syncJpgBlob) {
+          const objUrl = URL.createObjectURL(syncJpgBlob);
+          afterJpegUrlRef.current = objUrl;
+          setAfterJpegObjectUrl(objUrl);
+        }
+
         setLastProcessMs(result.durationMs);
         setHasMaskStrokes(false);
         setHasProcessedResult(true);
@@ -671,6 +763,21 @@ export const WatermarkRemoverTool = () => {
       }
     }, 16);
   };
+
+  useEffect(() => {
+    return () => {
+      if (afterPngUrlRef.current) {
+        try {
+          URL.revokeObjectURL(afterPngUrlRef.current);
+        } catch {}
+      }
+      if (afterJpegUrlRef.current) {
+        try {
+          URL.revokeObjectURL(afterJpegUrlRef.current);
+        } catch {}
+      }
+    };
+  }, []);
 
   const dataUrlToBlob = useCallback((dataUrl: string): Blob | null => {
     try {
@@ -692,6 +799,12 @@ export const WatermarkRemoverTool = () => {
 
   const getCleanDataUrl = useCallback(
     (format: 'png' | 'jpeg' = 'png'): string | null => {
+      if (format === 'jpeg' && afterJpegDataUrlRef.current) {
+        return afterJpegDataUrlRef.current;
+      }
+      if (format === 'png' && afterDataUrlRef.current) {
+        return afterDataUrlRef.current;
+      }
       const mime = format === 'jpeg' ? 'image/jpeg' : 'image/png';
       const imgCanvas = imageCanvasRef.current;
       if (imgCanvas && imgCanvas.width > 0 && imgCanvas.height > 0) {
@@ -699,10 +812,7 @@ export const WatermarkRemoverTool = () => {
           return imgCanvas.toDataURL(mime, 0.95);
         } catch {}
       }
-      if (afterDataUrlRef.current) {
-        return afterDataUrlRef.current;
-      }
-      if (afterPreviewUrl) {
+      if (afterPreviewUrl && format === 'png') {
         return afterPreviewUrl;
       }
       return null;
@@ -713,44 +823,73 @@ export const WatermarkRemoverTool = () => {
   const isInAppWebView = useCallback((): boolean => {
     if (typeof navigator === 'undefined') return false;
     const ua = navigator.userAgent || '';
-    return /;\s*wv\)|FBAN|FBAV|Instagram|Line\/|MicroMessenger|GSA\/|Snapchat/i.test(ua);
+    return /;\s*wv\)|Android.*Version\/\d+|FBAN|FBAV|Instagram|Line\/|MicroMessenger|GSA\/|Snapchat|CriOS|FxiOS|EdgiOS|OPiOS|Telegram|BytedanceWebview|TikTok|LinkedInApp|Pinterest/i.test(
+      ua
+    );
   }, []);
 
-  const triggerBlobDownload = useCallback(
-    (blob: Blob, filename: string): boolean => {
+  const triggerBlobDownload = useCallback((blob: Blob, filename: string): boolean => {
+    try {
+      const navAny = navigator as Navigator & {
+        msSaveOrOpenBlob?: (b: Blob, defaultName?: string) => boolean;
+      };
+      if (typeof navAny?.msSaveOrOpenBlob === 'function') {
+        navAny.msSaveOrOpenBlob(blob, filename);
+        return true;
+      }
+
+      const mime = blob.type || 'image/png';
+      const typedBlob = blob.type ? blob : new Blob([blob], { type: mime });
+      const blobUrl = URL.createObjectURL(typedBlob);
+
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = filename;
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+
+      setTimeout(() => {
+        if (link.parentNode) link.parentNode.removeChild(link);
+      }, 1500);
+      setTimeout(() => {
+        URL.revokeObjectURL(blobUrl);
+      }, 60000);
+      return true;
+    } catch {
+      return false;
+    }
+  }, []);
+
+  const submitAttachmentDownloadForm = useCallback(
+    (dataUrl: string, format: 'png' | 'jpeg', filename: string): boolean => {
       try {
-        const navAny = navigator as Navigator & {
-          msSaveOrOpenBlob?: (b: Blob, defaultName?: string) => boolean;
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) return false;
+        if (!dataUrl || dataUrl.length > 26 * 1024 * 1024) return false;
+
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '/api/download-clean';
+        form.target = 'zeena-clean-download-frame';
+        form.style.display = 'none';
+
+        const addField = (name: string, value: string) => {
+          const input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = name;
+          input.value = value;
+          form.appendChild(input);
         };
-        if (typeof navAny?.msSaveOrOpenBlob === 'function') {
-          navAny.msSaveOrOpenBlob(blob, filename);
-          return true;
-        }
 
-        const mime = blob.type || 'image/png';
-        const typedBlob = blob.type ? blob : new Blob([blob], { type: mime });
-        const blobUrl = URL.createObjectURL(typedBlob);
+        addField('imageData', dataUrl);
+        addField('format', format);
+        addField('filename', filename);
 
-        const link = document.createElement('a');
-        link.href = blobUrl;
-        link.download = filename;
-        link.type = mime;
-        link.style.position = 'fixed';
-        link.style.left = '-9999px';
-        link.style.top = '0';
-        link.style.width = '1px';
-        link.style.height = '1px';
-        link.style.opacity = '0';
-        link.style.pointerEvents = 'none';
-        document.body.appendChild(link);
-        link.click();
-
+        document.body.appendChild(form);
+        form.submit();
         setTimeout(() => {
-          if (link.parentNode) link.parentNode.removeChild(link);
-        }, 1500);
-        setTimeout(() => {
-          URL.revokeObjectURL(blobUrl);
-        }, 60000);
+          if (form.parentNode) form.parentNode.removeChild(form);
+        }, 2000);
         return true;
       } catch {
         return false;
@@ -773,11 +912,7 @@ export const WatermarkRemoverTool = () => {
       const link = document.createElement('a');
       link.href = dataUrl;
       link.download = filename;
-      link.style.position = 'fixed';
-      link.style.left = '-9999px';
-      link.style.top = '0';
-      link.style.opacity = '0';
-      link.style.pointerEvents = 'none';
+      link.style.display = 'none';
       document.body.appendChild(link);
       link.click();
       setTimeout(() => {
@@ -789,80 +924,130 @@ export const WatermarkRemoverTool = () => {
     [dataUrlToBlob, showToast, triggerBlobDownload]
   );
 
-  const handleDownloadClean = async (format: 'png' | 'jpeg' = 'png') => {
+  const handleDownloadClean = (format: 'png' | 'jpeg' = 'png') => {
     const ext = format === 'jpeg' ? 'jpg' : 'png';
     const mime = format === 'jpeg' ? 'image/jpeg' : 'image/png';
     const filename = `zeenaprompt-clean-${Date.now()}.${ext}`;
 
-    // 1. Prefer pre-encoded Blob for instant synchronous download inside user click gesture
+    const dataUrl = getCleanDataUrl(format);
     let blob: Blob | null =
       format === 'jpeg' ? afterJpegBlobRef.current : afterPngBlobRef.current;
 
-    // 2. Fallback to synchronous DataURL -> Blob conversion
-    if (!blob) {
-      const fallbackUrl =
-        format === 'png'
-          ? afterDataUrlRef.current || afterPreviewUrl || getCleanDataUrl('png')
-          : getCleanDataUrl('jpeg');
-      if (fallbackUrl) {
-        blob = dataUrlToBlob(fallbackUrl);
+    if (!blob && dataUrl) {
+      blob = dataUrlToBlob(dataUrl);
+      if (blob) {
+        if (format === 'jpeg') afterJpegBlobRef.current = blob;
+        else afterPngBlobRef.current = blob;
       }
     }
 
-    // 3. Last-resort canvas.toBlob if needed
-    if (!blob && imageCanvasRef.current && imageCanvasRef.current.width > 0) {
-      blob = await new Promise<Blob | null>((resolve) => {
-        try {
-          imageCanvasRef.current?.toBlob((b) => resolve(b), mime, 0.95);
-        } catch {
-          resolve(null);
-        }
-      });
-    }
-
-    if (!blob) {
-      const dataUrl = getCleanDataUrl(format);
-      if (!dataUrl) {
-        showToast('No processed photo available to download yet.');
-        return;
-      }
-      triggerSyncDownload(dataUrl, format, undefined, filename);
+    if (!blob && !dataUrl) {
+      showToast('No processed photo available to download yet.');
       return;
     }
 
-    // In-app Android/iOS WebViews often ignore blob <a download>; use Share Sheet or preview modal when available
     if (isInAppWebView()) {
-      const file = new File([blob], filename, { type: mime });
       if (
+        blob &&
         typeof navigator !== 'undefined' &&
         typeof navigator.share === 'function' &&
-        typeof navigator.canShare === 'function' &&
-        navigator.canShare({ files: [file] })
+        typeof navigator.canShare === 'function'
       ) {
-        try {
-          await navigator.share({
-            files: [file],
-            title: 'Clean Photo - Zeenaprompt',
-          });
-          showToast('Saved / shared clean photo!');
+        const file = new File([blob], filename, { type: mime });
+        if (navigator.canShare({ files: [file] })) {
+          navigator
+            .share({
+              files: [file],
+              title: 'Clean Photo - Zeenaprompt',
+            })
+            .then(() => showToast('Saved / shared clean photo!'))
+            .catch((err: any) => {
+              if (err?.name !== 'AbortError') {
+                setIsSavePreviewOpen(true);
+              }
+            });
           return;
-        } catch (err: any) {
-          if (err?.name === 'AbortError') return;
         }
       }
-      triggerBlobDownload(blob, filename);
+      if (dataUrl && submitAttachmentDownloadForm(dataUrl, format, filename)) {
+        showToast(`Starting clean ${ext.toUpperCase()} download...`);
+      } else if (blob) {
+        triggerBlobDownload(blob, filename);
+      }
       setIsSavePreviewOpen(true);
       showToast('Tap & hold the preview image to save if your in-app browser blocked auto-download.');
       return;
     }
 
-    const ok = triggerBlobDownload(blob, filename);
+    const ok = blob ? triggerBlobDownload(blob, filename) : false;
     if (ok) {
-      showToast('Clean photo downloaded directly to your device!');
+      if (dataUrl && typeof window !== 'undefined' && window.self !== window.top) {
+        submitAttachmentDownloadForm(dataUrl, format, filename);
+      }
+      showToast(`Clean ${ext.toUpperCase()} downloaded! If blocked, tap Preview & Save below.`);
+    } else if (dataUrl && submitAttachmentDownloadForm(dataUrl, format, filename)) {
+      showToast(`Starting clean ${ext.toUpperCase()} download...`);
     } else {
       setIsSavePreviewOpen(true);
       showToast('Automatic download blocked by browser — save directly from the preview.');
     }
+  };
+
+  const handleDownloadLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    format: 'png' | 'jpeg'
+  ) => {
+    const ext = format === 'jpeg' ? 'jpg' : 'png';
+    const mime = format === 'jpeg' ? 'image/jpeg' : 'image/png';
+    const filename = `zeenaprompt-clean-${Date.now()}.${ext}`;
+    const dataUrl = getCleanDataUrl(format);
+    let blob = format === 'jpeg' ? afterJpegBlobRef.current : afterPngBlobRef.current;
+
+    if (!blob && dataUrl) {
+      blob = dataUrlToBlob(dataUrl);
+      if (blob) {
+        if (format === 'jpeg') afterJpegBlobRef.current = blob;
+        else afterPngBlobRef.current = blob;
+      }
+    }
+
+    if (!blob && !dataUrl) {
+      e.preventDefault();
+      showToast('No processed photo available to download yet.');
+      return;
+    }
+
+    if (isInAppWebView()) {
+      e.preventDefault();
+      handleDownloadClean(format);
+      return;
+    }
+
+    const readyUrl = format === 'jpeg' ? afterJpegObjectUrl : afterPngObjectUrl;
+    if (!readyUrl) {
+      e.preventDefault();
+      handleDownloadClean(format);
+      return;
+    }
+
+    // Native <a href={blobUrl} download={filename}> handles Desktop/Android Chrome/iOS Safari directly.
+    // Inside embedded iframes, also fire HTTP attachment download via hidden iframe as backup if needed.
+    if (typeof window !== 'undefined' && window.self !== window.top && dataUrl && navigator.onLine) {
+      e.preventDefault();
+      if (blob) triggerBlobDownload(blob, filename);
+      submitAttachmentDownloadForm(dataUrl, format, filename);
+      showToast(`Downloading clean ${ext.toUpperCase()}! Tap "Preview & Save" below if your browser blocks downloads.`);
+      return;
+    }
+
+    if (blob && typeof navigator !== 'undefined' && /iPhone|iPad|iPod/i.test(navigator.userAgent || '')) {
+      // iOS Safari supports native blob <a download>; let it run and keep toast gentle
+      showToast(`Downloading clean ${ext.toUpperCase()}...`);
+      void mime;
+      return;
+    }
+
+    showToast(`Clean ${ext.toUpperCase()} downloaded directly to your device!`);
   };
 
   const handleShareClean = async () => {
@@ -1271,6 +1456,14 @@ export const WatermarkRemoverTool = () => {
         </div>
       </div>
 
+      {/* Hidden Iframe target for stateless HTTP attachment fallback download */}
+      <iframe
+        name="zeena-clean-download-frame"
+        title="Clean Image Download Target"
+        className="hidden"
+        aria-hidden="true"
+      />
+
       {/* Hidden File Inputs */}
       <input
         ref={fileInputRef}
@@ -1381,64 +1574,114 @@ export const WatermarkRemoverTool = () => {
           {/* Left 8 Cols: Interactive Touch/Mouse Canvas + Before/After Compare */}
           <div className="lg:col-span-8 space-y-4">
             <div className="p-3 sm:p-4 rounded-3xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-neutral-100 dark:border-neutral-800">
-                <div className="flex items-center gap-2 text-xs font-bold text-black dark:text-white">
-                  <Sparkles className="w-4 h-4 text-[#E60023]" />
-                  <span>
-                    {showCompareMode
-                      ? 'Before / After Comparison (Drag Slider)'
-                      : hasMaskStrokes
-                      ? 'Gemini Watermark Auto-Marked — Click "Remove Watermark Now" or Adjust with Brush'
-                      : 'Brush Over Watermark or Tap a Corner Preset'}
-                  </span>
-                </div>
+              {/* Fixed Sticky Top Controls Above Image */}
+              <div className="sticky top-[56px] z-20 -mx-3 sm:-mx-4 -mt-3 sm:-mt-4 px-3 sm:px-4 pt-3 sm:pt-3.5 pb-2.5 rounded-t-3xl bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md border-b border-neutral-100 dark:border-neutral-800 space-y-2">
+                {/* Row 1: Status + Compare Before/After, Change Photo, Bulk Add PRO */}
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-xs font-bold text-black dark:text-white">
+                    <Sparkles className="w-4 h-4 text-[#E60023] shrink-0" />
+                    <span>
+                      {showCompareMode
+                        ? 'Before / After Comparison (Drag Slider)'
+                        : hasMaskStrokes
+                        ? 'Gemini Watermark Auto-Marked — Click "Remove Watermark Now" or Adjust with Brush'
+                        : 'Brush Over Watermark or Tap Auto-Mark'}
+                    </span>
+                  </div>
 
-                <div className="flex items-center gap-2">
-                  {hasProcessedResult && beforePreviewUrl && afterPreviewUrl && (
+                  <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    {hasProcessedResult && beforePreviewUrl && afterPreviewUrl && (
+                      <button
+                        type="button"
+                        onClick={() => setShowCompareMode(!showCompareMode)}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
+                          showCompareMode
+                            ? 'bg-black dark:bg-white text-white dark:text-black'
+                            : 'bg-neutral-100 dark:bg-neutral-800 text-black dark:text-white hover:bg-neutral-200 dark:hover:bg-neutral-700'
+                        }`}
+                      >
+                        <Eye className="w-3.5 h-3.5" />
+                        <span>{showCompareMode ? 'Back to Brush' : 'Compare Before/After'}</span>
+                      </button>
+                    )}
+
                     <button
                       type="button"
-                      onClick={() => setShowCompareMode(!showCompareMode)}
+                      onClick={() => fileInputRef.current?.click()}
+                      className="px-3 py-1.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-black dark:text-white text-xs font-bold transition-colors cursor-pointer"
+                    >
+                      Change Photo
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleBulkAddTrigger}
+                      id="bulk-add-editor-btn"
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
-                        showCompareMode
+                        hasActivePremium
                           ? 'bg-black dark:bg-white text-white dark:text-black'
                           : 'bg-neutral-100 dark:bg-neutral-800 text-black dark:text-white hover:bg-neutral-200 dark:hover:bg-neutral-700'
                       }`}
                     >
-                      <Eye className="w-3.5 h-3.5" />
-                      <span>{showCompareMode ? 'Back to Brush' : 'Compare Before/After'}</span>
+                      {hasActivePremium ? (
+                        <Images className="w-3.5 h-3.5 text-[#E60023]" />
+                      ) : (
+                        <Lock className="w-3.5 h-3.5 text-[#E60023]" />
+                      )}
+                      <span>Bulk Add</span>
+                      {!hasActivePremium && (
+                        <span className="px-1.5 py-0.5 rounded bg-[#E60023] text-white text-[9px] font-black uppercase">
+                          PRO
+                        </span>
+                      )}
                     </button>
-                  )}
+                  </div>
+                </div>
 
+                {/* Row 2: Fixed Auto-Mark Gemini Logo, Undo, Redo & Clear Mask */}
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-neutral-100 dark:border-neutral-800">
                   <button
                     type="button"
-                    onClick={() => fileInputRef.current?.click()}
-                    className="px-3 py-1.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-black dark:text-white text-xs font-bold transition-colors cursor-pointer"
+                    onClick={applyGeminiLogoPreset}
+                    className="h-9 px-3.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 hover:bg-red-50 dark:hover:bg-red-950/40 text-black dark:text-white hover:text-[#E60023] dark:hover:text-red-400 text-xs font-bold flex items-center gap-2 transition-colors cursor-pointer"
                   >
-                    Change Photo
+                    <Wand2 className="w-3.5 h-3.5 text-[#E60023] shrink-0" />
+                    <span>Auto-Mark Gemini Logo</span>
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={handleBulkAddTrigger}
-                    id="bulk-add-editor-btn"
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
-                      hasActivePremium
-                        ? 'bg-black dark:bg-white text-white dark:text-black'
-                        : 'bg-neutral-100 dark:bg-neutral-800 text-black dark:text-white hover:bg-neutral-200 dark:hover:bg-neutral-700'
-                    }`}
-                  >
-                    {hasActivePremium ? (
-                      <Images className="w-3.5 h-3.5 text-[#E60023]" />
-                    ) : (
-                      <Lock className="w-3.5 h-3.5 text-[#E60023]" />
-                    )}
-                    <span>Bulk Add</span>
-                    {!hasActivePremium && (
-                      <span className="px-1.5 py-0.5 rounded bg-[#E60023] text-white text-[9px] font-black uppercase">
-                        PRO
-                      </span>
-                    )}
-                  </button>
+                  <div className="flex items-center gap-1.5 p-1 rounded-xl bg-neutral-100 dark:bg-neutral-800">
+                    <button
+                      type="button"
+                      onClick={handleUndo}
+                      disabled={!canUndo}
+                      aria-label="Undo"
+                      title="Undo"
+                      className="h-8 px-2.5 rounded-lg bg-white dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-700 disabled:opacity-35 text-black dark:text-white text-xs font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer shrink-0"
+                    >
+                      <Undo2 className="w-3.5 h-3.5" />
+                      <span className="hidden sm:inline">Undo</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleRedo}
+                      disabled={!canRedo}
+                      aria-label="Redo"
+                      title="Redo"
+                      className="h-8 px-2.5 rounded-lg bg-white dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-700 disabled:opacity-35 text-black dark:text-white text-xs font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer shrink-0"
+                    >
+                      <Redo2 className="w-3.5 h-3.5" />
+                      <span className="hidden sm:inline">Redo</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleClearMask}
+                      disabled={!hasMaskStrokes}
+                      className="h-8 px-3 rounded-lg bg-white dark:bg-neutral-900 hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-[#E60023] disabled:opacity-40 text-black dark:text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0"
+                    >
+                      <Trash2 className="w-3.5 h-3.5 text-[#E60023]" />
+                      <span>Clear Mask</span>
+                    </button>
+                  </div>
                 </div>
               </div>
 
@@ -1530,43 +1773,11 @@ export const WatermarkRemoverTool = () => {
             </div>
           </div>
 
-          {/* Right 4 Cols: Brush Controls, Intensity, Corner Presets & Export */}
+          {/* Right 4 Cols: Brush Controls, Intensity & Export */}
           <div className="lg:col-span-4 space-y-4">
             <div className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-5">
-              {/* 1-Click Corner Presets */}
-              <div className="space-y-2.5">
-                <span className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 block">
-                  Quick 1-Tap Presets
-                </span>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => applyCornerPreset('bottom-right')}
-                    className="w-full py-2.5 px-3.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 hover:bg-red-50 dark:hover:bg-red-950/40 text-black dark:text-white hover:text-[#E60023] dark:hover:text-red-400 text-xs font-bold flex items-center justify-between transition-colors cursor-pointer"
-                  >
-                    <span className="flex items-center gap-2">
-                      <Wand2 className="w-4 h-4 text-[#E60023]" />
-                      <span>Auto-Mark Gemini Logo</span>
-                    </span>
-                    <CornerDownRight className="w-3.5 h-3.5 opacity-70" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => applyCornerPreset('bottom-left')}
-                    className="w-full py-2.5 px-3.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 hover:bg-red-50 dark:hover:bg-red-950/40 text-black dark:text-white hover:text-[#E60023] dark:hover:text-red-400 text-xs font-bold flex items-center justify-between transition-colors cursor-pointer"
-                  >
-                    <span className="flex items-center gap-2">
-                      <Eraser className="w-4 h-4 text-[#E60023]" />
-                      <span>Auto-Mark Bottom-Left Text</span>
-                    </span>
-                    <CornerDownLeft className="w-3.5 h-3.5 opacity-70" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Brush Size + Compact Undo / Redo / Clear Mask Box */}
-              <div className="space-y-3 pt-2 border-t border-neutral-100 dark:border-neutral-800">
+              {/* Brush Size */}
+              <div className="space-y-3">
                 <div className="flex items-center justify-between text-xs font-bold text-black dark:text-white">
                   <span className="flex items-center gap-1.5">
                     <SlidersHorizontal className="w-3.5 h-3.5 text-[#E60023]" />
@@ -1582,39 +1793,6 @@ export const WatermarkRemoverTool = () => {
                   onChange={(e) => setBrushSize(Number(e.target.value))}
                   className="w-full accent-[#E60023] cursor-pointer"
                 />
-
-                {/* Compact Undo / Redo (icons only) / Clear Mask Box */}
-                <div className="flex items-center gap-1.5 p-1.5 rounded-xl bg-neutral-100 dark:bg-neutral-800">
-                  <button
-                    type="button"
-                    onClick={handleUndo}
-                    disabled={!canUndo}
-                    aria-label="Undo"
-                    title="Undo"
-                    className="w-9 h-9 rounded-lg bg-white dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-700 disabled:opacity-35 text-black dark:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
-                  >
-                    <Undo2 className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleRedo}
-                    disabled={!canRedo}
-                    aria-label="Redo"
-                    title="Redo"
-                    className="w-9 h-9 rounded-lg bg-white dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-700 disabled:opacity-35 text-black dark:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
-                  >
-                    <Redo2 className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleClearMask}
-                    disabled={!hasMaskStrokes}
-                    className="flex-1 h-9 px-3 rounded-lg bg-white dark:bg-neutral-900 hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-[#E60023] disabled:opacity-40 text-black dark:text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                  >
-                    <Trash2 className="w-3.5 h-3.5 text-[#E60023]" />
-                    <span>Clear Mask</span>
-                  </button>
-                </div>
               </div>
 
               {/* Removal Intensity Control (25% / 50% / 75% / 100%, Default 100%) */}
@@ -1732,25 +1910,29 @@ export const WatermarkRemoverTool = () => {
 
                 {hasProcessedResult && (
                   <div className="space-y-2 pt-2">
-                    <button
-                      type="button"
-                      onClick={() => void handleDownloadClean('png')}
-                      className="w-full py-3 px-4 rounded-2xl bg-black hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-200 text-white dark:text-black font-black text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition-colors cursor-pointer"
-                      id="download-clean-image-png-btn"
-                    >
-                      <Download className="w-4 h-4" />
-                      <span>Download Clean Image (HD PNG)</span>
-                    </button>
+                    <div className="grid grid-cols-2 gap-2">
+                      <a
+                        href={afterPngObjectUrl || afterPreviewUrl || '#download-png'}
+                        download="zeenaprompt-clean-hd.png"
+                        onClick={(e) => handleDownloadLinkClick(e, 'png')}
+                        className="w-full py-2.5 px-2.5 sm:px-3 rounded-2xl bg-black hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-200 text-white dark:text-black font-black text-[11px] sm:text-xs shadow-md flex items-center justify-center gap-1.5 text-center leading-tight transition-colors cursor-pointer"
+                        id="download-clean-image-png-btn"
+                      >
+                        <Download className="w-3.5 h-3.5 shrink-0" />
+                        <span>Download Clean Image (HD PNG)</span>
+                      </a>
 
-                    <button
-                      type="button"
-                      onClick={() => void handleDownloadClean('jpeg')}
-                      className="w-full py-2.5 px-4 rounded-2xl bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-black dark:text-white font-bold text-xs shadow-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
-                      id="download-clean-image-jpg-btn"
-                    >
-                      <Download className="w-3.5 h-3.5 text-[#E60023]" />
-                      <span>Download JPG (Fast &amp; Smaller File)</span>
-                    </button>
+                      <a
+                        href={afterJpegObjectUrl || '#download-jpg'}
+                        download="zeenaprompt-clean.jpg"
+                        onClick={(e) => handleDownloadLinkClick(e, 'jpeg')}
+                        className="w-full py-2.5 px-2.5 sm:px-3 rounded-2xl bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-black dark:text-white font-bold text-[11px] sm:text-xs shadow-sm flex items-center justify-center gap-1.5 text-center leading-tight transition-colors cursor-pointer"
+                        id="download-clean-image-jpg-btn"
+                      >
+                        <Download className="w-3.5 h-3.5 shrink-0 text-[#E60023]" />
+                        <span>Download JPG</span>
+                      </a>
+                    </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       <button
@@ -2182,13 +2364,37 @@ export const WatermarkRemoverTool = () => {
             </p>
 
             <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => void handleDownloadClean('png')}
+              <a
+                href={afterPngObjectUrl || afterPreviewUrl || '#download-png'}
+                download="zeenaprompt-clean-hd.png"
+                onClick={(e) => handleDownloadLinkClick(e, 'png')}
                 className="py-2.5 px-3 rounded-xl bg-black dark:bg-white text-white dark:text-black text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Download PNG</span>
+              </a>
+              <a
+                href={afterJpegObjectUrl || '#download-jpg'}
+                download="zeenaprompt-clean.jpg"
+                onClick={(e) => handleDownloadLinkClick(e, 'jpeg')}
+                className="py-2.5 px-3 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-black dark:text-white text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5 text-[#E60023]" />
+                <span>Download JPG</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => {
+                  const dataUrl = getCleanDataUrl('png');
+                  if (dataUrl) {
+                    submitAttachmentDownloadForm(dataUrl, 'png', `zeenaprompt-clean-${Date.now()}.png`);
+                    showToast('Direct download requested!');
+                  }
+                }}
+                className="py-2.5 px-3 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-black dark:text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Direct Save</span>
               </button>
               <button
                 type="button"
