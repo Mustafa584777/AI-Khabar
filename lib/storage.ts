@@ -4,7 +4,7 @@ import {
   INITIAL_FEED_CATEGORIES as INITIAL_CATEGORIES,
   INITIAL_FEED_SETTINGS as INITIAL_SETTINGS,
 } from './initial-feed';
-import { getPromptSlug } from './utils';
+import { dedupeAndAssignUniqueSlugs, getPromptSlug } from './utils';
 
 const STORAGE_KEY_BOOKMARKS = 'promptcms_user_bookmarks';
 const STORAGE_KEY_LIKES = 'promptcms_user_likes';
@@ -223,44 +223,42 @@ export const StorageService = {
     const editEntries = Object.values(edits);
 
     if (editEntries.length === 0 && deletedSet.size === 0) {
+      const normalized = dedupeAndAssignUniqueSlugs(basePosts);
       return includeNonPublished
-        ? basePosts
-        : basePosts.filter((p) => p && p.status === 'published');
+        ? normalized
+        : normalized.filter((p) => p && p.status === 'published');
     }
 
     const byId = new Map<string, PromptPost>();
-    const slugToId = new Map<string, string>();
     const orderedIds: string[] = [];
 
     const addOrUpdate = (raw: PromptPost, prependIfNew: boolean) => {
       if (!raw?.id || deletedSet.has(raw.id)) return;
       const slug = getPromptSlug(raw);
-      const existingId = byId.has(raw.id) ? raw.id : slug ? slugToId.get(slug) : undefined;
-      if (!existingId) {
+      if (!byId.has(raw.id)) {
         byId.set(raw.id, { ...raw, slug });
-        if (slug) slugToId.set(slug, raw.id);
         if (prependIfNew) orderedIds.unshift(raw.id);
         else orderedIds.push(raw.id);
         return;
       }
-      const existing = byId.get(existingId)!;
-      byId.set(existingId, { ...existing, ...raw, id: existingId, slug });
+      const existing = byId.get(raw.id)!;
+      byId.set(raw.id, { ...existing, ...raw, id: raw.id, slug });
     };
 
     for (const p of basePosts) {
       addOrUpdate(p, false);
     }
     for (const edited of editEntries) {
-      const targetKey = edited.id;
-      const existing = byId.get(targetKey);
+      const existing = byId.get(edited.id);
       if (!existing || getPostVersionTime(edited) >= getPostVersionTime(existing)) {
         addOrUpdate(edited, true);
       }
     }
 
-    const result = orderedIds
+    const rawResult = orderedIds
       .map((id) => byId.get(id)!)
       .filter((p) => Boolean(p) && !deletedSet.has(p.id));
+    const result = dedupeAndAssignUniqueSlugs(rawResult);
 
     return includeNonPublished
       ? result

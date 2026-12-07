@@ -18,7 +18,13 @@ import {
   fetchPostsJsonFromGitHub,
 } from './github-assets-server';
 import { PLAN_CONFIGS } from './plans';
-import { getPromptSlug, slugify } from './utils';
+import {
+  dedupeAndAssignUniqueSlugs,
+  findPostBySlugOrId,
+  getPromptSlug,
+  resolveUniquePromptSlug,
+  slugify,
+} from './utils';
 import { compactPostsForJson, hydrateCompactPosts } from './post-normalizer';
 import { isVideoPrompt } from './post-visibility';
 import fs from 'fs';
@@ -264,30 +270,7 @@ async function recordRecentPostEditOverlay(post: PromptPost): Promise<void> {
 }
 
 function matchPostBySlugOrId(posts: PromptPost[], rawTarget: string): PromptPost | undefined {
-  if (!rawTarget || !Array.isArray(posts) || posts.length === 0) return undefined;
-  const targetSlug = rawTarget.toLowerCase().trim();
-  const cleanSlugTarget = slugify(rawTarget);
-
-  return posts.find((p) => {
-    if (!p) return false;
-    if (p.slug && p.slug.toLowerCase().trim() === targetSlug) return true;
-    if (p.id && p.id.toLowerCase().trim() === targetSlug) return true;
-    const canonicalSlug = getPromptSlug(p).toLowerCase();
-    if (canonicalSlug && (canonicalSlug === targetSlug || (cleanSlugTarget && canonicalSlug === cleanSlugTarget))) {
-      return true;
-    }
-    if (p.slug && cleanSlugTarget && slugify(p.slug) === cleanSlugTarget) return true;
-    if (p.title) {
-      if (cleanSlugTarget && slugify(p.title) === cleanSlugTarget) return true;
-      const titleSlug = p.title
-        .toLowerCase()
-        .trim()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/(^-|-$)+/g, '');
-      if (titleSlug === targetSlug) return true;
-    }
-    return false;
-  });
+  return findPostBySlugOrId(posts, rawTarget);
 }
 
 let memoryCategories: Category[] | null = null;
@@ -309,7 +292,6 @@ export const ServerStorage = {
   deduplicatePosts: (posts: PromptPost[]): PromptPost[] => {
     const deletedIds = getDeletedPostIds();
     const map = new Map<string, PromptPost>();
-    const seenSlugs = new Set<string>();
 
     const sorted = [...posts].sort((a, b) => {
       const tDiff = getPostVersionTime(b) - getPostVersionTime(a);
@@ -319,20 +301,17 @@ export const ServerStorage = {
 
     for (const p of sorted) {
       if (!p || !p.id || deletedIds.has(p.id)) continue;
-      const canonicalSlug = getPromptSlug(p);
-
-      if (canonicalSlug && seenSlugs.has(canonicalSlug)) continue;
       if (map.has(p.id)) continue;
 
-      if (canonicalSlug) seenSlugs.add(canonicalSlug);
       map.set(p.id, {
         ...p,
-        slug: canonicalSlug,
         tags: cleanTagsArray(p.tags || []),
       });
     }
 
-    return Array.from(map.values()).sort(
+    const withUniqueSlugs = dedupeAndAssignUniqueSlugs(Array.from(map.values()));
+
+    return withUniqueSlugs.sort(
       (a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()
     );
   },
@@ -558,39 +537,29 @@ export const ServerStorage = {
   savePost: async (post: PromptPost, token?: string): Promise<PromptPost> => {
     const now = new Date().toISOString();
     const safeTitle = post.title?.trim() || 'Untitled Prompt';
-    const computedSlug = getPromptSlug({ ...post, title: safeTitle });
 
     const posts = await ServerStorage.mergePostsWithSources({ forceRemote: true });
-    let existing = post.id ? posts.find((p) => p.id === post.id) : undefined;
-
-    // Prevent saving a duplicate with the same slug or same title when creating new post without matching ID
-    if (!existing && computedSlug) {
-      existing = posts.find(
-        (p) =>
-          getPromptSlug(p) === computedSlug ||
-          (p.slug && p.slug.toLowerCase().trim() === computedSlug)
-      );
-    }
-
-    // Only match by image URL if no ID/slug matched AND it's a real uploaded non-placeholder external URL
-    const normalizedNewImg = post.imageUrl ? post.imageUrl.split('?')[0].trim().toLowerCase() : '';
-    if (
-      normalizedNewImg &&
-      !existing &&
-      !post.id &&
-      !normalizedNewImg.startsWith('data:') &&
-      !normalizedNewImg.includes('images.unsplash.com')
-    ) {
-      const duplicateByImage = posts.find(
-        (p) => p.imageUrl && p.imageUrl.split('?')[0].trim().toLowerCase() === normalizedNewImg
-      );
-      if (duplicateByImage) {
-        existing = duplicateByImage;
-      }
-    }
+    const existing = post.id ? posts.find((p) => p.id === post.id) : undefined;
 
     const id = existing?.id || post.id || `prompt-${Date.now()}`;
-    const autoSlug = computedSlug || existing?.slug || post.slug || `prompt-${Date.now()}`;
+    const baseSlugInput =
+      post.slug && post.slug.trim()
+        ? post.slug
+        : existing?.slug && existing.slug.trim()
+          ? existing.slug
+          : safeTitle;
+    const autoSlug = resolveUniquePromptSlug(baseSlugInput, posts, id);
+
+    // Sync imageFileName / videoFileName if numbered suffix was added to avoid file collisions
+    const rawBaseSlug = slugify(safeTitle);
+    const resolvedImageFileName = (() => {
+      const candidate = post.imageFileName || existing?.imageFileName;
+      if (!candidate) return `${autoSlug}.webp`;
+      if (rawBaseSlug && autoSlug !== rawBaseSlug && candidate === `${rawBaseSlug}.webp`) {
+        return `${autoSlug}.webp`;
+      }
+      return candidate;
+    })();
 
     const isPremium = Boolean(
       post.isPremium !== undefined
@@ -644,6 +613,7 @@ export const ServerStorage = {
       aiTool: post.aiTool || existing?.aiTool || 'Midjourney',
       imageUrl: resolvedImageUrl,
       imageAlt: post.imageAlt || existing?.imageAlt || safeTitle,
+      imageFileName: resolvedImageFileName,
       imageWidth: post.imageWidth || existing?.imageWidth,
       imageHeight: post.imageHeight || existing?.imageHeight,
       videoUrl: post.videoUrl !== undefined ? post.videoUrl : existing?.videoUrl,

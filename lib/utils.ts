@@ -23,15 +23,156 @@ export function slugify(text: string): string {
 }
 
 export function getPromptSlug(post: { slug?: string; title?: string; id?: string }): string {
-  if (post.title && post.title.trim()) {
-    const slug = slugify(post.title);
-    if (slug) return slug;
-  }
   if (post.slug && post.slug.trim()) {
     const slug = slugify(post.slug);
     if (slug) return slug;
   }
+  if (post.title && post.title.trim()) {
+    const slug = slugify(post.title);
+    if (slug) return slug;
+  }
   return post.id || 'prompt';
+}
+
+export function resolveUniquePromptSlug(
+  baseInput: string,
+  existingPosts: Array<{ id?: string; slug?: string; title?: string }>,
+  excludePostId?: string
+): string {
+  const rawBase = slugify(baseInput) || 'prompt';
+  const usedSlugs = new Set<string>();
+
+  if (Array.isArray(existingPosts)) {
+    for (const item of existingPosts) {
+      if (!item) continue;
+      if (excludePostId && item.id === excludePostId) continue;
+      const effective = getPromptSlug(item).toLowerCase();
+      if (effective) usedSlugs.add(effective);
+      if (item.slug && item.slug.trim()) {
+        const explicit = slugify(item.slug).toLowerCase();
+        if (explicit) usedSlugs.add(explicit);
+      }
+    }
+  }
+
+  if (!usedSlugs.has(rawBase.toLowerCase())) {
+    return rawBase;
+  }
+
+  let counter = 2;
+  while (usedSlugs.has(`${rawBase}-${counter}`.toLowerCase())) {
+    counter++;
+  }
+  return `${rawBase}-${counter}`;
+}
+
+export function dedupeAndAssignUniqueSlugs<
+  T extends {
+    id?: string;
+    slug?: string;
+    title?: string;
+    createdAt?: string;
+    publishedAt?: string;
+    updatedAt?: string;
+  }
+>(posts: T[]): T[] {
+  if (!Array.isArray(posts) || posts.length === 0) return [];
+
+  const uniqueById: T[] = [];
+  const seenIds = new Set<string>();
+  for (const item of posts) {
+    if (!item || !item.id) continue;
+    if (seenIds.has(item.id)) continue;
+    seenIds.add(item.id);
+    uniqueById.push(item);
+  }
+
+  const getCreationTs = (p: T): number => {
+    if (p.createdAt) {
+      const t = new Date(p.createdAt).getTime();
+      if (Number.isFinite(t) && t > 0) return t;
+    }
+    if (p.publishedAt) {
+      const t = new Date(p.publishedAt).getTime();
+      if (Number.isFinite(t) && t > 0) return t;
+    }
+    if (typeof p.id === 'string') {
+      const m = p.id.match(/^prompt-(\d{12,15})/);
+      if (m) {
+        const ms = Number(m[1]);
+        if (Number.isFinite(ms) && ms > 0) return ms;
+      }
+    }
+    if (p.updatedAt) {
+      const t = new Date(p.updatedAt).getTime();
+      if (Number.isFinite(t) && t > 0) return t;
+    }
+    return 0;
+  };
+
+  // Allocate slugs oldest-first so established live URLs never change when newer duplicates arrive
+  const oldestFirst = uniqueById
+    .map((item, idx) => ({ item, idx, ts: getCreationTs(item) }))
+    .sort((a, b) => {
+      if (a.ts !== b.ts) return a.ts - b.ts;
+      return b.idx - a.idx;
+    });
+
+  const usedSlugs = new Set<string>();
+  const resolvedSlugById = new Map<string, string>();
+
+  for (const { item } of oldestFirst) {
+    const rawBase = getPromptSlug(item);
+    let candidate = rawBase;
+    if (usedSlugs.has(candidate.toLowerCase())) {
+      const cleanBase = slugify(rawBase) || 'prompt';
+      let counter = 2;
+      while (usedSlugs.has(`${cleanBase}-${counter}`.toLowerCase())) {
+        counter++;
+      }
+      candidate = `${cleanBase}-${counter}`;
+    }
+    usedSlugs.add(candidate.toLowerCase());
+    resolvedSlugById.set(item.id!, candidate);
+  }
+
+  return uniqueById.map((item) => {
+    const resolvedSlug = resolvedSlugById.get(item.id!) || getPromptSlug(item);
+    return item.slug === resolvedSlug ? item : { ...item, slug: resolvedSlug };
+  });
+}
+
+export function findPostBySlugOrId<
+  T extends { id?: string; slug?: string; title?: string }
+>(posts: T[], rawTarget: string): T | undefined {
+  if (!rawTarget || !Array.isArray(posts) || posts.length === 0) return undefined;
+  let targetSlug = rawTarget.toLowerCase().trim();
+  try {
+    targetSlug = decodeURIComponent(rawTarget).toLowerCase().trim();
+  } catch {}
+  const cleanSlugTarget = slugify(targetSlug);
+
+  // Pass 1: exact slug, ID, or canonical slug match across all posts
+  const exactMatch = posts.find((p) => {
+    if (!p) return false;
+    if (p.slug && p.slug.toLowerCase().trim() === targetSlug) return true;
+    if (p.id && p.id.toLowerCase().trim() === targetSlug) return true;
+    const canonicalSlug = getPromptSlug(p).toLowerCase();
+    if (canonicalSlug && (canonicalSlug === targetSlug || (cleanSlugTarget && canonicalSlug === cleanSlugTarget))) {
+      return true;
+    }
+    if (p.slug && cleanSlugTarget && slugify(p.slug) === cleanSlugTarget) return true;
+    return false;
+  });
+  if (exactMatch) return exactMatch;
+
+  // Pass 2: fallback match by title slug only if no explicit slug/ID matched
+  return posts.find((p) => {
+    if (!p || !p.title) return false;
+    if (p.title.toLowerCase().trim() === targetSlug) return true;
+    if (cleanSlugTarget && slugify(p.title) === cleanSlugTarget) return true;
+    return false;
+  });
 }
 
 export function getPromptMetaDescription(post: {

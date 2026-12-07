@@ -96,6 +96,9 @@ Reverse-engineer its exact aesthetic, lighting setup, subject matter, compositio
 Category Instructions:
 Select the most accurate category from platform categories: [${existingCatsList}], OR if none is a good fit, generate a clean, concise, relevant new category name.
 
+Title & Slug Instructions:
+Create a highly specific, descriptive, distinctive title (and matching hyphenated slug) reflecting unique visual details of this image—subject styling, outfit, pose, props, setting, lighting, or mood—instead of generic repetitive titles like "Boy Trending Prompt" or "Girl AI Portrait".
+
 Provide structured JSON output with title, slug, category, promptText, negativePrompt, suggestedParameters, tags (5-8 unique tags), seo, and articleContent.`,
             },
           ];
@@ -110,7 +113,8 @@ Available Categories: [${existingCatsList}]
 
 Task:
 1. Classify into the most accurate category from [${existingCatsList}] or generate a clean, concise, relevant new category name.
-2. Provide structured JSON output with title, slug, category, promptText, negativePrompt, suggestedParameters, tags array (5-8 unique tags), seo, and articleContent.`;
+2. Create a specific, distinctive, descriptive title (and matching hyphenated slug) highlighting the unique outfit, setting, lighting, or mood rather than generic repetitive titles.
+3. Provide structured JSON output with title, slug, category, promptText, negativePrompt, suggestedParameters, tags array (5-8 unique tags), seo, and articleContent.`;
       }
 
       const { parsedJson, modelUsed, elapsedMs } = await runGeminiWithFastFallback({

@@ -98,6 +98,7 @@ export async function POST(req: Request) {
     let publicId: string | undefined;
     let exactPath: string | undefined;
     let extHint: string | undefined;
+    let allowOverwrite = false;
     let isVideoUpload = false;
 
     if (contentType.includes('multipart/form-data')) {
@@ -106,6 +107,7 @@ export async function POST(req: Request) {
       folder = (formData.get('folder') as string | null) || undefined;
       publicId = (formData.get('publicId') as string | null) || undefined;
       exactPath = (formData.get('exactPath') as string | null) || undefined;
+      allowOverwrite = formData.get('allowOverwrite') === 'true';
 
       if (fileEntry && typeof fileEntry !== 'string') {
         const mime = (fileEntry.type || '').toLowerCase();
@@ -134,12 +136,13 @@ export async function POST(req: Request) {
       }
     } else {
       const body = await req.json();
-      const { image, video, media, folder: f, publicId: pid, exactPath: ep, extHint: eh } = body || {};
+      const { image, video, media, folder: f, publicId: pid, exactPath: ep, extHint: eh, allowOverwrite: ao } = body || {};
       mediaData = video || media || image || '';
       folder = f;
       publicId = pid;
       exactPath = ep;
       extHint = eh;
+      allowOverwrite = Boolean(ao);
       isVideoUpload =
         Boolean(video) ||
         (typeof mediaData === 'string' &&
@@ -159,6 +162,7 @@ export async function POST(req: Request) {
         publicId,
         exactPath,
         extHint,
+        allowOverwrite,
       });
       if (ghRes.success && ghRes.url) {
         return NextResponse.json({

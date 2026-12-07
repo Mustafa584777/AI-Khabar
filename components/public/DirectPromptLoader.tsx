@@ -10,7 +10,7 @@ import { Footer } from '@/components/public/Footer';
 import { BottomNav } from '@/components/public/BottomNav';
 import { PromptDetailModal } from '@/components/public/PromptDetailModal';
 import { SmartRouteSkeleton } from '@/components/public/SmartRouteSkeleton';
-import { slugify } from '@/lib/utils';
+import { findPostBySlugOrId } from '@/lib/utils';
 import { Sparkles } from 'lucide-react';
 import { PromptPost } from '@/types/prompt';
 
@@ -106,20 +106,7 @@ export function DirectPromptLoader({
 
     if (!id) return;
 
-    let targetSlug = id;
-    try {
-      targetSlug = decodeURIComponent(id).toLowerCase().trim();
-    } catch {
-      targetSlug = id.toLowerCase().trim();
-    }
-
-    const findMatch = (list: PromptPost[]) =>
-      list.find((p) => {
-        if (p.slug && (p.slug.toLowerCase() === targetSlug || slugify(p.slug) === targetSlug)) return true;
-        if (p.id && p.id.toLowerCase() === targetSlug) return true;
-        if (p.title && (p.title.toLowerCase() === targetSlug || slugify(p.title) === targetSlug)) return true;
-        return false;
-      });
+    const findMatch = (list: PromptPost[]) => findPostBySlugOrId(list, id);
 
     const matched = findMatch(posts);
     if (matched) {

@@ -19,7 +19,7 @@ import {
   Video,
   Play,
 } from 'lucide-react';
-import { getPromptSlug, getImageFallbackCandidates, getOptimizedVideoUrl } from '@/lib/utils';
+import { dedupeAndAssignUniqueSlugs, getPromptSlug, getImageFallbackCandidates, getOptimizedVideoUrl } from '@/lib/utils';
 import { compactPostsForJson } from '@/lib/post-normalizer';
 import { StorageService } from '@/lib/storage';
 import { isVideoPrompt } from '@/lib/post-visibility';
@@ -212,23 +212,8 @@ export const PostsManager = ({ mediaType = 'image' }: { mediaType?: 'image' | 'v
         console.warn('Error fetching latest posts.json for download:', e);
       }
 
-      // Strict client-side deduplication safeguard before generating posts.json download
-      const seenIds = new Set<string>();
-      const seenSlugs = new Set<string>();
-      const cleanPostsToDownload: PromptPost[] = [];
-
-      for (const p of rawList) {
-        if (!p || !p.id) continue;
-        const slug = getPromptSlug(p);
-        if (!seenIds.has(p.id) && !seenSlugs.has(slug)) {
-          seenIds.add(p.id);
-          seenSlugs.add(slug);
-          cleanPostsToDownload.push({
-            ...p,
-            slug,
-          });
-        }
-      }
+      // Strict client-side deduplication by ID while preserving unique numbered slugs
+      const cleanPostsToDownload = dedupeAndAssignUniqueSlugs(rawList);
 
       const blob = new Blob(
         [JSON.stringify(compactPostsForJson(cleanPostsToDownload), null, 2)],

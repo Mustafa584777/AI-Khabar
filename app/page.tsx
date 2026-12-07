@@ -1,7 +1,7 @@
 import ReactDOM from 'react-dom';
 import { ServerStorage } from '@/lib/server-storage';
 import { HomeClientWrapper } from '@/components/public/HomeClientWrapper';
-import { getPromptSlug, getOptimizedImageUrl } from '@/lib/utils';
+import { dedupeAndAssignUniqueSlugs, getPromptSlug, getOptimizedImageUrl } from '@/lib/utils';
 import { isPromptVisibleOnFrontend } from '@/lib/post-visibility';
 
 export const revalidate = 60;
@@ -11,23 +11,8 @@ export default async function Page() {
   const categories = await ServerStorage.getAllCategories();
   const settings = await ServerStorage.getSettings();
 
-  // Strict deduplication to guarantee no prompt is ever rendered twice on homepage
-  const seenSlugs = new Set<string>();
-  const seenIds = new Set<string>();
-  const posts: typeof rawPosts = [];
-
-  for (const post of rawPosts) {
-    if (!post || !post.id) continue;
-    const slug = getPromptSlug(post);
-    if (!seenIds.has(post.id) && !seenSlugs.has(slug)) {
-      seenIds.add(post.id);
-      seenSlugs.add(slug);
-      posts.push({
-        ...post,
-        slug,
-      });
-    }
-  }
+  // Strict deduplication by ID while assigning unique numbered slugs to duplicate titles
+  const posts = dedupeAndAssignUniqueSlugs(rawPosts);
 
   // Sort newest first deterministically to match PromptGrid default SSR order and preload top 2 hero cards
   const newestSorted = [...posts]

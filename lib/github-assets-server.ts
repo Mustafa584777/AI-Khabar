@@ -1,5 +1,5 @@
 import { Category, PromptComment, PromptPost, SiteSettings } from '@/types/prompt';
-import { getPromptSlug } from './utils';
+import { dedupeAndAssignUniqueSlugs, getPromptSlug } from './utils';
 import { compactPostsForJson, hydrateCompactPosts } from './post-normalizer';
 import { mergeCommentsWithSeed, SeedCommentContext } from './seed-comments';
 
@@ -308,7 +308,7 @@ function sanitizeAssetPath(folder: string, fileName: string): string {
 
 export async function uploadImageToGitHubAssets(
   image: string,
-  options?: { folder?: string; publicId?: string; exactPath?: string; extHint?: string }
+  options?: { folder?: string; publicId?: string; exactPath?: string; extHint?: string; allowOverwrite?: boolean }
 ): Promise<{ success: boolean; url: string; path?: string; error?: string }> {
   try {
     if (!image || typeof image !== 'string') {
@@ -326,24 +326,68 @@ export async function uploadImageToGitHubAssets(
 
     const { base64, ext } = await resolveImageToBase64(image, options?.extHint);
 
+    const buildRepoUrls = (assetPath: string) => {
+      const encoded = assetPath
+        .split('/')
+        .map((seg) => encodeURIComponent(seg))
+        .join('/');
+      return {
+        encoded,
+        apiUrl: `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${encoded}`,
+      };
+    };
+
+    const fetchLatestShaForUrl = async (url: string): Promise<string | undefined> => {
+      try {
+        const getRes = await fetch(`${url}?ref=${encodeURIComponent(cfg.branch)}`, {
+          headers: githubHeaders(cfg.token),
+          cache: 'no-store',
+        });
+        if (getRes.ok) {
+          const existingJson = await getRes.json();
+          return existingJson?.sha || undefined;
+        }
+      } catch {}
+      return undefined;
+    };
+
     let targetPath: string;
+    let existingSha: string | undefined;
+
     if (options?.exactPath) {
       targetPath = options.exactPath.replace(/^\/+/, '').replace(/\\/g, '/');
+      existingSha = await fetchLatestShaForUrl(buildRepoUrls(targetPath).apiUrl);
     } else {
       const folder = (options?.folder || 'prompts').trim() || 'prompts';
       const baseId = (options?.publicId || `prompt-${Date.now()}`)
         .replace(/\.(jpg|jpeg|png|webp|gif|avif|mp4|webm|mov|m4v|ogv)$/i, '')
         .replace(/[^a-zA-Z0-9-_]/g, '-')
         .replace(/-+/g, '-')
-        .slice(0, 100);
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 95) || `prompt-${Date.now()}`;
+
       targetPath = sanitizeAssetPath(folder, `${baseId}.${ext}`);
+      existingSha = await fetchLatestShaForUrl(buildRepoUrls(targetPath).apiUrl);
+
+      // Avoid overwriting existing files for distinct prompts: increment -2, -3, ...
+      if (existingSha && options?.allowOverwrite !== true) {
+        let resolvedUniquePath: string | null = null;
+        for (let counter = 2; counter <= 50; counter++) {
+          const candidatePath = sanitizeAssetPath(folder, `${baseId}-${counter}.${ext}`);
+          const candidateSha = await fetchLatestShaForUrl(buildRepoUrls(candidatePath).apiUrl);
+          if (!candidateSha) {
+            resolvedUniquePath = candidatePath;
+            break;
+          }
+        }
+        targetPath =
+          resolvedUniquePath ||
+          sanitizeAssetPath(folder, `${baseId}-${Date.now().toString(36)}.${ext}`);
+        existingSha = undefined;
+      }
     }
 
-    const encodedPath = targetPath
-      .split('/')
-      .map((seg) => encodeURIComponent(seg))
-      .join('/');
-    const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${encodedPath}`;
+    const apiUrl = buildRepoUrls(targetPath).apiUrl;
 
     const performPut = async (sha?: string) => {
       const putBody: Record<string, any> = {
@@ -363,26 +407,11 @@ export async function uploadImageToGitHubAssets(
       return { res, data };
     };
 
-    const fetchLatestSha = async (): Promise<string | undefined> => {
-      try {
-        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, {
-          headers: githubHeaders(cfg.token),
-          cache: 'no-store',
-        });
-        if (getRes.ok) {
-          const existingJson = await getRes.json();
-          return existingJson?.sha || undefined;
-        }
-      } catch {}
-      return undefined;
-    };
-
-    const existingSha = await fetchLatestSha();
     let { res: putRes, data: putData } = await performPut(existingSha);
 
     // Retry once on 409 Conflict or 422 stale SHA (e.g. concurrent upload or just-created file)
     if (!putRes.ok && (putRes.status === 409 || putRes.status === 422)) {
-      const refreshedSha = await fetchLatestSha();
+      const refreshedSha = await fetchLatestShaForUrl(apiUrl);
       if (refreshedSha && refreshedSha !== existingSha) {
         const retry = await performPut(refreshedSha);
         putRes = retry.res;
@@ -846,29 +875,19 @@ export function buildCleanPostsPayload(rawPosts: PromptPost[]): {
   allPosts: PromptPost[];
   initialFeed: PromptPost[];
 } {
-  const seenIds = new Set<string>();
-  const seenSlugs = new Set<string>();
-  const cleanPosts: PromptPost[] = [];
-
   const sorted = [...(Array.isArray(rawPosts) ? rawPosts : [])].sort(
     (a, b) => new Date(b?.createdAt || 0).getTime() - new Date(a?.createdAt || 0).getTime()
   );
 
-  for (const p of sorted) {
-    if (!p || !p.id) continue;
+  const uniquePosts = dedupeAndAssignUniqueSlugs(sorted);
+  const cleanPosts: PromptPost[] = uniquePosts.map((p) => {
     const slug = getPromptSlug(p);
-    if (!seenIds.has(p.id) && !seenSlugs.has(slug)) {
-      seenIds.add(p.id);
-      seenSlugs.add(slug);
-
-      const { post: rewritten } = rewritePostMediaUrls({
-        ...p,
-        slug,
-      });
-
-      cleanPosts.push(rewritten);
-    }
-  }
+    const { post: rewritten } = rewritePostMediaUrls({
+      ...p,
+      slug,
+    });
+    return rewritten;
+  });
 
   const initialFeed = cleanPosts
     .filter((p) => p.status === 'published')

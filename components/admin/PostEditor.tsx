@@ -34,7 +34,7 @@ import {
 } from 'lucide-react';
 import { MaleIcon, FemaleIcon } from '@/components/ui/GenderIcons';
 import Image from 'next/image';
-import { cleanTagsArray, canonicalizeTag, slugify, getOptimizedVideoUrl } from '@/lib/utils';
+import { cleanTagsArray, canonicalizeTag, slugify, getOptimizedVideoUrl, resolveUniquePromptSlug } from '@/lib/utils';
 import { isVideoPrompt } from '@/lib/post-visibility';
 import { inferPreferredGenders, normalizePreferredGenders } from '@/lib/gender-utils';
 import { SendPushNotificationModal } from './SendPushNotificationModal';
@@ -643,6 +643,9 @@ export const PostEditor = ({ mediaType }: { mediaType?: 'image' | 'video' }) => 
     });
   };
 
+  const resolveDraftSlug = (input: string): string =>
+    resolveUniquePromptSlug(input, posts, existingPost?.id);
+
   const handleVideoFileUpload = async (file: File) => {
     const isValidVideo =
       file.type.startsWith('video/') || /\.(mp4|webm|mov|m4v|ogv)$/i.test(file.name);
@@ -665,14 +668,16 @@ export const PostEditor = ({ mediaType }: { mediaType?: 'image' | 'video' }) => 
 
       setUploadedVideoInfo({ name: file.name, size: formattedSize });
 
-      const autoAlt = title.trim() || file.name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ');
-      if (!imageAlt.trim()) setImageAlt(autoAlt);
-      setVideoFileName(generateVideoFileNameFromTitle(title || file.name, file.name));
-
+      const rawSlugInput =
+        slug || title || existingPost?.slug || file.name.replace(/\.[^/.]+$/, '');
       const targetSlug =
-        slugify(slug || title || existingPost?.slug || file.name.replace(/\.[^/.]+$/, '')) ||
+        (rawSlugInput ? resolveDraftSlug(rawSlugInput) : '') ||
         existingPost?.id ||
         `video-${Date.now()}`;
+
+      const autoAlt = title.trim() || file.name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ');
+      if (!imageAlt.trim()) setImageAlt(autoAlt);
+      setVideoFileName(generateVideoFileNameFromTitle(targetSlug, file.name));
 
       // 1. Capture poster thumbnail & exact video dimensions in browser
       const captured = await captureVideoPosterInBrowser(file);
@@ -762,19 +767,21 @@ export const PostEditor = ({ mediaType }: { mediaType?: 'image' | 'video' }) => 
         size: formattedSize,
       });
 
-      // Auto-set alt text and .webp filename from Title
+      const rawSlugInput =
+        slug || title || existingPost?.slug || file.name.replace(/\.[^/.]+$/, '');
+      const targetSlug =
+        (rawSlugInput ? resolveDraftSlug(rawSlugInput) : '') ||
+        existingPost?.id ||
+        `prompt-${Date.now()}`;
+
+      // Auto-set alt text and .webp filename from unique slug/title
       const autoAlt = title.trim() || file.name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ');
       setImageAlt(autoAlt);
-      setImageFileName(generateImageFileNameFromTitle(title || file.name, webpFileName));
+      setImageFileName(generateImageFileNameFromTitle(targetSlug, webpFileName));
 
       // Show converted WebP preview right away while uploading to GitHub
       setLocalImageBase64(webpDataUri);
       setImageUrl(webpDataUri);
-
-      const targetSlug =
-        slugify(slug || title || existingPost?.slug || file.name.replace(/\.[^/.]+$/, '')) ||
-        existingPost?.id ||
-        `prompt-${Date.now()}`;
 
       try {
         const cdnUrl = await uploadWebpToGitHub(
@@ -811,8 +818,9 @@ export const PostEditor = ({ mediaType }: { mediaType?: 'image' | 'video' }) => 
 
     setIsUploadingAdditional(true);
     try {
+      const rawBaseInput = slug || title || existingPost?.slug || '';
       const baseSlug =
-        slugify(slug || title || existingPost?.slug || '') ||
+        (rawBaseInput ? resolveDraftSlug(rawBaseInput) : '') ||
         existingPost?.id ||
         `prompt-${Date.now()}`;
       const startIndex = additionalImages.length;
@@ -890,22 +898,21 @@ export const PostEditor = ({ mediaType }: { mediaType?: 'image' | 'video' }) => 
       return;
     }
     const cleanAlt = title.trim();
-    const cleanFileName = generateImageFileNameFromTitle(title, imageFileName);
+    const uniqueSlug = resolveDraftSlug(slug || title);
+    const cleanFileName = generateImageFileNameFromTitle(uniqueSlug, imageFileName);
     setImageAlt(cleanAlt);
     setImageFileName(cleanFileName);
     if (isVideoMode) {
-      setVideoFileName(generateVideoFileNameFromTitle(title, videoFileName || videoUrl));
+      setVideoFileName(generateVideoFileNameFromTitle(uniqueSlug, videoFileName || videoUrl));
     }
     showToast(isVideoMode ? 'Video Alt Text and File Name refreshed from Title!' : 'Image Alt Text and File Name refreshed from Title!');
   };
 
-  // Auto-generate slug from title if not custom
+  // Auto-generate unique slug from title if not custom
   const handleTitleChange = (newTitle: string) => {
     setTitle(newTitle);
-    const generatedSlug = newTitle
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/(^-|-$)+/g, '');
+    const prevTitleSlug = slugify(title);
+    const generatedSlug = newTitle.trim() ? resolveDraftSlug(newTitle) : '';
 
     if (!isEditing || !slug) {
       setSlug(generatedSlug);
@@ -920,15 +927,27 @@ export const PostEditor = ({ mediaType }: { mediaType?: 'image' | 'video' }) => 
       setCategory(dynamicCat);
     }
 
-    // Auto-update alt text and file name from title if matching or empty
+    // Auto-update alt text and file name from unique slug/title if matching or empty
     if (!imageAlt || imageAlt === title) {
       setImageAlt(newTitle);
     }
-    if (!imageFileName || imageFileName.startsWith(slug) || imageFileName === 'photo-prompt.webp') {
-      setImageFileName(generateImageFileNameFromTitle(newTitle, imageFileName));
+    const activeSlugForMeta = (!isEditing || !slug) ? generatedSlug : (slug || generatedSlug);
+    if (
+      !imageFileName ||
+      imageFileName.startsWith(slug) ||
+      (prevTitleSlug && imageFileName.startsWith(prevTitleSlug)) ||
+      imageFileName === 'photo-prompt.webp'
+    ) {
+      setImageFileName(generateImageFileNameFromTitle(activeSlugForMeta || newTitle, imageFileName));
     }
-    if (isVideoMode && (!videoFileName || videoFileName.startsWith(slug) || videoFileName.startsWith('video-prompt'))) {
-      setVideoFileName(generateVideoFileNameFromTitle(newTitle, videoFileName || videoUrl));
+    if (
+      isVideoMode &&
+      (!videoFileName ||
+        videoFileName.startsWith(slug) ||
+        (prevTitleSlug && videoFileName.startsWith(prevTitleSlug)) ||
+        videoFileName.startsWith('video-prompt'))
+    ) {
+      setVideoFileName(generateVideoFileNameFromTitle(activeSlugForMeta || newTitle, videoFileName || videoUrl));
     }
   };
 
@@ -980,17 +999,18 @@ export const PostEditor = ({ mediaType }: { mediaType?: 'image' | 'video' }) => 
       if (res.ok && json.success && json.data) {
         const data = json.data;
         const newTitle = data.title || (effectiveMode === 'title' ? effectiveTopic : title);
-        
+        const uniqueSlug = resolveDraftSlug(data.slug || newTitle || title || `prompt-${Date.now()}`);
+
         if (newTitle) {
           setTitle(newTitle);
           setImageAlt(newTitle);
-          setImageFileName(generateImageFileNameFromTitle(newTitle, imageFileName));
-          if (isVideoMode) {
-            setVideoFileName(generateVideoFileNameFromTitle(newTitle, videoFileName || videoUrl));
-          }
         }
 
-        if (data.slug) setSlug(data.slug);
+        setSlug(uniqueSlug);
+        setImageFileName(generateImageFileNameFromTitle(uniqueSlug, imageFileName));
+        if (isVideoMode) {
+          setVideoFileName(generateVideoFileNameFromTitle(uniqueSlug, videoFileName || videoUrl));
+        }
 
         // Smart Category Assignment & Auto-Creation without Duplication
         let activeCategoryName = category;
@@ -1073,11 +1093,24 @@ export const PostEditor = ({ mediaType }: { mediaType?: 'image' | 'video' }) => 
     }
 
     const finalAlt = imageAlt.trim() || title.trim() || (isVideoMode ? 'AI Video Prompt' : 'AI Photo Prompt');
-    const finalFileName = imageFileName.trim() || generateImageFileNameFromTitle(title, imageFileName);
+    const rawSlugInput = (slug || slugify(title) || `prompt-${Date.now()}`).trim();
+    const finalSlug = resolveDraftSlug(rawSlugInput);
+    if (finalSlug !== slug) {
+      setSlug(finalSlug);
+    }
+    const baseTitleSlug = slugify(title);
+    const trimmedFileName = imageFileName.trim();
+    const finalFileName =
+      !trimmedFileName || (baseTitleSlug && finalSlug !== baseTitleSlug && trimmedFileName === `${baseTitleSlug}.webp`)
+        ? generateImageFileNameFromTitle(finalSlug, imageFileName)
+        : trimmedFileName;
+    const trimmedVideoFileName = videoFileName.trim();
     const finalVideoFileName = isVideoMode
-      ? videoFileName.trim() || generateVideoFileNameFromTitle(title, videoFileName || videoUrl)
+      ? !trimmedVideoFileName ||
+        (baseTitleSlug && finalSlug !== baseTitleSlug && trimmedVideoFileName.startsWith(`${baseTitleSlug}.`))
+        ? generateVideoFileNameFromTitle(finalSlug, videoFileName || videoUrl)
+        : trimmedVideoFileName
       : undefined;
-    const finalSlug = (slug || slugify(title) || `prompt-${Date.now()}`).trim();
 
     const chosenCat = (category || categories[0]?.name || 'Photorealistic & Portraits').trim();
 

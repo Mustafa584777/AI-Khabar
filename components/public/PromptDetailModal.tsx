@@ -45,7 +45,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { startRouteNavigation, pushPromptHistoryState } from '@/lib/navigation';
 import { PersonalizationEngine } from '@/lib/personalization';
-import { getPromptSlug, slugify, getOptimizedImageUrl, getImageFallbackCandidates, getOptimizedVideoUrl, getVideoFallbackCandidates, detectPostAspectRatio, getPromptMetaDescription, formatPromptForClipboard } from '@/lib/utils';
+import { getPromptSlug, slugify, findPostBySlugOrId, getOptimizedImageUrl, getImageFallbackCandidates, getOptimizedVideoUrl, getVideoFallbackCandidates, detectPostAspectRatio, getPromptMetaDescription, formatPromptForClipboard } from '@/lib/utils';
 import { isPromptVisibleOnFrontend, isVideoPrompt } from '@/lib/post-visibility';
 import { resolvePostPreferredGenders } from '@/lib/gender-utils';
 import { getSeededCommentsForPost, mergeCommentsWithSeed } from '@/lib/seed-comments';
@@ -850,23 +850,12 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
         }
 
         const rawSlug = path.replace(/^\/+/, '').split('/')[0];
-        let targetSlug = rawSlug.toLowerCase().trim();
-        try {
-          targetSlug = decodeURIComponent(rawSlug).toLowerCase().trim();
-        } catch {}
-
-        const checkMatch = (p: PromptPost) => {
-          if (p.slug && (p.slug.toLowerCase() === targetSlug || slugify(p.slug) === targetSlug)) return true;
-          if (p.id && p.id.toLowerCase() === targetSlug) return true;
-          if (p.title && (p.title.toLowerCase() === targetSlug || slugify(p.title) === targetSlug)) return true;
-          return false;
-        };
 
         if (!matched) {
           matched =
-            currentStack.find(checkMatch) ||
-            currentPosts.find(checkMatch) ||
-            (currentInline && checkMatch(currentInline) ? currentInline : undefined);
+            findPostBySlugOrId(currentStack, rawSlug) ||
+            findPostBySlugOrId(currentPosts, rawSlug) ||
+            (currentInline ? findPostBySlugOrId([currentInline], rawSlug) : undefined);
         }
 
         if (matched) {
@@ -879,7 +868,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
         } else {
           void ensureFullCatalogLoaded()
             .then((catalog) => {
-              const cdnMatch = catalog.find(checkMatch);
+              const cdnMatch = findPostBySlugOrId(catalog, rawSlug);
               if (cdnMatch) {
                 setIsDirectClosed(false);
                 if (containerRef.current) {
@@ -889,7 +878,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
                 setDisplayedCount(INITIAL_RECOMMENDED_COUNT);
                 return;
               }
-              return fetch(`/api/posts/${encodeURIComponent(targetSlug)}`)
+              return fetch(`/api/posts/${encodeURIComponent(rawSlug)}`)
                 .then((res) => (res.ok ? res.json() : Promise.reject(res)))
                 .then((data) => {
                   if (data.success && data.post) {

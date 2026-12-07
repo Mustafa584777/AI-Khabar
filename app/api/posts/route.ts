@@ -198,11 +198,9 @@ export async function POST(req: NextRequest) {
     const saved = await ServerStorage.savePost(body, token);
     const fetchedPosts = await ServerStorage.getAdminCatalogPosts();
 
-    // Ensure the just-saved post unconditionally overrides any stale copy by ID or slug
+    // Ensure the just-saved post unconditionally overrides any stale copy by ID
     const savedSlug = getPromptSlug(saved);
-    const filtered = fetchedPosts.filter(
-      (p) => p && p.id !== saved.id && getPromptSlug(p) !== savedSlug
-    );
+    const filtered = fetchedPosts.filter((p) => p && p.id !== saved.id);
     const adminPosts = ServerStorage.applyReconciledPosts([saved, ...filtered], {
       writeLocalJson: shouldPushGitHub,
     });

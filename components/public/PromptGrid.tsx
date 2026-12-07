@@ -8,7 +8,7 @@ import { PromptGridSkeleton } from './PromptCardSkeleton';
 import { SearchX, Filter, Loader2, Sparkles, Wand2, Video } from 'lucide-react';
 import { PromptPost } from '@/types/prompt';
 import { PersonalizationEngine } from '@/lib/personalization';
-import { getPromptSlug, detectPostAspectRatio } from '@/lib/utils';
+import { detectPostAspectRatio } from '@/lib/utils';
 import { isPromptVisibleOnFrontend, isVideoPrompt } from '@/lib/post-visibility';
 import { prepareViewportPromptCards, getCachedImageAspectRatio } from '@/lib/viewport-cache';
 
@@ -286,17 +286,14 @@ export const PromptGrid = () => {
       }
     }
 
-    // Strict deduplication by post ID AND canonical slug to prevent any duplicate prompts from ever showing
+    // Strict deduplication by post ID to prevent duplicate renders while keeping numbered-slug posts
     const seenIds = new Set<string>();
-    const seenSlugs = new Set<string>();
     const uniqueList: PromptPost[] = [];
 
     for (const item of list) {
       if (!item || !item.id) continue;
-      const slug = getPromptSlug(item);
-      if (!seenIds.has(item.id) && !seenSlugs.has(slug)) {
+      if (!seenIds.has(item.id)) {
         seenIds.add(item.id);
-        seenSlugs.add(slug);
         uniqueList.push(item);
       }
     }

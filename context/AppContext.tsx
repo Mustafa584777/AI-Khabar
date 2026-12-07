@@ -26,7 +26,15 @@ import {
   getPlanFeaturesForCycle,
   BillingCycle,
 } from '@/lib/plans';
-import { getPromptSlug, getEmailAvatarUrl, formatPromptForClipboard, slugify } from '@/lib/utils';
+import {
+  getPromptSlug,
+  getEmailAvatarUrl,
+  formatPromptForClipboard,
+  slugify,
+  dedupeAndAssignUniqueSlugs,
+  findPostBySlugOrId,
+  resolveUniquePromptSlug,
+} from '@/lib/utils';
 import { isPromptVisibleOnFrontend } from '@/lib/post-visibility';
 import { fetchPublicCatalogFromCdn, fetchPublicSiteMetaFromCdn } from '@/lib/cdn-catalog';
 import { hydrateCompactPosts } from '@/lib/post-normalizer';
@@ -278,7 +286,10 @@ export const AppProvider = ({
       visitedPromptCacheRef.current.set(slugify(post.slug), post);
     }
     if (post.title) {
-      visitedPromptCacheRef.current.set(slugify(post.title), post);
+      const titleSlug = slugify(post.title);
+      if (titleSlug && (canonicalSlug === titleSlug || !visitedPromptCacheRef.current.has(titleSlug))) {
+        visitedPromptCacheRef.current.set(titleSlug, post);
+      }
     }
   }, []);
 
@@ -362,18 +373,9 @@ export const AppProvider = ({
           targetSlug = decodeURIComponent(targetSlug).toLowerCase().trim();
         } catch {}
 
-        const cached = visitedPromptCacheRef.current.get(targetSlug);
-        if (cached) {
-          setSelectedPostState(cached);
-          return;
-        }
-
-        const matched = postsRef.current.find((p) => {
-          if (p.slug && (p.slug.toLowerCase() === targetSlug || slugify(p.slug) === targetSlug)) return true;
-          if (p.id && p.id.toLowerCase() === targetSlug) return true;
-          if (p.title && (p.title.toLowerCase() === targetSlug || slugify(p.title) === targetSlug)) return true;
-          return false;
-        });
+        const matched =
+          findPostBySlugOrId(postsRef.current, targetSlug) ||
+          visitedPromptCacheRef.current.get(targetSlug);
 
         if (matched) {
           cacheVisitedPrompt(matched);
@@ -1309,22 +1311,18 @@ export const AppProvider = ({
       const hasSha = (u?: string) => Boolean(u && /@[a-f0-9]{40}\//i.test(u));
 
       const byId = new Map<string, PromptPost>();
-      const slugToId = new Map<string, string>();
       const orderedIds: string[] = [];
 
       const upsert = (p: PromptPost, preferIncomingOrder = false) => {
         if (!p || !p.id) return;
         const slug = getPromptSlug(p);
-        const existingIdBySlug = slug ? slugToId.get(slug) : undefined;
-        const targetId = byId.has(p.id) ? p.id : existingIdBySlug || p.id;
-        const existing = byId.get(targetId);
+        const existing = byId.get(p.id);
         if (!existing) {
-          byId.set(targetId, { ...p, slug });
-          if (slug) slugToId.set(slug, targetId);
+          byId.set(p.id, { ...p, slug });
           if (preferIncomingOrder) {
-            orderedIds.unshift(targetId);
+            orderedIds.unshift(p.id);
           } else {
-            orderedIds.push(targetId);
+            orderedIds.push(p.id);
           }
           return;
         }
@@ -1334,14 +1332,14 @@ export const AppProvider = ({
           incomingVer > existingVer ||
           (incomingVer === existingVer && hasSha(p.imageUrl) && !hasSha(existing.imageUrl))
         ) {
-          byId.set(targetId, { ...existing, ...p, id: targetId, slug });
+          byId.set(p.id, { ...existing, ...p, id: p.id, slug });
         }
       };
 
       for (const item of base) upsert(item, false);
       for (const item of incoming) upsert(item, true);
 
-      return orderedIds.map((id) => byId.get(id)!).filter(Boolean);
+      return dedupeAndAssignUniqueSlugs(orderedIds.map((id) => byId.get(id)!).filter(Boolean));
     };
 
     if (isFullCatalogLoaded && postsRef.current.length > INITIAL_FEED_POSTS.length) {
@@ -2314,18 +2312,7 @@ export const AppProvider = ({
               if (res.ok && !isSavingRef.current) {
                 const data = await res.json();
                 if (data.success && Array.isArray(data.posts)) {
-                  const seenSlugs = new Set<string>();
-                  const seenIds = new Set<string>();
-                  const cleanList: PromptPost[] = [];
-                  for (const p of data.posts) {
-                    if (!p || !p.id) continue;
-                    const slug = getPromptSlug(p);
-                    if (!seenIds.has(p.id) && !seenSlugs.has(slug)) {
-                      seenIds.add(p.id);
-                      seenSlugs.add(slug);
-                      cleanList.push({ ...p, slug });
-                    }
-                  }
+                  const cleanList = dedupeAndAssignUniqueSlugs(data.posts as PromptPost[]);
                   const withLocalPending = StorageService.applyPendingChangesToPosts(cleanList, true);
                   setAdminPosts(withLocalPending);
                   const publishedClean = withLocalPending.filter((p) => p.status === 'published');
@@ -2907,7 +2894,8 @@ export const AppProvider = ({
   const savePost = async (post: PromptPost): Promise<PromptPost> => {
     isSavingRef.current = true;
     const now = new Date().toISOString();
-    const postSlug = getPromptSlug(post);
+    const knownPosts = adminPosts.length > 0 ? adminPosts : posts;
+    const postSlug = resolveUniquePromptSlug(getPromptSlug(post), knownPosts, post.id);
     const optimisticPost: PromptPost = {
       ...post,
       slug: postSlug,
@@ -2919,7 +2907,7 @@ export const AppProvider = ({
 
     // Immediate optimistic local update for BOTH admin CMS and public catalog
     setAdminPosts((prev) => {
-      const idx = prev.findIndex((p) => p.id === optimisticPost.id || (postSlug && getPromptSlug(p) === postSlug));
+      const idx = prev.findIndex((p) => p.id === optimisticPost.id);
       if (idx >= 0) {
         const updated = [...prev];
         updated[idx] = { ...updated[idx], ...optimisticPost, slug: postSlug };
@@ -2932,7 +2920,7 @@ export const AppProvider = ({
       if (optimisticPost.status !== 'published') {
         next = prev.filter((p) => p.id !== optimisticPost.id);
       } else {
-        const idx = prev.findIndex((p) => p.id === optimisticPost.id || (postSlug && getPromptSlug(p) === postSlug));
+        const idx = prev.findIndex((p) => p.id === optimisticPost.id);
         if (idx >= 0) {
           next = [...prev];
           next[idx] = { ...next[idx], ...optimisticPost, slug: postSlug };
@@ -2957,18 +2945,7 @@ export const AppProvider = ({
         const savedPost: PromptPost = data.post || optimisticPost;
         StorageService.savePendingPostEdit(savedPost);
 
-        const seenSlugs = new Set<string>();
-        const seenIds = new Set<string>();
-        const cleanPosts: PromptPost[] = [];
-        for (const p of data.posts) {
-          if (!p || !p.id) continue;
-          const slug = getPromptSlug(p);
-          if (!seenIds.has(p.id) && !seenSlugs.has(slug)) {
-            seenIds.add(p.id);
-            seenSlugs.add(slug);
-            cleanPosts.push({ ...p, slug });
-          }
-        }
+        const cleanPosts = dedupeAndAssignUniqueSlugs(data.posts as PromptPost[]);
         const mergedWithPending = StorageService.applyPendingChangesToPosts(cleanPosts, true);
         setAdminPosts(mergedWithPending);
         const publishedClean = mergedWithPending.filter((p) => p.status === 'published');
