@@ -1130,7 +1130,7 @@
   },
   {
     "isPremium": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@0ad8c1b7b8a5a9a9fcf8e6ad687b7e129a3001d5/prompts/prompt-seen-gemini-boy.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@e400796f9ba6dc711d6274506cef7f6d420eba02/prompts/prompt-seen-gemini-boy.jpg",
     "imageFileName": "prompt-seen-gemini-boy.webp",
     "preferredAi": "Gemini",
     "imageAlt": "prompt seen gemini boy",
@@ -1191,7 +1191,7 @@
   },
   {
     "imageFileName": "prompt-seen-girl-prompt.webp",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@0ad8c1b7b8a5a9a9fcf8e6ad687b7e129a3001d5/prompts/prompt-seen-girl-prompt.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@e400796f9ba6dc711d6274506cef7f6d420eba02/prompts/prompt-seen-girl-prompt.jpg",
     "imageHeight": 1536,
     "imageAlt": "prompt seen girl prompt",
     "isNoIndex": false,
@@ -13791,16 +13791,21 @@
   },
   {
     "tags": [
+      "AI Portrait",
+      "Luxury Lifestyle",
+      "Dubai Skyline",
+      "Hyperrealistic",
+      "Face Swap",
+      "Cinematic Photography",
+      "Summer Fashion",
       "Lifestyle Photography",
       "Golden Hour",
-      "Dubai Skyline",
       "Luxury Living",
       "Portrait Photography",
-      "Mens Fashion",
-      "Travel Influencer Style"
+      "Mens Fashion"
     ],
     "imageAlt": "Dubai Skyline Luxury Lifestyle Portrait",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788506550857.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a889b3db8bcadbd06a164df37375199a17fdc8e7/prompts/dubai-skyline-luxury-lifestyle-portrait.webp",
     "parameters": {
       "isPremium": false
     },
@@ -13811,18 +13816,19 @@
     "isTrending": false,
     "slug": "dubai-skyline-luxury-lifestyle-portrait",
     "variables": [],
-    "category": "Lifestyle & Travel Photography",
+    "category": "Lifestyle & Portrait Photography",
     "promptText": "Maintain the exact facial identity of the uploaded user photo and transform the user into a hyper-realistic luxury portrait standing at an infinity pool edge overlooking Dubai skyline. The user wears a premium summer outfit, relaxed posture. The camera is behind the user while they slightly turn face toward camera, creating depth. Water reflections and skyline remain crystal clear with no blur. Add subtle aesthetic water ripple glow for richness. Lighting is natural sunset glow reflecting on skin and water. Ultra-realistic cinematic clarity.Clear Sharp face. Quality: 8K. Aspect ratio 3:4",
     "isPremium": false,
     "imageHeight": 1536,
     "isFeatured": false,
-    "updatedAt": "2026-11-05T12:02:20.930Z",
+    "updatedAt": "2026-12-07T04:40:44.781Z",
     "additionalImages": [],
     "imageWidth": 1024,
     "preferredGender": [
-      "male",
-      "female"
-    ]
+      "male"
+    ],
+    "imageFileName": "dubai-skyline-luxury-lifestyle-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "isNoIndex": true,
@@ -13835,7 +13841,7 @@
     "isFeatured": false,
     "negativePrompt": "",
     "imageWidth": 1024,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788506500852.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a7c94b578272c2e619bd188e0b170af197823662/prompts/dramatic-red-rim-light-cinematic-portrait.webp",
     "tags": [
       "Cinematic Lighting",
       "Rim Lighting",
@@ -13845,7 +13851,7 @@
       "Studio Portrait",
       "Sharp Focus"
     ],
-    "updatedAt": "2026-11-05T12:02:18.536Z",
+    "updatedAt": "2026-12-07T04:43:31.808Z",
     "additionalImages": [],
     "variables": [],
     "parameters": {
@@ -13855,9 +13861,10 @@
     "title": "Dramatic Red Rim-Light Cinematic Portrait",
     "isPremium": false,
     "preferredGender": [
-      "male",
-      "female"
-    ]
+      "male"
+    ],
+    "imageFileName": "dramatic-red-rim-light-cinematic-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "isNoIndex": true,
@@ -13869,48 +13876,60 @@
     "additionalImages": [],
     "title": "Golden Hour Ethnic Portrait Photography",
     "imageWidth": 1024,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788506493714.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@b63ab91632e7d91fe27eb245ca6eb037c88ae287/prompts/golden-hour-ethnic-portrait-photography.webp",
     "isFeatured": false,
     "id": "prompt-1788506531675",
     "imageHeight": 1536,
     "tags": [
+      "Portrait Photography",
+      "Golden Hour Portrait",
+      "Ethnic Fashion",
+      "Saree Photoshoot",
+      "Realistic Portrait",
+      "Autumn Photography",
+      "Identity Preservation",
       "Saree",
       "Golden Hour",
-      "Portrait Photography",
-      "Ethnic Fashion",
       "Bokeh",
       "Cinematic Lighting",
       "Autumn Aesthetic"
     ],
-    "updatedAt": "2026-11-05T12:02:15.455Z",
+    "updatedAt": "2026-12-07T04:43:45.298Z",
     "variables": [],
     "parameters": {
       "isPremium": false
     },
     "isPremium": false,
-    "category": "Fashion & Editorial Photography",
+    "category": "Photorealistic & Portraits",
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "golden-hour-ethnic-portrait-photography.webp",
+    "affiliateProducts": []
   },
   {
     "additionalImages": [],
-    "updatedAt": "2026-11-02T07:48:29.163Z",
+    "updatedAt": "2026-12-07T04:47:14.596Z",
     "negativePrompt": "",
     "parameters": {
       "isPremium": true
     },
     "variables": [],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788506452591.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@6a4d4b58c3ff2b93a23cd73646545799092fb75d/prompts/luxury-lifestyle-portrait-the-modern-professional.webp",
     "tags": [
       "Luxury Lifestyle",
+      "Professional Portrait",
+      "High-fashion Photography",
+      "Golden Hour Aesthetic",
+      "Editorial Style",
+      "Automotive Photography",
+      "Modern Professional",
       "Mens Fashion",
       "Editorial Portrait",
       "Golden Hour",
       "Supercar",
-      "Professional Photography",
-      "Photorealistic"
+      "Professional Photography"
     ],
     "isPremium": true,
     "imageAlt": "Luxury Lifestyle Portrait: The Modern Professional",
@@ -13926,16 +13945,18 @@
     "title": "Luxury Lifestyle Portrait: The Modern Professional",
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "luxury-lifestyle-portrait-the-modern-professional.webp",
+    "affiliateProducts": []
   },
   {
-    "updatedAt": "2026-11-27T10:44:50.053Z",
+    "updatedAt": "2026-12-07T04:50:09.954Z",
     "slug": "ethereal-romance-cinematic-couple-portrait-in-sakura-spring",
     "imageAlt": "Ethereal Romance: Cinematic Couple Portrait in Sakura Spring",
     "isFeatured": false,
     "isPremium": true,
     "imageHeight": 1536,
-    "promptText": "Create an ultra realistic dreamy romantic couple portrait featuring the uploaded male and female users standing back-to-back while looking in opposite directions, with both faces clearly visible and beautifully illuminated. Preserve both users’ exact real facial identities perfectly including realistic skin texture, natural eyes, authentic facial features, hairstyle details, and natural expressions with DSLR-level realism.\n\nPlace the couple in a magical soft pink blossom environment filled with delicate cherry blossom flowers, dreamy bokeh lights, floating petals, and romantic pastel tones. The female should face gently toward the left side with a soft peaceful smile, while the male looks thoughtfully toward the right side, creating an emotional and cinematic composition. Maintain a small distance between their faces while keeping them visually connected through lighting and atmosphere.\n\nAdd a hidden warm backlight positioned directly behind the couple. The actual light source must never be visible, but it should create a luminous glowing halo around their hair, shoulders, body edges, and overall silhouette. Blend this glow naturally into the dreamy atmosphere to create an angelic romantic effect.\n\nFill the entire frame with floating pink glowing particles, soft light orbs, dreamy sparkles, translucent pink petals, and subtle magical light elements hovering throughout the image. Add soft bloom lighting, creamy depth of field, pastel highlights, cinematic haze, and gentle lens flare effects for a luxurious fairytale aesthetic.\n\nInclude elegant romantic handwritten text in soft pink cursive typography near the upper area of the image, featuring short romantic phrases such as: “Thank You My Love” “You Are My Favorite Dream” “Forever In My Heart” The text should feel delicate, premium, and naturally integrated into the scene.\n\nUse soft blush pink, warm ivory, peach, and pastel rose color grading throughout the image. Maintain ultra soft contrast, glowing skin highlights, dreamy atmospheric depth, realistic shadows, premium wedding-photography aesthetics, and emotional storytelling. The entire image should feel like a romantic dream, filled with warmth, love, elegance, and magical cinematic beauty.\n\nAspect ratio 3:4. Add “prompts.toolimg.online” as a small watermark at the bottom-left corner, thin elegant cursive strokes, soft white color, subtle premium handwritten signature style, slight transparency, blends naturally into the image.",
+    "promptText": "Create an ultra realistic dreamy romantic couple portrait featuring the uploaded male and female users standing back-to-back while looking in opposite directions, with both faces clearly visible and beautifully illuminated. Preserve both users’ exact real facial identities perfectly including realistic skin texture, natural eyes, authentic facial features, hairstyle details, and natural expressions with DSLR-level realism.\n\nPlace the couple in a magical soft pink blossom environment filled with delicate cherry blossom flowers, dreamy bokeh lights, floating petals, and romantic pastel tones. The female should face gently toward the left side with a soft peaceful smile, while the male looks thoughtfully toward the right side, creating an emotional and cinematic composition. Maintain a small distance between their faces while keeping them visually connected through lighting and atmosphere.\n\nAdd a hidden warm backlight positioned directly behind the couple. The actual light source must never be visible, but it should create a luminous glowing halo around their hair, shoulders, body edges, and overall silhouette. Blend this glow naturally into the dreamy atmosphere to create an angelic romantic effect.\n\nFill the entire frame with floating pink glowing particles, soft light orbs, dreamy sparkles, translucent pink petals, and subtle magical light elements hovering throughout the image. Add soft bloom lighting, creamy depth of field, pastel highlights, cinematic haze, and gentle lens flare effects for a luxurious fairytale aesthetic.\n\nInclude elegant romantic handwritten text in soft pink cursive typography near the upper area of the image, featuring short romantic phrases such as: “Thank You My Love” “You Are My Favorite Dream” “Forever In My Heart” The text should feel delicate, premium, and naturally integrated into the scene.\n\nUse soft blush pink, warm ivory, peach, and pastel rose color grading throughout the image. Maintain ultra soft contrast, glowing skin highlights, dreamy atmospheric depth, realistic shadows, premium wedding-photography aesthetics, and emotional storytelling. The entire image should feel like a romantic dream, filled with warmth, love, elegance, and magical cinematic beauty.\n\nAspect ratio 3:4.",
     "tags": [
       "Romance",
       "Couple Portrait",
@@ -13946,7 +13967,7 @@
       "Ethereal",
       "Love"
     ],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@4d09e123187af0bc811ff6e33036400cb7225e13/prompts/ethereal-romance-cinematic-couple-portrait-in-sakura-spring.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@1230fac96f4b142ab218f40bfb2e35dade5b4aeb/prompts/ethereal-romance-cinematic-couple-portrait-in-sakura-spring.webp",
     "isTrending": false,
     "parameters": {
       "isPremium": true
@@ -13970,12 +13991,12 @@
     "parameters": {
       "isPremium": false
     },
-    "updatedAt": "2026-11-05T12:02:12.355Z",
+    "updatedAt": "2026-12-07T04:50:54.600Z",
     "title": "Serene Mountain Hillside Portrait",
     "imageHeight": 1536,
     "negativePrompt": "",
     "variables": [],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788506399695.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@3985402b6ac26492512aba8bcdc6aa2977627af5/prompts/serene-mountain-hillside-portrait.webp",
     "id": "prompt-1788506435643",
     "isPremium": false,
     "slug": "serene-mountain-hillside-portrait",
@@ -13999,7 +14020,9 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "serene-mountain-hillside-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "slug": "modern-fashion-editorial-composite-portrait",
@@ -14011,20 +14034,24 @@
     "isFeatured": false,
     "imageAlt": "Modern Fashion Editorial Composite Portrait",
     "isTrending": false,
-    "updatedAt": "2026-11-05T12:02:10.988Z",
+    "updatedAt": "2026-12-07T04:52:44.961Z",
     "promptText": "IMPORTANT – FACE LOCK / IDENTITY PRESERVATION:\n\nUse the uploaded user's photo as the ONLY facial identity reference. Preserve the exact recognizable facial identity, facial proportions, eyes, eyebrows, nose, lips, jawline, skin tone, hairstyle, facial hair and natural imperfections across ALL appearances of the subject.\n\nCreate a premium photorealistic fashion/editorial composite featuring THREE versions of the SAME user, all clearly recognizable as the same person.\n\nCOMPOSITION:\n\nCreate a vertical 4:5 poster-style composition.\n\nMAIN CENTRAL FIGURE:\nFull-body version of the user standing confidently in the center. Body facing slightly toward the right. Both hands placed naturally inside the trouser pockets. One leg slightly positioned forward. Head turned toward the right with a confident side-looking expression.\n\nBOTTOM-RIGHT:\nLarge close-up portrait of the same user from chest-up, wearing sunglasses and looking toward the left. Expression calm and confident.\n\nUPPER-LEFT:\nLarge semi-transparent oversized portrait of the same user in side profile, facing toward the left. This portrait should blend subtly into the background.\n\nALL THREE FACES MUST REPRESENT THE SAME USER'S EXACT IDENTITY.\n\nOUTFIT — COMPLETELY CHANGE FROM REFERENCE:\nDress all versions in a sophisticated monochrome charcoal-black fashion look.\n\nCentral figure:\nBlack satin-finish relaxed-fit shirt with sleeves rolled to the forearms, tucked loosely into tailored charcoal trousers, black leather loafers, minimalist silver watch and thin silver chain.\n\nBottom-right close-up:\nSame black shirt with slightly open collar.\n\nUpper-left portrait:\nSame outfit, maintaining visual continuity.\n\nBACKGROUND:\nModern abstract editorial studio background transitioning from deep cobalt blue on the left into rich violet and purple on the right.\n\nAdd subtle geometric interface-inspired elements:\nthin white circles, fine horizontal lines, small dotted grids, minimal rectangular outlines, tiny geometric marks and subtle technical design accents.\n\nLIGHTING:\nStrong controlled studio lighting.\n\nCool blue key light from the left.\nSoft purple/magenta fill light from the right.\nSubtle rim light around hair and shoulders.\nGentle glow around the central figure's silhouette.\nControlled highlights on sunglasses and clothing.\n\nCOLOR GRADING:\nDeep cobalt blue shadows transitioning into saturated violet and purple highlights. High contrast but clean skin tones. Slight magenta-blue split-toning. Premium fashion-editorial finish with subtle luminous highlights.\n\nEFFECTS:\nVery subtle atmospheric glow, clean digital gradients, soft light bloom, crisp subject separation and polished editorial retouching while retaining realistic skin texture.\n\nCAMERA:\nHigh-end fashion photography aesthetic, realistic full-frame camera perspective, detailed facial texture, sharp central subject, controlled depth of field.\n\nThe final result should look like a professionally designed fashion campaign poster rather than a simple collage.\n\nNEGATIVE PROMPT:\ndifferent faces, inconsistent identity, face swap, altered facial structure, cartoon, anime, CGI, 3D render, plastic skin, distorted anatomy, extra limbs, extra fingers, duplicate facial features, unrealistic sunglasses, messy composition, random objects, excessive glow, oversaturation, low resolution, text errors, watermark.",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788506392902.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@35ef868a533edfd7cb305332bf03338a2529780d/prompts/modern-fashion-editorial-composite-portrait.webp",
     "imageHeight": 1536,
     "id": "prompt-1788506422387",
     "tags": [
+      "Editorial Portrait",
+      "Fashion Photography",
+      "Identity Preservation",
+      "Composite Photography",
+      "Photorealistic",
+      "Style Transfer",
+      "Model Portfolio",
       "Editorial",
       "Minimalist",
       "Composite",
       "Masculine",
-      "Studio",
-      "Gradient",
-      "Graphic-design",
-      "High-fashion"
+      "Studio"
     ],
     "parameters": {
       "isPremium": false
@@ -14035,20 +14062,27 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "modern-fashion-editorial-composite-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "additionalImages": [],
-    "category": "Lifestyle Photography",
+    "category": "Photorealistic & Portraits",
     "isFeatured": false,
     "tags": [
-      "Outdoor Portrait",
+      "Portrait Photography",
+      "Photorealistic Portrait",
+      "Mountain Meadow",
       "Nature Photography",
-      "Candid Style",
-      "Mountain Scenery",
+      "AI Art",
+      "High Detail",
       "Cinematic Lighting",
-      "Travel Photography",
-      "Soft Aesthetic"
+      "Outdoor Portrait",
+      "High Resolution Photography",
+      "Realistic AI Art",
+      "Candid Style",
+      "Mountain Scenery"
     ],
     "imageWidth": 1024,
     "isTrending": false,
@@ -14061,18 +14095,20 @@
     },
     "isPremium": false,
     "title": "Serene Mountain Meadow Portrait Prompt",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788506307909.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@8ace97450da9dc90e1784adb211634a4950085c6/prompts/serene-mountain-meadow-portrait-prompt.webp",
     "slug": "serene-mountain-meadow-portrait-prompt",
     "variables": [],
     "negativePrompt": "",
-    "updatedAt": "2026-11-05T12:02:08.329Z",
+    "updatedAt": "2026-12-07T04:53:54.233Z",
     "imageHeight": 1536,
     "preferredGender": [
       "female"
-    ]
+    ],
+    "imageFileName": "serene-mountain-meadow-portrait-prompt.webp",
+    "affiliateProducts": []
   },
   {
-    "updatedAt": "2026-11-04T04:21:05.004Z",
+    "updatedAt": "2026-12-07T04:51:05.003Z",
     "slug": "high-octane-precision-professional-sportbike-photography",
     "title": "High-Octane Precision: Professional Sportbike Photography",
     "id": "prompt-1788506359708",
@@ -14083,17 +14119,21 @@
       "isPremium": true
     },
     "imageHeight": 1536,
-    "category": "Lifestyle Photography",
+    "category": "Photorealistic & Portraits",
     "variables": [],
     "tags": [
+      "Hyper-realistic",
       "Sportbike",
       "Motorcycle Photography",
+      "Action Portrait",
+      "Face Swap",
+      "Dynamic Angle",
+      "8K",
       "Automotive Action",
       "Speed And Motion",
       "Coastal Highway",
       "Cinematic Lighting",
-      "High-performance Vehicle",
-      "Hyper-realistic"
+      "High-performance Vehicle"
     ],
     "isTrending": false,
     "promptText": "Maintain the exact facial identity of the uploaded user photo and transform the user into a hyper-realistic action shot leaning a superbike while taking a sharp turn on a road during daytime. The user wears a riding suit and the face clearly visible, maintaining identity. The angle is captured from a low front corner perspective, enhancing the dynamic 3D effect. Sunlight reflects off the road and bike with realistic highlights. The user shows intense focus and control. Add white calligraphy keyword “Precision”. Ultra-realistic textures with no blur. Clear Sharp face. Quality: 8K. Aspect ratio 3:4. Add a 8px watermark text 'geminipromptgenerator.online' on bottom left side of image in cursive writing.",
@@ -14101,11 +14141,13 @@
     "imageAlt": "High-Octane Precision: Professional Sportbike Photography",
     "imageWidth": 1024,
     "isFeatured": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788506295169.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@275a88b33d6530e4d85abc8bff442c43dcbc7916/prompts/high-octane-precision-professional-sportbike-photography.webp",
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "high-octane-precision-professional-sportbike-photography.webp",
+    "affiliateProducts": []
   },
   {
     "isPremium": true,
@@ -14114,25 +14156,30 @@
     },
     "variables": [],
     "id": "prompt-1788506278314",
-    "updatedAt": "2026-11-02T07:48:33.904Z",
+    "updatedAt": "2026-12-07T04:54:09.310Z",
     "slug": "urban-beast-cinematic-street-lifestyle-portrait",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1788506240862.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@e400796f9ba6dc711d6274506cef7f6d420eba02/prompts/urban-beast-cinematic-street-lifestyle-portrait.webp",
     "title": "Urban Beast: Cinematic Street Lifestyle Portrait",
     "imageAlt": "Urban Beast: Cinematic Street Lifestyle Portrait",
     "negativePrompt": "",
     "imageWidth": 1024,
     "isFeatured": false,
     "tags": [
+      "Hyper-realistic Portrait",
+      "Streetwear Style",
+      "Motorcycle Photography",
+      "Cinematic Urban",
+      "AI Face Swap",
+      "Yamaha Mt-15",
+      "Lifestyle Portrait",
       "Motorcycle Lifestyle",
       "Street Style",
       "Mens Fashion",
       "Urban Photography",
-      "Cinematic Portrait",
-      "Editorial Aesthetic",
-      "Sharp Focus"
+      "Cinematic Portrait"
     ],
     "imageHeight": 1536,
-    "category": "Fashion & Editorial Photography",
+    "category": "Photorealistic & Portraits",
     "additionalImages": [],
     "isTrending": false,
     "promptText": "Maintain the exact facial identity of the uploaded user photo and transform the user into a hyper-realistic portrait standing beside a Yamaha MT-15, leaning slightly on the bike in a modern city street during daylight. The user wears streetwear outfit with sunglasses and sneakers, showing bold attitude. The camera captures a side angle with slight depth from behind the bike, giving a cinematic 3D feel. Sunlight creates natural highlights on the bike and face. The user looks directly at the camera with confidence. Add elegant white calligraphy text “Urban Beast” in the frame. No blur, all details crisp and realistic. Clear Sharp face. Quality: 8K. Aspect ratio 3:4.",
@@ -14140,7 +14187,9 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "urban-beast-cinematic-street-lifestyle-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "parameters": {
