@@ -1,5 +1,102 @@
 [
   {
+    "id": "prompt-1796620843666",
+    "title": "Monochromatic Masculine Portrait: Cinematic Studio Noir",
+    "slug": "monochromatic-masculine-portrait-cinematic-studio-noir",
+    "category": "Photorealistic & Portraits",
+    "promptText": "SUBJECT: A striking, ethnically ambiguous young man with sharp, angular facial features, sculpted jawline, and high cheekbones. His skin possesses realistic, pores-visible micro-texture with subtle, natural skin imperfections and matte finish. EXPRESSION & GAZE: The subject maintains a cool, stoic, and confident expression, eyes hidden behind dark sunglasses, gazing directly toward the camera with a sense of nonchalant authority. POSE & BODY LANGUAGE: Close-up head-and-shoulders portrait, head held perfectly straight and centered, shoulders square to the frame, conveying a composed, high-fashion attitude. COMPOSITION & FRAMING: Vertical composition, tight chest-up crop, subject perfectly centered, ample headroom, creating a classic studio portrait aesthetic. CAMERA & OPTICS: Captured with an 85mm lens at f/8 for tack-sharp facial clarity while maintaining a soft, subtle drop-off in focus towards the ears, professional studio photography style. CLOTHING & ACCESSORIES: Wearing a simple, high-quality, deep black crew-neck t-shirt made of soft, matte cotton fabric. He wears sleek, narrow rectangular black-framed sunglasses with dark lenses that hide his eyes. HAIR: Thick, voluminous, jet-black hair styled in a modern, slightly tousled pompadour, neatly swept back with natural texture and subtle sheen. LIGHTING & SHADOWS: Dramatic chiaroscuro studio lighting, key light from the upper front creating soft, defining highlights along the brow, nose bridge, and jawline, with deep, moody, well-controlled shadows shaping the contours of his face and neck. BACKGROUND & ENVIRONMENT: A solid, neutral grey backdrop with subtle vignette and texture, typical of professional portrait studio environments, ensuring no distractions. COLOR PALETTE & COLOR GRADING: Strictly monochromatic black and white aesthetic, deep blacks, rich mid-tones, bright, clean highlights, high contrast, film-noir inspired grading. IMAGE TEXTURE & PHOTOGRAPHIC CHARACTER: Crisp detail, subtle organic film grain, clean sensor data, professional studio portrait, hyper-realistic, 8k resolution, aspect ratio 3:4",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@dbf8e2615e512c0196b987249677820f5c6a7ca5/prompts/1000132574.webp",
+    "imageAlt": "Monochromatic Masculine Portrait: Cinematic Studio Noir",
+    "imageFileName": "monochromatic-masculine-portrait-cinematic-studio-noir.webp",
+    "additionalImages": [],
+    "variables": [],
+    "tags": [
+      "Black And White Portrait",
+      "Masculine Editorial",
+      "Minimalist Fashion",
+      "Studio Photography",
+      "Cinematic Noir",
+      "High Fashion Portrait",
+      "Sharp Focus"
+    ],
+    "isPremium": false,
+    "isNoIndex": true,
+    "preferredAi": "Gemini",
+    "preferredGender": [
+      "male"
+    ],
+    "affiliateProducts": [],
+    "parameters": {
+      "isPremium": false
+    },
+    "updatedAt": "2026-12-07T05:20:43.724Z"
+  },
+  {
+    "id": "prompt-1796620774058",
+    "title": "Vectorized Minimalist Portrait",
+    "slug": "vectorized-minimalist-portrait",
+    "category": "Digital Art & Creative Illustration",
+    "promptText": "Masterpiece digital illustration of user with olive skin and dark, voluminous, styled hair. The subject is wearing modern, thin-rimmed hexagonal sunglasses with light blue-tinted lenses, looking directly at the viewer with a subtle, charismatic smile. He is dressed in a crisp, white collared shirt with the top button undone, creating a clean and sharp look. The art style is polished, high-fidelity vector illustration, characterized by clean lines, smooth color gradients, and minimal, stylized shading that emphasizes his facial structure without being overly textured. The background is a vibrant, uniform cyan-blue, creating a strong contrast with his dark hair and white shirt. The overall image has a clean, editorial feel, perfect for a high-end fashion magazine profile, featuring vibrant, saturated colors and a sharp, focused appearance, aspect ratio 3:4",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a4833881a5227693910483e883d296aa2acab928/prompts/1000132630.webp",
+    "imageAlt": "Vectorized Minimalist Portrait",
+    "imageFileName": "vectorized-minimalist-portrait.webp",
+    "additionalImages": [],
+    "variables": [],
+    "tags": [
+      "Vectorart",
+      "Digitalillustration",
+      "Minimalistportrait",
+      "Cleanline",
+      "Moderngraphicdesign",
+      "Stylizedportrait",
+      "Popartinfluenced"
+    ],
+    "isPremium": true,
+    "isNoIndex": true,
+    "preferredAi": "ChatGPT",
+    "preferredGender": [
+      "male"
+    ],
+    "affiliateProducts": [],
+    "parameters": {
+      "isPremium": true
+    },
+    "updatedAt": "2026-12-07T05:19:34.139Z"
+  },
+  {
+    "id": "prompt-1796620718468",
+    "title": "The Dapper Noir: Cinematic Gentleman Portrait",
+    "slug": "the-dapper-noir-cinematic-gentleman-portrait",
+    "category": "Fashion & Editorial Photography",
+    "promptText": "A high-end, studio-lit portrait of user displaying a confident, mysterious, and contemplative expression. He is wearing classic black sunglasses, looking slightly downward while his right hand is raised to his mouth, fingers gently touching his chin in a thoughtful pose. He is dressed in a sophisticated three-piece charcoal grey suit with vertical pinstripes, featuring a tailored fit, a crisp white dress shirt with a stiff collar, and a deep burgundy red necktie. A clean white pocket square is perfectly folded in his chest pocket. His hair is thick, dark, and styled with natural, voluminous, wavy texture. The lighting is cinematic, utilizing a dramatic Rembrandt style with a soft key light on his face and subtle rim lighting that emphasizes his silhouette against a rich, textured, dark crimson-to-black gradient backdrop. The atmosphere is moody and luxurious, reminiscent of classic fashion magazine photography. Captured with an 85mm portrait lens, f/2.8 aperture, creating a sharp focus on the subject with a subtle, creamy depth of field. The color palette is dominated by dark charcoal, deep burgundy, and sharp white highlights, with high-quality film grain texture, natural skin micro-details, and professional color grading for a premium finish, aspect ratio 3:4",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@c0796c6c7c2e8f4f6b286e35227843f2bce18fed/prompts/1000132656.webp",
+    "imageAlt": "The Dapper Noir: Cinematic Gentleman Portrait",
+    "imageFileName": "the-dapper-noir-cinematic-gentleman-portrait.webp",
+    "additionalImages": [],
+    "variables": [],
+    "tags": [
+      "Gentleman Portrait",
+      "Pinstripe Suit",
+      "Editorial Photography",
+      "Dramatic Lighting",
+      "Luxury Fashion",
+      "Cinematic Portrait",
+      "High-end Studio Photography",
+      "Moody Aesthetic"
+    ],
+    "isPremium": false,
+    "isNoIndex": true,
+    "preferredGender": [
+      "male"
+    ],
+    "affiliateProducts": [],
+    "parameters": {
+      "isPremium": false
+    },
+    "updatedAt": "2026-12-07T05:19:51.039Z",
+    "preferredAi": "Gemini"
+  },
+  {
     "id": "prompt-1796619868434",
     "title": "Minimalist Mediterranean Summer Editorial ChatGPT Prompt",
     "slug": "minimalist-mediterranean-summer-editorial-chatgpt-prompt",
@@ -29,7 +126,7 @@
     "parameters": {
       "isPremium": false
     },
-    "updatedAt": "2026-12-07T05:04:28.555Z"
+    "updatedAt": "2026-12-07T05:20:03.430Z"
   },
   {
     "id": "prompt-1796619800591",
@@ -85,7 +182,7 @@
       "Clean-girl-aesthetic"
     ],
     "isPremium": true,
-    "isNoIndex": false,
+    "isNoIndex": true,
     "preferredAi": "Gemini",
     "preferredGender": [
       "female"
@@ -94,7 +191,7 @@
     "parameters": {
       "isPremium": true
     },
-    "updatedAt": "2026-12-07T05:01:09.531Z"
+    "updatedAt": "2026-12-07T05:16:11.676Z"
   },
   {
     "id": "prompt-1796619563726",
@@ -150,17 +247,17 @@
       "Hyper-realistic",
       "Cinematic-portraiture"
     ],
-    "isPremium": false,
-    "isNoIndex": false,
+    "isPremium": true,
+    "isNoIndex": true,
     "preferredAi": "Gemini",
     "preferredGender": [
       "female"
     ],
     "affiliateProducts": [],
     "parameters": {
-      "isPremium": false
+      "isPremium": true
     },
-    "updatedAt": "2026-12-07T04:59:43.988Z"
+    "updatedAt": "2026-12-07T05:16:24.360Z"
   },
   {
     "id": "prompt-1796126556077",
@@ -421,100 +518,6 @@
     },
     "preferredGender": [
       "male"
-    ]
-  },
-  {
-    "additionalImages": [],
-    "promptText": "A professional portrait of user wearing sunglasses on his head, dressed in a crisp black button-down shirt with the sleeves rolled up and light grey relaxed-fit denim trousers. He is sitting on a polished, mirror-finish chrome Royal Enfield motorcycle fuel tank, with one feet on the footrest near engine and other touching the ground. One hands gripping the the handle bar, looking on the opposite side of bike away from camera. The background is a lake with mountains. The lighting is soft and natural, realistic natural dispersed sunlight reflecting off the metallic surface of the bike. High-end portrait photography style, no depth,blur, focus or Bokeh effect, organic textures, hyper-realistic, detailed skin pores and hair texture, aspect ratio 3:4",
-    "imageAlt": "Royal Enfield bike prompt",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@3996d8db927bcdd56f14a1db90d614be2bd54a63/prompts/royal-enfield-bike-prompt.jpg",
-    "isNoIndex": false,
-    "slug": "royal-enfield-bike-prompt",
-    "id": "prompt-1795329550400",
-    "isPremium": false,
-    "variables": [],
-    "affiliateProducts": [],
-    "title": "Royal Enfield bike prompt",
-    "parameters": {
-      "isPremium": false
-    },
-    "imageFileName": "royal-enfield-bike-prompt.webp",
-    "updatedAt": "2026-11-25T19:40:52.733Z",
-    "tags": [
-      "Travel Photography",
-      "Royal Enfield",
-      "Motorcycle Adventure",
-      "Himalayan Landscape",
-      "Lifestyle Portrait",
-      "Editorial Style",
-      "Men's Fashion",
-      "Adventure Aesthetic",
-      "Royal Enfield Bike"
-    ],
-    "category": "Vehicles & Automotive",
-    "preferredGender": [
-      "male"
-    ]
-  },
-  {
-    "isNoIndex": true,
-    "id": "prompt-1795329464957",
-    "category": "Lifestyle & Portrait Photography",
-    "promptText": "A top diagonal medium shot of a young man with dark, messy hair and a sharp, thoughtful face standing perfectly still in the center of a chaotic, rushing crowd, the crowd is rendered in a heavy, ethereal motion blur creating a sense of rapid movement around the static subject. The subject is wearing a high-quality matte black insulated down puffer jacket with a prominent collar and a small subtle logo on the chest, his hands are tucked deep inside his pockets. The expression is stoic, introspective, and slightly detached, gaze fixed away from the camera. The scene is shot with a 50mm lens at a wide aperture to isolate the subject, sharp focus on the face with intricate skin texture and fine details in the hair. The environment is an urban street, gloomy and overcast with a cold, desaturated color palette dominated by charcoal grays, deep blacks, and muted blues. Lighting is soft and directional, highlighting the subject's features while creating deep, soft shadows. The overall aesthetic is cinematic, moody, and melancholy, 35mm film grain, hyper-realistic, high contrast, aspect ratio 3:4",
-    "tags": [
-      "Street Photography",
-      "Motion Blur",
-      "Cinematic Portrait",
-      "Urban Aesthetic",
-      "Moody Atmosphere",
-      "Hyper-realistic",
-      "Candid Style"
-    ],
-    "affiliateProducts": [],
-    "title": "Urban Isolation: Kinetic Street Portraiture",
-    "updatedAt": "2026-11-26T05:18:05.364Z",
-    "parameters": {
-      "isPremium": true
-    },
-    "additionalImages": [],
-    "isPremium": true,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@5fa2a855b495355edf3fa87cb1ef03076c02b6d5/prompts/urban-isolation-kinetic-street-portraiture.jpg",
-    "imageFileName": "urban-isolation-kinetic-street-portraiture.webp",
-    "variables": [],
-    "imageAlt": "Urban Isolation: Kinetic Street Portraiture",
-    "slug": "urban-isolation-kinetic-street-portraiture",
-    "preferredGender": [
-      "male"
-    ]
-  },
-  {
-    "imageAlt": "New royal Enfield bike trend prompt ai photo",
-    "additionalImages": [],
-    "affiliateProducts": [],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@63570a408c11f57dfc1c6bcf90d03584bc4a5f3a/prompts/new-royal-enfield-bike-trend-prompt-ai-photo.jpg",
-    "isNoIndex": false,
-    "slug": "new-royal-enfield-bike-trend-prompt-ai-photo",
-    "promptText": "Create an ultra-realistic, high-quality lifestyle photograph using the uploaded user's photograph as the ONLY facial identity and personal appearance reference, and the provided reference image as the exact scene composition, motorcycle, body posture, outfit, environment, camera angle, and lighting reference.\n1. FACE AND IDENTITY — ABSOLUTE PRIORITY\nPreserve the user's exact recognizable facial identity, facial proportions, eyes, eyebrows, nose, lips, jawline, skin tone, hairstyle, and natural facial characteristics.\nMaintain realistic skin texture and authentic facial details. Do not change the user's identity or facial structure.\n2. EXACT OUTFIT\nRecreate the exact outfit from the reference image:\n- Light pastel pink button-down shirt.\n- Full-length sleeves casually folded up to approximately the forearms.\n- Relaxed shirt fit with natural fabric folds.\n- Front buttons and open relaxed collar.\n- Dark charcoal-grey straight-fit trousers.\n- Simple silver-toned wristwatch.\nPreserve the exact colors, fabric appearance, fit, and styling.\n3. EXACT POSE AND BODY POSITION\nThe user is sitting on motorcycle.\nThe upper body is slightly bent forward toward the motorcycle's handlebar.\nBoth hands are placed naturally on the motorcycle handlebars, with fingers realistically wrapped around the grips.\nThe head is slightly tilted left side away from the camera.\n\nThe user's body should appear naturally balanced, as if casually inspecting or preparing to ride the motorcycle.\n4. MOTORCYCLE — EXACT REFERENCE STYLE\nInclude a beautiful classic black-and-chrome retro Royal Enfield Classic 350 motorcycle with proper details.\n5. BACKGROUND AND ENVIRONMENT\nRecreate a modern outdoor commercial building entrance.\nBehind the user, create a tall charcoal-black wall covered with closely spaced vertical wooden or metallic slats.\n\nOn the right side, include a warm beige exterior wall with lush tropical green palm leaves extending into the frame.\nCreate beautiful natural palm-leaf shadows falling across the beige wall and dark slatted surface.\nKeep the environment sophisticated, minimal, and naturally realistic.\n6. LIGHTING — EXACT GOLDEN-HOUR EFFECT\nUse warm late-afternoon sunlight entering from the upper-right side.\nCreate beautiful golden highlights on the pink shirt, motorcycle chrome, hair, palm leaves, and architectural wall.\nInclude soft, naturally shaped palm-leaf shadows on the background.\nThe lighting should feel warm, bright, and naturally sunlit without appearing artificially illuminated.\n7. CAMERA AND COMPOSITION\nVertical portrait photograph, approximately 3:4 aspect ratio.\nUse a slightly low-to-eye-level camera perspective.\nFrame the user from the head down to the upper legs, while keeping the motorcycle's headlight, fuel tank, handlebars, and a significant portion of the engine visible.\nPlace the user slightly right of center and the motorcycle across the lower half of the composition.\nKeep the vertical slatted wall occupying most of the left background and tropical greenery in the upper-right corner.\nUse realistic portrait-lens depth of field, with the user and motorcycle sharply detailed and the distant greenery softly blurred.\n8. PHOTOGRAPHIC REALISM\nProfessional lifestyle photography, authentic outdoor smartphone-photography appearance, realistic human anatomy, detailed motorcycle mechanics, natural fabric textures, realistic reflections, warm daylight, subtle background bokeh, and high-resolution photographic detail.\nThe final image must look like a genuine photograph taken at a modern outdoor location, not an illustration, painting, or CGI render.\nNEGATIVE PROMPT\nDifferent face, altered identity, sitting on motorcycle, riding motorcycle, hands away from handlebars, incorrect hand placement, distorted fingers, extra limbs, incorrect motorcycle proportions, sports bike, modern racing bike, different shirt color, jacket, artificial lighting, cartoon, anime, CGI, excessive cinematic grading, text overlays, watermark, logo.\nAspect Ratio: 3:4 vertical portrait.",
-    "title": "New royal Enfield bike trend prompt ai photo",
-    "imageFileName": "new-royal-enfield-bike-trend-prompt-ai-photo.webp",
-    "variables": [],
-    "category": "Fashion & Editorial Photography",
-    "parameters": {
-      "isPremium": false
-    },
-    "isPremium": false,
-    "preferredAi": "Gemini",
-    "id": "prompt-1795176212732",
-    "tags": [
-      "AI",
-      "Photorealistic",
-      "Masterpiece",
-      "New Royal Enfield Bike Trend Prompt AI"
-    ],
-    "updatedAt": "2026-11-26T06:02:37.232Z",
-    "preferredGender": [
-      "male",
-      "female"
     ]
   }
 ]

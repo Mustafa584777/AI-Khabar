@@ -1,5 +1,102 @@
 [
   {
+    "id": "prompt-1796620843666",
+    "title": "Monochromatic Masculine Portrait: Cinematic Studio Noir",
+    "slug": "monochromatic-masculine-portrait-cinematic-studio-noir",
+    "category": "Photorealistic & Portraits",
+    "promptText": "SUBJECT: A striking, ethnically ambiguous young man with sharp, angular facial features, sculpted jawline, and high cheekbones. His skin possesses realistic, pores-visible micro-texture with subtle, natural skin imperfections and matte finish. EXPRESSION & GAZE: The subject maintains a cool, stoic, and confident expression, eyes hidden behind dark sunglasses, gazing directly toward the camera with a sense of nonchalant authority. POSE & BODY LANGUAGE: Close-up head-and-shoulders portrait, head held perfectly straight and centered, shoulders square to the frame, conveying a composed, high-fashion attitude. COMPOSITION & FRAMING: Vertical composition, tight chest-up crop, subject perfectly centered, ample headroom, creating a classic studio portrait aesthetic. CAMERA & OPTICS: Captured with an 85mm lens at f/8 for tack-sharp facial clarity while maintaining a soft, subtle drop-off in focus towards the ears, professional studio photography style. CLOTHING & ACCESSORIES: Wearing a simple, high-quality, deep black crew-neck t-shirt made of soft, matte cotton fabric. He wears sleek, narrow rectangular black-framed sunglasses with dark lenses that hide his eyes. HAIR: Thick, voluminous, jet-black hair styled in a modern, slightly tousled pompadour, neatly swept back with natural texture and subtle sheen. LIGHTING & SHADOWS: Dramatic chiaroscuro studio lighting, key light from the upper front creating soft, defining highlights along the brow, nose bridge, and jawline, with deep, moody, well-controlled shadows shaping the contours of his face and neck. BACKGROUND & ENVIRONMENT: A solid, neutral grey backdrop with subtle vignette and texture, typical of professional portrait studio environments, ensuring no distractions. COLOR PALETTE & COLOR GRADING: Strictly monochromatic black and white aesthetic, deep blacks, rich mid-tones, bright, clean highlights, high contrast, film-noir inspired grading. IMAGE TEXTURE & PHOTOGRAPHIC CHARACTER: Crisp detail, subtle organic film grain, clean sensor data, professional studio portrait, hyper-realistic, 8k resolution, aspect ratio 3:4",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@dbf8e2615e512c0196b987249677820f5c6a7ca5/prompts/1000132574.webp",
+    "imageAlt": "Monochromatic Masculine Portrait: Cinematic Studio Noir",
+    "imageFileName": "monochromatic-masculine-portrait-cinematic-studio-noir.webp",
+    "additionalImages": [],
+    "variables": [],
+    "tags": [
+      "Black And White Portrait",
+      "Masculine Editorial",
+      "Minimalist Fashion",
+      "Studio Photography",
+      "Cinematic Noir",
+      "High Fashion Portrait",
+      "Sharp Focus"
+    ],
+    "isPremium": false,
+    "isNoIndex": true,
+    "preferredAi": "Gemini",
+    "preferredGender": [
+      "male"
+    ],
+    "affiliateProducts": [],
+    "parameters": {
+      "isPremium": false
+    },
+    "updatedAt": "2026-12-07T05:20:43.724Z"
+  },
+  {
+    "id": "prompt-1796620774058",
+    "title": "Vectorized Minimalist Portrait",
+    "slug": "vectorized-minimalist-portrait",
+    "category": "Digital Art & Creative Illustration",
+    "promptText": "Masterpiece digital illustration of user with olive skin and dark, voluminous, styled hair. The subject is wearing modern, thin-rimmed hexagonal sunglasses with light blue-tinted lenses, looking directly at the viewer with a subtle, charismatic smile. He is dressed in a crisp, white collared shirt with the top button undone, creating a clean and sharp look. The art style is polished, high-fidelity vector illustration, characterized by clean lines, smooth color gradients, and minimal, stylized shading that emphasizes his facial structure without being overly textured. The background is a vibrant, uniform cyan-blue, creating a strong contrast with his dark hair and white shirt. The overall image has a clean, editorial feel, perfect for a high-end fashion magazine profile, featuring vibrant, saturated colors and a sharp, focused appearance, aspect ratio 3:4",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a4833881a5227693910483e883d296aa2acab928/prompts/1000132630.webp",
+    "imageAlt": "Vectorized Minimalist Portrait",
+    "imageFileName": "vectorized-minimalist-portrait.webp",
+    "additionalImages": [],
+    "variables": [],
+    "tags": [
+      "Vectorart",
+      "Digitalillustration",
+      "Minimalistportrait",
+      "Cleanline",
+      "Moderngraphicdesign",
+      "Stylizedportrait",
+      "Popartinfluenced"
+    ],
+    "isPremium": true,
+    "isNoIndex": true,
+    "preferredAi": "ChatGPT",
+    "preferredGender": [
+      "male"
+    ],
+    "affiliateProducts": [],
+    "parameters": {
+      "isPremium": true
+    },
+    "updatedAt": "2026-12-07T05:19:34.139Z"
+  },
+  {
+    "id": "prompt-1796620718468",
+    "title": "The Dapper Noir: Cinematic Gentleman Portrait",
+    "slug": "the-dapper-noir-cinematic-gentleman-portrait",
+    "category": "Fashion & Editorial Photography",
+    "promptText": "A high-end, studio-lit portrait of user displaying a confident, mysterious, and contemplative expression. He is wearing classic black sunglasses, looking slightly downward while his right hand is raised to his mouth, fingers gently touching his chin in a thoughtful pose. He is dressed in a sophisticated three-piece charcoal grey suit with vertical pinstripes, featuring a tailored fit, a crisp white dress shirt with a stiff collar, and a deep burgundy red necktie. A clean white pocket square is perfectly folded in his chest pocket. His hair is thick, dark, and styled with natural, voluminous, wavy texture. The lighting is cinematic, utilizing a dramatic Rembrandt style with a soft key light on his face and subtle rim lighting that emphasizes his silhouette against a rich, textured, dark crimson-to-black gradient backdrop. The atmosphere is moody and luxurious, reminiscent of classic fashion magazine photography. Captured with an 85mm portrait lens, f/2.8 aperture, creating a sharp focus on the subject with a subtle, creamy depth of field. The color palette is dominated by dark charcoal, deep burgundy, and sharp white highlights, with high-quality film grain texture, natural skin micro-details, and professional color grading for a premium finish, aspect ratio 3:4",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@c0796c6c7c2e8f4f6b286e35227843f2bce18fed/prompts/1000132656.webp",
+    "imageAlt": "The Dapper Noir: Cinematic Gentleman Portrait",
+    "imageFileName": "the-dapper-noir-cinematic-gentleman-portrait.webp",
+    "additionalImages": [],
+    "variables": [],
+    "tags": [
+      "Gentleman Portrait",
+      "Pinstripe Suit",
+      "Editorial Photography",
+      "Dramatic Lighting",
+      "Luxury Fashion",
+      "Cinematic Portrait",
+      "High-end Studio Photography",
+      "Moody Aesthetic"
+    ],
+    "isPremium": false,
+    "isNoIndex": true,
+    "preferredGender": [
+      "male"
+    ],
+    "affiliateProducts": [],
+    "parameters": {
+      "isPremium": false
+    },
+    "updatedAt": "2026-12-07T05:19:51.039Z",
+    "preferredAi": "Gemini"
+  },
+  {
     "id": "prompt-1796619868434",
     "title": "Minimalist Mediterranean Summer Editorial ChatGPT Prompt",
     "slug": "minimalist-mediterranean-summer-editorial-chatgpt-prompt",
@@ -29,7 +126,7 @@
     "parameters": {
       "isPremium": false
     },
-    "updatedAt": "2026-12-07T05:04:28.555Z"
+    "updatedAt": "2026-12-07T05:20:03.430Z"
   },
   {
     "id": "prompt-1796619800591",
@@ -85,7 +182,7 @@
       "Clean-girl-aesthetic"
     ],
     "isPremium": true,
-    "isNoIndex": false,
+    "isNoIndex": true,
     "preferredAi": "Gemini",
     "preferredGender": [
       "female"
@@ -94,7 +191,7 @@
     "parameters": {
       "isPremium": true
     },
-    "updatedAt": "2026-12-07T05:01:09.531Z"
+    "updatedAt": "2026-12-07T05:16:11.676Z"
   },
   {
     "id": "prompt-1796619563726",
@@ -150,17 +247,17 @@
       "Hyper-realistic",
       "Cinematic-portraiture"
     ],
-    "isPremium": false,
-    "isNoIndex": false,
+    "isPremium": true,
+    "isNoIndex": true,
     "preferredAi": "Gemini",
     "preferredGender": [
       "female"
     ],
     "affiliateProducts": [],
     "parameters": {
-      "isPremium": false
+      "isPremium": true
     },
-    "updatedAt": "2026-12-07T04:59:43.988Z"
+    "updatedAt": "2026-12-07T05:16:24.360Z"
   },
   {
     "id": "prompt-1796126556077",
@@ -1293,7 +1390,7 @@
   },
   {
     "isPremium": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@997d6665fd92ce4e19c2452e3756470b346af901/prompts/prompt-seen-gemini-boy.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@dbf8e2615e512c0196b987249677820f5c6a7ca5/prompts/prompt-seen-gemini-boy.jpg",
     "imageFileName": "prompt-seen-gemini-boy.webp",
     "preferredAi": "Gemini",
     "imageAlt": "prompt seen gemini boy",
@@ -1354,7 +1451,7 @@
   },
   {
     "imageFileName": "prompt-seen-girl-prompt.webp",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@997d6665fd92ce4e19c2452e3756470b346af901/prompts/prompt-seen-girl-prompt.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@dbf8e2615e512c0196b987249677820f5c6a7ca5/prompts/prompt-seen-girl-prompt.jpg",
     "imageHeight": 1536,
     "imageAlt": "prompt seen girl prompt",
     "isNoIndex": false,
