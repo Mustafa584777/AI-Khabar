@@ -1,5 +1,72 @@
 [
   {
+    "id": "prompt-1796816797649",
+    "title": "Trending Boy Prompt For Gemini",
+    "slug": "trending-boy-prompt-for-gemini",
+    "category": "Photorealistic & Portraits",
+    "promptText": "A cinematic, tilted low-angle, full-body shot of user walking directly toward the camera, flanked on the left and right by two modern black Mercedes-Benz G-Wagons with headlights turned on. The man is wearing a premium black hooded zip-up sweatshirt over a light heather-grey crewneck tee, and washed black denim jeans. His right hand and wrist are similarly wrapped in thick, white medical athletic tape. He wears a rugged tactical-style sports watch on his left wrist. The environment is an open, paved road under a dark, heavy, dramatic storm-filled sky at dusk. The lighting is moody, cinematic, and cool-toned, with bright circular halo effects from the G-Wagon headlights piercing the gloom. Sharp focus on the subject, shallow depth of field, high-end professional photography, clean textures, matte finish, hyper-realistic, detailed fabric weave, desaturated color palette, gritty urban atmosphere, aspect ratio 3:4",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@72b7eb93dcea0a6e007835553b978a0affc85f99/prompts/1000133982.webp",
+    "imageAlt": "Trending Boy Prompt For Gemini",
+    "imageFileName": "trending-boy-prompt-for-gemini.webp",
+    "additionalImages": [],
+    "variables": [],
+    "tags": [
+      "Cinematic Portrait",
+      "Luxury Suv",
+      "Stormy Weather",
+      "Street Photography",
+      "Moody Lighting",
+      "Photorealistic",
+      "Fashion Editorial",
+      "Full-body Shot",
+      "Trending Boy Prompt For Gemini"
+    ],
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredAi": "Gemini",
+    "preferredGender": [
+      "male"
+    ],
+    "affiliateProducts": [],
+    "parameters": {
+      "isPremium": false
+    },
+    "updatedAt": "2026-12-09T11:46:38.102Z"
+  },
+  {
+    "id": "prompt-1796814713203",
+    "title": "Sad Boy AI Photo Editing Prompts for Gemini",
+    "slug": "sad-boy-ai-photo-editing-prompts-for-gemini",
+    "category": "Photorealistic & Portraits",
+    "promptText": "An artistic double exposure black and white photograph featuring a large, semi-transparent profile portrait of user with dark wavy hair, seamlessly superimposed over a full-body shot of the same man dressed in a dark suit standing on a beach looking out at a calm sea under an overcast sky. The image has a moody, contemplative atmosphere with high-contrast monochrome silver halide tones, fine film grain, and soft natural diffusion. Masterpiece, highly detailed, award-winning fine art photography, aspect ratio 3:4",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@0cfd36064c5026749768cda49828673e7727e022/prompts/1000133974.webp",
+    "imageAlt": "Sad Boy AI Photo Editing Prompts for Gemini",
+    "imageFileName": "sad-boy-ai-photo-editing-prompts-for-gemini.webp",
+    "additionalImages": [],
+    "variables": [],
+    "tags": [
+      "Double Exposure",
+      "Monochrome",
+      "Editorial Photography",
+      "Fine Art Portrait",
+      "Analog Film",
+      "Cinematic Lighting",
+      "Conceptual Portraiture",
+      "Sad Boy AI Photo Editing Prompts For Gemini"
+    ],
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredAi": "Gemini",
+    "preferredGender": [
+      "male"
+    ],
+    "affiliateProducts": [],
+    "parameters": {
+      "isPremium": false
+    },
+    "updatedAt": "2026-12-09T11:11:53.270Z"
+  },
+  {
     "id": "prompt-1796620843666",
     "title": "Monochromatic Masculine Portrait: Cinematic Studio Noir",
     "slug": "monochromatic-masculine-portrait-cinematic-studio-noir",
@@ -450,74 +517,6 @@
     "category": "Photorealistic & Portraits",
     "preferredGender": [
       "female"
-    ]
-  },
-  {
-    "parameters": {
-      "isPremium": true
-    },
-    "additionalImages": [],
-    "category": "Digital Art & Creative Illustration",
-    "updatedAt": "2026-11-25T17:49:44.174Z",
-    "affiliateProducts": [],
-    "id": "prompt-1795329721484",
-    "variables": [],
-    "slug": "sticker-art-urban-portrait-for-girl",
-    "imageFileName": "sticker-art-urban-portrait-for-girl.webp",
-    "preferredAi": "Gemini",
-    "isPremium": true,
-    "imageAlt": "Sticker Art Urban Portrait for Girl",
-    "isNoIndex": true,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@7547dc986ffc3f9335ed64d1d9cc82caee571fe0/prompts/sticker-art-urban-portrait-for-girl.jpg",
-    "tags": [
-      "Sticker Art",
-      "Urban Portrait",
-      "Street Aesthetic",
-      "Digital Sticker Effect",
-      "Urban Fashion",
-      "Wide Angle Photography",
-      "Creative Portrait",
-      "Street-photography",
-      "Digital-illustration",
-      "Creative-editing",
-      "Minimalist",
-      "Top-down-view"
-    ],
-    "title": "Sticker Art Urban Portrait for Girl",
-    "promptText": "Full body high-angle overhead shot of user. There is a small white heart sticker on her left cheek. The image has a distinctive digital 'sticker' effect, where the subject has a white outline border separating her from the background. The background is an urban grey stone sidewalk with the large, bold white stenciled text 'WALK YOUR OWN WAY' painted directly onto the ground. Near her feet, there is a small, simple white doodle of a cute cat character. The lighting is soft, natural, and diffused daylight. The perspective is slightly distorted with a wide-angle mobile photography feel. Sharp focus, clean composition, high contrast, street aesthetic, urban fashion photography, 8k resolution, crisp details, aspect ratio 3:4",
-    "preferredGender": [
-      "female"
-    ]
-  },
-  {
-    "promptText": "A professional cinematic poster featuring a motorcyclist, split composition. TOP: a large, detailed profile shot of a male subject wearing a glossy black full-face motorcycle helmet and a black Palm Angels hoodie, dramatic studio lighting with soft highlights on the helmet shell. BOTTOM: a smaller, dynamic full-body shot of the same rider on a sleek black Yamaha R15 sports bike, captured in motion on an asphalt road with motion blur. BACKGROUND: the image transitions from the dark asphalt into a clean, atmospheric white gradient fog. TYPOGRAPHY: large, bold, architectural white typography spelling 'BIKER' overlaid behind the portrait, in mono space font. lSTYLE: high-contrast street photography, sharp details on the subject, ethereal misty aesthetics, professional graphic design composition, 8k resolution, cinematic color grading, cold blue-black tones, high-speed shutter, aspect ratio 3:4",
-    "additionalImages": [],
-    "isPremium": false,
-    "category": "Vehicles & Automotive",
-    "variables": [],
-    "tags": [
-      "Biker Aesthetic",
-      "Double Exposure",
-      "Motorcycle Photography",
-      "Creative Composite",
-      "Moody Editorial",
-      "Urban Style",
-      "Hyperrealistic"
-    ],
-    "updatedAt": "2026-11-25T10:46:26.059Z",
-    "imageFileName": "trending-viral-bike-poster-photo-prompt-for-boy.webp",
-    "affiliateProducts": [],
-    "imageAlt": "Trending Viral Bike Poster Photo Prompt for Boy",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/trending-viral-bike-poster-photo-prompt-for-boy.jpg",
-    "id": "prompt-1795329625047",
-    "slug": "trending-viral-bike-poster-photo-prompt-for-boy",
-    "isNoIndex": false,
-    "title": "Trending Viral Bike Poster Photo Prompt for Boy",
-    "parameters": {
-      "isPremium": false
-    },
-    "preferredGender": [
-      "male"
     ]
   }
 ]
