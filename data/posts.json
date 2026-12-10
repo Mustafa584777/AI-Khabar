@@ -1457,7 +1457,7 @@
   },
   {
     "isPremium": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@44e195fbfee76c7ec52729b125feb1c024f96c75/prompts/prompt-seen-gemini-boy.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@0ef30038d66589f0d6f9eaf84f49aa62af72e57a/prompts/prompt-seen-gemini-boy.jpg",
     "imageFileName": "prompt-seen-gemini-boy.webp",
     "preferredAi": "Gemini",
     "imageAlt": "prompt seen gemini boy",
@@ -1518,7 +1518,7 @@
   },
   {
     "imageFileName": "prompt-seen-girl-prompt.webp",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@44e195fbfee76c7ec52729b125feb1c024f96c75/prompts/prompt-seen-girl-prompt.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@0ef30038d66589f0d6f9eaf84f49aa62af72e57a/prompts/prompt-seen-girl-prompt.jpg",
     "imageHeight": 1536,
     "imageAlt": "prompt seen girl prompt",
     "isNoIndex": false,
@@ -16385,15 +16385,19 @@
     "isFeatured": false,
     "isNoIndex": true,
     "id": "prompt-1787476429642",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/golden-hour-lavender-field-portrait.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@59a2c60d1ce3b05fa38480c7858f35756037a9aa/prompts/golden-hour-lavender-field-portrait-2.webp",
     "promptText": "Photorealistic 8K portrait of a young man with curly hair, wearing a white button-down shirt and light blue denim jeans, standing in a vast field of purple wildflowers at sunset. The subject is looking down, contemplative expression, wearing dark sunglasses and a wristwatch. The scene is backlit by a vibrant sunset, creating a golden halo effect around the subject. Background features rolling hills under a deep blue twilight sky with visible stars. Shallow depth of field, sharp focus on the person, professional photography, high dynamic range, crisp details, atmospheric lighting.",
     "tags": [
-      "Golden-hour",
+      "Golden Hour",
+      "Photorealistic Portrait",
+      "Sunset Photography",
+      "Cinematic Lighting",
+      "Nature Portrait",
+      "Male Fashion",
+      "High Resolution",
       "Lavender",
       "Mens-fashion",
       "Outdoor-portrait",
-      "Sunset-photography",
-      "Cinematic-lighting",
       "Lifestyle"
     ],
     "isTrending": false,
@@ -16401,23 +16405,25 @@
     "imageAlt": "Golden Hour Lavender Field Portrait",
     "imageHeight": 1536,
     "negativePrompt": "",
-    "updatedAt": "2026-11-02T07:49:30.845Z",
+    "updatedAt": "2026-12-10T05:35:19.236Z",
     "parameters": {
       "isPremium": true
     },
     "additionalImages": [],
     "variables": [],
     "slug": "golden-hour-lavender-field-portrait",
-    "category": "Lifestyle Photography",
+    "category": "Photorealistic & Portraits",
     "isPremium": true,
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "golden-hour-lavender-field-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "imageWidth": 1024,
     "additionalImages": [],
-    "updatedAt": "2026-11-05T12:00:20.927Z",
+    "updatedAt": "2026-12-10T05:35:13.465Z",
     "isFeatured": false,
     "imageHeight": 1536,
     "isPremium": false,
@@ -16433,7 +16439,7 @@
       "isPremium": false
     },
     "isNoIndex": true,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/creative-collage-portrait-layout.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@664797c4513e5a41c7b5c13162cf513cbffeb7f3/prompts/creative-collage-portrait-layout.webp",
     "tags": [
       "Scrapbook",
       "Collage",
@@ -16446,7 +16452,9 @@
     "imageAlt": "Creative Collage Portrait Layout",
     "preferredGender": [
       "female"
-    ]
+    ],
+    "imageFileName": "creative-collage-portrait-layout.webp",
+    "affiliateProducts": []
   },
   {
     "isNoIndex": true,
@@ -16458,13 +16466,19 @@
     "slug": "ethereal-golden-hour-portrait-collage",
     "imageWidth": 1024,
     "imageHeight": 1536,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/ethereal-golden-hour-portrait-collage.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@e38fddbf0d17231da80aa7454937e51538b0d7a5/prompts/ethereal-golden-hour-portrait-collage.webp",
     "additionalImages": [],
     "id": "prompt-1787474437432",
-    "updatedAt": "2026-11-05T12:00:19.612Z",
+    "updatedAt": "2026-12-10T05:37:32.954Z",
     "tags": [
+      "Golden Hour Portrait",
+      "Photo Collage",
+      "Face Swap AI",
+      "Cinematic Photography",
+      "Photorealistic",
+      "Aesthetic Collage",
+      "Portrait Photography",
       "Goldenhour",
-      "Portraitphotography",
       "Softbokeh",
       "Feminineaesthetic",
       "Cinematiclighting",
@@ -16485,7 +16499,9 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "ethereal-golden-hour-portrait-collage.webp",
+    "affiliateProducts": []
   },
   {
     "isNoIndex": true,
@@ -16500,7 +16516,7 @@
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/vintage-scrapbook-portrait-collage-dried-roses.webp",
     "additionalImages": [],
     "id": "prompt-1787474241059",
-    "updatedAt": "2026-11-05T12:00:20.903Z",
+    "updatedAt": "2026-12-10T05:37:44.606Z",
     "tags": [
       "Scrapbook Collage",
       "Polaroid Aesthetic",
@@ -16518,7 +16534,10 @@
     "isPremium": false,
     "preferredGender": [
       "female"
-    ]
+    ],
+    "status": "trash",
+    "previousStatus": "published",
+    "deletedAt": "2026-12-10T05:37:44.606Z"
   },
   {
     "slug": "cozy-autumn-mirror-selfie-master-prompt",
@@ -16527,7 +16546,7 @@
     },
     "updatedAt": "2026-11-05T12:00:16.089Z",
     "imageHeight": 1536,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/cozy-autumn-mirror-selfie-master-prompt.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@0ef30038d66589f0d6f9eaf84f49aa62af72e57a/prompts/cozy-autumn-mirror-selfie-master-prompt.webp",
     "variables": [],
     "isPremium": false,
     "title": "Cozy Autumn Mirror Selfie Master Prompt",
