@@ -938,14 +938,13 @@
       "Soft-focus"
     ],
     "imageAlt": "Golden Hour Bougainvillea Portrait Boy Prompt",
-    "updatedAt": "2026-12-01T07:18:32.821Z",
+    "updatedAt": "2026-12-10T05:40:35.478Z",
     "imageWidth": 1024,
     "imageFileName": "golden-hour-bougainvillea-portrait-boy-prompt.webp",
     "imageHeight": 1536,
     "preferredGender": [
       "male"
-    ],
-    "status": "draft"
+    ]
   },
   {
     "id": "prompt-1794665512901",
@@ -1457,7 +1456,7 @@
   },
   {
     "isPremium": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@0ef30038d66589f0d6f9eaf84f49aa62af72e57a/prompts/prompt-seen-gemini-boy.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@e6bece7b4423a1b4182356bb5da41803062bb3a8/prompts/prompt-seen-gemini-boy.jpg",
     "imageFileName": "prompt-seen-gemini-boy.webp",
     "preferredAi": "Gemini",
     "imageAlt": "prompt seen gemini boy",
@@ -1518,7 +1517,7 @@
   },
   {
     "imageFileName": "prompt-seen-girl-prompt.webp",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@0ef30038d66589f0d6f9eaf84f49aa62af72e57a/prompts/prompt-seen-girl-prompt.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@e6bece7b4423a1b4182356bb5da41803062bb3a8/prompts/prompt-seen-girl-prompt.jpg",
     "imageHeight": 1536,
     "imageAlt": "prompt seen girl prompt",
     "isNoIndex": false,
