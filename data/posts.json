@@ -1456,7 +1456,7 @@
   },
   {
     "isPremium": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@e6bece7b4423a1b4182356bb5da41803062bb3a8/prompts/prompt-seen-gemini-boy.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@3af43bb846968c8b0fd89caf7ff45f96cc819e24/prompts/prompt-seen-gemini-boy.jpg",
     "imageFileName": "prompt-seen-gemini-boy.webp",
     "preferredAi": "Gemini",
     "imageAlt": "prompt seen gemini boy",
@@ -1517,7 +1517,7 @@
   },
   {
     "imageFileName": "prompt-seen-girl-prompt.webp",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@e6bece7b4423a1b4182356bb5da41803062bb3a8/prompts/prompt-seen-girl-prompt.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@3af43bb846968c8b0fd89caf7ff45f96cc819e24/prompts/prompt-seen-girl-prompt.jpg",
     "imageHeight": 1536,
     "imageAlt": "prompt seen girl prompt",
     "isNoIndex": false,
@@ -3627,6 +3627,39 @@
     "preferredGender": [
       "male"
     ]
+  },
+  {
+    "isNoIndex": true,
+    "title": "Ethereal Garden Editorial Portrait",
+    "imageAlt": "Ethereal Garden Editorial Portrait",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1793339685469.jpg",
+    "id": "prompt-1793339737203",
+    "promptText": "Professional real photograph of a person sitting on an old wooden chair in the middle of a lush tropical garden at daytime. The garden is overflowing with blooming pink rose bushes, large dark green banana leaves, and dense foliage. Extremely realistic natural lighting with ethereal god rays cascading through the trees, creating a dreamy atmosphere. The sunlight creates a strong rim light around the subject and the leaves, with a subtle haze and cinematic lens flare effect. The composition is balanced and serene. Natural light saturated colours, aspect ratio 3:4",
+    "slug": "ethereal-garden-editorial-portrait",
+    "imageWidth": 1024,
+    "variables": [],
+    "additionalImages": [],
+    "affiliateProducts": [],
+    "imageHeight": 1536,
+    "tags": [
+      "Golden-hour",
+      "Editorial-fashion",
+      "Nature-photography",
+      "Cinematic-portrait",
+      "Linen-style",
+      "Sun-drenched",
+      "Candid-pose"
+    ],
+    "imageFileName": "ethereal-garden-editorial-portrait.webp",
+    "isPremium": false,
+    "category": "Fashion & Editorial Photography",
+    "parameters": {
+      "isPremium": false
+    },
+    "previousStatus": "published",
+    "deletedAt": "2026-11-27T10:51:24.845Z",
+    "updatedAt": "2026-11-27T10:51:24.845Z",
+    "status": "trash"
   },
   {
     "affiliateProducts": [],
@@ -14633,25 +14666,21 @@
     "affiliateProducts": []
   },
   {
-    "category": "Lifestyle Photography",
-    "imageHeight": 1536,
-    "id": "prompt-1788506008591",
-    "parameters": {
-      "isPremium": true
-    },
-    "slug": "sun-kissed-peak-wanderlust-portrait",
-    "negativePrompt": "",
     "isNoIndex": true,
-    "imageWidth": 1024,
-    "isPremium": true,
-    "isFeatured": false,
-    "additionalImages": [],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@3fec6ede3850c02e1858f7e6f8b2d50b4fb5975d/prompts/sun-kissed-peak-wanderlust-portrait.webp",
-    "imageAlt": "Sun-Kissed Peak Wanderlust Portrait",
-    "variables": [],
     "title": "Sun-Kissed Peak Wanderlust Portrait",
-    "updatedAt": "2026-12-09T10:25:33.807Z",
+    "imageAlt": "Sun-Kissed Peak Wanderlust Portrait",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@3fec6ede3850c02e1858f7e6f8b2d50b4fb5975d/prompts/sun-kissed-peak-wanderlust-portrait.webp",
+    "id": "prompt-1788506008591",
+    "isFeatured": false,
     "promptText": "IMPORTANT – FACE LOCK / IDENTITY PRESERVATION:\nKeep it same outfit \nUse the uploaded user's photo as the ONLY facial identity reference. Preserve the user's exact recognizable face, facial proportions, eyes, eyebrows, nose, lips, jawline, skin tone, hairstyle and natural facial imperfections. The generated person must remain clearly the same individual as the uploaded image. Do not replace, beautify, reshape, smooth, age or de-age the face.\n\nCreate an ultra-realistic travel photograph of the user sitting peacefully on a large weathered natural rock at a spectacular high-altitude mountain viewpoint above a sea of clouds. The final image must look like a genuine real-life travel photograph captured on a modern high-quality camera or smartphone, not an AI illustration.\n\nPOSE AND COMPOSITION:\nVertical 4:5 composition. Place the user centrally in the lower-middle portion of the frame, seated naturally on a large rounded dark-grey rock. Both legs extend forward and slightly downward from the rock, with the ankles close together. One hand trying to ad just her blue sunglasses. The upper body leans very slightly forward in a relaxed posture. The head faces toward the camera with a subtle calm peaceful expression.\n\nBACKGROUND:\nA dramatic panoramic mountain landscape. Behind the subject, enormous layered blue-green mountains rise across the horizon. The valleys are partially covered by thick soft white clouds and mist, creating a breathtaking elevated viewpoint. The distant mountain ridges should gradually become lighter and hazier because of atmospheric perspective.\n\nENVIRONMENT:\nNatural rocky terrain surrounding the foreground, sparse mountain grass and small vegetation around the rock. The scene should feel like a genuine high-altitude trekking destination.\n\nLIGHTING:\nWarm early-morning or late-afternoon sunlight coming from the upper-right side of the frame. Soft golden highlights illuminate the right side of the face, hair, shoulders and trousers. The mountains receive warm directional sunlight while the cloud-filled valley remains cooler and slightly bluish. Shadows remain soft and physically realistic.\nImportant: no facial distortion \nCOLOUR GRADING:\nNatural mountain-travel colour palette with cool blue-grey mountains, muted deep greens, soft white clouds, warm golden sunlight and natural skin tones. Slightly cinematic but realistic grading, moderate contrast, gentle highlight roll-off and subtle atmospheric softness. Avoid excessive saturation.",
+    "slug": "sun-kissed-peak-wanderlust-portrait",
+    "updatedAt": "2026-12-09T10:25:34.029Z",
+    "imageWidth": 1024,
+    "variables": [],
+    "additionalImages": [],
+    "affiliateProducts": [],
+    "imageHeight": 1536,
+    "negativePrompt": "",
     "tags": [
       "Goldenhour",
       "Mountainpeak",
@@ -14666,9 +14695,11 @@
       "female"
     ],
     "imageFileName": "sun-kissed-peak-wanderlust-portrait.webp",
-    "affiliateProducts": [],
-    "previousImageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@3fec6ede3850c02e1858f7e6f8b2d50b4fb5975d/prompts/sun-kissed-peak-wanderlust-portrait.webp",
-    "previousAdditionalImages": []
+    "isPremium": true,
+    "category": "Lifestyle Photography",
+    "parameters": {
+      "isPremium": true
+    }
   },
   {
     "isFeatured": false,
@@ -16575,7 +16606,7 @@
   },
   {
     "additionalImages": [],
-    "updatedAt": "2026-11-04T04:36:45.397Z",
+    "updatedAt": "2026-12-11T04:12:46.793Z",
     "parameters": {
       "isPremium": true
     },
@@ -16607,47 +16638,68 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "status": "trash",
+    "previousStatus": "published",
+    "deletedAt": "2026-12-11T04:12:46.793Z"
   },
   {
-    "parameters": {
-      "isPremium": true
-    },
-    "variables": [],
+    "isNoIndex": true,
+    "title": "Rugged Biker Portrait on Open Road",
     "imageAlt": "Rugged Biker Portrait on Open Road",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/rugged-biker-portrait-open-road.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@648ce3729efaecb7178ea2dedc3f30b73abf372c/prompts/rugged-biker-portrait-on-open-road.webp",
+    "id": "prompt-1787466684991",
+    "isFeatured": false,
+    "promptText": "Capture the uploaded user in a stylish roadside biker portrait with calm masculine attitude and cinematic confidence. Preserve the user’s exact real facial identity perfectly including face shape, hairstyle, beard details, skin texture, jawline, body proportions, and natural appearance with 100% facial accuracy. Maintain the exact same relaxed standing posture beside a retro-modern motorcycle with both hands casually inside the pockets and subtle side-facing body angle. Keep the same calm expression with premium sunglasses and effortless cool-boy energy.Place the user beside a matte retro café-racer style motorcycle parked on a clean asphalt road surrounded by dense dark-green trees and soft blurred nature background. Maintain the exact motorcycle angle, wheel positioning, road framing, and realistic bike detailing.Use rich cinematic earthy color grading with slightly desaturated green tones, matte blacks, warm skin highlights, soft golden-brown shadows, and luxury Instagram biker aesthetics. Create soft natural daylight lighting with realistic ambient reflections on the bike body, smooth skin highlights, realistic sunglass reflections, and soft depth-of-field background blur. Add premium portrait sharpness, realistic contrast, and subtle cinematic haze for ultra realistic outdoor photography vibes.Aspect ratio 3:4.",
+    "slug": "rugged-biker-portrait-on-open-road",
+    "updatedAt": "2026-12-11T04:14:13.280Z",
+    "imageWidth": 1024,
+    "variables": [],
+    "additionalImages": [],
+    "affiliateProducts": [],
+    "imageHeight": 1536,
+    "negativePrompt": "",
     "tags": [
       "Biker Portrait",
-      "Men's Fashion",
+      "Cinematic Photography",
+      "Photorealistic",
+      "Face Swap",
+      "Retro Motorcycle",
+      "Mens Fashion",
+      "Outfit Inspiration",
       "Vintage Motorcycle",
       "Cinematic Lighting",
       "Outdoor Portrait",
       "Masculine Aesthetic"
     ],
-    "isPremium": true,
-    "title": "Rugged Biker Portrait on Open Road",
-    "imageHeight": 1536,
-    "updatedAt": "2026-11-02T07:49:35.998Z",
-    "additionalImages": [],
-    "negativePrompt": "",
-    "slug": "rugged-biker-portrait-on-open-road",
-    "isFeatured": false,
-    "category": "Lifestyle Photography",
-    "imageWidth": 1024,
     "isTrending": false,
-    "isNoIndex": true,
-    "id": "prompt-1787466684991",
-    "promptText": "Capture the uploaded user in a stylish roadside biker portrait with calm masculine attitude and cinematic confidence. Preserve the user’s exact real facial identity perfectly including face shape, hairstyle, beard details, skin texture, jawline, body proportions, and natural appearance with 100% facial accuracy. Maintain the exact same relaxed standing posture beside a retro-modern motorcycle with both hands casually inside the pockets and subtle side-facing body angle. Keep the same calm expression with premium sunglasses and effortless cool-boy energy.Place the user beside a matte retro café-racer style motorcycle parked on a clean asphalt road surrounded by dense dark-green trees and soft blurred nature background. Maintain the exact motorcycle angle, wheel positioning, road framing, and realistic bike detailing.Use rich cinematic earthy color grading with slightly desaturated green tones, matte blacks, warm skin highlights, soft golden-brown shadows, and luxury Instagram biker aesthetics. Create soft natural daylight lighting with realistic ambient reflections on the bike body, smooth skin highlights, realistic sunglass reflections, and soft depth-of-field background blur. Add premium portrait sharpness, realistic contrast, and subtle cinematic haze for ultra realistic outdoor photography vibes.Aspect ratio 3:4.",
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "rugged-biker-portrait-on-open-road.webp",
+    "isPremium": true,
+    "category": "Photorealistic & Portraits",
+    "parameters": {
+      "isPremium": true
+    }
   },
   {
-    "additionalImages": [],
-    "isTrending": false,
-    "promptText": "Create an ultra realistic streetwear mirror selfie portrait featuring the uploaded user standing confidently in front of a large mirror inside a modern urban room. Preserve the user’s exact real facial identity perfectly including face shape, hairstyle, beard details, skin texture, jawline, body proportions, and natural appearance with 100% facial accuracy. Maintain a confident Gen-Z influencer expression with relaxed street-fashion attitude.The user should wear trendy oversized streetwear clothing with premium urban aesthetics including oversized hoodie or t-shirt, baggy cargo pants or denim, stylish sneakers, chains, rings, bracelets, and modern fashion accessories. Keep one hand holding the smartphone naturally while maintaining relaxed posture and authentic mirror-selfie body language.Create a modern urban room aesthetic with LED lighting, fashion posters, subtle neon glow, luxury sneakers or fashion accessories in the background, realistic mirror reflections, and cinematic social-media vibes. Apply rich contrast, premium Instagram streetwear color grading, realistic lighting reflections, shallow depth of field, and subtle grain textures. The final image should look like a viral Gen-Z fashion mirror selfie with premium streetwear aesthetics and influencer lifestyle vibes.Aspect ratio 3:4. Add “geminiaiprompt.online” as a small watermark at the bottom-left corner, thin elegant cursive strokes, soft white color, subtle premium handwritten signature style, slight transparency, blends naturally into the image.",
+    "isNoIndex": true,
+    "title": "Urban Streetwear Mirror Selfie Aesthetic",
+    "imageAlt": "Urban Streetwear Mirror Selfie Aesthetic",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@72f5079157eadee9bbf2578cd5adf3046243e96c/prompts/urban-streetwear-mirror-selfie-aesthetic.webp",
     "id": "prompt-1787466660412",
+    "isFeatured": false,
+    "promptText": "Create an ultra realistic streetwear mirror selfie portrait featuring the uploaded user standing confidently in front of a large mirror inside a modern urban room. Preserve the user’s exact real facial identity perfectly including face shape, hairstyle, beard details, skin texture, jawline, body proportions, and natural appearance with 100% facial accuracy. Maintain a confident Gen-Z influencer expression with relaxed street-fashion attitude.The user should wear trendy oversized streetwear clothing with premium urban aesthetics including oversized hoodie or t-shirt, baggy cargo pants or denim, stylish sneakers, chains, rings, bracelets, and modern fashion accessories. Keep one hand holding the smartphone naturally while maintaining relaxed posture and authentic mirror-selfie body language.Create a modern urban room aesthetic with LED lighting, fashion posters, subtle neon glow, luxury sneakers or fashion accessories in the background, realistic mirror reflections, and cinematic social-media vibes. Apply rich contrast, premium Instagram streetwear color grading, realistic lighting reflections, shallow depth of field, and subtle grain textures. The final image should look like a viral Gen-Z fashion mirror selfie with premium streetwear aesthetics and influencer lifestyle vibes.Aspect ratio 3:4.",
+    "slug": "urban-streetwear-mirror-selfie-aesthetic",
+    "updatedAt": "2026-12-11T04:14:19.804Z",
+    "imageWidth": 1024,
+    "variables": [],
+    "additionalImages": [],
+    "affiliateProducts": [],
+    "imageHeight": 1536,
+    "negativePrompt": "",
     "tags": [
       "Streetwear",
       "Lifestyle",
@@ -16657,28 +16709,33 @@
       "Mirror-selfie",
       "Urban-aesthetic"
     ],
-    "imageAlt": "Urban Streetwear Mirror Selfie Aesthetic",
-    "imageWidth": 1024,
-    "isNoIndex": true,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/urban-streetwear-mirror-selfie-aesthetic.webp",
-    "isFeatured": false,
+    "isTrending": false,
+    "preferredGender": [
+      "male"
+    ],
+    "imageFileName": "urban-streetwear-mirror-selfie-aesthetic.webp",
     "isPremium": false,
-    "title": "Urban Streetwear Mirror Selfie Aesthetic",
-    "negativePrompt": "",
-    "variables": [],
-    "imageHeight": 1536,
-    "slug": "urban-streetwear-mirror-selfie-aesthetic",
+    "category": "Fashion & Editorial Photography",
     "parameters": {
       "isPremium": false
-    },
-    "updatedAt": "2026-11-05T12:00:09.248Z",
-    "category": "Fashion & Editorial Photography",
-    "preferredGender": [
-      "male",
-      "female"
-    ]
+    }
   },
   {
+    "isNoIndex": true,
+    "title": "Modern Gaming Setup Aesthetic Portrait",
+    "imageAlt": "Modern Gaming Setup Aesthetic Portrait",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@2952678de49d49960678abec4fee222107147e02/prompts/modern-gaming-setup-aesthetic-portrait.webp",
+    "id": "prompt-1787465065958",
+    "isFeatured": false,
+    "promptText": "A professional high-quality mirror selfie of a handsome young man with a sharp jawline and well-groomed hair, standing in a dimly lit modern gaming room. He is wearing a crisp white tank top layered with an unbuttoned black shirt. He is holding a flagship smartphone to take the photo. The background is filled with glowing red neon ambient lighting, multiple computer monitors with dark sleek interfaces, and a high-end gaming PC with transparent casing and internal RGB components. The lighting is cinematic, casting a distinct red rim light on his silhouette. Shot on 35mm lens, f/1.8, high contrast, sharp focus on the eyes, hyper-realistic texture, 8k resolution.",
+    "slug": "modern-gaming-setup-aesthetic-portrait",
+    "updatedAt": "2026-12-11T04:14:23.975Z",
+    "imageWidth": 1024,
+    "variables": [],
+    "additionalImages": [],
+    "affiliateProducts": [],
+    "imageHeight": 1536,
+    "negativePrompt": "",
     "tags": [
       "Gamingroom",
       "Neonlight",
@@ -16688,32 +16745,19 @@
       "Techaesthetic",
       "Minimaliststyle"
     ],
-    "title": "Modern Gaming Setup Aesthetic Portrait",
-    "isNoIndex": true,
+    "isTrending": false,
+    "preferredGender": [
+      "male"
+    ],
+    "imageFileName": "modern-gaming-setup-aesthetic-portrait.webp",
+    "isPremium": true,
     "category": "Lifestyle Photography",
     "parameters": {
       "isPremium": true
-    },
-    "promptText": "A professional high-quality mirror selfie of a handsome young man with a sharp jawline and well-groomed hair, standing in a dimly lit modern gaming room. He is wearing a crisp white tank top layered with an unbuttoned black shirt. He is holding a flagship smartphone to take the photo. The background is filled with glowing red neon ambient lighting, multiple computer monitors with dark sleek interfaces, and a high-end gaming PC with transparent casing and internal RGB components. The lighting is cinematic, casting a distinct red rim light on his silhouette. Shot on 35mm lens, f/1.8, high contrast, sharp focus on the eyes, hyper-realistic texture, 8k resolution.",
-    "variables": [],
-    "imageHeight": 1536,
-    "slug": "modern-gaming-setup-aesthetic-portrait",
-    "id": "prompt-1787465065958",
-    "negativePrompt": "",
-    "isPremium": true,
-    "isTrending": false,
-    "imageWidth": 1024,
-    "imageAlt": "Modern Gaming Setup Aesthetic Portrait",
-    "isFeatured": false,
-    "additionalImages": [],
-    "updatedAt": "2026-11-04T04:36:43.328Z",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/modern-gaming-setup-aesthetic-portrait.webp",
-    "preferredGender": [
-      "male"
-    ]
+    }
   },
   {
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/luxury-lifestyle-aviation-portrait.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@c18db7bc013439ff020ac1e7e1d06dd9fd3624fa/prompts/luxury-lifestyle-aviation-portrait.webp",
     "isFeatured": false,
     "imageWidth": 1024,
     "imageHeight": 1536,
@@ -16723,8 +16767,8 @@
     "slug": "luxury-lifestyle-aviation-portrait",
     "promptText": "A professional high-resolution candid portrait of a handsome young man with a friendly smile, wearing a sharp navy blue blazer and crisp white shirt, standing on an airport tarmac next to a sleek private jet. The background features the aircraft stairs extended, airport ground crew members in high-visibility vests working in the distance, and the textured concrete of the runway. Natural bright daylight, soft balanced shadows, sharp focus on the subject with a subtle depth-of-field effect, captured with 35mm lens, high-end travel photography aesthetic, realistic skin textures, 8k resolution.",
     "isTrending": false,
-    "updatedAt": "2026-11-05T11:59:30.286Z",
-    "category": "Lifestyle Photography",
+    "updatedAt": "2026-12-11T04:15:43.270Z",
+    "category": "Lifestyle & Travel Photography",
     "parameters": {
       "isPremium": false
     },
@@ -16732,32 +16776,44 @@
     "id": "prompt-1787464920731",
     "isPremium": false,
     "tags": [
+      "Luxury Lifestyle",
+      "Private Jet",
+      "Aviation Portrait",
+      "Travel Photography",
+      "Mens Fashion",
+      "Photorealistic",
+      "Candid Portrait",
       "Aviation",
-      "Privatejet",
       "Lifestyle",
       "Portraiture",
       "Travel",
-      "Luxury",
-      "Professional"
+      "Luxury"
     ],
     "variables": [],
     "additionalImages": [],
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "luxury-lifestyle-aviation-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "isNoIndex": true,
     "id": "prompt-1787464063234",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/moonlit-solitude-cinematic-portrait.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@2e67fb58ce7623f2066d4eb008478a20d70cb30c/prompts/moonlit-solitude-cinematic-portrait.webp",
     "tags": [
+      "Cinematic Portrait",
+      "Night Photography",
+      "Sad Boy Aesthetic",
+      "Hyper-realistic",
+      "Moody Atmosphere",
+      "Moonlit",
+      "Portrait Photography",
       "Cinematic",
       "Moonlight",
-      "Night-photography",
       "Atmospheric",
       "Portrait",
-      "Bokeh",
-      "Urban"
+      "Bokeh"
     ],
     "parameters": {
       "requestedByAvatar": null,
@@ -16769,10 +16825,10 @@
     },
     "additionalImages": [],
     "imageAlt": "Moonlit Solitude Cinematic Portrait",
-    "promptText": "Create an ultra realistic cinematic nighttime rooftop portrait featuring the uploaded user sitting alone on a rooftop edge under a glowing full moon. Preserve the user’s exact real facial identity perfectly including face shape, hairstyle, beard details, skin texture, jawline, body proportions, and natural appearance with 100% facial accuracy. Maintain a lonely emotional atmosphere exactly like a viral sad boy status portrait.The user sits naturally with one knee raised and one hand resting casually while looking upward toward the moon with emotional emptiness and thoughtful sadness. Create a dreamy blue-hour night sky with a massive glowing full moon positioned directly above the user’s head. Add soft cinematic moonlight, cool blue color grading, blurred city buildings in the background, atmospheric haze, realistic rooftop textures, and emotional cinematic depth of field.Maintain ultra soft lighting, realistic skin tones, moody shadows, shallow depth of field, premium night-photography aesthetics, and emotional storytelling composition. The final result should look like a professionally shot cinematic portrait with peaceful loneliness, and dreamy moonlight atmosphere.Aspect ratio 3:4. Add “toolimg.online” as a small watermark at the bottom-left corner, thin elegant cursive strokes, soft white color, subtle premium handwritten signature style, slight transparency, blends naturally into the image.",
+    "promptText": "Create an ultra realistic cinematic nighttime rooftop portrait featuring the uploaded user sitting alone on a rooftop edge under a glowing full moon. Preserve the user’s exact real facial identity perfectly including face shape, hairstyle, beard details, skin texture, jawline, body proportions, and natural appearance with 100% facial accuracy. Maintain a lonely emotional atmosphere exactly like a viral sad boy status portrait.The user sits naturally with one knee raised and one hand resting casually while looking upward toward the moon with emotional emptiness and thoughtful sadness. Create a dreamy blue-hour night sky with a massive glowing full moon positioned directly above the user’s head. Add soft cinematic moonlight, cool blue color grading, blurred city buildings in the background, atmospheric haze, realistic rooftop textures, and emotional cinematic depth of field.Maintain ultra soft lighting, realistic skin tones, moody shadows, shallow depth of field, premium night-photography aesthetics, and emotional storytelling composition. The final result should look like a professionally shot cinematic portrait with peaceful loneliness, and dreamy moonlight atmosphere.Aspect ratio 3:4. ",
     "imageHeight": 1536,
     "isTrending": false,
-    "updatedAt": "2026-11-05T11:59:29.217Z",
+    "updatedAt": "2026-12-11T04:16:22.735Z",
     "isFeatured": false,
     "variables": [],
     "imageWidth": 1024,
@@ -16784,47 +16840,56 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "moonlit-solitude-cinematic-portrait.webp",
+    "affiliateProducts": []
   },
   {
-    "isPremium": false,
+    "isNoIndex": true,
     "title": "Nostalgic Memory Wall Portrait",
-    "imageWidth": 1024,
-    "variables": [],
+    "imageAlt": "Nostalgic Memory Wall Portrait",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@e32b9e810c017b82a249b08fc25b6e8217f2cdcc/prompts/nostalgic-memory-wall-portrait.webp",
+    "id": "prompt-1787464027858",
     "isFeatured": false,
-    "category": "Photorealistic & Portraits",
-    "isTrending": false,
-    "updatedAt": "2026-11-05T11:59:28.442Z",
-    "imageHeight": 1536,
-    "negativePrompt": "",
     "promptText": "Maintain the exact facial identity of the uploaded user photo and transform the user into a hyper-realistic cinematic portrait standing against a wall covered with torn photos and faded memories. The user looks emotionally drained, slightly leaning against the wall with a distant gaze. Soft shadows and dim lighting create a nostalgic and melancholic atmosphere. The environment includes scattered paper pieces and blurred background details symbolizing lost memories. Subtle lighting highlights the face while keeping the surroundings muted. The mood feels heavy, reflective, and deeply emotional. Ultra-realistic photography with cinematic depth. Aspect ratio 9:16.",
     "slug": "nostalgic-memory-wall-portrait",
-    "parameters": {
-      "requestedByAvatar": null,
-      "requestedPromptDescription": null,
-      "requestedByEmail": null,
-      "requestedByName": null,
-      "isPremium": false,
-      "isRequested": false
-    },
-    "imageAlt": "Nostalgic Memory Wall Portrait",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/nostalgic-memory-wall-portrait.webp",
-    "id": "prompt-1787464027858",
-    "isNoIndex": true,
+    "updatedAt": "2026-12-11T04:15:50.205Z",
+    "imageWidth": 1024,
+    "variables": [],
+    "additionalImages": [],
+    "affiliateProducts": [],
+    "imageHeight": 1536,
+    "negativePrompt": "",
     "tags": [
+      "Hyper-realistic",
+      "Cinematic Portrait",
+      "Nostalgic Photography",
+      "Emotional Storytelling",
+      "Face Swap",
+      "Melancholic Aesthetic",
+      "AI Photography",
       "Portrait Photography",
       "Nostalgia",
       "Cinematic",
       "Moody",
-      "Vintage Aesthetic",
-      "Storytelling",
-      "Photorealistic"
+      "Vintage Aesthetic"
     ],
-    "additionalImages": [],
+    "isTrending": false,
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "nostalgic-memory-wall-portrait.webp",
+    "isPremium": false,
+    "category": "Photorealistic & Portraits",
+    "parameters": {
+      "requestedByEmail": null,
+      "requestedByAvatar": null,
+      "requestedByName": null,
+      "requestedPromptDescription": null,
+      "isPremium": false,
+      "isRequested": false
+    }
   },
   {
     "imageAlt": "Motivational Lifestyle Editorial Collage Aesthetic",
@@ -16832,42 +16897,48 @@
     "parameters": {
       "isPremium": false
     },
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/motivational-lifestyle-editorial-collage-aesthetic.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@43c2f5ff2b3820edf0af847266cc726683657a05/prompts/motivational-lifestyle-editorial-collage-aesthetic.webp",
     "isNoIndex": true,
     "tags": [
+      "Lifestyle Collage",
+      "Vision Board Aesthetic",
+      "Motivational Editorial",
+      "Scrapbook Aesthetic",
+      "Pinterest Style",
+      "Productivity Poster",
+      "Digital Collage",
       "Lifestyle",
       "Collage",
       "Editorial",
       "Aesthetic",
-      "Minimalist",
-      "Typography",
-      "Portraiture",
-      "Inspiration"
+      "Minimalist"
     ],
     "negativePrompt": "",
     "additionalImages": [],
     "title": "Motivational Lifestyle Editorial Collage Aesthetic",
     "variables": [],
     "imageHeight": 1536,
-    "category": "Photorealistic & Portraits",
+    "category": "Lifestyle & Creative Portraiture",
     "imageWidth": 1024,
     "isPremium": false,
     "isFeatured": false,
     "isTrending": false,
     "slug": "motivational-lifestyle-editorial-collage-aesthetic",
-    "promptText": "Transform the uploaded user photo into an ultra realistic motivational lifestyle collage poster while preserving the user’s exact real identity perfectly including face shape, hairstyle, beard details, skin texture, expression, and body proportions with 100% facial accuracy.Create a scrapbook style collage poster where: • Multiple versions of the user appear in different productivity activities: • Sitting thoughtfully looking upward• Working on laptop• Drinking coffee• Holding professional camera• Outfit should remain cozy neutral tones with denim jacket and cream sweater aesthetic• Background should feature beige paper textures, notebook scraps, ripped paper layers, handwritten notes, stamps, tape textures, and productivity graphics• Add huge editorial typography: “BUILT DIFFERENT” • Include motivational handwritten notes: “discipline today, freedom tomorrow” “focus is my superpower” “creating my own story” • Add checklist paper: “wake up” “focus” “create” “repeat” • Include realistic paper shadows and vintage scrapbook texturesLighting: • Warm neutral cinematic tones• Cozy productivity atmosphere• Soft golden highlights• Matte vintage grading• Editorial depthStyle: • Productivity vision board aesthetic• Pinterest self improvement collage• Vintage scrapbook editorial• Motivational lifestyle branding• Ultra detailed paper texturesAspect ratio 3:4, ultra realistic, motivational collage poster, premium Pinterest aesthetic. Add “prompts.toolimg.online” as a small watermark at the bottom-left corner, thin elegant cursive strokes, soft white color, subtle premium handwritten signature style, slight transparency, blends naturally into the image.",
-    "updatedAt": "2026-11-05T11:59:27.478Z",
+    "promptText": "Transform the uploaded user photo into an ultra realistic motivational lifestyle collage poster while preserving the user’s exact real identity perfectly including face shape, hairstyle, beard details, skin texture, expression, and body proportions with 100% facial accuracy.Create a scrapbook style collage poster where: • Multiple versions of the user appear in different productivity activities: • Sitting thoughtfully looking upward• Working on laptop• Drinking coffee• Holding professional camera• Outfit should remain cozy neutral tones with denim jacket and cream sweater aesthetic• Background should feature beige paper textures, notebook scraps, ripped paper layers, handwritten notes, stamps, tape textures, and productivity graphics• Add huge editorial typography: “BUILT DIFFERENT” • Include motivational handwritten notes: “discipline today, freedom tomorrow” “focus is my superpower” “creating my own story” • Add checklist paper: “wake up” “focus” “create” “repeat” • Include realistic paper shadows and vintage scrapbook texturesLighting: • Warm neutral cinematic tones• Cozy productivity atmosphere• Soft golden highlights• Matte vintage grading• Editorial depthStyle: • Productivity vision board aesthetic• Pinterest self improvement collage• Vintage scrapbook editorial• Motivational lifestyle branding• Ultra detailed paper texturesAspect ratio 3:4, ultra realistic, motivational collage poster, premium Pinterest aesthetic. ",
+    "updatedAt": "2026-12-11T04:17:42.975Z",
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "motivational-lifestyle-editorial-collage-aesthetic.webp",
+    "affiliateProducts": []
   },
   {
     "imageWidth": 1024,
     "isFeatured": false,
     "isNoIndex": true,
     "id": "prompt-1787463880130",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/liquid-paint-fusion-portraiture.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@1e50b68e703149ce42e5e8c347444896edbd1f9f/prompts/liquid-paint-fusion-portraiture.webp",
     "promptText": "Create an ultra realistic minimalist fashion editorial portrait using the uploaded user photo while preserving the exact identity, hairstyle, beard details, facial proportions, skin texture, body shape, pose, and expression exactly as uploaded. Do not modify or beautify the face.The subject should wear a loose deep blue oversized linen shirt with rolled sleeves and flowing white wide-leg trousers. Keep the exact relaxed posture with both hands naturally inside pockets and the head tilted downward slightly in a calm luxury editorial pose.Background must remain completely clean white with subtle grey shadows and dramatic vertical paint drip effects flowing downward around the body edges exactly like liquid ink or watercolor bleed textures. Maintain the same abstract brushstroke blending around clothing edges and body outline without changing the realism of the subject.Lighting should be soft high-key studio lighting with clean white exposure, subtle shadow gradients, smooth fabric highlights, and premium editorial contrast. Maintain the same muted luxury aesthetic with strong minimalist fashion magazine vibes. Preserve the exact blue-white color harmony and soft painterly atmosphere.The overall composition should feel like a luxury designer fashion campaign mixed with abstract paint art. Ultra realistic textures, smooth fabric realism, detailed clothing folds, high fashion editorial photography, modern Pinterest aesthetic, soft artistic dripping textures, DSLR quality, premium clean background, 4K ultra HD. Aspect ratio 9:16",
     "tags": [
       "Surrealism",
@@ -16883,7 +16954,7 @@
     "imageAlt": "Liquid Paint Fusion Portraiture",
     "imageHeight": 1536,
     "negativePrompt": "",
-    "updatedAt": "2026-11-02T07:49:43.715Z",
+    "updatedAt": "2026-12-11T04:17:31.633Z",
     "parameters": {
       "isPremium": true
     },
@@ -16895,7 +16966,9 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "liquid-paint-fusion-portraiture.webp",
+    "affiliateProducts": []
   },
   {
     "slug": "urban-streetwear-editorial-portrait",
@@ -16925,24 +16998,26 @@
       "Dynamic"
     ],
     "isTrending": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/urban-streetwear-editorial-portrait.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@828293fad34ccd1bfb9b3228c8bd7da824e49e7d/prompts/urban-streetwear-editorial-portrait.webp",
     "variables": [],
     "additionalImages": [],
     "isFeatured": false,
     "imageWidth": 1024,
-    "updatedAt": "2026-11-02T07:49:44.895Z",
+    "updatedAt": "2026-12-11T04:20:56.019Z",
     "negativePrompt": "",
     "title": "Urban Streetwear Editorial Portrait",
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "urban-streetwear-editorial-portrait.webp",
+    "affiliateProducts": []
   },
   {
-    "imageAlt": "Supernatural Encounter Cinematic Street Photography",
+    "imageAlt": "Light Yagami Cinematic Street Photography",
     "isTrending": false,
-    "updatedAt": "2026-11-05T11:59:18.823Z",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/supernatural-encounter-cinematic-street-photography.webp",
+    "updatedAt": "2026-12-11T04:19:26.675Z",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@db90ba52e77c432fc52842665b6c83d50e0bfed9/prompts/supernatural-encounter-cinematic-street-photography.webp",
     "promptText": "Maintain the exact facial identity of the uploaded user photo and transform the user into a hyper-realistic live-action version inspired by Light Yagami walking through a crowded modern city during daytime. The user has natural brown hair like Light Yagami styled cleanly and wears a formal shirt and trousers, blending into the crowd while maintaining a sharp, confident expression. Surrounding people appear slightly blurred in motion, emphasizing focus on the user. Behind the user, a dark Shinigami figure (Ryuk) floats subtly above ground, semi-transparent but detailed. Natural daylight illuminates the face evenly while shadows add depth. Ultra-realistic textures, motion blur, and cinematic depth. Aspect ratio 9:16.",
     "imageHeight": 1536,
     "isPremium": false,
@@ -16951,19 +17026,22 @@
     "variables": [],
     "negativePrompt": "",
     "tags": [
+      "Death Note",
+      "Light Yagami",
+      "Shinigami Ryuk",
+      "Live Action Anime",
+      "Street Photography",
+      "Cinematic Portrait",
+      "Face Swap AI",
       "Hyperrealistic",
       "Shinigami",
       "Shibuya",
       "Urban-fantasy",
-      "Cinematic",
-      "Bokeh",
-      "Character-design",
-      "Death Note",
-      "Light Yagami"
+      "Cinematic"
     ],
     "isFeatured": false,
     "isNoIndex": false,
-    "category": "Digital Art & Creative Portraiture",
+    "category": "Photorealistic & Portraits",
     "id": "prompt-1787463697143",
     "parameters": {
       "isPremium": false
@@ -16973,13 +17051,15 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "supernatural-encounter-cinematic-street-photography.webp",
+    "affiliateProducts": []
   },
   {
     "isTrending": false,
     "imageAlt": "Ethereal Butterfly Hashira Cinematic Portrait",
-    "updatedAt": "2026-10-29T09:38:10.979Z",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/ethereal-butterfly-hashira-cinematic-portrait.webp",
+    "updatedAt": "2026-12-11T04:19:30.510Z",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@d4d29ca18c4b3747c3a184d7182e6cc272da827a/prompts/ethereal-butterfly-hashira-cinematic-portrait.webp",
     "promptText": "Maintain the exact facial identity of the uploaded user photo and transform the user into a hyper-realistic elegant warrior inspired by the iconic calm poison frame. The user now has dark purple-tinted hair styled in a butterfly-themed bun, wearing a light butterfly-patterned haori over a dark uniform. The user holds a slender katana while soft purple poison mist surrounds the body, creating a dreamy yet deadly atmosphere. The expression is calm with a slight smile while looking toward the camera. The background is dim with glowing particles resembling butterflies. Cinematic soft lighting and ultra-realistic skin detail. Aspect ratio 9:16",
     "imageHeight": 1536,
     "isPremium": true,
@@ -17008,7 +17088,10 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "ethereal-butterfly-hashira-cinematic-portrait.webp",
+    "isNoIndex": false,
+    "affiliateProducts": []
   },
   {
     "parameters": {
@@ -17016,12 +17099,12 @@
     },
     "imageAlt": "Elegant Minimalist Indian Fashion Portrait",
     "isNoIndex": true,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/elegant-minimalist-indian-fashion-portrait.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@0e83be8d1e87ba86b9ca688d4fbc530d650c2fca/prompts/elegant-minimalist-indian-fashion-portrait-2.webp",
     "id": "prompt-1787463558990",
     "slug": "elegant-minimalist-indian-fashion-portrait",
     "imageHeight": 1536,
     "negativePrompt": "",
-    "updatedAt": "2026-11-05T11:59:15.414Z",
+    "updatedAt": "2026-12-11T04:20:39.410Z",
     "isFeatured": false,
     "additionalImages": [],
     "category": "Fashion & Editorial Photography",
@@ -17042,7 +17125,9 @@
     "variables": [],
     "preferredGender": [
       "female"
-    ]
+    ],
+    "imageFileName": "elegant-minimalist-indian-fashion-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "promptText": "Use the uploaded photo as the primary reference for the subject and preserve facial authenticity without altering identity. Create a realistic camping scene on a mountain ridge overlooking a breathtaking valley. The subject stands beside a premium hiking tent with trekking poles, a backpack, and a camping stove visible nearby. Early morning sunlight breaks through clouds and illuminates the landscape naturally. Wind lightly moves the jacket and hair while the subject faces the camera confidently. The background includes realistic mountain ranges, grassy terrain, and layered clouds stretching toward the horizon. Captured on a Nikon Z9 at 35mm, wide-angle composition emphasizing both the camper and the landscape. Color tone stays true to life, skin tone natural and warm, realistic outdoor adventure photography. Clear sharp face. Quality: 8K. Aspect ratio 3:4.",
@@ -17054,21 +17139,26 @@
     "isFeatured": false,
     "slug": "breathtaking-mountain-adventure-selfie",
     "imageWidth": 1024,
-    "category": "Lifestyle Photography",
-    "updatedAt": "2026-11-05T11:59:12.736Z",
+    "category": "Lifestyle & Travel Photography",
+    "updatedAt": "2026-12-11T04:21:23.911Z",
     "id": "prompt-1787463526789",
     "negativePrompt": "",
     "additionalImages": [],
     "imageAlt": "Breathtaking Mountain Adventure Selfie",
     "isNoIndex": true,
     "tags": [
+      "Adventure Photography",
+      "Mountain Camping",
+      "Travel Portrait",
+      "Hiking Lifestyle",
+      "Realistic Portrait",
+      "Outdoor Adventure",
+      "Nikon Photography Style",
       "Adventure",
       "Camping",
       "Hiking",
       "Mountain",
-      "Selfie",
-      "Sunrise",
-      "Outdoor Lifestyle"
+      "Selfie"
     ],
     "parameters": {
       "requestedPromptDescription": null,
@@ -17078,16 +17168,18 @@
       "isPremium": false,
       "requestedByName": null
     },
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/breathtaking-mountain-adventure-selfie.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@c1eaba7f53a300961fabfba5369976c920e762ff/prompts/breathtaking-mountain-adventure-selfie.webp",
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "breathtaking-mountain-adventure-selfie.webp",
+    "affiliateProducts": []
   },
   {
-    "updatedAt": "2026-11-05T11:59:11.823Z",
+    "updatedAt": "2026-12-11T04:23:01.085Z",
     "imageAlt": "Luxury Automotive Lifestyle Portrait",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/luxury-automotive-lifestyle-portrait.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@f87d5a4fb9b462108a7096b66bd0a5086aa6d158/prompts/luxury-automotive-lifestyle-portrait-2.webp",
     "id": "prompt-1787463495370",
     "isPremium": false,
     "parameters": {
@@ -17095,14 +17187,18 @@
     },
     "title": "Luxury Automotive Lifestyle Portrait",
     "tags": [
+      "Hyper-realistic",
+      "Luxury Car Portrait",
+      "Cinematic Photography",
+      "Bmw Lifestyle",
+      "Professional Headshot",
+      "AI Portrait Transformation",
+      "Automotive Aesthetic",
       "Lifestyle",
       "Luxury",
       "Fashion",
       "Portrait",
-      "Automotive",
-      "Commercial",
-      "Menswear",
-      "Bmw"
+      "Automotive"
     ],
     "variables": [],
     "imageHeight": 1536,
@@ -17110,7 +17206,7 @@
     "promptText": "Maintain the exact facial identity of the uploaded user photo and transform the user into a hyper-realistic cinematic portrait sitting on bonet of a polished BMW luxury car inside a premium showroom. The user wears a formal outfit with a blazer, reflecting success and sophistication. Bright showroom lighting highlights the car’s curves and the user’s facial features. Glass reflections and clean surfaces create a modern aesthetic. Ultra-realistic textures and lighting enhance realism. Aspect ratio 9:16. Negative prompt: incorrect limbs",
     "isNoIndex": true,
     "isTrending": false,
-    "category": "Lifestyle Photography",
+    "category": "Lifestyle & Portrait Photography",
     "isFeatured": false,
     "imageWidth": 1024,
     "slug": "luxury-automotive-lifestyle-portrait",
@@ -17118,7 +17214,11 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "luxury-automotive-lifestyle-portrait.webp",
+    "affiliateProducts": [],
+    "previousImageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@f87d5a4fb9b462108a7096b66bd0a5086aa6d158/prompts/luxury-automotive-lifestyle-portrait-2.webp",
+    "previousAdditionalImages": []
   },
   {
     "title": "Master of Elements: Cinematic Fire Manipulator Portrait",
@@ -17131,34 +17231,44 @@
     "imageAlt": "Master of Elements: Cinematic Fire Manipulator Portrait",
     "imageWidth": 1024,
     "isFeatured": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/master-of-elements-fire-manipulator.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@19e17c6a953dc90b66fa51b28084c0c72b50e05c/prompts/master-of-elements-cinematic-fire-manipulator-portrait.webp",
     "isPremium": false,
     "imageHeight": 1536,
     "tags": [
+      "Live Action Anime",
+      "Fire Manipulation",
+      "Cinematic Portrait",
+      "Portgas D Ace",
+      "Hyper-realistic",
+      "Fantasy Character",
+      "AI Portrait",
       "Fire Magic",
       "Fantasy Portrait",
       "Cinematic Lighting",
-      "Hyper-realistic",
       "Elemental Power",
-      "Character Concept",
-      "Male Model Photography"
+      "Character Concept"
     ],
     "variables": [],
-    "updatedAt": "2026-11-05T11:59:10.931Z",
+    "updatedAt": "2026-12-11T04:23:24.720Z",
     "parameters": {
       "isPremium": false
     },
-    "category": "Fantasy Characters",
+    "category": "Digital Art & Creative Portraiture",
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "master-of-elements-cinematic-fire-manipulator-portrait.webp",
+    "isNoIndex": false,
+    "affiliateProducts": [],
+    "previousImageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@19e17c6a953dc90b66fa51b28084c0c72b50e05c/prompts/master-of-elements-cinematic-fire-manipulator-portrait.webp",
+    "previousAdditionalImages": []
   },
   {
     "imageAlt": "Serene Mountain Solitude Portrait",
     "promptText": "IMPORTANT – FACE LOCK: Use the uploaded image as the ONLY facial identity reference. Preserve the exact face, facial proportions, skin tone, beard, hairstyle, eyes and natural imperfections.\n\nCreate a photorealistic outdoor portrait of the user sitting casually on a large dark volcanic rock in a misty green mountain landscape. Pose: seated three-quarter angle facing slightly right, back naturally straight but relaxed, both legs bent and separated, feet below the frame, both forearms resting naturally on the thighs, hands relaxed near the knees. The user looks toward the right with a calm, thoughtful expression and subtle smile.\n\nOutfit: brown lightweight quarter-zip windbreaker, black trousers, black wristwatch.\n\nLocation: lush high-altitude green hill or Western Ghats viewpoint after light rain, with dark rocks, rolling green hills and misty mountains behind.\n\nBackground: pale blue-grey foggy sky, distant hills softly blurred, atmospheric mist.\n\nLighting: soft overcast daylight, diffused cloud light, gentle frontal illumination, no harsh shadows, subtle natural highlights.\n\nColor grading: muted earthy brown, soft sage green, pale blue-grey, low saturation, medium contrast, natural skin tones, subtle matte finish.\n\nComposition: vertical 4:5, subject positioned on the right/lower-right, large negative sky space on the left.\n\nTEXT:\nLarge bold uppercase “PEACE” behind subject on left-center, dark blue-grey condensed sans-serif font. Small handwritten black “i need” above PEACE. Handwritten black “more than people” to the right of PEACE near head level. Keep typography clean and integrated.",
     "isTrending": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/serene-mountain-solitude-portrait.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@3af43bb846968c8b0fd89caf7ff45f96cc819e24/prompts/serene-mountain-solitude-portrait.webp",
     "id": "prompt-1787463404986",
     "imageWidth": 1024,
     "isFeatured": false,
@@ -17166,20 +17276,24 @@
     "imageHeight": 1536,
     "negativePrompt": "",
     "variables": [],
-    "category": "Lifestyle Photography",
+    "category": "Photorealistic & Portraits",
     "isPremium": false,
     "title": "Serene Mountain Solitude Portrait",
     "tags": [
+      "AI Portrait Generator",
+      "Photorealistic",
+      "Face Swap AI",
+      "Mountain Photography",
+      "Typography Design",
+      "Digital Portraiture",
+      "Custom AI Art",
       "Contemplation",
       "Minimalism",
       "Natureportrait",
       "Moodyphotography",
-      "Outdoorlifestyle",
-      "Atmospheric",
-      "Cinematicportrait",
-      "Instagram Trend"
+      "Outdoorlifestyle"
     ],
-    "updatedAt": "2026-11-05T11:59:09.282Z",
+    "updatedAt": "2026-12-11T04:23:49.732Z",
     "additionalImages": [],
     "parameters": {
       "requestedByAvatar": null,
@@ -17192,7 +17306,12 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "serene-mountain-solitude-portrait.webp",
+    "isNoIndex": false,
+    "affiliateProducts": [],
+    "previousImageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@3af43bb846968c8b0fd89caf7ff45f96cc819e24/prompts/serene-mountain-solitude-portrait.webp",
+    "previousAdditionalImages": []
   },
   {
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/casual-urban-guy-blue-sports-car-portrait.webp",
@@ -17372,6 +17491,43 @@
       "male",
       "female"
     ]
+  },
+  {
+    "isNoIndex": true,
+    "title": "Golden Hour Park Reading Portrait",
+    "imageAlt": "Golden Hour Park Reading Portrait",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/golden-hour-park-reading-portrait.webp",
+    "id": "prompt-1787463083141",
+    "isFeatured": false,
+    "promptText": "IMPORTANT – FACE LOCK:\nUse the uploaded image as the ONLY facial identity reference. Preserve the exact facial identity, face shape, eyes, hairstyle, skin texture and natural imperfections.\n\nCreate a photorealistic dreamy outdoor portrait matching the reference: the user sitting on a dark green wooden park bench, leaning forward with both forearms resting across the thighs while holding an open book close to the chest. Head tilted downward, eyes looking toward the book, creating a quiet thoughtful mood. Wear a light lavender button-up shirt with sleeves naturally rolled slightly, dark trousers and a metal wristwatch.\n\nBACKGROUND:\nA lush green grass field completely scattered with numerous red, orange, yellow and brown autumn leaves. Keep the background richly textured but softly diffused.\n\nLIGHTING – EXTREMELY OVER-EXAGGERATED:\nStrong low-angle golden sunlight directly hitting the subject from the front-left. Deliberately create an overexposed dreamy glow across the face, arms, shirt and book. Add intense golden bloom, white halation, veiling flare, soft light leaks, glowing skin highlights and a misty optical diffusion layer. Bright sunlight should appear to spread softly across the image rather than producing crisp photographic contrast.\n\nETHEREAL EFFECT:\nSoft-focus vintage smartphone photograph, heavy atmospheric diffusion, subtle lens haze, glowing edges, creamy highlight roll-off, slightly washed-out blacks and naturally imperfect exposure.\n\nCOLOR GRADING:\nWarm dreamy autumn palette, rich but softened green grass, glowing orange/red leaves, pastel lavender shirt, warm golden skin, slightly faded shadows, low contrast, creamy highlights and subtle film-like warmth.\n\nKeep facial features and hands sharp enough to remain realistic underneath the dreamy glow. No CGI.",
+    "slug": "golden-hour-park-reading-portrait",
+    "updatedAt": "2026-11-27T07:43:29.365Z",
+    "imageWidth": 1024,
+    "variables": [],
+    "additionalImages": [],
+    "imageHeight": 1536,
+    "negativePrompt": "",
+    "tags": [
+      "Golden Hour",
+      "Book Lover",
+      "Autumn Vibe",
+      "Soft Lighting",
+      "Portrait Photography",
+      "Cinematic",
+      "Natural Light"
+    ],
+    "isTrending": false,
+    "isPremium": false,
+    "category": "Lifestyle Photography",
+    "parameters": {
+      "requestedByEmail": null,
+      "requestedByAvatar": null,
+      "requestedByName": null,
+      "requestedPromptDescription": null,
+      "isPremium": false,
+      "isRequested": false
+    },
+    "status": "draft"
   },
   {
     "id": "prompt-1787463057970",

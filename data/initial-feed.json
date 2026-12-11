@@ -1,41 +1,5 @@
 [
   {
-    "category": "Photorealistic & Portraits",
-    "preferredAi": "Gemini",
-    "slug": "golden-hour-bougainvillea-portrait-boy-prompt",
-    "affiliateProducts": [],
-    "additionalImages": [
-      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@3bb8f8d8c522915c3146b6c6f64157dd85b525b3/prompts/golden-hour-bougainvillea-portrait-boy-prompt-slide-1.jpg"
-    ],
-    "parameters": {
-      "isPremium": true
-    },
-    "title": "Golden Hour Bougainvillea Portrait Boy Prompt",
-    "isNoIndex": true,
-    "isPremium": true,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@04b18b592efa0e5fbfb85f91e488b5c0f45b1da2/prompts/golden-hour-bougainvillea-portrait-boy-prompt.jpg",
-    "promptText": "Full-length outdoor portrait of a young man with dark wavy hair, dressed in a casual white t-shirt, black pants, and white sneakers, standing beside a pale wall overgrown with rich magenta bougainvillea flowers. He looks upward towards the branches of blooming floral wall in side profile with both hands in pocket. Falling bright pink petals float through the air, with several softly blurred petals in the foreground creating depth. Warm golden-hour sunlight casts gentle shadows, framed under a clear blue sky with light clouds, vibrant saturated colors, aspect ratio 3:4",
-    "id": "prompt-1794916938187",
-    "variables": [],
-    "tags": [
-      "Golden-hour",
-      "Bougainvillea",
-      "Street-style",
-      "Cinematic-lighting",
-      "Portrait-photography",
-      "Mediterranean-vibe",
-      "Soft-focus"
-    ],
-    "imageAlt": "Golden Hour Bougainvillea Portrait Boy Prompt",
-    "updatedAt": "2026-12-10T05:40:35.478Z",
-    "imageWidth": 1024,
-    "imageFileName": "golden-hour-bougainvillea-portrait-boy-prompt.webp",
-    "imageHeight": 1536,
-    "preferredGender": [
-      "male"
-    ]
-  },
-  {
     "id": "prompt-1796816797649",
     "title": "Trending Boy Prompt For Gemini",
     "slug": "trending-boy-prompt-for-gemini",
@@ -519,6 +483,39 @@
     "promptText": "Use the uploaded reference image as the primary reference for the main person. Create an ultra-realistic cinematic Grand Theft Auto VI (GTA 6) inspired promotional poster.\n\nMain Subject:\nThe person from the uploaded reference image must appear as a real-life human, standing naturally beside the hood of iconic gta vice city muscle car with folded hands. Preserve the original facial identity, face shape, hairstyle, beard, skin tone, body proportions and overall appearance. Do not change the person's identity.\n\nBackground & Environment:\nCreate a beautiful GTA 6 / Vice City-inspired tropical Miami atmosphere featuring:\n\n- Beautiful pink, purple and orange sunset sky.\n- Tall tropical palm trees.\n- Neon-lit city atmosphere.\n- Modern coastal nightlife environment.\n- Cinematic urban surroundings.\n- Other background characters dressed in stylish modern streetwear.\n- Realistic environmental lighting and cinematic depth.\n\nGTA 6 Poster Theme:\nUse the iconic Grand Theft Auto VI promotional artwork aesthetic, vibrant pink and purple color grading, warm sunset lighting, cinematic composition and polished video-game poster atmosphere.\n\nAdd an authentic-looking GTA VI logo in the upper-left corner, clearly visible and integrated naturally into the poster.\n\nQuality & Realism:\nUltra-photorealistic, 8K quality, realistic skin texture, natural facial details, accurate shadows, professional cinematic photography, realistic clothing fabric, detailed surroundings and premium movie-poster composition.\n\nIMPORTANT INSTRUCTIONS:\n\n- Main person's face must remain identical to the uploaded reference.\n- Maintain the EXACT original sitting posture.\n- Do not change the person's clothes unless necessary.\n- Do not make the person look cartoonish or animated.\n- The main person must look like a real human photographed inside a GTA 6-inspired world.\n- Do not distort hands, legs, face or body.\n- Make the final image look like a premium GTA 6 fan-made promotional poster.",
     "preferredGender": [
       "male",
+      "female"
+    ]
+  },
+  {
+    "additionalImages": [],
+    "promptText": "Create an ultra-realistic 3D travel magazine cover featuring a cute young woman standing at the center of a 360-degree tiny planet city. Use a dramatic fisheye lens and circular panoramic aerial view of Hanoi, Vietnam, with Hoan Kiem Lake, beautiful red-roof buildings, green trees, streets and city landmarks curved around her.\n\nThe woman is wearing a rust-orange oversized knitted sweater, a peach layered ruffle skirt, matching sneakers and cute hair accessories. She is smiling sweetly, looking directly at the camera, with both hands placed under her cheeks in a cute pose.\n\nCreate a magical miniature planet effect, with the entire city forming a circular globe beneath her feet. Soft pastel peach and beige cloudy sky, warm autumn lighting, cinematic photography, realistic skin texture, highly detailed cityscape, professional editorial travel photography.\n\nAt the top add large bold white typography:\n\"HELLO HANOI\"\n\nBelow it add:\n\"AUTUMN DIARY 2026\"\n\nOn the right side add:\n\"THE HEARTBEAT OF THE CITY\"\n\nVertical 3:4 magazine cover composition, premium travel magazine aesthetic, sharp details, beautiful color grading, photorealistic, 8K quality.\n\nImportant: Keep the woman's face natural and realistic. Do not distort facial features or hands.",
+    "imageAlt": "Hanoi Tiny Planet Portrait for Girls",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/hanoi-tiny-planet-portrait-for-girls.jpg",
+    "isNoIndex": true,
+    "slug": "hanoi-tiny-planet-portrait-for-girls",
+    "id": "prompt-1795329751204",
+    "isPremium": true,
+    "preferredAi": "ChatGPT",
+    "variables": [],
+    "affiliateProducts": [],
+    "title": "Hanoi Tiny Planet Portrait for Girls",
+    "parameters": {
+      "isPremium": true
+    },
+    "imageFileName": "hanoi-tiny-planet-portrait-for-girls.webp",
+    "updatedAt": "2026-11-25T10:16:09.991Z",
+    "tags": [
+      "Hanoi",
+      "Tiny Planet",
+      "Fisheye Len",
+      "Travel Photography",
+      "Panoramic Portrait",
+      "Autumn Style",
+      "Urban Aesthetic",
+      "360-degree View"
+    ],
+    "category": "Photorealistic & Portraits",
+    "preferredGender": [
       "female"
     ]
   }
