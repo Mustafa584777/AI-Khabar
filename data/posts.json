@@ -1456,7 +1456,7 @@
   },
   {
     "isPremium": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@3af43bb846968c8b0fd89caf7ff45f96cc819e24/prompts/prompt-seen-gemini-boy.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@5706f8043cccb14fb19457a842c43b441285fd11/prompts/prompt-seen-gemini-boy.jpg",
     "imageFileName": "prompt-seen-gemini-boy.webp",
     "preferredAi": "Gemini",
     "imageAlt": "prompt seen gemini boy",
@@ -1517,7 +1517,7 @@
   },
   {
     "imageFileName": "prompt-seen-girl-prompt.webp",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@3af43bb846968c8b0fd89caf7ff45f96cc819e24/prompts/prompt-seen-girl-prompt.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@5706f8043cccb14fb19457a842c43b441285fd11/prompts/prompt-seen-girl-prompt.jpg",
     "imageHeight": 1536,
     "imageAlt": "prompt seen girl prompt",
     "isNoIndex": false,
@@ -3659,7 +3659,11 @@
     "previousStatus": "published",
     "deletedAt": "2026-11-27T10:51:24.845Z",
     "updatedAt": "2026-11-27T10:51:24.845Z",
-    "status": "trash"
+    "status": "trash",
+    "preferredGender": [
+      "male",
+      "female"
+    ]
   },
   {
     "affiliateProducts": [],
@@ -17177,7 +17181,7 @@
     "affiliateProducts": []
   },
   {
-    "updatedAt": "2026-12-11T04:23:01.085Z",
+    "updatedAt": "2026-12-11T04:28:26.837Z",
     "imageAlt": "Luxury Automotive Lifestyle Portrait",
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@f87d5a4fb9b462108a7096b66bd0a5086aa6d158/prompts/luxury-automotive-lifestyle-portrait-2.webp",
     "id": "prompt-1787463495370",
@@ -17249,7 +17253,7 @@
       "Character Concept"
     ],
     "variables": [],
-    "updatedAt": "2026-12-11T04:23:24.720Z",
+    "updatedAt": "2026-12-11T04:28:13.141Z",
     "parameters": {
       "isPremium": false
     },
@@ -17293,7 +17297,7 @@
       "Moodyphotography",
       "Outdoorlifestyle"
     ],
-    "updatedAt": "2026-12-11T04:23:49.732Z",
+    "updatedAt": "2026-12-11T04:43:05.587Z",
     "additionalImages": [],
     "parameters": {
       "requestedByAvatar": null,
@@ -17314,7 +17318,7 @@
     "previousAdditionalImages": []
   },
   {
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/casual-urban-guy-blue-sports-car-portrait.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@13cf39a2971ea56f9fabbc506de89915d45dda3f/prompts/casual-urban-guy-with-blue-sports-car-portrait.webp",
     "imageWidth": 1024,
     "variables": [],
     "slug": "casual-urban-guy-with-blue-sports-car-portrait",
@@ -17325,19 +17329,23 @@
     "imageAlt": "Casual Urban Guy with Blue Sports Car Portrait",
     "promptText": "Maintain the exact facial identity of the uploaded user photo and transform the user into a hyper-realistic daytime portrait standing behind a blue BMW M4 with a clearly visible BMW logo. The user wears a casual street-style outfit, reflecting a modern and confident look. Bright natural sunlight highlights facial features with realistic shadows and accurate skin tones. The car appears detailed with natural reflections and textures. The user stands facing the camera with a relaxed yet confident expression. Background includes a clean city street or open parking space. Ultra-realistic photography style. Aspect ratio 3:4.",
     "id": "prompt-1787463314029",
-    "updatedAt": "2026-10-29T09:38:04.008Z",
+    "updatedAt": "2026-12-11T04:31:16.268Z",
     "isTrending": false,
-    "category": "Lifestyle Photography",
+    "category": "Lifestyle & Portrait Photography",
     "title": "Casual Urban Guy with Blue Sports Car Portrait",
     "tags": [
+      "Portrait Photography",
+      "Bmw M4",
+      "Street Style",
+      "Urban Lifestyle",
+      "Photorealistic",
+      "Sports Car",
+      "Daylight Portrait",
       "Urban Portrait",
       "Denim Jacket",
       "Male Model",
-      "Sports Car",
-      "Street Style",
       "Daylight Photography",
-      "Photorealism",
-      "Bmw"
+      "Photorealism"
     ],
     "parameters": {
       "requestedByName": null,
@@ -17351,11 +17359,14 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "casual-urban-guy-with-blue-sports-car-portrait.webp",
+    "isNoIndex": false,
+    "affiliateProducts": []
   },
   {
     "isTrending": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/hyper-realistic-kakashi-hatake-lightning-blade-portrait.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@40a21add07aef925296eff3e68b3bd2b051a592c/prompts/hyper-realistic-kakashi-hatake-lightning-blade-portrait.webp",
     "imageAlt": "Hyper-Realistic Kakashi Hatake Lightning Blade Portrait",
     "promptText": "Maintain the exact facial identity of the uploaded user photo and transform the user into a hyper-realistic live-action version inspired by Kakashi’s iconic masked look. The user now has spiky silver hair, forehead protector covering one eye, and a black face mask, wearing a green jonin vest. One eye reveals a glowing Sharingan, while the other remains calm. Blue lightning energy surrounds the hand, creating a Chidori effect. The background is dark with subtle fog and blue lighting. Hair and vest move slightly in the wind, adding motion realism. Ultra-detailed skin texture and cinematic lighting. Aspect ratio 3:4.",
     "slug": "hyper-realistic-kakashi-hatake-lightning-blade-portrait",
@@ -17363,7 +17374,7 @@
     "id": "prompt-1787463249073",
     "isFeatured": false,
     "imageWidth": 1024,
-    "updatedAt": "2026-10-29T09:38:03.259Z",
+    "updatedAt": "2026-12-11T04:31:24.914Z",
     "category": "Anime & Manga",
     "negativePrompt": "",
     "additionalImages": [],
@@ -17386,55 +17397,69 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "hyper-realistic-kakashi-hatake-lightning-blade-portrait.webp",
+    "isNoIndex": false,
+    "affiliateProducts": []
   },
   {
     "tags": [
+      "Hyper-realistic",
+      "Mirror Selfie",
+      "Iphone 16 Pro Max",
+      "Portrait Photography",
+      "Candid Aesthetic",
+      "Lifestyle Portrait",
+      "Daytime Lighting",
       "Candid",
       "Lifestyle",
       "Minimalist",
       "Natural-lighting",
-      "Portrait-photography",
-      "Modern-aesthetic",
-      "Realism",
-      "Iphone Selfie"
+      "Modern-aesthetic"
     ],
     "additionalImages": [],
     "imageWidth": 1024,
     "imageHeight": 1536,
     "isFeatured": false,
-    "category": "Lifestyle Photography",
+    "category": "Photorealistic & Portraits",
     "isTrending": false,
     "title": "Authentic Candid Mirror Selfie Portrait",
     "promptText": "Maintain the exact facial identity of the uploaded user photo and transform the user into a hyper-realistic daytime mirror selfie portrait holding a sleek blue iPhone 16 Pro Max in one hand. The user stands in a modern, well-lit bedroom or dressing area with soft natural daylight entering through a window. The iPhone is clearly visible with realistic reflections and camera module detail. The user wears a casual stylish outfit, slightly tilting the phone while looking naturally at the mirror. Clean background, soft shadows, and high-end aesthetic. Ultra-realistic skin texture, natural lighting, and cinematic depth of field. Aspect ratio 9:16.",
-    "updatedAt": "2026-11-04T04:40:06.224Z",
+    "updatedAt": "2026-12-11T04:31:35.321Z",
     "slug": "authentic-candid-mirror-selfie-portrait",
     "parameters": {
       "isPremium": true
     },
     "id": "prompt-1787463219402",
     "isPremium": true,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/authentic-candid-mirror-selfie-portrait.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@60b5ba93af004df720739e7bab59026d458f8d2f/prompts/authentic-candid-mirror-selfie-portrait.webp",
     "imageAlt": "Authentic Candid Mirror Selfie Portrait",
     "variables": [],
     "negativePrompt": "",
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "authentic-candid-mirror-selfie-portrait.webp",
+    "isNoIndex": false,
+    "affiliateProducts": []
   },
   {
     "tags": [
+      "Hyper-realistic Portrait",
+      "Biker Photography",
+      "Royal Enfield Aesthetic",
+      "Lifestyle Adventure",
+      "Cinematic Road Trip",
+      "AI Face Swap",
+      "Travel Photography",
       "Biker",
       "Motorcycle",
       "Roadtrip",
       "Adventure",
-      "Lifestyle",
-      "Portrait",
-      "Vintage",
-      "Royal Enfield"
+      "Lifestyle"
     ],
-    "category": "Lifestyle Photography",
+    "category": "Photorealistic & Portraits",
     "parameters": {
       "isPremium": false
     },
@@ -17444,19 +17469,22 @@
     "imageWidth": 1024,
     "slug": "biker-chic-adventure-portrait",
     "isPremium": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/biker-chic-adventure-portrait.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@f89b530e76fac0666ffd689ab8eade37d5bdc83a/prompts/biker-chic-adventure-portrait.webp",
     "isFeatured": false,
     "additionalImages": [],
     "variables": [],
     "imageAlt": "Biker Chic Adventure Portrait",
     "promptText": "Maintain the exact facial identity of the uploaded user photo and transform the user into a hyper-realistic cinematic portrait sitting confidently on a Royal Enfield classic 350 beside a scenic highway during bright daytime. The user wears a travel jacket, jeans, riding gloves, and boots, showing a free-spirited road trip vibe. The sunlight creates natural highlights across the face, jacket, and bike tank. Trees and distant hills appear softly blurred in the background. The user looks toward the camera with a relaxed smile while holding the handlebars naturally. The motorcycle appears premium with realistic metallic reflections and detailed textures. Ultra-realistic photography style. Clear Sharp face. Quality: 4K. Aspect ratio 3:4.",
-    "updatedAt": "2026-11-05T11:58:34.655Z",
+    "updatedAt": "2026-12-11T04:33:14.866Z",
     "negativePrompt": "",
     "isTrending": false,
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "biker-chic-adventure-portrait.webp",
+    "isNoIndex": false,
+    "affiliateProducts": []
   },
   {
     "imageAlt": "Urban Lifestyle Professional Rider Portrait",
@@ -17466,23 +17494,28 @@
       "isPremium": false
     },
     "isPremium": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/urban-lifestyle-professional-rider-portrait.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@d1356e968bf8ca92aa235ab0564655c750ab171f/prompts/urban-lifestyle-professional-rider-portrait.webp",
     "id": "prompt-1787463118073",
-    "updatedAt": "2026-11-05T11:58:34.651Z",
+    "updatedAt": "2026-12-11T04:33:16.563Z",
     "tags": [
+      "Hyperrealistic Portrait",
+      "Motorcycle Photography",
+      "Urban Style",
+      "Cinematic Lighting",
+      "AI Face Swap",
+      "Royal Enfield Hunter",
+      "Street Fashion",
       "Lifestyle",
       "Motorcycle",
       "Portrait",
       "Streetwear",
-      "Urban",
-      "Masculine",
-      "Royal Enfield"
+      "Urban"
     ],
     "imageWidth": 1024,
     "imageHeight": 1536,
     "title": "Urban Lifestyle Professional Rider Portrait",
     "isFeatured": false,
-    "category": "Lifestyle Photography",
+    "category": "Photorealistic & Portraits",
     "additionalImages": [],
     "promptText": "Maintain the exact facial identity of the uploaded user photo and transform the user into a hyper-realistic cinematic portrait leaning casually beside a stylish Royal Enfield Hunter 350 in a clean modern city street during sunny daytime. The user wears a fitted white t-shirt, cargo pants, sneakers, and sunglasses for a youthful urban rider vibe. Bright natural sunlight creates clean highlights across the face and bike body. Buildings, street textures, and light shadows create a premium city atmosphere. The Hunter 350 appears sharp and modern with realistic paint reflections. The user faces the camera confidently with relaxed posture. Ultra-realistic cinematic photography with crisp details and sharp textures. Clear Sharp face. Quality: 4K. Aspect ratio 3:4.",
     "slug": "urban-lifestyle-professional-rider-portrait",
@@ -17490,35 +17523,43 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "urban-lifestyle-professional-rider-portrait.webp",
+    "isNoIndex": false,
+    "affiliateProducts": []
   },
   {
     "isNoIndex": true,
     "title": "Golden Hour Park Reading Portrait",
     "imageAlt": "Golden Hour Park Reading Portrait",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/golden-hour-park-reading-portrait.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@3f308d79876821625330bfe72819a212291609cb/prompts/golden-hour-park-reading-portrait.webp",
     "id": "prompt-1787463083141",
     "isFeatured": false,
     "promptText": "IMPORTANT – FACE LOCK:\nUse the uploaded image as the ONLY facial identity reference. Preserve the exact facial identity, face shape, eyes, hairstyle, skin texture and natural imperfections.\n\nCreate a photorealistic dreamy outdoor portrait matching the reference: the user sitting on a dark green wooden park bench, leaning forward with both forearms resting across the thighs while holding an open book close to the chest. Head tilted downward, eyes looking toward the book, creating a quiet thoughtful mood. Wear a light lavender button-up shirt with sleeves naturally rolled slightly, dark trousers and a metal wristwatch.\n\nBACKGROUND:\nA lush green grass field completely scattered with numerous red, orange, yellow and brown autumn leaves. Keep the background richly textured but softly diffused.\n\nLIGHTING – EXTREMELY OVER-EXAGGERATED:\nStrong low-angle golden sunlight directly hitting the subject from the front-left. Deliberately create an overexposed dreamy glow across the face, arms, shirt and book. Add intense golden bloom, white halation, veiling flare, soft light leaks, glowing skin highlights and a misty optical diffusion layer. Bright sunlight should appear to spread softly across the image rather than producing crisp photographic contrast.\n\nETHEREAL EFFECT:\nSoft-focus vintage smartphone photograph, heavy atmospheric diffusion, subtle lens haze, glowing edges, creamy highlight roll-off, slightly washed-out blacks and naturally imperfect exposure.\n\nCOLOR GRADING:\nWarm dreamy autumn palette, rich but softened green grass, glowing orange/red leaves, pastel lavender shirt, warm golden skin, slightly faded shadows, low contrast, creamy highlights and subtle film-like warmth.\n\nKeep facial features and hands sharp enough to remain realistic underneath the dreamy glow. No CGI.",
     "slug": "golden-hour-park-reading-portrait",
-    "updatedAt": "2026-11-27T07:43:29.365Z",
+    "updatedAt": "2026-12-11T04:35:05.895Z",
     "imageWidth": 1024,
     "variables": [],
     "additionalImages": [],
     "imageHeight": 1536,
     "negativePrompt": "",
     "tags": [
+      "Photorealistic Portrait",
+      "Golden Hour Photography",
+      "Autumn Aesthetic",
+      "Dreamy Atmosphere",
+      "AI Portrait Generation",
+      "Soft Lighting Photography",
       "Golden Hour",
       "Book Lover",
       "Autumn Vibe",
       "Soft Lighting",
       "Portrait Photography",
-      "Cinematic",
-      "Natural Light"
+      "Cinematic"
     ],
     "isTrending": false,
     "isPremium": false,
-    "category": "Lifestyle Photography",
+    "category": "Photorealistic & Portraits",
     "parameters": {
       "requestedByEmail": null,
       "requestedByAvatar": null,
@@ -17527,24 +17568,35 @@
       "isPremium": false,
       "isRequested": false
     },
-    "status": "draft"
+    "preferredGender": [
+      "male",
+      "female"
+    ],
+    "imageFileName": "golden-hour-park-reading-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "id": "prompt-1787463057970",
-    "updatedAt": "2026-11-04T04:40:08.501Z",
+    "updatedAt": "2026-12-11T04:36:33.877Z",
     "imageWidth": 1024,
     "isFeatured": false,
     "variables": [],
     "isTrending": false,
     "tags": [
+      "Cel Shaded",
+      "Mixed Media Portrait",
+      "Fashion Illustration",
+      "Anime Aesthetic",
+      "Lakeside Photography",
+      "Creative Styling",
+      "Stylized Digital Art",
       "Mixed Media",
       "Cel-shaded Fashion",
       "Creative Portrait",
       "Alpine Lake",
-      "Comic Overlay",
-      "Hybrid Art"
+      "Comic Overlay"
     ],
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/mixed-media-2d-cel-shaded-fashion-lakeside-portrait.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@899ab192c7f6804a62816a9a422964fcbee40281/prompts/mixed-media-2d-cel-shaded-fashion-lakeside-portrait.webp",
     "promptText": "Use the uploaded user face and generate a full body portrait sitting or standing near a scenic lakefront or riverside location inspired by travel fashion photos. Include realistic water, stone walls, trees, skyline, clouds, and distant landscape in sharp detail. No blur anywhere. Keep the user’s face and skin fully realistic as real life. Turn only the clothing into stylized cartoon fashion with bold outlines, cel shading, clean textures, and colorful designer outfit aesthetics. Keep the skin realistic. Clear sharp face. Quality: 8K. Aspect ratio 3:4.",
     "imageAlt": "Mixed Media 2D Cel-Shaded Fashion Lakeside Portrait",
     "isPremium": true,
@@ -17561,7 +17613,9 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "mixed-media-2d-cel-shaded-fashion-lakeside-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "imageWidth": 1024,
@@ -17569,12 +17623,12 @@
     "isFeatured": false,
     "title": "Mountain Road Trip SUV Lifestyle Portrait",
     "promptText": "Maintain the exact facial identity of the uploaded user photo and transform the user into a hyper-realistic cinematic portrait beside a white Toyota Fortuner parked in a mountain valley during bright daytime. The user wears a brown jacket, trekking boots, sunglasses, and dark jeans, standing confidently while looking at the camera. Capture from a front-right elevated angle to reveal hood shape, windshield, roof rails, side body, and front wheel stance. Crisp sunlight and cool mountain air create realistic reflections on the white paint. Mountains, road stones, sky, and distant scenery remain completely sharp with no blur. Detailed face realism and natural outdoor shadows. Clear Sharp face. Quality: 4K. Aspect ratio 3:4.",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/mountain-road-trip-suv-lifestyle-portrait.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@0bbf17a9097c096081c4025ca4e85691ee28ebf5/prompts/mountain-road-trip-suv-lifestyle-portrait.webp",
     "negativePrompt": "",
-    "imageAlt": "Mountain Road Trip Fortuner SUV Lifestyle Portrait",
+    "imageAlt": "Mountain Road Trip SUV Lifestyle Portrait",
     "slug": "mountain-road-trip-suv-lifestyle-portrait",
     "isTrending": false,
-    "updatedAt": "2026-11-05T11:58:38.358Z",
+    "updatedAt": "2026-12-11T04:36:35.338Z",
     "parameters": {
       "requestedByName": null,
       "requestedPromptDescription": null,
@@ -17599,13 +17653,16 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "mountain-road-trip-suv-lifestyle-portrait.webp",
+    "isNoIndex": false,
+    "affiliateProducts": []
   },
   {
     "id": "prompt-1787462919285",
     "imageAlt": "Minimalist Autumn High-Fashion Portrait",
     "isNoIndex": true,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/minimalist-autumn-high-fashion-portrait.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@6bd9a768b917ce412c49cb77b2ac62c76328b9f6/prompts/minimalist-autumn-high-fashion-portrait.webp",
     "imageWidth": 1024,
     "isFeatured": false,
     "isTrending": false,
@@ -17624,7 +17681,7 @@
     "parameters": {
       "isPremium": true
     },
-    "updatedAt": "2026-11-02T07:50:06.662Z",
+    "updatedAt": "2026-12-11T04:37:12.463Z",
     "category": "Fashion & Editorial Photography",
     "isPremium": true,
     "imageHeight": 1536,
@@ -17633,7 +17690,9 @@
     "variables": [],
     "preferredGender": [
       "male"
-    ]
+    ],
+    "imageFileName": "minimalist-autumn-high-fashion-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "additionalImages": [],
@@ -17648,20 +17707,24 @@
     "isNoIndex": true,
     "negativePrompt": "",
     "isFeatured": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/double-exposure-sports-portrait.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@13f006aea068bc93f055e943c5eea99482a85a9c/prompts/double-exposure-sports-portrait.webp",
     "tags": [
-      "Doubleexposure",
+      "Double Exposure",
+      "Sports Portrait",
+      "Cricket Aesthetic",
+      "Cinematic Portrait",
+      "Creative Branding",
+      "Rajasthan Royal",
+      "Digital Art",
       "Sportsphotography",
       "Portraitart",
       "Conceptualphotography",
       "Stadiumvibe",
-      "Creativecomposition",
-      "Ipl",
-      "Rajasthan Royal"
+      "Creativecomposition"
     ],
     "isPremium": true,
     "variables": [],
-    "updatedAt": "2026-11-02T07:50:07.779Z",
+    "updatedAt": "2026-12-11T04:38:18.277Z",
     "parameters": {
       "isPremium": true
     },
@@ -17669,10 +17732,12 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "double-exposure-sports-portrait.webp",
+    "affiliateProducts": []
   },
   {
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/golden-hour-mirror-selfie-aesthetic.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@d252ec75898aefcbdd75fcc075c6b2e0b11c86d5/prompts/golden-hour-mirror-selfie-aesthetic.webp",
     "imageAlt": "Golden Hour Mirror Selfie Aesthetic",
     "additionalImages": [],
     "imageHeight": 1536,
@@ -17688,7 +17753,7 @@
     "parameters": {
       "isPremium": true
     },
-    "updatedAt": "2026-10-29T09:37:55.447Z",
+    "updatedAt": "2026-12-11T04:38:32.794Z",
     "promptText": "Keep uploaded image composition mostly intact with no collage. Transform it into a rich dark golden cinematic portrait.Apply warm amber and bronze color grading, moody shadows, glowing skin highlights, soft film grain, subtle bloom, luxury contrast, dreamy evening atmosphere.Place realistic lilies or elegant flowers in foreground edges as if placed in front of camera lens, softly framing the portrait.Add one premium transparent floating a real romantic Hindi song title, singer name, play pause controls, next previous buttons, progress bar, heart icon, polished glassmorphism look.Overall look: cinematic luxury portrait with romantic music aesthetic, premium Instagram trend, ultra realistic 4K.",
     "category": "Lifestyle Photography",
     "isTrending": false,
@@ -17703,7 +17768,10 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "golden-hour-mirror-selfie-aesthetic.webp",
+    "isNoIndex": false,
+    "affiliateProducts": []
   },
   {
     "id": "prompt-1787462800946",
@@ -17724,14 +17792,14 @@
     "category": "Digital Illustration & Art",
     "additionalImages": [],
     "negativePrompt": "",
-    "updatedAt": "2026-11-05T11:58:44.725Z",
+    "updatedAt": "2026-12-11T04:38:17.166Z",
     "imageWidth": 1024,
     "imageHeight": 1536,
     "slug": "dreamy-watercolor-portrait-illustration-prompt",
     "isFeatured": false,
     "isPremium": false,
     "title": "Dreamy Watercolor Portrait Illustration Prompt",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/dreamy-watercolor-portrait-illustration.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@7597a276b7a80dcf34e13fb91f9471e45090c324/prompts/dreamy-watercolor-portrait-illustration-prompt.webp",
     "isTrending": false,
     "variables": [],
     "promptText": "Transform the uploaded photo into a soft watercolor painting collage inspired by butterflies. Preserve the exact identity of the subject while turning the composition artistic.Create two versions of the same person from the uploaded image. One should be a soft close-up smiling portrait and one should be a stylish medium portrait. Blend both portraits into watercolor splashes of pastel blue, pink, peach, lavender, and cream.Add delicate butterflies around the portraits in matching colors. Use hand-painted watercolor edges, paper texture, subtle brush splashes, and soft artistic fading.Write the user’s name PRIYA in beautiful handwritten cursive script at the bottom. Keep the composition clean, feminine, graceful, and elegant.Overall style: watercolor portrait poster, artistic butterfly theme, premium girly aesthetic, high resolution.",
@@ -17739,7 +17807,9 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "dreamy-watercolor-portrait-illustration-prompt.webp",
+    "affiliateProducts": []
   },
   {
     "id": "prompt-1787462757968",
@@ -17747,33 +17817,41 @@
     "title": "Vintage Scrapbook Aesthetic Portrait Collage",
     "additionalImages": [],
     "slug": "vintage-scrapbook-aesthetic-portrait-collage",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/vintage-scrapbook-aesthetic-portrait-collage.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@c4ec0c79ac0a7c30d649844be0bab61a475d04df/prompts/vintage-scrapbook-aesthetic-portrait-collage-2.webp",
     "parameters": {
       "isPremium": false
     },
     "imageAlt": "Vintage Scrapbook Aesthetic Portrait Collage",
     "promptText": "Create a premium scrapbook collage inspired by butterflies using the uploaded image.Generate 2-3 candid portraits of the same person and arrange them like printed photographs layered casually. Add butterfly stickers, paper textures, flowers, ribbons, handwritten doodles, and soft pastel decorative elements.Include one elegant large portrait as the main image. Add custom name: Priya in cursive and a short phrase like Sweet Soul or Lovely Energy. No extra text Overall style: scrapbook feminine collage, trendy Instagram art, cute premium aesthetic, ultra realistic design.",
     "imageHeight": 1536,
-    "updatedAt": "2026-11-05T11:58:45.228Z",
+    "updatedAt": "2026-12-11T04:40:22.218Z",
     "isTrending": false,
     "isFeatured": false,
     "negativePrompt": "",
-    "category": "Photorealistic & Portraits",
+    "category": "Digital Art & Creative Illustration",
     "variables": [],
     "imageWidth": 1024,
     "tags": [
+      "Scrapbook Aesthetic",
+      "Collage Art",
+      "Digital Portrait",
+      "Vintage Style",
+      "Butterfly Aesthetic",
+      "Instagram Trend",
+      "Creative Design",
       "Scrapbook Collage",
-      "Polaroid Aesthetic",
-      "Portrait Photography",
-      "Vintage Aesthetic",
-      "Washi Tape",
-      "Mixed Media Collage"
+      "Vintage Portrait",
+      "Digital Art Collage",
+      "Feminine Aesthetic",
+      "Custom Collage Art"
     ],
     "isPremium": false,
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "vintage-scrapbook-aesthetic-portrait-collage.webp",
+    "affiliateProducts": []
   },
   {
     "isNoIndex": true,
@@ -17782,14 +17860,14 @@
     "title": "Romantic Polaroids Aesthetic Collage",
     "slug": "romantic-polaroids-aesthetic-collage",
     "imageAlt": "Romantic Polaroids Aesthetic Collage",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/romantic-polaroids-aesthetic-collage.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@e2c2f63186a0bc6fbb0f91d4393faaebcf0d95c5/prompts/romantic-polaroids-aesthetic-collage.webp",
     "parameters": {
       "isPremium": true
     },
     "id": "prompt-1787462710161",
     "promptText": "Transform the uploaded image into a cinematic dark golden hour romantic scrapbook collage. Keep the user’s exact face identity, natural beauty, hairstyle, skin tone, and emotional expression recognizable.Create 4 to 6 different photo frames of the same subject from multiple close-up and portrait angles, but do not arrange them in neat square boxes or equal rectangles. Make the collage feel naturally handmade and artistic, like printed photos casually layered by hand on a table. Some frames should overlap slightly, some tilted left or right, some partially cropped, some larger and some smaller. Avoid symmetry completely. Composition must feel spontaneous, premium, emotional, and visually aesthetic.Apply deep dark golden hour color grading with amber highlights, warm bronze shadows, glowing skin reflections, rich cinematic contrast, soft bloom, subtle grain, and moody luxury lighting.Place realistic lilies or elegant flowers over parts of the collage as if physically placed on top of the printed photos. Flowers should cast soft shadows onto the images. Add delicate dried petals or floral stems in corners for realism.Insert a premium transparent glassmorphism music player card floating naturally above one photo frame. It must contain: Real song name based on entered song name, realistic album art style, editable song title, editable singer name, progress bar, play pause button, next previous buttons, favorite icon, elegant typography, glowing reflections. song name is: Tum se. singer name: Mohit Chauhan. If user changes song name, automatically adapt thumbnail theme, singer text, and song title styling to match that track mood.Add one handwritten romantic paper note in cursive.Overall style: emotional luxury collage, viral Instagram aesthetic, naturally messy layered photos, ultra realistic, 4K.",
     "isTrending": false,
-    "updatedAt": "2026-11-02T07:50:15.150Z",
+    "updatedAt": "2026-12-11T04:41:24.524Z",
     "tags": [
       "Polaroid",
       "Aesthetic",
@@ -17809,13 +17887,15 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "romantic-polaroids-aesthetic-collage.webp",
+    "affiliateProducts": []
   },
   {
     "isPremium": false,
     "category": "Photorealistic & Portraits",
     "variables": [],
-    "updatedAt": "2026-11-05T11:58:48.212Z",
+    "updatedAt": "2026-12-11T04:40:24.883Z",
     "slug": "aesthetic-scrapbook-photo-collage-portrait",
     "imageHeight": 1536,
     "parameters": {
@@ -17826,7 +17906,7 @@
     "title": "Aesthetic Scrapbook Photo Collage Portrait",
     "negativePrompt": "",
     "isTrending": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/aesthetic-scrapbook-photo-collage-portrait.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@77f1c47a3eb1dce9bd6586cc31958e3fba67be8b/prompts/aesthetic-scrapbook-photo-collage-portrait.webp",
     "imageWidth": 1024,
     "additionalImages": [],
     "isFeatured": false,
@@ -17845,7 +17925,9 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "aesthetic-scrapbook-photo-collage-portrait.webp",
+    "affiliateProducts": []
   },
   {
     "additionalImages": [],
@@ -17857,22 +17939,27 @@
       "isPremium": false
     },
     "title": "Aesthetic Floral Collage Portrait Prompt",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/aesthetic-floral-collage-portrait.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@1bf1299796834716ad761932e13d5e2523bee6b2/prompts/aesthetic-floral-collage-portrait-prompt.webp",
     "tags": [
+      "Floral Collage",
+      "Portrait Editing",
+      "Dreamy Aesthetic",
+      "Instagram Art",
+      "Butterfly Illustration",
+      "Creative Photography",
+      "Feminine Design",
       "Portrait",
       "Collage",
       "Floral",
       "Ethereal",
-      "Aesthetic",
-      "Watercolor",
-      "Butterfly"
+      "Aesthetic"
     ],
     "imageHeight": 1536,
     "isTrending": false,
     "promptText": "Use the uploaded image to generate a dreamy butterfly garden collage portrait. Keep the subject identity unchanged.Create 4 different portraits of the same person in natural poses. Arrange them artistically around one central portrait. Surround the composition with flowers, vines, butterflies, soft leaves, and floating petals.Use bright clean tones with pastel pink, white, lavender, mint, and sky blue colors. Add soft sunlight atmosphere and gentle dreamy clarity.Write the user’s name: Yelena in flowing cursive script. No duplicate or extra text. Overall style: floral butterfly poster, elegant feminine moodboard, beautiful Instagram edit, ultra detailed.",
-    "updatedAt": "2026-11-05T11:58:50.187Z",
+    "updatedAt": "2026-12-11T04:42:33.593Z",
     "variables": [],
-    "category": "Photorealistic & Portraits",
+    "category": "Digital Art & Creative Portraiture",
     "slug": "aesthetic-floral-collage-portrait-prompt",
     "imageWidth": 1024,
     "isPremium": false,
@@ -17880,11 +17967,13 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "aesthetic-floral-collage-portrait-prompt.webp",
+    "affiliateProducts": []
   },
   {
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/ethereal-multi-panel-butterfly-portrait.webp",
-    "updatedAt": "2026-11-05T11:58:51.123Z",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@5706f8043cccb14fb19457a842c43b441285fd11/prompts/ethereal-multi-panel-butterfly-portrait-aesthetic-2.webp",
+    "updatedAt": "2026-12-11T04:44:24.573Z",
     "parameters": {
       "isPremium": false
     },
@@ -17894,20 +17983,20 @@
     "id": "prompt-1787462287565",
     "title": "Ethereal Multi-Panel Butterfly Portrait Aesthetic",
     "variables": [],
-    "category": "Photorealistic & Portraits",
+    "category": "Digital Art & Creative Portraiture",
     "tags": [
+      "Butterfly Aesthetic",
+      "Portrait Photography",
+      "Soft Glamour",
+      "Custom Name Art",
+      "Ethereal Portrait",
+      "Minimalist Collage",
+      "Elegant Wall Art",
       "Fashion Portrait",
       "Mood Board",
-      "Butterfly Aesthetic",
       "Editorial Photography",
       "Split Layout",
-      "Golden Hour",
-      "Aesthetic",
-      "Collage",
-      "Portrait-photography",
-      "Butterflie",
-      "Fashion-editorial",
-      "Lifestyle"
+      "Golden Hour"
     ],
     "isFeatured": false,
     "isNoIndex": true,
@@ -17920,11 +18009,13 @@
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "ethereal-multi-panel-butterfly-portrait-aesthetic.webp",
+    "affiliateProducts": []
   },
   {
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/modern-urban-lifestyle-g-wagon-professional-portrait.webp",
-    "updatedAt": "2026-11-04T07:28:11.462Z",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@024a473c35b01fdad37f1676e47bd7d77a6ed3b8/prompts/modern-urban-lifestyle-g-wagon-professional-portrait.webp",
+    "updatedAt": "2026-12-11T04:44:06.243Z",
     "parameters": {
       "requestedByEmail": null,
       "requestedPromptDescription": null,
@@ -17940,26 +18031,27 @@
     "id": "prompt-1787461099841",
     "title": "Modern Urban Lifestyle G Wagon Professional Portrait",
     "variables": [],
-    "category": "Photorealistic & Portraits",
+    "category": "Lifestyle & Portrait Photography",
     "isFeatured": false,
     "tags": [
+      "G-wagon",
+      "Luxurylifestyle",
+      "Professionalportrait",
+      "Streetphotography",
+      "Automotivephotography",
+      "Urbanstyle",
+      "Photorealistic",
       "Commercial-photography",
       "Lifestyle-portrait",
       "Luxury-car",
       "Street-style",
-      "Editorial-fashion",
-      "Photorealism",
-      "Masculine-portrait",
-      "G Wagon"
+      "Editorial-fashion"
     ],
     "isNoIndex": true,
     "imageWidth": 1024,
     "isTrending": false,
     "negativePrompt": "",
-    "additionalImages": [
-      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/modern-urban-lifestyle-g-wagon-professional-portrait-1793681209598-fnoe.jpg",
-      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/modern-urban-lifestyle-g-wagon-professional-portrait-1793681221970-jklv.webp"
-    ],
+    "additionalImages": [],
     "imageHeight": 1536,
     "promptText": "Maintain the exact facial identity of the uploaded user photo and transform the user into a hyper-realistic roadside luxury portrait beside a grey Mercedes G-Wagon parked at a daytime highway rest stop. The user is seated casually on the bonnet edge while talking on phone and looking slightly away from camera, wearing designer polo shirt, watch, and premium jeans. The G Wagon is shown from front three-quarter angle with realistic badge, grille, hood lines, and reflections. Strong sunlight creates natural shadows under the vehicle while face remains evenly lit. Background includes highway lanes, distant cars, fuel plaza, and open sky for authentic realism. Clear Sharp face. Quality: 8K. Aspect ratio 3:4.",
     "affiliateProducts": [],
@@ -17971,7 +18063,7 @@
   {
     "imageWidth": 1024,
     "isFeatured": false,
-    "updatedAt": "2026-11-04T07:28:08.633Z",
+    "updatedAt": "2026-12-11T04:44:02.248Z",
     "promptText": "Transform the uploaded image into a single premium portrait with a butterfly crown effect.Keep the face realistic and accurate. Add glowing butterflies around the hair forming a crown or halo. Add soft makeup glow, clean background, dreamy particles, and elegant feminine atmosphere.Write the user’s name: Yelena in cursive at the bottom. No duplicate or extra text.Overall style: clean luxury portrait, fantasy feminine trend, realistic skin texture.",
     "isPremium": true,
     "slug": "photorealistic-aesthetic-butterfly-artwork-recreation",
@@ -17993,20 +18085,26 @@
     "title": "Photorealistic Aesthetic Butterfly Artwork Recreation",
     "additionalImages": [],
     "imageAlt": "Photorealistic Aesthetic Butterfly Artwork Recreation",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompts/photorealistic-aesthetic-butterfly-artwork-recreation.webp",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@6409bc697dd95b38cfff8d8f623fa1bc0893f67d/prompts/photorealistic-aesthetic-butterfly-artwork-recreation.webp",
     "tags": [
+      "Butterfly Crown",
+      "Photorealistic Portrait",
+      "Fantasy Aesthetic",
+      "Digital Art",
+      "Dreamy Photography",
+      "Luxury Portrait",
+      "Feminine Art",
       "Midjourney",
       "8K Resolution",
       "Cinematic Lighting",
       "Masterpiece",
-      "Ultra Detailed",
-      "Gemini",
-      "Editorial",
-      "Copy Paste"
+      "Ultra Detailed"
     ],
     "preferredGender": [
       "male",
       "female"
-    ]
+    ],
+    "imageFileName": "photorealistic-aesthetic-butterfly-artwork-recreation.webp",
+    "affiliateProducts": []
   }
 ]

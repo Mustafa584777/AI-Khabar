@@ -1,5 +1,52 @@
 [
   {
+    "isNoIndex": true,
+    "title": "Golden Hour Park Reading Portrait",
+    "imageAlt": "Golden Hour Park Reading Portrait",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@3f308d79876821625330bfe72819a212291609cb/prompts/golden-hour-park-reading-portrait.webp",
+    "id": "prompt-1787463083141",
+    "isFeatured": false,
+    "promptText": "IMPORTANT – FACE LOCK:\nUse the uploaded image as the ONLY facial identity reference. Preserve the exact facial identity, face shape, eyes, hairstyle, skin texture and natural imperfections.\n\nCreate a photorealistic dreamy outdoor portrait matching the reference: the user sitting on a dark green wooden park bench, leaning forward with both forearms resting across the thighs while holding an open book close to the chest. Head tilted downward, eyes looking toward the book, creating a quiet thoughtful mood. Wear a light lavender button-up shirt with sleeves naturally rolled slightly, dark trousers and a metal wristwatch.\n\nBACKGROUND:\nA lush green grass field completely scattered with numerous red, orange, yellow and brown autumn leaves. Keep the background richly textured but softly diffused.\n\nLIGHTING – EXTREMELY OVER-EXAGGERATED:\nStrong low-angle golden sunlight directly hitting the subject from the front-left. Deliberately create an overexposed dreamy glow across the face, arms, shirt and book. Add intense golden bloom, white halation, veiling flare, soft light leaks, glowing skin highlights and a misty optical diffusion layer. Bright sunlight should appear to spread softly across the image rather than producing crisp photographic contrast.\n\nETHEREAL EFFECT:\nSoft-focus vintage smartphone photograph, heavy atmospheric diffusion, subtle lens haze, glowing edges, creamy highlight roll-off, slightly washed-out blacks and naturally imperfect exposure.\n\nCOLOR GRADING:\nWarm dreamy autumn palette, rich but softened green grass, glowing orange/red leaves, pastel lavender shirt, warm golden skin, slightly faded shadows, low contrast, creamy highlights and subtle film-like warmth.\n\nKeep facial features and hands sharp enough to remain realistic underneath the dreamy glow. No CGI.",
+    "slug": "golden-hour-park-reading-portrait",
+    "updatedAt": "2026-12-11T04:35:05.895Z",
+    "imageWidth": 1024,
+    "variables": [],
+    "additionalImages": [],
+    "imageHeight": 1536,
+    "negativePrompt": "",
+    "tags": [
+      "Photorealistic Portrait",
+      "Golden Hour Photography",
+      "Autumn Aesthetic",
+      "Dreamy Atmosphere",
+      "AI Portrait Generation",
+      "Soft Lighting Photography",
+      "Golden Hour",
+      "Book Lover",
+      "Autumn Vibe",
+      "Soft Lighting",
+      "Portrait Photography",
+      "Cinematic"
+    ],
+    "isTrending": false,
+    "isPremium": false,
+    "category": "Photorealistic & Portraits",
+    "parameters": {
+      "requestedByEmail": null,
+      "requestedByAvatar": null,
+      "requestedByName": null,
+      "requestedPromptDescription": null,
+      "isPremium": false,
+      "isRequested": false
+    },
+    "preferredGender": [
+      "male",
+      "female"
+    ],
+    "imageFileName": "golden-hour-park-reading-portrait.webp",
+    "affiliateProducts": []
+  },
+  {
     "id": "prompt-1796816797649",
     "title": "Trending Boy Prompt For Gemini",
     "slug": "trending-boy-prompt-for-gemini",
@@ -483,39 +530,6 @@
     "promptText": "Use the uploaded reference image as the primary reference for the main person. Create an ultra-realistic cinematic Grand Theft Auto VI (GTA 6) inspired promotional poster.\n\nMain Subject:\nThe person from the uploaded reference image must appear as a real-life human, standing naturally beside the hood of iconic gta vice city muscle car with folded hands. Preserve the original facial identity, face shape, hairstyle, beard, skin tone, body proportions and overall appearance. Do not change the person's identity.\n\nBackground & Environment:\nCreate a beautiful GTA 6 / Vice City-inspired tropical Miami atmosphere featuring:\n\n- Beautiful pink, purple and orange sunset sky.\n- Tall tropical palm trees.\n- Neon-lit city atmosphere.\n- Modern coastal nightlife environment.\n- Cinematic urban surroundings.\n- Other background characters dressed in stylish modern streetwear.\n- Realistic environmental lighting and cinematic depth.\n\nGTA 6 Poster Theme:\nUse the iconic Grand Theft Auto VI promotional artwork aesthetic, vibrant pink and purple color grading, warm sunset lighting, cinematic composition and polished video-game poster atmosphere.\n\nAdd an authentic-looking GTA VI logo in the upper-left corner, clearly visible and integrated naturally into the poster.\n\nQuality & Realism:\nUltra-photorealistic, 8K quality, realistic skin texture, natural facial details, accurate shadows, professional cinematic photography, realistic clothing fabric, detailed surroundings and premium movie-poster composition.\n\nIMPORTANT INSTRUCTIONS:\n\n- Main person's face must remain identical to the uploaded reference.\n- Maintain the EXACT original sitting posture.\n- Do not change the person's clothes unless necessary.\n- Do not make the person look cartoonish or animated.\n- The main person must look like a real human photographed inside a GTA 6-inspired world.\n- Do not distort hands, legs, face or body.\n- Make the final image look like a premium GTA 6 fan-made promotional poster.",
     "preferredGender": [
       "male",
-      "female"
-    ]
-  },
-  {
-    "additionalImages": [],
-    "promptText": "Create an ultra-realistic 3D travel magazine cover featuring a cute young woman standing at the center of a 360-degree tiny planet city. Use a dramatic fisheye lens and circular panoramic aerial view of Hanoi, Vietnam, with Hoan Kiem Lake, beautiful red-roof buildings, green trees, streets and city landmarks curved around her.\n\nThe woman is wearing a rust-orange oversized knitted sweater, a peach layered ruffle skirt, matching sneakers and cute hair accessories. She is smiling sweetly, looking directly at the camera, with both hands placed under her cheeks in a cute pose.\n\nCreate a magical miniature planet effect, with the entire city forming a circular globe beneath her feet. Soft pastel peach and beige cloudy sky, warm autumn lighting, cinematic photography, realistic skin texture, highly detailed cityscape, professional editorial travel photography.\n\nAt the top add large bold white typography:\n\"HELLO HANOI\"\n\nBelow it add:\n\"AUTUMN DIARY 2026\"\n\nOn the right side add:\n\"THE HEARTBEAT OF THE CITY\"\n\nVertical 3:4 magazine cover composition, premium travel magazine aesthetic, sharp details, beautiful color grading, photorealistic, 8K quality.\n\nImportant: Keep the woman's face natural and realistic. Do not distort facial features or hands.",
-    "imageAlt": "Hanoi Tiny Planet Portrait for Girls",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/hanoi-tiny-planet-portrait-for-girls.jpg",
-    "isNoIndex": true,
-    "slug": "hanoi-tiny-planet-portrait-for-girls",
-    "id": "prompt-1795329751204",
-    "isPremium": true,
-    "preferredAi": "ChatGPT",
-    "variables": [],
-    "affiliateProducts": [],
-    "title": "Hanoi Tiny Planet Portrait for Girls",
-    "parameters": {
-      "isPremium": true
-    },
-    "imageFileName": "hanoi-tiny-planet-portrait-for-girls.webp",
-    "updatedAt": "2026-11-25T10:16:09.991Z",
-    "tags": [
-      "Hanoi",
-      "Tiny Planet",
-      "Fisheye Len",
-      "Travel Photography",
-      "Panoramic Portrait",
-      "Autumn Style",
-      "Urban Aesthetic",
-      "360-degree View"
-    ],
-    "category": "Photorealistic & Portraits",
-    "preferredGender": [
       "female"
     ]
   }
