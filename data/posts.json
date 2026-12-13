@@ -1,5 +1,573 @@
 [
   {
+    "id": "prompt-1797142729685",
+    "title": "Stylish Portrait Prompt For Boys",
+    "slug": "stylish-portrait-prompt-for-boys",
+    "category": "Photorealistic & Portraits",
+    "promptText": "A professional high-end medium close-up portrait of user with olive skin tone, and thick, dark, meticulously styled hair. He is wearing classic round-frame metal sunglasses with tinted lenses. The subject is captured from the shoulders up, head tilted and turned slightly away, gazing downward in a contemplative, stoic manner. The image features dramatic golden hour natural lighting filtered through foliage, creating dappled, organic shadows that dance across his cheek, jaw, and neck. His clothing consists of a simple, crisp black collared shirt with subtle fabric texture. The background is a deep, dark, out-of-focus bokeh of lush green leaves, providing heavy separation and emphasizing the subject. The shot is executed with an 85mm f/1.4 lens, resulting in a buttery soft background blur and razor-sharp clarity on facial skin micro-texture, pores, and subtle stubble. The color palette is dominated by deep, crushed blacks, vibrant golden-amber highlights, and warm, sun-kissed skin tones. Cinematic, editorial, hyper-realistic photography, high contrast, film aesthetic, rich atmosphere, aspect ratio 3:4",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@314308f55c15fab748627d7b72b06a92b95a386a/prompts/1000131349.webp",
+    "imageAlt": "Stylish Portrait Prompt For Boys",
+    "imageFileName": "stylish-portrait-prompt-for-boys.webp",
+    "additionalImages": [],
+    "variables": [],
+    "tags": [
+      "Editorial Portrait",
+      "Golden Hour Lighting",
+      "Mens Fashion",
+      "Cinematic Photography",
+      "Sharp Jawline",
+      "Dappled Light",
+      "Street Style"
+    ],
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredAi": "Gemini",
+    "preferredGender": [
+      "male"
+    ],
+    "affiliateProducts": [],
+    "parameters": {
+      "isPremium": false
+    },
+    "updatedAt": "2026-12-13T06:18:49.685Z"
+  },
+  {
+    "id": "prompt-1797142556520",
+    "title": "Vintage Parisian Seaside Engraved Postcard Portrait",
+    "slug": "vintage-parisian-seaside-engraved-postcard",
+    "category": "Vintage & Retro Photography",
+    "promptText": "MASTER VISUAL REFERENCE: SUBJECT: A romantic, cinematic illustration of a couple. The woman has long, flowing, voluminous wavy hair, soft facial features, and is wearing a delicate floral patterned dress. The man is wearing a short-sleeved collared shirt with intricate botanical embroidery. EXPRESSION & GAUGE: Both subjects look directly at the viewer with serene, affectionate, and nostalgic expressions, capturing a moment of timeless romance. POSE & BODY LANGUAGE: The woman rests her head tenderly on the man’s shoulder, her hand resting softly on his chest. The man stands with a relaxed, protective posture, his arm around her. COMPOSITION & FRAMING: Landscape orientation, postcard design. The couple is centered. The frame features an ornate vintage border with decorative flourishes in the corners. Negative space is filled with integrated text and postal elements. CAMERA & OPTICS: The aesthetic is a high-detail vintage ink engraving or lithograph style, emphasizing precise line work and cross-hatching techniques typical of mid-century illustration. CLOTHING & ACCESSORIES: The woman wears a peasant-style floral summer dress. The man wears a light button-down shirt with floral embroidery on the lapels. HAIR: Voluminous, defined waves with texture lines. LIGHTING & SHADOWS: The lighting is rendered through hatching and stippling, creating dramatic yet soft, directional contrast that defines form without flat colors. BACKGROUND & ENVIRONMENT: Faintly sketched, stylized seaside coastal landscape visible in the bottom corners, blending into the aged paper texture. COLOR PALETTE & COLOR GRADING: Base is a warm, distressed cream and sepia vintage paper. All line work is a deep, crisp charcoal black. Accent text and border elements are a deep, muted crimson red. IMAGE TEXTURE & PHOTOGRAPHIC CHARACTER: High-resolution digital art imitating an authentic 1954 postcard, featuring paper grain, slight ink bleed, aged parchment texture, and distressed edges, aspect ratio 3:4",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@0464fcd8036965b6735c3073b20bbf2f96934306/prompts/1000131369.webp",
+    "imageAlt": "Vintage Parisian Seaside Engraved Postcard Portrait",
+    "imageFileName": "vintage-parisian-seaside-engraved-postcard.webp",
+    "additionalImages": [],
+    "variables": [],
+    "tags": [
+      "Vintage Postcard",
+      "Engraving Art",
+      "Line Art Illustration",
+      "1950s Aesthetic",
+      "Romantic Portrait",
+      "Retro Travel",
+      "Sepia Tone",
+      "Classic Ephemera"
+    ],
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredAi": "Gemini",
+    "preferredGender": [],
+    "affiliateProducts": [],
+    "parameters": {
+      "isPremium": false
+    },
+    "updatedAt": "2026-12-13T06:15:57.152Z"
+  },
+  {
+    "id": "prompt-1797142329902",
+    "title": "Tactical Ghost Skull Mask Portrait",
+    "slug": "tactical-ghost-skull-mask-portrait",
+    "category": "Photorealistic & Portraits",
+    "promptText": "An extreme, high-detail close-up portrait of user with intense, deep brown eyes, direct unblinking gaze, and thick, groomed eyebrows. He is wearing a worn, black fabric face mask printed with a detailed, distressed white skull motif, the fabric texture showing slight fraying and age. The lighting is dramatic, high-contrast, moody studio lighting from the side, casting subtle shadows that define his facial contours and emphasizing the fine skin pores and natural micro-texture. The background is a solid, deep, void-like black. The image is captured with an 85mm prime lens, f/2.0 aperture, creating incredible sharpness on the irises while the focus falls off slightly towards the outer edges of the face. The overall mood is serious, stoic, and cinematic, with a color grading that favors deep blacks and muted, natural skin tones. Extremely detailed texture, hyper-realistic, 8k resolution, raw photography, cinematic atmosphere, aspect ratio 3:4",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@328656bf1fc5bd181da0b46dbec934f86a14936c/prompts/1000131358.webp",
+    "imageAlt": "Tactical Ghost Skull Mask Portrait",
+    "imageFileName": "tactical-ghost-skull-mask-portrait.webp",
+    "additionalImages": [],
+    "variables": [],
+    "tags": [
+      "Tactical",
+      "Skull-mask",
+      "Dramatic-portrait",
+      "Mens-portrait",
+      "Cinematic-lighting",
+      "Hyper-realistic",
+      "Urban-grit",
+      "Chiaroscuro"
+    ],
+    "isPremium": true,
+    "isNoIndex": true,
+    "preferredAi": "Gemini",
+    "preferredGender": [
+      "male"
+    ],
+    "affiliateProducts": [],
+    "parameters": {
+      "isPremium": true
+    },
+    "updatedAt": "2026-12-13T06:12:10.772Z"
+  },
+  {
+    "id": "prompt-1797142235731",
+    "title": "Trending Black And White Prompt With Sunglasses",
+    "slug": "trending-black-and-white-prompt-with-sunglasses",
+    "category": "Photorealistic & Portraits",
+    "promptText": "SUBJECT: user wearing a stoic, confident, and slightly contemplative expression, his gaze directed slightly off-camera, adding a mysterious quality to the shot. POSE & BODY LANGUAGE: The subject is captured in a head and shoulders pose, head turned slightly to the right, showcasing a profile-oriented perspective while maintaining eye contact with the viewer through the lenses. COMPOSITION & FRAMING: Close-up studio portrait, tightly framed at the chest level, centered, utilizing a classic 3:4 aspect ratio, clean composition with ample negative space in the dark backdrop. CAMERA & OPTICS: Captured with an 85mm f/1.4 portrait lens, ensuring tack-sharp focus on the eyes and skin texture, with a natural, soft depth of field that separates the subject from the void. CLOTHING & ACCESSORIES: The subject wears a minimalist black button-up shirt over a clean white undershirt. The focal point is a pair of classic metal-frame aviator sunglasses with vibrant, deep amber-tinted lenses that create a sharp pop of color. HAIR: Dark, thick, voluminous hair with a natural, slightly wavy texture, styled upwards and back with a matte, textured finish, individual strands visible. LIGHTING & SHADOWS: Dramatic, crisp studio directional lighting, highlighting the contours of the face, cheekbones, and jaw, with deep, clean shadows falloff to a solid black background. BACKGROUND & ENVIRONMENT: Pitch-black, clean, undifferentiated studio backdrop. COLOR PALETTE & COLOR GRADING: Dramatic monochromatic black and white aesthetic, except for the highly saturated, warm, glowing amber of the sunglasses, creating a high-contrast, artistic focal point. IMAGE TEXTURE & PHOTOGRAPHIC CHARACTER: High-resolution digital capture, subtle organic film grain, clean sensor noise, raw photographic realism, cinematic quality, aspect ratio 3:4",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@449c38143d510c4b82b841e98434040f03dc1526/prompts/1000131367.webp",
+    "imageAlt": "Trending Black And White Prompt With Sunglasses",
+    "imageFileName": "trending-black-and-white-prompt-with-sunglasses.webp",
+    "additionalImages": [],
+    "variables": [],
+    "tags": [
+      "Selective Color",
+      "Monochrome Portrait",
+      "Aviator Sunglasse",
+      "Studio Photography",
+      "Mens Fashion Editorial",
+      "Chiaroscuro Lighting",
+      "Hyper-realistic",
+      "High Contrast"
+    ],
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredAi": "Gemini",
+    "preferredGender": [
+      "male"
+    ],
+    "affiliateProducts": [],
+    "parameters": {
+      "isPremium": false
+    },
+    "updatedAt": "2026-12-13T06:10:35.731Z"
+  },
+  {
+    "id": "prompt-1797142087003",
+    "title": "Man Embracing Sunlight in Ethereal Meadow",
+    "slug": "man-embracing-sunlight-ethereal-meadow",
+    "category": "Lifestyle & Creative Portraiture",
+    "promptText": "Full-body wide shot of user standing in a vast, sprawling green meadow, viewed from slightly behind and to the side, capturing a sense of liberation and connection to nature. The subject has dark is wearing a loose-fitting, unbuttoned white linen shirt with sleeves rolled up to the elbows, paired with dark grey relaxed-fit cargo pants and hiking shoes. arms are outstretched wide to the sides, palms open, face turned toward the sky in a peaceful, serene expression, eyes closed. The background is a rolling landscape of lush green fields under a magnificent, expansive sky filled with dramatic cumulus clouds and powerful, golden sun rays (god rays) streaming through, creating a divine, ethereal atmosphere. The air is filled with floating, glowing golden firefly-like orbs and several iridescent, semi-transparent butterflies fluttering around the subject. The lighting is bright, warm, and natural, characterized by high-key, cinematic sunlight that illuminates the scene with a dreamlike glow, casting soft highlights on the subject's linen shirt. The color palette is dominated by vibrant greens of the meadow, the brilliant blue of the sky, and warm golden highlights. Shot on a 35mm lens for wide perspective, high-resolution, sharp focus on the subject with soft depth of field in the distant horizon, atmospheric, magical realism photography style, ethereal and transcendent mood, hyper-realistic textures, aspect ratio 3:4",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@502b53c5161fec907e62524eb681ef794eef815c/prompts/1000131375.webp",
+    "imageAlt": "Man Embracing Sunlight in Ethereal Meadow",
+    "imageFileName": "man-embracing-sunlight-ethereal-meadow.webp",
+    "additionalImages": [
+      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@f6d21a2e9b52ead3003370f066bf8eff0956104f/prompts/prompt-1797142015749-slide-1.webp"
+    ],
+    "variables": [],
+    "tags": [
+      "Ethereal",
+      "Golden Hour",
+      "Magical Realism",
+      "Serene Portrait",
+      "Divine Lighting",
+      "Nature Connection",
+      "Cinematic Photography",
+      "Dreamy Aesthetic"
+    ],
+    "isPremium": true,
+    "isNoIndex": true,
+    "preferredAi": "Gemini",
+    "preferredGender": [
+      "male",
+      "female"
+    ],
+    "affiliateProducts": [],
+    "parameters": {
+      "isPremium": true
+    },
+    "updatedAt": "2026-12-13T06:08:08.872Z"
+  },
+  {
+    "id": "prompt-1797141949554",
+    "title": "Trending Minimal DP Prompt for Boys ChatGPT",
+    "slug": "trending-minimal-dp-prompt-for-boys-chatgpt-2-2-2-2",
+    "category": "Photorealistic & Portraits",
+    "promptText": "SUBJECT: user with olive-toned skin with realistic pores and subtle natural texture. EXPRESSION & GAUGE: A stoic, contemplative expression with a direct, slightly detached gaze looking off-camera to the left, conveying a mood of cool confidence. POSE & BODY LANGUAGE: The subject is standing with his torso slightly angled, hands gently clasped together at chest level in a relaxed posture, shoulders relaxed. COMPOSITION & FRAMING: Medium chest-up portrait shot, centered within a circular crop frame, with the subject occupying the majority of the negative space. CAMERA & OPTICS: Shot with an 85mm portrait lens, f/2.8 aperture, creating a sharp focus on the subject's face while maintaining high clarity throughout the image. CLOTHING & ACCESSORIES: Wearing a light-wash, long-sleeved denim button-up shirt with the sleeves slightly rolled up; the shirt is unbuttoned at the collar. A black tactical chronograph wristwatch with a rubber strap is visible on his left wrist. HAIR: Thick, voluminous, jet-black hair styled with a textured quiff, with well-groomed sides and a natural, slightly tousled finish on top. LIGHTING & SHADOWS: Bright, natural outdoor sunlight creating complex, dappled tree leaf shadows ('gobo' effect) across the blue background and the subject's body, adding depth and dynamic visual interest. BACKGROUND & ENVIRONMENT: A flat, solid, vibrant cobalt blue wall acting as a stark canvas, heavily textured by the irregular shadows of tree foliage cast upon it. COLOR PALETTE & COLOR GRADING: Dominated by vibrant cobalt and denim blues, contrasted with the warm, golden undertones of the subject's skin; color graded for high-contrast, clean, commercial photography aesthetics. IMAGE TEXTURE & PHOTOGRAPHIC CHARACTER: High-resolution digital photograph, crisp detail, sharp edges, natural skin texture, clean and modern commercial lighting style, aspect ratio 1:1",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a3a1c53e6e1cd91f3d1d492646a740b649bebe09/prompts/1000131549.webp",
+    "imageAlt": "Trending Minimal DP Prompt for Boys ChatGPT",
+    "imageFileName": "trending-minimal-dp-prompt-for-boys-chatgpt-2-2-2-2.webp",
+    "additionalImages": [],
+    "variables": [],
+    "tags": [
+      "Denim Fashion",
+      "Gobo Lighting",
+      "Editorial Portrait",
+      "Sun-dappled",
+      "Minimalist Background",
+      "Male Model",
+      "Sharp Focus",
+      "Fashion Photography"
+    ],
+    "status": "trash",
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredAi": "ChatGPT",
+    "preferredGender": [
+      "male"
+    ],
+    "affiliateProducts": [],
+    "parameters": {
+      "isPremium": false
+    },
+    "updatedAt": "2026-12-13T06:08:54.490Z",
+    "previousStatus": "published",
+    "deletedAt": "2026-12-13T06:08:54.490Z"
+  },
+  {
+    "id": "prompt-1797141947377",
+    "title": "Trending Minimal DP Prompt for Boys ChatGPT",
+    "slug": "trending-minimal-dp-prompt-for-boys-chatgpt-2-2-2",
+    "category": "Photorealistic & Portraits",
+    "promptText": "SUBJECT: user with olive-toned skin with realistic pores and subtle natural texture. EXPRESSION & GAUGE: A stoic, contemplative expression with a direct, slightly detached gaze looking off-camera to the left, conveying a mood of cool confidence. POSE & BODY LANGUAGE: The subject is standing with his torso slightly angled, hands gently clasped together at chest level in a relaxed posture, shoulders relaxed. COMPOSITION & FRAMING: Medium chest-up portrait shot, centered within a circular crop frame, with the subject occupying the majority of the negative space. CAMERA & OPTICS: Shot with an 85mm portrait lens, f/2.8 aperture, creating a sharp focus on the subject's face while maintaining high clarity throughout the image. CLOTHING & ACCESSORIES: Wearing a light-wash, long-sleeved denim button-up shirt with the sleeves slightly rolled up; the shirt is unbuttoned at the collar. A black tactical chronograph wristwatch with a rubber strap is visible on his left wrist. HAIR: Thick, voluminous, jet-black hair styled with a textured quiff, with well-groomed sides and a natural, slightly tousled finish on top. LIGHTING & SHADOWS: Bright, natural outdoor sunlight creating complex, dappled tree leaf shadows ('gobo' effect) across the blue background and the subject's body, adding depth and dynamic visual interest. BACKGROUND & ENVIRONMENT: A flat, solid, vibrant cobalt blue wall acting as a stark canvas, heavily textured by the irregular shadows of tree foliage cast upon it. COLOR PALETTE & COLOR GRADING: Dominated by vibrant cobalt and denim blues, contrasted with the warm, golden undertones of the subject's skin; color graded for high-contrast, clean, commercial photography aesthetics. IMAGE TEXTURE & PHOTOGRAPHIC CHARACTER: High-resolution digital photograph, crisp detail, sharp edges, natural skin texture, clean and modern commercial lighting style, aspect ratio 1:1",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a3a1c53e6e1cd91f3d1d492646a740b649bebe09/prompts/1000131549.webp",
+    "imageAlt": "Trending Minimal DP Prompt for Boys ChatGPT",
+    "imageFileName": "trending-minimal-dp-prompt-for-boys-chatgpt-2-2-2.webp",
+    "additionalImages": [],
+    "variables": [],
+    "tags": [
+      "Denim Fashion",
+      "Gobo Lighting",
+      "Editorial Portrait",
+      "Sun-dappled",
+      "Minimalist Background",
+      "Male Model",
+      "Sharp Focus",
+      "Fashion Photography"
+    ],
+    "status": "trash",
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredAi": "ChatGPT",
+    "preferredGender": [
+      "male"
+    ],
+    "affiliateProducts": [],
+    "parameters": {
+      "isPremium": false
+    },
+    "updatedAt": "2026-12-13T06:06:26.273Z",
+    "previousStatus": "published",
+    "deletedAt": "2026-12-13T06:06:26.273Z"
+  },
+  {
+    "id": "prompt-1797141938466",
+    "title": "Trending Minimal DP Prompt for Boys ChatGPT",
+    "slug": "trending-minimal-dp-prompt-for-boys-chatgpt-2-2",
+    "category": "Photorealistic & Portraits",
+    "promptText": "SUBJECT: user with olive-toned skin with realistic pores and subtle natural texture. EXPRESSION & GAUGE: A stoic, contemplative expression with a direct, slightly detached gaze looking off-camera to the left, conveying a mood of cool confidence. POSE & BODY LANGUAGE: The subject is standing with his torso slightly angled, hands gently clasped together at chest level in a relaxed posture, shoulders relaxed. COMPOSITION & FRAMING: Medium chest-up portrait shot, centered within a circular crop frame, with the subject occupying the majority of the negative space. CAMERA & OPTICS: Shot with an 85mm portrait lens, f/2.8 aperture, creating a sharp focus on the subject's face while maintaining high clarity throughout the image. CLOTHING & ACCESSORIES: Wearing a light-wash, long-sleeved denim button-up shirt with the sleeves slightly rolled up; the shirt is unbuttoned at the collar. A black tactical chronograph wristwatch with a rubber strap is visible on his left wrist. HAIR: Thick, voluminous, jet-black hair styled with a textured quiff, with well-groomed sides and a natural, slightly tousled finish on top. LIGHTING & SHADOWS: Bright, natural outdoor sunlight creating complex, dappled tree leaf shadows ('gobo' effect) across the blue background and the subject's body, adding depth and dynamic visual interest. BACKGROUND & ENVIRONMENT: A flat, solid, vibrant cobalt blue wall acting as a stark canvas, heavily textured by the irregular shadows of tree foliage cast upon it. COLOR PALETTE & COLOR GRADING: Dominated by vibrant cobalt and denim blues, contrasted with the warm, golden undertones of the subject's skin; color graded for high-contrast, clean, commercial photography aesthetics. IMAGE TEXTURE & PHOTOGRAPHIC CHARACTER: High-resolution digital photograph, crisp detail, sharp edges, natural skin texture, clean and modern commercial lighting style, aspect ratio 1:1",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a3a1c53e6e1cd91f3d1d492646a740b649bebe09/prompts/1000131549.webp",
+    "imageAlt": "Trending Minimal DP Prompt for Boys ChatGPT",
+    "imageFileName": "trending-minimal-dp-prompt-for-boys-chatgpt-2-2.webp",
+    "additionalImages": [],
+    "variables": [],
+    "tags": [
+      "Denim Fashion",
+      "Gobo Lighting",
+      "Editorial Portrait",
+      "Sun-dappled",
+      "Minimalist Background",
+      "Male Model",
+      "Sharp Focus",
+      "Fashion Photography"
+    ],
+    "status": "trash",
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredAi": "ChatGPT",
+    "preferredGender": [
+      "male"
+    ],
+    "affiliateProducts": [],
+    "parameters": {
+      "isPremium": false
+    },
+    "updatedAt": "2026-12-13T06:06:27.611Z",
+    "previousStatus": "published",
+    "deletedAt": "2026-12-13T06:06:27.611Z"
+  },
+  {
+    "id": "prompt-1797141935881",
+    "title": "Trending Minimal DP Prompt for Boys ChatGPT",
+    "slug": "trending-minimal-dp-prompt-for-boys-chatgpt-2",
+    "category": "Photorealistic & Portraits",
+    "promptText": "SUBJECT: user with olive-toned skin with realistic pores and subtle natural texture. EXPRESSION & GAUGE: A stoic, contemplative expression with a direct, slightly detached gaze looking off-camera to the left, conveying a mood of cool confidence. POSE & BODY LANGUAGE: The subject is standing with his torso slightly angled, hands gently clasped together at chest level in a relaxed posture, shoulders relaxed. COMPOSITION & FRAMING: Medium chest-up portrait shot, centered within a circular crop frame, with the subject occupying the majority of the negative space. CAMERA & OPTICS: Shot with an 85mm portrait lens, f/2.8 aperture, creating a sharp focus on the subject's face while maintaining high clarity throughout the image. CLOTHING & ACCESSORIES: Wearing a light-wash, long-sleeved denim button-up shirt with the sleeves slightly rolled up; the shirt is unbuttoned at the collar. A black tactical chronograph wristwatch with a rubber strap is visible on his left wrist. HAIR: Thick, voluminous, jet-black hair styled with a textured quiff, with well-groomed sides and a natural, slightly tousled finish on top. LIGHTING & SHADOWS: Bright, natural outdoor sunlight creating complex, dappled tree leaf shadows ('gobo' effect) across the blue background and the subject's body, adding depth and dynamic visual interest. BACKGROUND & ENVIRONMENT: A flat, solid, vibrant cobalt blue wall acting as a stark canvas, heavily textured by the irregular shadows of tree foliage cast upon it. COLOR PALETTE & COLOR GRADING: Dominated by vibrant cobalt and denim blues, contrasted with the warm, golden undertones of the subject's skin; color graded for high-contrast, clean, commercial photography aesthetics. IMAGE TEXTURE & PHOTOGRAPHIC CHARACTER: High-resolution digital photograph, crisp detail, sharp edges, natural skin texture, clean and modern commercial lighting style, aspect ratio 1:1",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a3a1c53e6e1cd91f3d1d492646a740b649bebe09/prompts/1000131549.webp",
+    "imageAlt": "Trending Minimal DP Prompt for Boys ChatGPT",
+    "imageFileName": "trending-minimal-dp-prompt-for-boys-chatgpt-2.webp",
+    "additionalImages": [],
+    "variables": [],
+    "tags": [
+      "Denim Fashion",
+      "Gobo Lighting",
+      "Editorial Portrait",
+      "Sun-dappled",
+      "Minimalist Background",
+      "Male Model",
+      "Sharp Focus",
+      "Fashion Photography"
+    ],
+    "status": "trash",
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredAi": "ChatGPT",
+    "preferredGender": [
+      "male"
+    ],
+    "affiliateProducts": [],
+    "parameters": {
+      "isPremium": false
+    },
+    "updatedAt": "2026-12-13T06:06:28.594Z",
+    "previousStatus": "published",
+    "deletedAt": "2026-12-13T06:06:28.594Z"
+  },
+  {
+    "id": "prompt-1797141909145",
+    "title": "Trending Minimal DP Prompt for Boys ChatGPT",
+    "slug": "trending-minimal-dp-prompt-for-boys-chatgpt",
+    "category": "Photorealistic & Portraits",
+    "promptText": "SUBJECT: A striking, athletic young South Asian male with chiseled facial features, olive-toned skin with realistic pores and subtle natural texture. EXPRESSION & GAUGE: A stoic, contemplative expression with a direct, slightly detached gaze looking off-camera to the left, conveying a mood of cool confidence. POSE & BODY LANGUAGE: The subject is standing with his torso slightly angled, hands gently clasped together at chest level in a relaxed posture, shoulders relaxed. COMPOSITION & FRAMING: Medium chest-up portrait shot, centered within a circular crop frame, with the subject occupying the majority of the negative space. CAMERA & OPTICS: Shot with an 85mm portrait lens, f/2.8 aperture, creating a sharp focus on the subject's face while maintaining high clarity throughout the image. CLOTHING & ACCESSORIES: Wearing a light-wash, long-sleeved denim button-up shirt with the sleeves slightly rolled up; the shirt is unbuttoned at the collar. A black tactical chronograph wristwatch with a rubber strap is visible on his left wrist. HAIR: Thick, voluminous, jet-black hair styled with a textured quiff, with well-groomed sides and a natural, slightly tousled finish on top. LIGHTING & SHADOWS: Bright, natural outdoor sunlight creating complex, dappled tree leaf shadows ('gobo' effect) across the blue background and the subject's body, adding depth and dynamic visual interest. BACKGROUND & ENVIRONMENT: A flat, solid, vibrant cobalt blue wall acting as a stark canvas, heavily textured by the irregular shadows of tree foliage cast upon it. COLOR PALETTE & COLOR GRADING: Dominated by vibrant cobalt and denim blues, contrasted with the warm, golden undertones of the subject's skin; color graded for high-contrast, clean, commercial photography aesthetics. IMAGE TEXTURE & PHOTOGRAPHIC CHARACTER: High-resolution digital photograph, crisp detail, sharp edges, natural skin texture, clean and modern commercial lighting style, aspect ratio 1:1",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a3a1c53e6e1cd91f3d1d492646a740b649bebe09/prompts/1000131549.webp",
+    "imageAlt": "Trending Minimal DP Prompt for Boys ChatGPT",
+    "imageFileName": "trending-minimal-dp-prompt-for-boys-chatgpt.webp",
+    "additionalImages": [],
+    "variables": [],
+    "tags": [
+      "Denim Fashion",
+      "Gobo Lighting",
+      "Editorial Portrait",
+      "Sun-dappled",
+      "Minimalist Background",
+      "Male Model",
+      "Sharp Focus",
+      "Fashion Photography"
+    ],
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredAi": "ChatGPT",
+    "preferredGender": [
+      "male"
+    ],
+    "affiliateProducts": [],
+    "parameters": {
+      "isPremium": false
+    },
+    "updatedAt": "2026-12-13T06:05:09.145Z"
+  },
+  {
+    "id": "prompt-1797141819969",
+    "title": "Trending Bullet Bike Prompt For ChatGPT",
+    "slug": "trending-bullet-bike-prompt-for-chatgpt",
+    "category": "Vehicles & Automotive",
+    "promptText": "Full body portrait of a handsome young South Asian man with sharp jawline and styled dark hair wearing black sunglasses, sitting confidently on a vintage maroon Royal Enfield motorcycle. The man is wearing a premium distressed brown leather bomber jacket over a simple black t-shirt, paired with dark tailored straight-leg trousers and black leather Chelsea boots. Several intricate silver rings adorn his fingers. The background is an urban setting featuring a weathered concrete wall, a green metal mesh utility enclosure, and out-of-focus lush green trees filtering warm, dappled sunlight. Shot on 50mm lens, aperture f/2.8, shallow depth of field, sharp focus on the man's face and jacket leather texture. Lighting is natural, soft sunlight with gentle rim light on the jacket shoulders. The overall mood is cool, masculine, and sophisticated. Highly detailed metallic texture on the chrome parts of the motorcycle engine and handlebars. The motorcycle tank features the Royal Enfield logo, front license plate reads UP 32 K 7307. Photorealistic, 8k resolution, cinematic color grading, warm earthy tones with deep blacks, sharp details, aspect ratio 3:4",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@c311856062b195624abb8120f794bb2c1631e021/prompts/1000131554.webp",
+    "imageAlt": "Trending Bullet Bike Prompt For ChatGPT",
+    "imageFileName": "trending-bullet-bike-prompt-for-chatgpt.webp",
+    "additionalImages": [],
+    "variables": [],
+    "tags": [
+      "Editorial Photography",
+      "Lifestyle Portrait",
+      "Motorcycle Aesthetic",
+      "Mens Fashion",
+      "Vintage Style",
+      "Cinematic Lighting",
+      "Urban Street Style",
+      "Trending Bullet Bike Prompt For Chatgpt"
+    ],
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredAi": "ChatGPT",
+    "preferredGender": [
+      "male"
+    ],
+    "affiliateProducts": [],
+    "parameters": {
+      "isPremium": false
+    },
+    "updatedAt": "2026-12-13T06:03:40.644Z"
+  },
+  {
+    "id": "prompt-1797141700029",
+    "title": "Ethereal Motion Indian Traditional Portrait",
+    "slug": "ethereal-motion-indian-traditional-portrait",
+    "category": "Photorealistic & Portraits",
+    "promptText": "Cinematic professional photography of user standing against a solid pitch-black studio background. The subject is captured in a dynamic, kinetic motion: head is rapidly turning to the right, creating a heavy, artistic motion blur and ghostly streaks across face, while hand is thrust forward towards the camera lens, fingers slightly curled, rendered in sharp, crystal-clear focus. The contrast between the motion-blurred, ethereal face and the rock-solid, sharp detail of the hand is the focal point. Lighting is dramatic, utilizing a single side-light source that highlights the texture of the fabric and the skin of the hand, while leaving the rest of the body in deep, moody shadows. The atmosphere is intense, mysterious, and raw, with a desaturated color palette, crushed blacks, and a gritty film-grain texture. Shot on 35mm lens, f/2.8, slow shutter speed for intentional motion blur effect, hyper-realistic skin texture on the hand, aspect ratio 3:4",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@8282d7b6fad0c4a53fc5dc36570fa48e469c7e46/prompts/1000131570.webp",
+    "imageAlt": "Ethereal Motion Indian Traditional Portrait",
+    "imageFileName": "ethereal-motion-indian-traditional-portrait.webp",
+    "additionalImages": [
+      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@8684b73bdd819e6d434065d12790db7eee9ddf4b/prompts/prompt-1797141597422-slide-1.webp"
+    ],
+    "variables": [],
+    "tags": [
+      "Portrait Photography",
+      "Ethereal",
+      "Depth of Field",
+      "South Asian Beauty",
+      "Motion Blur",
+      "Low Key Lighting",
+      "Cinematic",
+      "Traditional Attire"
+    ],
+    "isPremium": true,
+    "isNoIndex": true,
+    "preferredAi": "ChatGPT",
+    "preferredGender": [],
+    "affiliateProducts": [],
+    "parameters": {
+      "isPremium": true
+    },
+    "updatedAt": "2026-12-13T06:01:40.836Z"
+  },
+  {
+    "id": "prompt-1797141575286",
+    "title": "Gemini Trending Couple Prompt for Stylish Look",
+    "slug": "gemini-trending-couple-prompt-for-stylish-look",
+    "category": "Photorealistic & Portraits",
+    "promptText": "Full-body candid shot of a couple walking forward side-by-side, arm-in-arm, smiling warmly at the camera. The man has thick dark hair, wearing a crisp black button-down shirt with rolled sleeves and light-wash straight-leg blue jeans. The woman has long, voluminous wavy dark brown hair, wearing a black fitted square-neck top and high-waisted light-wash blue jeans. They are walking on a dusty earthen path scattered with fallen magenta flower petals. Background is a long, weathered white wall overflowing with massive, vibrant, fuchsia-pink bougainvillea flowers against a bright, clear blue sky. Natural, bright, soft daylight lighting, clean digital photography, 8k resolution, highly detailed skin textures, realistic fabric folds, sharp focus on subjects, cinematic composition, authentic candid moment, aspect ratio 3:4",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@ac94d76216d147940885347eeff57431b63b273d/prompts/1000131559.webp",
+    "imageAlt": "Gemini Trending Couple Prompt for Stylish Look",
+    "imageFileName": "gemini-trending-couple-prompt-for-stylish-look.webp",
+    "additionalImages": [],
+    "variables": [],
+    "tags": [
+      "AI",
+      "Photorealistic",
+      "Masterpiece"
+    ],
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredAi": "Gemini",
+    "preferredGender": [],
+    "affiliateProducts": [],
+    "parameters": {
+      "isPremium": false
+    },
+    "updatedAt": "2026-12-13T05:59:35.954Z"
+  },
+  {
+    "id": "prompt-1797141466059",
+    "title": "Gemini DP Prompt for Girls",
+    "slug": "gemini-dp-prompt-for-girls",
+    "category": "Photorealistic & Portraits",
+    "promptText": "SUBJECT: user with warm, glowing, clear skin, soft facial features, and a gentle, inviting expression. She has dark, almond-shaped eyes and a subtle, friendly smile. EXPRESSION & GAZE: The subject maintains direct, endearing eye contact with the camera, looking thoughtful and sweet. Her expression is serene and approachable. POSE & BODY LANGUAGE: She is posing with her chin resting lightly on the palm of her hand, her elbow tucked in, creating a natural, relaxed, and intimate composition. COMPOSITION & FRAMING: Centered within a glowing, neon-pink circular border, presented as a portrait against a black background. CAMERA & OPTICS: Shot with a 50mm f/1.8 lens, capturing crisp facial features with a soft depth of field that keeps the focus entirely on the subject. CLOTHING & ACCESSORIES: She is wearing a soft, casual, grey zip-up hoodie over a simple black base layer. She wears traditional gold jhumka earrings and a small, delicate bindi on her forehead. HAIR: Long, wavy, voluminous dark brown hair with natural curls cascading over her shoulders. LIGHTING & SHADOWS: Studio lighting with soft, diffused highlights on her face, accented by the ambient neon-pink rim light from the circular graphic border. BACKGROUND & ENVIRONMENT: A dark, moody black void background enhanced with a vibrant, glowing neon pink circle frame. The frame includes floating, stylized illustrations of cartoon ghosts, butterflies, glowing hearts, and pink Japanese kanji characters ('Yume' and 'Ai') floating in the smoky, ethereal background. A prominent, elegant white cursive script text reads 'Ananya' at the bottom of the circle, with a pink decorative bow icon below it. COLOR PALETTE & COLOR GRADING: Intense neon pinks, deep blacks, and soft neutrals, creating a high-contrast, trendy, and magical social media aesthetic. IMAGE TEXTURE: Digital art composition, high-resolution graphic overlay, sharp focus, clean digital finish, aspect ratio 1:1",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@b8e8d6e9ff8b99caeed038a827f617b947356ff7/prompts/1000131574.webp",
+    "imageAlt": "Gemini DP Prompt for Girls",
+    "imageFileName": "gemini-dp-prompt-for-girls.webp",
+    "additionalImages": [],
+    "variables": [],
+    "tags": [
+      "Neon-portrait",
+      "Kawaii-aesthetic",
+      "Glowing-frame",
+      "Custom-name-art",
+      "Digital-illustration",
+      "Dreamy-vibe",
+      "Magical-portrait",
+      "Social-media-avatar"
+    ],
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredGender": [
+      "female"
+    ],
+    "affiliateProducts": [],
+    "parameters": {
+      "isPremium": false
+    },
+    "updatedAt": "2026-12-13T05:57:47.025Z"
+  },
+  {
+    "id": "prompt-1797141266635",
+    "title": "Minimalist DP Prompt For Boy ChatGPT",
+    "slug": "minimalist-dp-prompt-for-boy-chatgpt",
+    "category": "Photorealistic & Portraits",
+    "promptText": "A professional circuit studio portrait of user on white background with wavy dark hair and expressive dark eyes. He is wearing a clean, oversized white cotton crewneck t-shirt and blue denim jeans. His left hand is raised to his forehead, fingers resting near his hairline in a thoughtful, contemplative gesture. A black digital sports watch is visible on his left wrist, and a simple black ring on his finger. The lighting is soft, directional studio lighting that accentuates his natural skin texture. The background is a solid, neutral mid-grey studio backdrop. Captured with an 85mm portrait lens, shallow depth of field, sharp focus, high-end commercial fashion photography, aspect ratio 1:1",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a14fbbcd001cdb9c581cd485cd6da91fcef37a0d/prompts/1000131661.webp",
+    "imageAlt": "Minimalist DP Prompt For Boy ChatGPT",
+    "imageFileName": "minimalist-dp-prompt-for-boy-chatgpt.webp",
+    "additionalImages": [],
+    "variables": [],
+    "tags": [
+      "Studio Portrait",
+      "Male Model",
+      "Fashion Photography",
+      "Minimalist",
+      "Editorial Style",
+      "White T-shirt",
+      "Photorealistic"
+    ],
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredAi": "ChatGPT",
+    "preferredGender": [
+      "male"
+    ],
+    "affiliateProducts": [],
+    "parameters": {
+      "isPremium": false
+    },
+    "updatedAt": "2026-12-13T05:54:27.319Z"
+  },
+  {
+    "id": "prompt-1797140949060",
+    "title": "Urban Blur Solitude: Editorial Puffer Jacket Portrait",
+    "slug": "urban-blur-solitude-editorial-puffer-jacket-portrait",
+    "category": "Fashion & Editorial Photography",
+    "promptText": "Professional cinematic portrait of user standing in a busy city crowd wearing a matte black Nike puffer jacket, zippered up, with the Nike logo clearly visible on his left chest. The user has a calm, contemplative expression, gazing slightly off-camera. User's skin texture is hyper-realistic with visible micro-pores and light, natural stubble. The environment is a bustling urban street, but the crowd behind user is rendered with intense motion blur, creating a strong visual separation and a 'frozen in time' effect. Captured with an 85mm lens at f/1.8, creating a razor-sharp focus on the subject's face while the background dissolves into a soft, monochromatic blur of grey and white. Lighting is soft, diffused, overcast daylight, accentuating his facial structure without harsh shadows. The color grade is cool, desaturated, and cinematic, emphasizing deep blacks and muted, moody urban tones. High detail, 8k resolution, raw photography aesthetic, film grain, photorealistic, aspect ratio 3:4",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@98166ef08b42cc38bbfa2158f9bf4f2fb45e433a/prompts/1000131698.webp",
+    "imageAlt": "Urban Blur Solitude: Editorial Puffer Jacket Portrait",
+    "imageFileName": "urban-blur-solitude-editorial-puffer-jacket-portrait.webp",
+    "additionalImages": [
+      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@7bdd2ffdc679a961beebd2a0b2707934a5611084/prompts/urban-blur-solitude-editorial-puffer-jacket-portrait-slide-1.webp"
+    ],
+    "variables": [],
+    "tags": [
+      "Street Style",
+      "Motion Blur",
+      "Cinematic Portrait",
+      "Puffer Jacket",
+      "Urban Fashion",
+      "Moody Photography",
+      "Editorial",
+      "High-fashion"
+    ],
+    "isPremium": true,
+    "isNoIndex": true,
+    "preferredAi": "ChatGPT",
+    "preferredGender": [
+      "male",
+      "female"
+    ],
+    "affiliateProducts": [],
+    "parameters": {
+      "isPremium": true
+    },
+    "updatedAt": "2026-12-13T05:49:12.454Z"
+  },
+  {
+    "id": "prompt-1797140769293",
+    "title": "Vintage Scrapbook Birthday Portrait Collage",
+    "slug": "vintage-scrapbook-birthday-portrait-collage",
+    "category": "Digital Art & Creative Portraiture",
+    "promptText": "SUBJECT: user featuring flawless, radiant skin with natural micro-texture, high cheekbones, and a soft, youthful appearance. EXPRESSION & GAZE: She wears a gentle, serene smile with a subtle, alluring gaze directed softly toward the camera, exuding elegance and warmth. POSE & BODY LANGUAGE: Mid-shot portrait, with her right hand delicately raised toward her hair, showcasing a graceful posture. COMPOSITION & FRAMING: Centered, medium shot with ample negative space around her, styled as an aesthetic collage graphic. CAMERA & OPTICS: 85mm portrait lens, f/1.8 aperture for soft, creamy background separation, tack-sharp focus on the eyes, professional studio quality. CLOTHING: She is wearing a sophisticated, cream-colored, heavily embroidered ethnic outfit, featuring intricate lace detailing and delicate gold embellishments on the neckline and shoulders, with soft folds and high-quality fabric texture. HAIR: Long, voluminous dark brown hair with loose, elegant waves cascading over her shoulders, with soft strands framing her face. LIGHTING & SHADOWS: Soft, flattering diffused studio lighting, with gentle fill light that illuminates her features and soft, natural shadows highlighting her facial contours. BACKGROUND & ENVIRONMENT: The image is styled as a 'Happy Birthday' aesthetic collage, incorporating vintage, tea-stained parchment paper textures, dried red rose illustrations, postal stamps, handwritten script typography, red chevron patterns, and star motifs. COLOR PALETTE: A harmonious blend of warm cream, deep red accents, soft browns, and muted vintage tones, creating a nostalgic, celebratory, and artistic visual aesthetic. IMAGE TEXTURE: The final composition combines the realism of high-end portrait photography with paper-textured overlays and digital graphic design elements, aspect ratio 3:4",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@68fab31b1d65e815c24c24fc668f29d1d7d360b6/prompts/vintage-scrapbook-birthday-portrait-collage.webp",
+    "imageAlt": "Vintage Scrapbook Birthday Portrait Collage",
+    "imageFileName": "vintage-scrapbook-birthday-portrait-collage.webp",
+    "additionalImages": [
+      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@7262e3a6e7358ebe68c983f50effd86cfcbc327c/prompts/vintage-scrapbook-birthday-portrait-collage-slide-1.webp"
+    ],
+    "variables": [],
+    "tags": [
+      "Birthday Poster",
+      "Scrapbook Aesthetic",
+      "Vintage Collage",
+      "Fashion Portrait",
+      "Traditional Attire",
+      "Graphic Design",
+      "Soft Lighting"
+    ],
+    "isPremium": true,
+    "isNoIndex": true,
+    "preferredAi": "Gemini",
+    "preferredGender": [
+      "female"
+    ],
+    "affiliateProducts": [],
+    "parameters": {
+      "isPremium": true
+    },
+    "updatedAt": "2026-12-13T05:49:26.024Z"
+  },
+  {
     "id": "prompt-1796816797649",
     "title": "Trending Boy Prompt For Gemini",
     "slug": "trending-boy-prompt-for-gemini",
@@ -1456,7 +2024,7 @@
   },
   {
     "isPremium": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@5706f8043cccb14fb19457a842c43b441285fd11/prompts/prompt-seen-gemini-boy.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@314308f55c15fab748627d7b72b06a92b95a386a/prompts/prompt-seen-gemini-boy.jpg",
     "imageFileName": "prompt-seen-gemini-boy.webp",
     "preferredAi": "Gemini",
     "imageAlt": "prompt seen gemini boy",
@@ -1517,7 +2085,7 @@
   },
   {
     "imageFileName": "prompt-seen-girl-prompt.webp",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@5706f8043cccb14fb19457a842c43b441285fd11/prompts/prompt-seen-girl-prompt.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@314308f55c15fab748627d7b72b06a92b95a386a/prompts/prompt-seen-girl-prompt.jpg",
     "imageHeight": 1536,
     "imageAlt": "prompt seen girl prompt",
     "isNoIndex": false,
