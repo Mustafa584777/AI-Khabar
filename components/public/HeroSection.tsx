@@ -20,6 +20,7 @@ import { getPromptSlug, getDynamicPopularTags, getOptimizedImageUrl } from '@/li
 import { isPromptVisibleOnFrontend } from '@/lib/post-visibility';
 import { pushPromptHistoryState } from '@/lib/navigation';
 import { GeminiWatermarkRemoverBox } from './GeminiWatermarkRemoverBox';
+import { PolaroidNavigationCards } from './PolaroidNavigationCards';
 
 export const HeroSection = () => {
   const {
@@ -157,6 +158,9 @@ export const HeroSection = () => {
         {settings.heroSubheadline ||
           "Explore professionally crafted photo prompts for Gemini, and ChatGPT. Copy with 1 click. Decode any image's prompt, generate new version, create new prompt from idea or edit an existing one."}
       </p>
+
+      {/* Polaroid Tilted Category Navigation Showcase */}
+      <PolaroidNavigationCards />
 
       {/* Free Gemini Watermark Remover Box */}
       <GeminiWatermarkRemoverBox />
