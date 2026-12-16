@@ -10,7 +10,6 @@ import {
   ShieldCheck,
   WifiOff,
   Sparkles,
-  ArrowRight,
   ExternalLink,
 } from 'lucide-react';
 import { startRouteNavigation } from '@/lib/navigation';
@@ -162,23 +161,11 @@ export const GeminiWatermarkRemoverBox = () => {
                   'Opening Gemini Watermark Remover...'
                 )
               }
-              className="px-4 py-3 rounded-2xl bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-200 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors shrink-0"
+              className="w-full sm:w-auto px-5 py-3 rounded-2xl bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-200 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors shrink-0"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               <span>Open Tool</span>
             </Link>
-
-            <button
-              type="button"
-              disabled={isRedirecting}
-              onClick={() => fileInputRef.current?.click()}
-              id="homepage-upload-watermark-btn"
-              className="flex-1 sm:flex-initial px-6 py-3 rounded-2xl bg-gradient-to-r from-pink-500 via-fuchsia-500 to-violet-600 hover:from-pink-600 hover:via-fuchsia-600 hover:to-violet-700 disabled:opacity-60 text-white text-sm font-black flex items-center justify-center gap-2 shadow-lg shadow-pink-500/25 transition-colors cursor-pointer shrink-0"
-            >
-              <Upload className="w-4 h-4" />
-              <span>{isRedirecting ? 'Redirecting...' : 'Upload Photo & Clean'}</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
           </div>
         </div>
       </div>

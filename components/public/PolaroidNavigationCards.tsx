@@ -50,7 +50,7 @@ function PolaroidPhoto({ post, alt, sizes, priority = false }: PolaroidPhotoProp
 
   if (!activeSrc || hasFailed) {
     return (
-      <div className="absolute inset-0 bg-gradient-to-br from-neutral-200 via-neutral-100 to-neutral-200 dark:from-neutral-800 dark:via-neutral-900 dark:to-neutral-800 flex items-center justify-center p-3 text-center">
+      <div className="w-full aspect-[3/4] bg-gradient-to-br from-neutral-200 via-neutral-100 to-neutral-200 dark:from-neutral-800 dark:via-neutral-900 dark:to-neutral-800 flex items-center justify-center p-3 text-center">
         <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
           {alt}
         </span>
@@ -62,11 +62,12 @@ function PolaroidPhoto({ post, alt, sizes, priority = false }: PolaroidPhotoProp
     <Image
       src={activeSrc}
       alt={alt}
-      fill
+      width={post.imageWidth || 800}
+      height={post.imageHeight || 1000}
       sizes={sizes}
       priority={priority}
       referrerPolicy="no-referrer"
-      className="object-cover transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] motion-reduce:transition-none"
+      className="w-full h-auto block transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] motion-reduce:transition-none"
       onError={() => {
         if (candidateIdx + 1 < candidates.length) {
           setCandidateIdx((prev) => prev + 1);
@@ -84,7 +85,6 @@ interface PolaroidItemConfig {
   searchTerm: string;
   ariaLabel: string;
   post: PromptPost;
-  aspectClass: string;
   cardClass: string;
   sizes: string;
   priority?: boolean;
@@ -156,9 +156,8 @@ export const PolaroidNavigationCards = () => {
         searchTerm: 'girl',
         ariaLabel: 'Explore Trending Girl AI Photo Prompts',
         post: girlPost,
-        aspectClass: 'aspect-[3/4]',
         cardClass:
-          'z-[1] w-[48%] max-w-[172px] sm:w-[210px] sm:max-w-none md:w-[162px] lg:w-[186px] -rotate-[4deg]',
+          'z-[1] w-[47%] max-w-[172px] sm:w-[210px] sm:max-w-none md:w-[164px] lg:w-[188px] -rotate-[4deg]',
         sizes: '(max-width: 640px) 172px, (max-width: 1024px) 180px, 190px',
         priority: true,
       },
@@ -168,10 +167,9 @@ export const PolaroidNavigationCards = () => {
         searchTerm: 'couple',
         ariaLabel: 'Explore Couple AI Photo Prompts',
         post: couplePost,
-        aspectClass: 'aspect-[4/3]',
         cardClass:
-          'z-[3] -ml-8 sm:-ml-10 md:-ml-9 lg:-ml-10 mt-14 sm:mt-16 md:mt-20 w-[50%] max-w-[180px] sm:w-[230px] sm:max-w-none md:w-[178px] lg:w-[206px] rotate-[5deg]',
-        sizes: '(max-width: 640px) 180px, (max-width: 1024px) 190px, 210px',
+          'z-[3] -ml-8 sm:-ml-10 md:-ml-9 lg:-ml-10 mt-10 sm:mt-12 md:mt-14 w-[48%] max-w-[176px] sm:w-[220px] sm:max-w-none md:w-[172px] lg:w-[196px] rotate-[5deg]',
+        sizes: '(max-width: 640px) 176px, (max-width: 1024px) 184px, 200px',
         priority: true,
       },
       {
@@ -180,9 +178,8 @@ export const PolaroidNavigationCards = () => {
         searchTerm: 'Instagram',
         ariaLabel: 'Explore Instagram Trend AI Photo Prompts',
         post: instaPost,
-        aspectClass: 'aspect-[3/4]',
         cardClass:
-          'z-[2] mt-4 sm:mt-6 md:mt-0 md:-ml-9 lg:-ml-10 w-[36%] max-w-[140px] sm:w-[195px] sm:max-w-none md:w-[162px] lg:w-[186px] -rotate-[3deg]',
+          'z-[2] mt-4 sm:mt-6 md:mt-0 md:-ml-9 lg:-ml-10 w-[36%] max-w-[140px] sm:w-[195px] sm:max-w-none md:w-[164px] lg:w-[188px] -rotate-[3deg]',
         sizes: '(max-width: 640px) 140px, (max-width: 1024px) 180px, 190px',
       },
       {
@@ -191,10 +188,9 @@ export const PolaroidNavigationCards = () => {
         searchTerm: 'illustration',
         ariaLabel: 'Explore Digital Illustration AI Photo Prompts',
         post: illustrationPost,
-        aspectClass: 'aspect-[4/3]',
         cardClass:
-          'z-[4] -ml-6 sm:-ml-8 md:-ml-9 lg:-ml-10 mt-12 sm:mt-14 md:mt-20 w-[39%] max-w-[152px] sm:w-[215px] sm:max-w-none md:w-[178px] lg:w-[206px] rotate-[4deg]',
-        sizes: '(max-width: 640px) 152px, (max-width: 1024px) 190px, 210px',
+          'z-[4] -ml-6 sm:-ml-8 md:-ml-9 lg:-ml-10 mt-10 sm:mt-12 md:mt-14 w-[38%] max-w-[148px] sm:w-[205px] sm:max-w-none md:w-[172px] lg:w-[196px] rotate-[4deg]',
+        sizes: '(max-width: 640px) 148px, (max-width: 1024px) 184px, 200px',
       },
       {
         id: 'boys-prompt',
@@ -202,9 +198,8 @@ export const PolaroidNavigationCards = () => {
         searchTerm: 'boy',
         ariaLabel: 'Explore Boys Prompt AI Photo Prompts',
         post: boysPost,
-        aspectClass: 'aspect-[3/4]',
         cardClass:
-          'z-[2] -ml-6 sm:-ml-8 md:-ml-9 lg:-ml-10 mt-3 sm:mt-5 md:mt-2 w-[36%] max-w-[140px] sm:w-[195px] sm:max-w-none md:w-[162px] lg:w-[186px] -rotate-[4deg]',
+          'z-[2] -ml-6 sm:-ml-8 md:-ml-9 lg:-ml-10 mt-3 sm:mt-5 md:mt-2 w-[36%] max-w-[140px] sm:w-[195px] sm:max-w-none md:w-[164px] lg:w-[188px] -rotate-[4deg]',
         sizes: '(max-width: 640px) 140px, (max-width: 1024px) 180px, 190px',
       },
     ];
@@ -249,9 +244,7 @@ export const PolaroidNavigationCards = () => {
               aria-label={card.ariaLabel}
               className={`group relative ${card.cardClass} shrink-0 bg-white p-2 sm:p-2.5 lg:p-3 rounded-[18px] sm:rounded-[22px] lg:rounded-[24px] shadow-[0_16px_34px_-10px_rgba(15,23,42,0.22),0_4px_12px_rgba(15,23,42,0.08)] dark:shadow-[0_22px_50px_-12px_rgba(0,0,0,0.85)] hover:rotate-0 focus-visible:rotate-0 hover:scale-[1.03] focus-visible:scale-[1.03] hover:z-20 focus-visible:z-20 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform motion-reduce:transition-none motion-reduce:hover:scale-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E60023]`}
             >
-              <div
-                className={`relative w-full ${card.aspectClass} rounded-[12px] sm:rounded-[14px] lg:rounded-[16px] overflow-hidden bg-neutral-100 dark:bg-neutral-800`}
-              >
+              <div className="relative w-full rounded-[12px] sm:rounded-[14px] lg:rounded-[16px] overflow-hidden bg-neutral-100 dark:bg-neutral-800">
                 <PolaroidPhoto
                   key={card.post.id}
                   post={card.post}

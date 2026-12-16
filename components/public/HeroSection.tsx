@@ -14,13 +14,13 @@ import {
   Check,
   Sliders,
   Shuffle,
-  Heart,
 } from 'lucide-react';
 import { getPromptSlug, getDynamicPopularTags, getOptimizedImageUrl } from '@/lib/utils';
 import { isPromptVisibleOnFrontend } from '@/lib/post-visibility';
 import { pushPromptHistoryState } from '@/lib/navigation';
 import { GeminiWatermarkRemoverBox } from './GeminiWatermarkRemoverBox';
 import { PolaroidNavigationCards } from './PolaroidNavigationCards';
+import { HomeToolsShowcase } from './HomeToolsShowcase';
 
 export const HeroSection = () => {
   const {
@@ -130,18 +130,6 @@ export const HeroSection = () => {
       icon: Copy,
       desc: 'Most copied prompts',
     },
-    {
-      id: 'most-popular' as const,
-      label: 'Most Popular',
-      icon: Sparkles,
-      desc: 'Most viewed prompts',
-    },
-    {
-      id: 'most-liked' as const,
-      label: 'Most Liked',
-      icon: Heart,
-      desc: 'Most liked prompts',
-    },
   ];
 
   const currentSortOption =
@@ -161,6 +149,9 @@ export const HeroSection = () => {
 
       {/* Polaroid Tilted Category Navigation Showcase */}
       <PolaroidNavigationCards />
+
+      {/* Available Tools Quick Icon Boxes */}
+      <HomeToolsShowcase />
 
       {/* Free Gemini Watermark Remover Box */}
       <GeminiWatermarkRemoverBox />
