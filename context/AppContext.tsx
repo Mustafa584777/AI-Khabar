@@ -207,6 +207,23 @@ interface AppContextType {
   isActivePremiumUser: boolean;
 }
 
+function isExactOrSubroute(rawPath: string | null | undefined, routePrefix: string): boolean {
+  if (!rawPath) return false;
+  const clean = rawPath.split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
+  return clean === routePrefix || clean.startsWith(`${routePrefix}/`);
+}
+
+function resolveViewFromPathname(
+  rawPath?: string | null
+): 'public' | 'admin' | 'user-dashboard' | 'studio-tool' | 'notifications' {
+  if (!rawPath) return 'public';
+  if (isExactOrSubroute(rawPath, '/dashboard')) return 'user-dashboard';
+  if (isExactOrSubroute(rawPath, '/create') || isExactOrSubroute(rawPath, '/studio')) return 'studio-tool';
+  if (isExactOrSubroute(rawPath, '/notifications')) return 'notifications';
+  if (isExactOrSubroute(rawPath, '/admin') || isExactOrSubroute(rawPath, '/cms-login')) return 'admin';
+  return 'public';
+}
+
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export const AppProvider = ({
@@ -226,22 +243,14 @@ export const AppProvider = ({
   // Navigation
   const [currentView, setCurrentViewState] = useState<'public' | 'admin' | 'user-dashboard' | 'studio-tool' | 'for-you' | 'notifications'>(() => {
     if (typeof window !== 'undefined') {
-      const path = window.location.pathname;
-      if (path.includes('dashboard')) return 'user-dashboard';
-      if (path.includes('create') || path.includes('studio')) return 'studio-tool';
-      if (path.includes('notifications')) return 'notifications';
-      if (path.includes('admin') || path.includes('cms-login')) return 'admin';
+      return resolveViewFromPathname(window.location.pathname);
     }
     return 'public';
   });
 
   useEffect(() => {
     if (pathname) {
-      if (pathname.includes('dashboard')) setCurrentViewState('user-dashboard');
-      else if (pathname.includes('create') || pathname.includes('studio')) setCurrentViewState('studio-tool');
-      else if (pathname.includes('notifications')) setCurrentViewState('notifications');
-      else if (pathname.includes('admin') || pathname.includes('cms-login')) setCurrentViewState('admin');
-      else setCurrentViewState('public');
+      setCurrentViewState(resolveViewFromPathname(pathname));
     }
   }, [pathname]);
 
@@ -328,12 +337,8 @@ export const AppProvider = ({
       const hash = window.location.hash;
       const state = event.state;
 
-      // Sync active view with popped pathname
-      if (path.includes('dashboard')) setCurrentViewState('user-dashboard');
-      else if (path.includes('create') || path.includes('studio')) setCurrentViewState('studio-tool');
-      else if (path.includes('notifications')) setCurrentViewState('notifications');
-      else if (path.includes('admin') || path.includes('cms-login')) setCurrentViewState('admin');
-      else if (path === '/') setCurrentViewState('public');
+      // Sync active view with popped pathname (strict segment matching so prompt slugs are never hijacked)
+      setCurrentViewState(resolveViewFromPathname(path));
 
       // Popped back to homepage or any non-prompt route -> close active prompt modal cleanly
       if (knownNonSlugRoutes.has(path) || path.startsWith('/admin') || path.startsWith('/cms-login')) {
@@ -2305,7 +2310,7 @@ export const AppProvider = ({
   const syncFromRemote = React.useCallback(async () => {
     if (isSavingRef.current) return;
     try {
-      const isAdminView = currentView === 'admin' || isAuthenticated || (typeof window !== 'undefined' && (window.location.pathname.includes('admin') || window.location.pathname.includes('cms-login')));
+      const isAdminView = currentView === 'admin' || isAuthenticated || (typeof window !== 'undefined' && (isExactOrSubroute(window.location.pathname, '/admin') || isExactOrSubroute(window.location.pathname, '/cms-login')));
       const fetchPosts = isAdminView
         ? fetch('/api/posts?all=true', { cache: 'no-store' })
             .then(async (res) => {
@@ -2471,7 +2476,7 @@ export const AppProvider = ({
 
     // 2. Background sync from server API (strictly in admin/CMS view to eliminate public compute origin transfer)
     const syncTimer = setTimeout(() => {
-      const isAdmin = currentView === 'admin' || (typeof window !== 'undefined' && (window.location.pathname.includes('admin') || window.location.pathname.includes('cms-login')));
+      const isAdmin = currentView === 'admin' || (typeof window !== 'undefined' && (isExactOrSubroute(window.location.pathname, '/admin') || isExactOrSubroute(window.location.pathname, '/cms-login')));
       if (isAdmin) {
         void syncFromRemote();
       }
@@ -2763,7 +2768,7 @@ export const AppProvider = ({
     window.addEventListener('message', handleAuthMessage);
 
     const handleFocus = () => {
-      const isAdmin = currentView === 'admin' || (typeof window !== 'undefined' && (window.location.pathname.includes('admin') || window.location.pathname.includes('cms-login')));
+      const isAdmin = currentView === 'admin' || (typeof window !== 'undefined' && (isExactOrSubroute(window.location.pathname, '/admin') || isExactOrSubroute(window.location.pathname, '/cms-login')));
       if (isAdmin && !isSavingRef.current) {
         void syncFromRemote();
       }

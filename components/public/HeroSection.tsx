@@ -18,7 +18,6 @@ import {
 import { getPromptSlug, getDynamicPopularTags, getOptimizedImageUrl } from '@/lib/utils';
 import { isPromptVisibleOnFrontend } from '@/lib/post-visibility';
 import { pushPromptHistoryState } from '@/lib/navigation';
-import { GeminiWatermarkRemoverBox } from './GeminiWatermarkRemoverBox';
 import { PolaroidNavigationCards } from './PolaroidNavigationCards';
 import { HomeToolsShowcase } from './HomeToolsShowcase';
 
@@ -152,9 +151,6 @@ export const HeroSection = () => {
 
       {/* Available Tools Quick Icon Boxes */}
       <HomeToolsShowcase />
-
-      {/* Free Gemini Watermark Remover Box */}
-      <GeminiWatermarkRemoverBox />
 
       {/* Action Bar: Search & Sort Dropdown */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
