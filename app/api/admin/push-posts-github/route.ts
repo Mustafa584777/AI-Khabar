@@ -90,6 +90,7 @@ export async function POST(req: NextRequest) {
           videoUrl: u.videoUrl !== undefined ? u.videoUrl : post.videoUrl,
           videoFileName: u.videoFileName ?? post.videoFileName,
           preferredAi: u.preferredAi ?? post.preferredAi,
+          howToSteps: Array.isArray(u.howToSteps) ? u.howToSteps : post.howToSteps,
           additionalImages: Array.isArray(u.additionalImages)
             ? u.additionalImages
             : post.additionalImages,

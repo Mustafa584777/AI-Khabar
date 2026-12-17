@@ -29,7 +29,12 @@
       "camera": "Sony A7IV 85mm f/1.4",
       "style": "Photorealistic Editorial"
     },
-    "updatedAt": "2026-12-17T02:55:28.456Z"
+    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "howToSteps": [
+      "Open the Gemini platform and upload two distinct, clear reference photos of both the boy and the girl to preserve their facial identities perfectly.",
+      "Copy and paste the provided prompt into the text box, ensuring the details about the Bengali Jamdani saree and festive balcony backdrop remain unchanged.",
+      "Review the generated output to check that the traditional attire and lighting seamlessly match your uploaded face references without altering any features."
+    ]
   },
   {
     "id": "prompt-1797476124459",
@@ -61,7 +66,12 @@
       "camera": "85mm f/1.6",
       "style": "Royal Editorial"
     },
-    "updatedAt": "2026-12-17T02:55:27.456Z"
+    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "howToSteps": [
+      "Open the Gemini app and upload your reference selfies for both the man and woman to guarantee 100 percent identical facial preservation in the palace portrait.",
+      "Paste the full prompt detailing the royal blue velvet Bandhgala sherwani, the dusty-pink lehenga, and the majestic palatial archway with glowing candlelights.",
+      "Adjust the prompt slightly if you need specific adjustments to the jewelry details or lighting intensity to fit your preferred royal aesthetic."
+    ]
   },
   {
     "id": "prompt-1797476124458",
@@ -92,7 +102,12 @@
       "camera": "85mm f/1.8",
       "style": "Candid Birthday Editorial"
     },
-    "updatedAt": "2026-12-17T02:55:26.456Z"
+    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "howToSteps": [
+      "Launch Gemini and upload a single clear portrait photo of the young woman to ensure her facial structure and warm smile are accurately replicated.",
+      "Insert the complete prompt specifying the vertical framing, the shimmering champagne-gold silk saree, and the birthday cake adorned with glowing lit candles.",
+      "Fine-tune the output by specifying the desired background blur intensity or warmth of the indoor ambient lighting to enhance the celebratory mood."
+    ]
   },
   {
     "id": "prompt-1797476124457",
@@ -123,7 +138,12 @@
       "camera": "50mm f/1.4 DSLR",
       "style": "Outdoor Biker Lifestyle"
     },
-    "updatedAt": "2026-12-17T02:55:25.456Z"
+    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "howToSteps": [
+      "Access Gemini and upload a high-resolution selfie of the young man to maintain his exact jawline, facial features, and thick dark wavy hairstyle.",
+      "Copy and paste the detailed text describing the matte olive-green canvas biker jacket, dark jeans, brown leather riding gloves, and the classic Bullet motorcycle.",
+      "Refine the final generation by emphasizing mountain background crispness or adjusting the golden hour sunset lighting for a more dramatic outdoor look."
+    ]
   },
   {
     "id": "prompt-1797142729685",
@@ -155,7 +175,12 @@
     "parameters": {
       "isPremium": false
     },
-    "updatedAt": "2026-12-13T06:18:49.685Z"
+    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "howToSteps": [
+      "Open Gemini and upload your clear personal portrait photo to retain your natural skin tone and meticulously styled dark hair configuration.",
+      "Paste the provided prompt featuring the high-end medium close-up angle, classic round-frame metal sunglasses, black shirt, and dramatic warm side lighting.",
+      "Modify the contrast or shadow depth parameters in your prompt instructions if you want a more pronounced dramatic editorial contrast effect."
+    ]
   },
   {
     "id": "prompt-1797142556520",
@@ -180,13 +205,21 @@
     ],
     "isPremium": false,
     "isNoIndex": false,
-    "preferredAi": "Gemini",
-    "preferredGender": [],
+    "preferredAi": "ChatGPT",
+    "preferredGender": [
+      "male",
+      "female"
+    ],
     "affiliateProducts": [],
     "parameters": {
       "isPremium": false
     },
-    "updatedAt": "2026-12-13T06:15:57.152Z"
+    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "howToSteps": [
+      "Open ChatGPT and paste this specific prompt into the message box to begin your unique image generation session.",
+      "Upload a clear photo of a couple to serve as the visual reference for the final artistic portrait creation.",
+      "Review the generated postcard image and use the regenerative features if you need to adjust specific clothing details."
+    ]
   },
   {
     "id": "prompt-1797142329902",
@@ -219,7 +252,12 @@
     "parameters": {
       "isPremium": true
     },
-    "updatedAt": "2026-12-13T06:12:10.772Z"
+    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "howToSteps": [
+      "Start by opening Gemini and uploading a clear, front-facing portrait of the boy to capture his deep brown eyes and groomed eyebrows accurately.",
+      "Copy and paste the detailed prompt specifying the worn black fabric face mask with the distressed white skull print and high-contrast studio lighting.",
+      "Tweak the prompt wording if you wish to adjust the mask fraying level or the intensity of the dramatic shadows around the eyes."
+    ]
   },
   {
     "id": "prompt-1797142235731",
@@ -252,7 +290,12 @@
     "parameters": {
       "isPremium": false
     },
-    "updatedAt": "2026-12-13T06:10:35.731Z"
+    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "howToSteps": [
+      "Open the Gemini platform and upload your clear personal reference photo to map your exact facial identity and hair texture into the portrait.",
+      "Paste the prompt detailing the head and shoulders profile pose, yellow-tinted aviator sunglasses, white t-shirt, and striking black-and-white background contrast.",
+      "Adjust color descriptors in the prompt if you prefer a different tint for the sunglasses or a warmer overall monochromatic tone."
+    ]
   },
   {
     "id": "prompt-1797142087003",
@@ -279,16 +322,20 @@
     ],
     "isPremium": true,
     "isNoIndex": true,
-    "preferredAi": "Gemini",
+    "preferredAi": "ChatGPT",
     "preferredGender": [
-      "male",
-      "female"
+      "male"
     ],
     "affiliateProducts": [],
     "parameters": {
       "isPremium": true
     },
-    "updatedAt": "2026-12-13T06:08:08.872Z"
+    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "howToSteps": [
+      "Open ChatGPT and paste the provided prompt directly into the input field to start creating your ethereal meadow scene.",
+      "Attach a clear reference image of a man to ensure the AI captures the correct facial features and likeness.",
+      "Refine the output by asking the tool for variations if the lighting or meadow background requires additional adjustments."
+    ]
   },
   {
     "id": "prompt-1797141909145",
@@ -321,7 +368,12 @@
     "parameters": {
       "isPremium": false
     },
-    "updatedAt": "2026-12-13T06:05:09.145Z"
+    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "howToSteps": [
+      "Open ChatGPT and upload a sharp, well-lit reference selfie of yourself to guide the facial reconstruction process accurately.",
+      "Copy and paste the complete prompt featuring the athletic South Asian male, denim shirt, and blue background into the generator.",
+      "Hit generate and refine the final output by asking the AI to enhance the shadow contrast or sharpness if required."
+    ]
   },
   {
     "id": "prompt-1797141819969",
@@ -354,7 +406,12 @@
     "parameters": {
       "isPremium": false
     },
-    "updatedAt": "2026-12-13T06:03:40.644Z"
+    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "howToSteps": [
+      "Open ChatGPT and upload a clear portrait of your face so the system can integrate your features onto the seated biker.",
+      "Copy and paste the detailed prompt specifying the leather bomber jacket, sunglasses, and vintage Royal Enfield motorcycle.",
+      "Run the generation and ask the AI to adjust the bike details or jacket lighting if the composition requires minor polishing."
+    ]
   },
   {
     "id": "prompt-1797141700029",
@@ -381,13 +438,20 @@
     ],
     "isPremium": true,
     "isNoIndex": true,
-    "preferredAi": "ChatGPT",
-    "preferredGender": [],
+    "preferredAi": "Gemini",
+    "preferredGender": [
+      "female"
+    ],
     "affiliateProducts": [],
     "parameters": {
       "isPremium": true
     },
-    "updatedAt": "2026-12-13T06:01:40.836Z"
+    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "howToSteps": [
+      "Open Gemini and upload a clear, high-quality portrait photograph of your face to map your features onto the traditional outfit.",
+      "Copy and paste the provided prompt describing the kinetic head motion, outstretched hand, and pitch-black studio background.",
+      "Generate the image and refine the motion blur effect or hand positioning by providing quick iterative feedback to Gemini."
+    ]
   },
   {
     "id": "prompt-1797141575286",
@@ -408,12 +472,20 @@
     "isPremium": false,
     "isNoIndex": false,
     "preferredAi": "Gemini",
-    "preferredGender": [],
+    "preferredGender": [
+      "male",
+      "female"
+    ],
     "affiliateProducts": [],
     "parameters": {
       "isPremium": false
     },
-    "updatedAt": "2026-12-13T05:59:35.954Z"
+    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "howToSteps": [
+      "Open Gemini and upload two separate clear photos of the couple to accurately incorporate both of your faces into the scene.",
+      "Copy and paste the exact prompt detailing the black outfits, light-wash jeans, and vibrant bougainvillea flower backdrop.",
+      "Generate the portrait and request adjustments to the smile expressions or flower density if the final output needs enhancement."
+    ]
   },
   {
     "id": "prompt-1797141466059",
@@ -445,7 +517,13 @@
     "parameters": {
       "isPremium": false
     },
-    "updatedAt": "2026-12-13T05:57:47.025Z"
+    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "preferredAi": "Gemini",
+    "howToSteps": [
+      "Open Gemini and upload a clear, well-lit selfie of your face to ensure the generated character matches your personal appearance.",
+      "Copy and paste the specific prompt featuring the pink neon ring, floating ghost illustrations, and custom text placement.",
+      "Generate the image and ask Gemini to modify the neon glow intensity or font style to perfectly fit your aesthetic preference."
+    ]
   },
   {
     "id": "prompt-1797141266635",
@@ -477,7 +555,12 @@
     "parameters": {
       "isPremium": false
     },
-    "updatedAt": "2026-12-13T05:54:27.319Z"
+    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "howToSteps": [
+      "Open ChatGPT and upload a clear reference photo of your face so the tool can accurately model your facial features.",
+      "Copy and paste the complete prompt outlining the white crewneck t-shirt, grey background, and thoughtful hand gesture.",
+      "Generate the output and request subtle refinements to the hair texture or lighting angles to perfect the minimalist studio look."
+    ]
   },
   {
     "id": "prompt-1797140949060",
@@ -504,15 +587,19 @@
     ],
     "isPremium": true,
     "isNoIndex": true,
-    "preferredAi": "ChatGPT",
+    "preferredAi": "Gemini",
     "preferredGender": [
-      "male",
-      "female"
+      "male"
     ],
     "affiliateProducts": [],
     "parameters": {
       "isPremium": true
     },
-    "updatedAt": "2026-12-13T05:49:12.454Z"
+    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "howToSteps": [
+      "Open Gemini and upload a sharp reference photo of your face to accurately incorporate your likeness into the urban portrait.",
+      "Copy and paste the detailed prompt specifying the matte black Nike puffer jacket, zippered collar, and motion-blurred crowd.",
+      "Generate the image and use follow-up prompts to tweak the crowd blur level or jacket zipper details for a sharper editorial finish."
+    ]
   }
 ]

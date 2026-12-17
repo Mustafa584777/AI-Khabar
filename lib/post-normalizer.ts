@@ -71,7 +71,7 @@ export function hydrateCompactPost(raw: any): PromptPost {
       ? source.status
       : 'published';
 
-  const aiTool: AITool = (source.aiTool || source.preferredAi || 'Midjourney') as AITool;
+  const aiTool: AITool = (source.preferredAi || source.aiTool || 'ChatGPT') as AITool;
   const createdAt =
     typeof source.createdAt === 'string' && source.createdAt.trim()
       ? source.createdAt
@@ -129,6 +129,13 @@ export function hydrateCompactPost(raw: any): PromptPost {
     preferredGender,
     tags: Array.isArray(source.tags) ? source.tags : [],
     articleContent: typeof source.articleContent === 'string' ? source.articleContent : '',
+    ...(Array.isArray(source.howToSteps) && source.howToSteps.length > 0
+      ? {
+          howToSteps: source.howToSteps.filter(
+            (s: unknown): s is string => typeof s === 'string' && s.trim().length > 0
+          ),
+        }
+      : {}),
     viewsCount: engagement.viewsCount,
     copiesCount: engagement.copiesCount,
     likesCount: engagement.likesCount,

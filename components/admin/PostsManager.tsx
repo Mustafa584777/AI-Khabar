@@ -265,6 +265,7 @@ export const PostsManager = ({ mediaType = 'image' }: { mediaType?: 'image' | 'v
             videoUrl: p.videoUrl,
             videoFileName: p.videoFileName,
             preferredAi: p.preferredAi,
+            howToSteps: p.howToSteps,
             additionalImages: p.additionalImages,
             status: p.status,
             isPremium: p.isPremium,

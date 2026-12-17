@@ -83,6 +83,7 @@ export interface PromptPost {
   parameters?: PromptParameters;
   variables?: PromptVariable[];
   articleContent: string; // Rich markdown or HTML guide
+  howToSteps?: string[]; // Unique per-prompt How-To-Use steps
   tags: string[];
   status: 'published' | 'draft' | 'scheduled' | 'trash';
   deletedAt?: string;

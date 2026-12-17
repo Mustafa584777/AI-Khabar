@@ -2237,33 +2237,68 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
                   </div>
                 )}
 
-                {/* Compact How-To-Use Guide (Replaces synthetic comments for clean UX & SEO) */}
-                <div className="pt-4 mt-2 border-t border-neutral-100 dark:border-neutral-800 space-y-2.5">
-                  <h2 className="text-sm font-extrabold text-neutral-900 dark:text-white flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-[#E60023]" />
-                    <span>
-                      How to Use This {isVideoPrompt(selectedPost) ? 'Video' : 'Photo'} Prompt
-                    </span>
-                  </h2>
-                  <ol className="space-y-2 text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed list-decimal list-inside bg-neutral-50 dark:bg-neutral-800/40 rounded-2xl p-3.5 border border-neutral-100 dark:border-neutral-800/80">
-                    <li>
-                      Tap <strong className="text-neutral-900 dark:text-white">Copy Prompt</strong> above to copy the exact recipe.
-                    </li>
-                    <li>
-                      Open{' '}
-                      <strong className="text-neutral-900 dark:text-white">
-                        {selectedPost.preferredAi || selectedPost.aiTool || (isVideoPrompt(selectedPost) ? 'Google Veo / Kling' : 'Google Gemini or ChatGPT')}
-                      </strong>
-                      {isVideoPrompt(selectedPost)
-                        ? ' and upload a clear reference frame if needed.'
-                        : ' and upload a clear, well-lit reference photo of your face.'}
-                    </li>
-                    <li>
-                      Paste the prompt, tweak outfit or background colors if desired, and generate your{' '}
-                      {selectedPost.category?.toLowerCase() || 'custom'} result.
-                    </li>
-                  </ol>
-                </div>
+                {/* Unique Per-Prompt How-To-Use Guide (Tailored to each prompt & its selected preferredAi) */}
+                {(() => {
+                  const isVideo = isVideoPrompt(selectedPost);
+                  const activeAi: 'Gemini' | 'ChatGPT' =
+                    selectedPost.preferredAi === 'Gemini'
+                      ? 'Gemini'
+                      : selectedPost.preferredAi === 'ChatGPT'
+                        ? 'ChatGPT'
+                        : selectedPost.aiTool === 'Gemini'
+                          ? 'Gemini'
+                          : 'ChatGPT';
+                  const activeAiHref = activeAi === 'ChatGPT' ? 'https://chatgpt.com' : 'https://gemini.google.com';
+                  const genders = resolvePostPreferredGenders(selectedPost);
+                  const isCouplePost = genders.includes('male') && genders.includes('female');
+                  const customSteps =
+                    Array.isArray(selectedPost.howToSteps) && selectedPost.howToSteps.length > 0
+                      ? selectedPost.howToSteps
+                      : [
+                          `Open ${activeAi} and upload ${
+                            isVideo
+                              ? 'a clear starting frame or portrait selfie'
+                              : isCouplePost
+                                ? 'two clear solo selfies (one for each partner)'
+                                : 'a well-lit, front-facing selfie'
+                          } to match your face into ${selectedPost.title}.`,
+                          `Tap Copy Prompt above, paste it into ${activeAi}, and adjust aspect ratio or outfit colors to fit your ${
+                            selectedPost.category?.toLowerCase() || 'portrait'
+                          } style.`,
+                          `Generate your image and refine lighting or background details in ${activeAi} until the result matches your taste.`,
+                        ];
+
+                  return (
+                    <div className="pt-4 mt-2 border-t border-neutral-100 dark:border-neutral-800 space-y-2.5">
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <h2 className="text-sm font-extrabold text-neutral-900 dark:text-white flex items-center gap-2">
+                          <Sparkles className="w-4 h-4 text-[#E60023]" />
+                          <span>
+                            How to Use This {isVideo ? 'Video' : 'Photo'} Prompt in {activeAi}
+                          </span>
+                        </h2>
+                        <a
+                          href={activeAiHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border transition-colors ${
+                            activeAi === 'ChatGPT'
+                              ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/20'
+                              : 'bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/30 hover:bg-blue-500/20'
+                          }`}
+                        >
+                          <span>Open {activeAi}</span>
+                          <ArrowRight className="w-3 h-3" />
+                        </a>
+                      </div>
+                      <ol className="space-y-2 text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed list-decimal list-inside bg-neutral-50 dark:bg-neutral-800/40 rounded-2xl p-3.5 border border-neutral-100 dark:border-neutral-800/80">
+                        {customSteps.map((step, idx) => (
+                          <li key={idx}>{step}</li>
+                        ))}
+                      </ol>
+                    </div>
+                  );
+                })()}
               </div>
             </div>
           </div>

@@ -610,7 +610,7 @@ export const ServerStorage = {
       promptText: post.promptText || existing?.promptText || '',
       negativePrompt: post.negativePrompt || existing?.negativePrompt,
       category: post.category || existing?.category || 'General',
-      aiTool: post.aiTool || existing?.aiTool || 'Midjourney',
+      aiTool: post.preferredAi || post.aiTool || existing?.aiTool || 'ChatGPT',
       imageUrl: resolvedImageUrl,
       imageAlt: post.imageAlt || existing?.imageAlt || safeTitle,
       imageFileName: resolvedImageFileName,
@@ -947,7 +947,7 @@ export const ServerStorage = {
         slug,
         promptText: p.promptText || title,
         category: p.category || 'General',
-        aiTool: p.aiTool || 'Midjourney',
+        aiTool: p.preferredAi || p.aiTool || 'ChatGPT',
         imageUrl: p.imageUrl || 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe',
         tags: cleanTagsArray(p.tags || ['AI Prompt']),
         status:

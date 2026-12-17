@@ -1144,7 +1144,7 @@ export const PostEditor = ({ mediaType }: { mediaType?: 'image' | 'video' }) => 
       title,
       slug: finalSlug,
       category: chosenCat,
-      aiTool: existingPost?.aiTool || (isVideoMode ? 'Sora' : 'Midjourney'),
+      aiTool: preferredAi || existingPost?.aiTool || (isVideoMode ? 'Sora' : 'ChatGPT'),
       mediaType: isVideoMode ? 'video' : 'image',
       promptText,
       imageUrl: isVideoMode
@@ -1157,6 +1157,9 @@ export const PostEditor = ({ mediaType }: { mediaType?: 'image' | 'video' }) => 
       additionalImages: isVideoMode ? [] : additionalImages.filter(Boolean),
       variables: [],
       articleContent,
+      ...(Array.isArray(existingPost?.howToSteps) && existingPost.howToSteps.length > 0
+        ? { howToSteps: existingPost.howToSteps }
+        : {}),
       tags: cleanTagsArray(tags.length > 0 ? tags : [chosenCat || 'AI Prompt']),
       status: publishStatus,
       isPremium: Boolean(isPremium),

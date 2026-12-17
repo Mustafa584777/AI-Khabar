@@ -66,9 +66,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       ...(post.tags || []),
       isVideo ? 'ai video prompt' : 'ai photo prompt',
       'copy paste prompt',
-      isVideo ? 'sora prompt' : 'midjourney prompt',
-      isVideo ? 'veo prompt' : 'chatgpt image prompt',
-      isVideo ? 'runway kling prompt' : 'flux prompt',
+      post.preferredAi ? `${post.preferredAi.toLowerCase()} prompt` : isVideo ? 'sora prompt' : 'chatgpt image prompt',
+      post.preferredAi === 'Gemini' ? 'gemini photo editing prompt' : 'chatgpt photo prompt',
       'gemini prompt',
     ],
     alternates: {
