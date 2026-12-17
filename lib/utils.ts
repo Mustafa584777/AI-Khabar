@@ -197,12 +197,14 @@ export function getPromptMetaDescription(post: {
   const toolName = post.aiTool || (isVideo ? 'Sora, Veo, Runway, Kling and Gemini' : 'Midjourney, ChatGPT, Gemini and Flux');
   const category = post.category || (isVideo ? 'AI Video' : 'AI Photography');
   const title = post.title || (isVideo ? 'Creative AI Video Prompt' : 'Creative AI Photo Prompt');
-  const tagsStr = post.tags && post.tags.length > 0 ? ` featuring ${post.tags.slice(0, 3).join(', ')}` : '';
-  const lightingStr = post.parameters?.lighting ? ` with ${post.parameters.lighting}` : '';
-  const cameraStr = post.parameters?.camera ? ` (${post.parameters.camera})` : '';
-  const ratioStr = post.parameters?.aspectRatio ? ` [--ar ${post.parameters.aspectRatio}]` : '';
-  
-  return `Copy and paste this ${title} ${isVideo ? 'video' : 'photo'} prompt for ${toolName}. Curated ${category.toLowerCase()} aesthetic${lightingStr}${cameraStr}${tagsStr}${ratioStr}. Instant 1-click copy.`;
+  const tagsStr = post.tags && post.tags.length > 0 ? ` (${post.tags.slice(0, 3).join(', ')})` : '';
+  const styleHint = post.parameters?.lighting
+    ? ` with ${post.parameters.lighting}`
+    : post.parameters?.style
+      ? ` in ${post.parameters.style} style`
+      : '';
+
+  return `Copy & paste this ${title} ${isVideo ? 'video' : 'photo'} prompt for ${toolName}${styleHint}. Clean ${category.toLowerCase()} recipe${tagsStr} with step-by-step usage guide.`;
 }
 
 export function getOptimizedImageUrl(url?: string, width = 550): string {

@@ -41,7 +41,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const slug = getPromptSlug(post);
-  const cleanTitle = post.title;
+  const explicitSeoTitle = (post as any).seoTitle || (post as any).seo?.title;
+  const rawTitle = (explicitSeoTitle && String(explicitSeoTitle).trim()) || post.title.trim();
+  const hasActionHook = /\b(copy|paste|free)\b/i.test(rawTitle);
+  const cleanTitle = explicitSeoTitle || hasActionHook
+    ? rawTitle
+    : rawTitle.length <= 36
+      ? `${rawTitle} — Copy & Paste AI Prompt`
+      : rawTitle.length <= 46
+        ? `${rawTitle} — Copy & Paste`
+        : rawTitle;
   const cleanDesc = getPromptMetaDescription(post);
   const pageUrl = `https://zeenaprompt.com/${slug}`;
   const isVideo = isVideoPrompt(post) && Boolean(post.videoUrl);

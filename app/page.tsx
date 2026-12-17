@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import ReactDOM from 'react-dom';
 import { ServerStorage } from '@/lib/server-storage';
 import { HomeClientWrapper } from '@/components/public/HomeClientWrapper';
@@ -5,6 +6,12 @@ import { dedupeAndAssignUniqueSlugs, getPromptSlug, getOptimizedImageUrl } from 
 import { isPromptVisibleOnFrontend } from '@/lib/post-visibility';
 
 export const revalidate = 60;
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: 'https://zeenaprompt.com',
+  },
+};
 
 export default async function Page() {
   const rawPosts = await ServerStorage.getHomepagePosts();
