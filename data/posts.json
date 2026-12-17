@@ -1,5 +1,131 @@
 [
   {
+    "id": "prompt-1797476124460",
+    "title": "Bengali Couple Traditional Wedding Gemini Prompt",
+    "slug": "bengali-couple-traditional-wedding-gemini-prompt",
+    "category": "Photorealistic & Portraits",
+    "promptText": "Create an ultra-realistic candid DSLR editorial portrait of the uploaded boy and girl reference photos together. Strictly preserve both exact facial identities, natural skin tones, bone structure, and smiles with zero facial alteration. The woman wears an authentic Bengali white and red-bordered Jamdani cotton-silk saree with red sindoor, small bindi, gold choker, and jhumka earrings with soft wavy hair. The man wears an ivory embroidered Bengali panjabi kurta with a crisp white dhoti and subtle wristwatch. Both stand close together on a sunlit Kolkata heritage courtyard balcony with marigold garlands and vintage wooden louvered windows in soft golden-hour bokeh. Shot on Sony A7IV 85mm f/1.4, natural skin texture, clean unwatermarked 3:4 portrait.",
+    "imageUrl": "/images/prompts/bengali-couple-traditional-wedding-gemini-prompt.jpg",
+    "imageAlt": "Bengali Couple Traditional Wedding Saree and Kurta Gemini Photo Prompt",
+    "imageFileName": "bengali-couple-traditional-wedding-gemini-prompt.jpg",
+    "tags": [
+      "Couple",
+      "Bengali Couple",
+      "Saree",
+      "Indian Wedding",
+      "Gemini Prompt",
+      "ChatGPT"
+    ],
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredAi": "Gemini",
+    "preferredGender": [
+      "male",
+      "female"
+    ],
+    "parameters": {
+      "aspectRatio": "3:4",
+      "lighting": "Warm Golden Hour",
+      "camera": "Sony A7IV 85mm f/1.4",
+      "style": "Photorealistic Editorial"
+    },
+    "updatedAt": "2026-12-17T02:55:28.456Z"
+  },
+  {
+    "id": "prompt-1797476124459",
+    "title": "Rajasthani Royal Couple Palace Portrait Prompt",
+    "slug": "rajasthani-royal-couple-palace-portrait-prompt",
+    "category": "Photorealistic & Portraits",
+    "promptText": "Hyperrealistic full-body royal editorial portrait using the uploaded man and woman reference photos. Preserve both exact faces, hairstyles, skin tones, and expressions 100% identically. The man wears a regal royal-blue velvet Bandhgala sherwani with gold collar embroidery and cream churidar; the woman wears an ornate dusty-pink and gold Rajasthani bridal lehenga with sheer embroidered dupatta and kundan jewelry. They stand together inside a grand carved sandstone Udaipur palace arched corridor bathed in warm 2700K sunset glow and soft glowing diyas along the floor. Shot on 85mm f/1.6 lens, rich fabric texture, magazine-grade sharpness, clean 3:4 vertical frame.",
+    "imageUrl": "/images/prompts/rajasthani-royal-couple-palace-portrait-prompt.jpg",
+    "imageAlt": "Rajasthani Royal Couple Heritage Palace Sherwani Lehenga Gemini Prompt",
+    "imageFileName": "rajasthani-royal-couple-palace-portrait-prompt.jpg",
+    "tags": [
+      "Couple",
+      "Rajasthani",
+      "Royal Wedding",
+      "Sherwani",
+      "Lehenga",
+      "Gemini Prompt"
+    ],
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredAi": "Gemini",
+    "preferredGender": [
+      "male",
+      "female"
+    ],
+    "parameters": {
+      "aspectRatio": "3:4",
+      "lighting": "2700K Sunset & Diya Glow",
+      "camera": "85mm f/1.6",
+      "style": "Royal Editorial"
+    },
+    "updatedAt": "2026-12-17T02:55:27.456Z"
+  },
+  {
+    "id": "prompt-1797476124458",
+    "title": "Indian Girl Birthday Cake Saree Gemini Prompt",
+    "slug": "indian-girl-birthday-cake-saree-prompt",
+    "category": "Lifestyle & Portrait Photography",
+    "promptText": "Create a hyperrealistic vertical portrait of the young Indian woman from the uploaded reference photo celebrating her birthday indoors. Strictly preserve her exact face, eyes, eyebrows, small bindi, warm smile, and long dark wavy hair. She is draped in an elegant shimmering pastel champagne-gold silk saree with delicate border embroidery and small gold jhumka earrings, holding a minimalist cream birthday cake topped with glowing slender candles. Chic warmly lit restaurant lounge background with soft ambient candlelight and golden fairy-light bokeh. Shot on 85mm f/1.8 lens, flattering warm skin tone, crisp textures, vertical 3:4 frame.",
+    "imageUrl": "/images/prompts/indian-girl-birthday-cake-saree-prompt.jpg",
+    "imageAlt": "Indian Girl Birthday Celebration Cake Champagne Saree Gemini Photo Prompt",
+    "imageFileName": "indian-girl-birthday-cake-saree-prompt.jpg",
+    "tags": [
+      "Girl",
+      "Birthday",
+      "Saree",
+      "Gemini Prompt",
+      "Instagram Trend",
+      "Aesthetic"
+    ],
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredAi": "Gemini",
+    "preferredGender": [
+      "female"
+    ],
+    "parameters": {
+      "aspectRatio": "3:4",
+      "lighting": "Warm Candlelight & Fairy Lights",
+      "camera": "85mm f/1.8",
+      "style": "Candid Birthday Editorial"
+    },
+    "updatedAt": "2026-12-17T02:55:26.456Z"
+  },
+  {
+    "id": "prompt-1797476124457",
+    "title": "Royal Enfield Bullet Bike Boy Attitude Prompt",
+    "slug": "royal-enfield-bullet-bike-boy-attitude-prompt",
+    "category": "Lifestyle & Travel Photography",
+    "promptText": "Ultra-realistic outdoor lifestyle portrait of the young man from the uploaded reference photo. Strictly preserve his exact facial identity, jawline, sharp eyebrows, and thick dark wavy hair. He wears a matte olive-green canvas biker jacket over a fitted black t-shirt, dark slim jeans, brown leather riding gloves, and dark aviator sunglasses tucked on his collar, leaning confidently beside a classic black and chrome Royal Enfield Bullet 350 motorcycle parked on a scenic misty mountain pass road at golden hour. Soft mountain ridges and warm sunlight rays in cinematic bokeh behind him. Shot on 50mm f/1.4 DSLR, natural lighting, crisp details.",
+    "imageUrl": "/images/prompts/royal-enfield-bullet-bike-boy-attitude-prompt.jpg",
+    "imageAlt": "Boy Attitude Portrait with Royal Enfield Bullet 350 in Mountains AI Prompt",
+    "imageFileName": "royal-enfield-bullet-bike-boy-attitude-prompt.jpg",
+    "tags": [
+      "Boy",
+      "Royal Enfield",
+      "Bullet Bike",
+      "Mountain",
+      "Gemini Prompt",
+      "ChatGPT"
+    ],
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredAi": "Gemini",
+    "preferredGender": [
+      "male"
+    ],
+    "parameters": {
+      "aspectRatio": "3:4",
+      "lighting": "Golden Hour Mountain Sun",
+      "camera": "50mm f/1.4 DSLR",
+      "style": "Outdoor Biker Lifestyle"
+    },
+    "updatedAt": "2026-12-17T02:55:25.456Z"
+  },
+  {
     "id": "prompt-1797142729685",
     "title": "Stylish Portrait Prompt For Boys",
     "slug": "stylish-portrait-prompt-for-boys",
@@ -883,7 +1009,7 @@
       "Cinematic-portraiture"
     ],
     "isPremium": true,
-    "isNoIndex": true,
+    "isNoIndex": false,
     "preferredAi": "Gemini",
     "preferredGender": [
       "female"
@@ -892,7 +1018,7 @@
     "parameters": {
       "isPremium": true
     },
-    "updatedAt": "2026-12-07T05:16:24.360Z"
+    "updatedAt": "2026-12-17T02:55:24.456Z"
   },
   {
     "id": "prompt-1796126556077",
@@ -3823,7 +3949,7 @@
       "Digital-illustration",
       "Portrait-art"
     ],
-    "isNoIndex": true,
+    "isNoIndex": false,
     "parameters": {
       "isPremium": false
     },
@@ -3835,7 +3961,7 @@
     "preferredAi": "Gemini",
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@46159a944fa275ad54e14623cd7a4824a7b70f62/prompts/romantic-couple-pencil-sketch-illustration.jpg",
     "slug": "romantic-couple-pencil-sketch-illustration",
-    "updatedAt": "2026-11-05T12:09:52.500Z",
+    "updatedAt": "2026-12-17T02:55:24.456Z",
     "imageAlt": "Romantic Couple Pencil Sketch Illustration",
     "title": "Romantic Couple Pencil Sketch Illustration",
     "preferredGender": [
@@ -6894,7 +7020,7 @@
     ]
   },
   {
-    "updatedAt": "2026-11-05T12:07:40.438Z",
+    "updatedAt": "2026-12-17T02:55:24.456Z",
     "promptText": "A professional, high-resolution smartphone photograph of a stunning young Indian woman with long, voluminous wavy dark hair, wearing an elegant black Salwar Kameez paired with a traditional multicolored Phulkari embroidered dupatta. She is sitting confidently on the hood of a black Mahindra SUV. She holds a long, colorful decorative wooden stick resting across her shoulders behind her neck. Her expression is a calm, gentle, and confident smile, looking directly into the lens. The lighting is pure natural golden hour sunset, casting a warm glow across her face and the vehicle, with clear, sharp details throughout the entire frame, no artificial blur or bokeh effects. The background is an expansive, dramatic sky filled with soft orange and purple sunset clouds, captured in a clean, realistic, non-studio environment. The image exhibits sharp, lifelike textures, realistic skin tones, and deep, natural contrast between the dark clothing and the golden sky, aspect ratio 3:4",
     "tags": [
       "Punjabi Portrait",
@@ -6913,7 +7039,7 @@
     "category": "Lifestyle & Portrait Photography",
     "id": "prompt-1792382018143",
     "variables": [],
-    "isNoIndex": true,
+    "isNoIndex": false,
     "slug": "punjabi-golden-hour-hood-portrait",
     "imageFileName": "punjabi-golden-hour-hood-portrait.webp",
     "imageAlt": "Punjabi Golden Hour Hood Portrait",
@@ -7213,7 +7339,7 @@
   {
     "id": "prompt-1792077134368",
     "imageAlt": "Minimalist Typographic Ego Portrait",
-    "isNoIndex": true,
+    "isNoIndex": false,
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@ed826cd47cdbc9773ccb732bb3e7e464438c05bb/prompts/minimalist-typographic-ego-portrait.webp",
     "tags": [
       "Minimalism",
@@ -7232,7 +7358,7 @@
       "isPremium": false
     },
     "promptText": "A high-resolution graphic design studio portrait of a young man from the back, head bowed down in an introspective pose, wearing. The background is a solid, vibrant, flat white. Behind the subject, the word 'EGO' is displayed in a massive, bold, RED poppins font. The subject's silhouette is outlined with a thick, hand-drawn style yellow glow/stroke. Warm, golden sunlight hits the subject from the top-left, creating realistic highlights on the hair and fabric, with soft shadow falloff towards the bottom of the frame. The image has a clean, professional commercial graphic aesthetic with a mix of photography and poster design, sharp details, vibrant colors, high contrast, aspect ratio 3:4",
-    "updatedAt": "2026-11-05T12:07:27.160Z",
+    "updatedAt": "2026-12-17T02:55:24.456Z",
     "negativePrompt": "",
     "imageHeight": 1536,
     "category": "Digital Art & Creative Portraiture",
@@ -7296,7 +7422,7 @@
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@ed826cd47cdbc9773ccb732bb3e7e464438c05bb/prompts/romantic-couple-golden-hour-portrait.webp",
     "isPremium": false,
     "negativePrompt": "",
-    "updatedAt": "2026-11-05T12:07:23.884Z",
+    "updatedAt": "2026-12-17T02:55:24.456Z",
     "imageFileName": "romantic-couple-golden-hour-portrait.webp",
     "id": "prompt-1791899658654",
     "tags": [
@@ -7313,7 +7439,7 @@
     "imageWidth": 1024,
     "isTrending": false,
     "imageHeight": 1536,
-    "isNoIndex": true,
+    "isNoIndex": false,
     "promptText": "A highly detailed, professional cinematic portrait of a young romantic couple. The man is wearing an ochre-colored button-up shirt over a beige undershirt with a simple silver pendant necklace, gazing tenderly at the woman. The woman has long, soft wavy brown hair adorned with a vibrant crown of roses in shades of red, pink, and white, wearing bold matte red lipstick, and a traditional patterned bodice with intricate floral embroidery; she is looking towards the camera with a subtle, playful pout. The man is gently cradling her chin with his hand, watch visible on his wrist. Background is a dreamy, out-of-focus park with soft-focus foliage and warm, glowing bokeh highlights from the sun. The lighting is soft and golden, creating a romantic atmosphere with gentle rim light on their hair and faces. Shot on 85mm lens, f/1.4 aperture, deep bokeh, high-end commercial fashion photography, rich textures, warm color grading, 8k resolution, photorealistic, aspect ratio 3:4",
     "preferredGender": [
       "male",
@@ -8303,7 +8429,7 @@
     "variables": [],
     "isFeatured": false,
     "imageFileName": "ethereal-south-asian-bridal-portrait.webp",
-    "updatedAt": "2026-11-04T08:33:24.639Z",
+    "updatedAt": "2026-12-17T02:55:24.456Z",
     "isTrending": false,
     "promptText": "A breathtaking high-resolution close-up portrait of a stunning young South Asian woman with a radiant complexion and long, voluminous, flowing dark brown hair. She is wearing a luxurious, delicate pink saree made of fine silk and tulle, heavily embellished with intricate gold thread embroidery, sequins, and pearlescent beads. Around her neck is a glistening, elaborate diamond and silver choker, complemented by matching traditional dangler earrings. Her expression is graceful and serene, with a soft, shy smile as she gazes downward. Her pose is natural, with her head gracefully tilted to the side and her hands slightly blurred in soft, organic motion as she adjusts the fabric of her saree. The lighting is ethereal and soft, providing a gentle frontal fill that enhances her skin texture and creates a warm, feminine glow. The atmosphere is nocturnal and mysterious, set against a completely dark, moody background that makes the vibrant pink and gold of her attire truly luminous. Captured with an 85mm f/1.4 portrait lens, creating a shallow depth of field, creamy bokeh, and a dreamy photographic quality with slight lens bloom and elegant softness, aspect ratio 3:4",
     "id": "prompt-1791552083528",
@@ -8325,7 +8451,7 @@
     "additionalImages": [],
     "slug": "ethereal-south-asian-bridal-portrait",
     "title": "Ethereal South Asian Bridal Portrait",
-    "isNoIndex": true,
+    "isNoIndex": false,
     "preferredGender": [
       "female"
     ]
@@ -8618,7 +8744,7 @@
     "affiliateProducts": []
   },
   {
-    "isNoIndex": true,
+    "isNoIndex": false,
     "negativePrompt": "",
     "slug": "coastal-melancholy-cinematic-portrait-photography",
     "imageAlt": "Coastal Melancholy: Cinematic Portrait Photography",
@@ -8641,7 +8767,7 @@
       "Sea Landscape",
       "Contemplative"
     ],
-    "updatedAt": "2026-11-02T07:42:25.346Z",
+    "updatedAt": "2026-12-17T02:55:24.456Z",
     "imageFileName": "coastal-melancholy-cinematic-portrait-photography.webp",
     "isFeatured": false,
     "imageWidth": 1024,
@@ -9154,7 +9280,7 @@
     },
     "additionalImages": [],
     "negativePrompt": "",
-    "isNoIndex": true,
+    "isNoIndex": false,
     "category": "Lifestyle & Portrait Photography",
     "slug": "ethereal-grassland-scooter-portrait",
     "variables": [],
@@ -9175,7 +9301,7 @@
       "Scooter Photography"
     ],
     "imageHeight": 1536,
-    "updatedAt": "2026-12-01T05:33:52.888Z",
+    "updatedAt": "2026-12-17T02:55:24.456Z",
     "isTrending": false,
     "imageAlt": "Ethereal Grassland Scooter Portrait",
     "preferredGender": [
@@ -10083,7 +10209,7 @@
       "isPremium": false
     },
     "id": "prompt-1790672177249",
-    "updatedAt": "2026-12-01T06:31:59.763Z",
+    "updatedAt": "2026-12-17T02:55:24.456Z",
     "additionalImages": [],
     "tags": [
       "Cinematic Photography",
@@ -10097,7 +10223,7 @@
     "promptText": "Use the uploaded reference image as the MASTER VISUAL REFERENCE.\n\nRecreate the scene as a highly realistic cinematic photograph while preserving the exact overall composition, camera angle, framing, subject placement, proportions, environment, lighting direction, atmosphere, colour palette, depth, and visual mood of the reference.\n\nSCENE:\nA vast breathtaking flower-covered valley filled with dense orange, yellow, blue, and subtle purple wildflowers stretching across rolling hills and mountains in the background. A vintage light-blue classic sedan is naturally parked in the middle of the flower field with its doors open.\n\nCOUPLE:\nKeep the couple positioned exactly like the reference:\n\nThe man is sitting casually on the roof of the vintage car, holding an open book in his hands and looking naturally toward the woman/side.\n\nThe woman is standing beside the rear side of the car, casually leaning against it with a relaxed natural posture, looking toward the man.\nPreserve realistic human anatomy, natural body proportions, authentic facial features, realistic hair movement, and subtle imperfections.\n\n\nCLOTHING:\nPreserve the clothing exactly as visible in the reference image, including colors, fabric, fit, folds, footwear, and every visible clothing detail.\n\nLIGHTING:\nReproduce the soft warm late-afternoon sunlight of the reference. Use gentle golden illumination across the flower field, couple, and vintage car, with subtle highlights on the subjects and soft natural shadows. Keep the sunlight warm but realistic rather than overly saturated.\n\nCOLOUR GRADING:\nWarm nostalgic cinematic color grading with golden yellows, soft oranges, muted greens, pale blue sky, and subtle pastel tones. Slight vintage film character, gentle contrast, natural highlights, soft atmospheric haze, and realistic dynamic range.\n\nCAMERA:\nPhotorealistic full-frame camera look, natural lens perspective, realistic depth of field, subtle background separation, detailed flowers, realistic textures, natural skin texture, and authentic photographic imperfections.\n\nIMPORTANT:\nRemove ALL text, typography, title, credits, logos, symbols, watermarks, graphic elements, and poster-like overlays from the reference. The final image must contain ONLY the realistic photographic scene.\n\nNo illustration, no CGI look, no artificial plastic skin, no excessive HDR, no oversaturation, no distorted anatomy, no extra people.\n\nAspect ratio: 3:4",
     "isTrending": false,
     "category": "Lifestyle & Creative Portraiture",
-    "isNoIndex": true,
+    "isNoIndex": false,
     "isFeatured": false,
     "imageWidth": 1024,
     "negativePrompt": "",
@@ -10269,7 +10395,7 @@
     },
     "category": "Lifestyle & Travel Photography",
     "variables": [],
-    "updatedAt": "2026-12-01T06:43:01.822Z",
+    "updatedAt": "2026-12-17T02:55:24.456Z",
     "slug": "cinematic-mountain-portrait-photography",
     "negativePrompt": "",
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@806f54d2b5d650760a9c3e793075c8d01c409f66/prompts/cinematic-mountain-portrait-photography.webp",
@@ -10290,7 +10416,7 @@
     ],
     "isTrending": false,
     "promptText": "Use the uploaded three-panel reference image as the MASTER VISUAL REFERENCE for the complete composition.\n\nUse the uploaded user's photo as the ONLY identity and clothing reference.\n\nIMPORTANT — IDENTITY:\nPreserve the user's exact recognizable facial identity, facial proportions, eyes, eyebrows, nose, lips, jawline, skin tone, hairstyle, facial hair if present and natural physical characteristics.\n\nIMPORTANT — CLOTHING:\nPreserve the user's EXACT ORIGINAL CLOTHES.\n\nDo NOT copy the black shirt, sunglasses or watch from the reference image.\n\nThe user must wear exactly the clothes visible in their uploaded photo, with the same colors, patterns, fabric, fit, buttons, sleeves, folds, footwear and accessories.\n\nCOMPOSITION:\nCreate a vertical three-panel photographic collage.\n\nDivide the final image into THREE horizontal photographs stacked vertically with clean horizontal separation between each panel.\n\nAll three panels should feature the SAME USER.\n\nMaintain consistent identity, hairstyle, skin tone and clothing across all three panels.\n\nPANEL 1:\nRecreate the first reference pose.\n\nMedium portrait of the user standing outdoors, looking toward the right side of the frame.\n\nOne hand is raised naturally near the upper chest/collar area.\n\nThe other arm remains relaxed.\n\nUse the same approximate framing, subject scale and camera height.\n\nPANEL 2:\nRecreate the second reference pose.\n\nMedium portrait of the user standing outdoors and looking slightly toward the side.\n\nThe user wears the exact original clothes from the uploaded user photo.\n\nBoth hands are naturally positioned together around the lower chest/waist area.\n\nIf the user's original accessories are visible, preserve them exactly.\n\nPANEL 3:\nRecreate the third reference pose.\n\nMedium portrait of the same user looking toward the right side.\n\nOne hand is naturally raised toward the neck/collar area.\n\nMaintain the same relaxed masculine editorial posture.\n\nENVIRONMENT:\nAll three panels should use a similar outdoor setting with a softly blurred natural landscape in the background.\n\nGreen vegetation, distant trees and muted outdoor structures should remain softly out of focus.\n\nKeep the background realistic and understated so the subject remains the focal point.\n\nLIGHTING:\nBright natural outdoor daylight.\n\nSoft directional sunlight falling naturally across the user's face and clothing.\n\nMaintain the slightly bright, airy exposure of the reference images.\n\nUse subtle natural highlights on the face and hair.\n\nAvoid studio lighting.\n\nCOLOUR PALETTE:\nSoft sky blue,\nmuted green vegetation,\nwarm natural skin tones,\nslightly neutral clothing tones.\n\nUse the same bright, clean outdoor colour treatment throughout all three panels.\n\nCOLOUR GRADING:\nNatural smartphone-camera colour grading.\n\nSlightly lifted exposure with soft contrast.\n\nModerately warm skin tones.\n\nNatural greens and pale blue sky.\n\nNo heavy cinematic LUT.\n\nNo excessive saturation.\n\nPHOTOGRAPHIC STYLE:\nMake all three panels look like genuine outdoor photographs captured with a modern smartphone.\n\nNatural skin texture.\n\nRealistic hair strands.\n\nAuthentic fabric texture.\n\nSubtle optical imperfections.\n\nNatural depth of field.\n\nRealistic background blur.\n\nNo artificial beauty retouching.\n\nIMPORTANT:\nThe three images must look like separate real photographs taken during the same outdoor session, while maintaining the exact same user identity and original clothing.\n\nNEGATIVE PROMPT:\ndifferent person, inconsistent face, face morphing, changed clothes, copied black shirt, copied sunglasses, copied watch, different hairstyle, artificial skin, beauty filter, CGI, illustration, anime, excessive HDR, excessive saturation, fake bokeh, unrealistic background, distorted hands, extra fingers, extra limbs, warped face, unrealistic shadows, plastic skin.",
-    "isNoIndex": true,
+    "isNoIndex": false,
     "imageHeight": 1536,
     "preferredGender": [
       "male",
@@ -10425,11 +10551,11 @@
     "parameters": {
       "isPremium": false
     },
-    "isNoIndex": true,
+    "isNoIndex": false,
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@ce225e9f1c0061b5bb89c14bb9032087c467b908/prompts/urban-aesthetic-lifestyle-portrait.webp",
     "additionalImages": [],
     "slug": "urban-aesthetic-lifestyle-portrait",
-    "updatedAt": "2026-12-01T06:42:58.925Z",
+    "updatedAt": "2026-12-17T02:55:24.456Z",
     "id": "prompt-1790644892405",
     "imageWidth": 1024,
     "title": "Urban Aesthetic Lifestyle Portrait",
@@ -10468,7 +10594,7 @@
     "imageAlt": "Mountain Road Biker Portrait",
     "imageWidth": 1024,
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@22bfac46da662f8ed2afeec5c5c7879b1e17b0ae/prompts/mountain-road-biker-portrait.webp",
-    "isNoIndex": true,
+    "isNoIndex": false,
     "title": "Mountain Road Biker Portrait",
     "promptText": "Use the uploaded reference image as the MASTER VISUAL REFERENCE.\n\nUse the uploaded USER PHOTO as the PRIMARY IDENTITY AND CLOTHING REFERENCE.\n\nRecreate the scene as an extremely realistic, natural photograph of the user sitting on a Royal Enfield Classic 350 on a mountain road.\n\nIMPORTANT — IDENTITY LOCK:\n\nPreserve the user's exact recognizable facial identity, facial proportions, eyes, eyebrows, nose, lips, jawline, ears, skin tone, natural skin texture, hairstyle and authentic physical characteristics.\n\nDo not replace the user with another person.\n\nDo not beautify, redesign, smooth or alter the user's face.\n\nKeep realistic facial asymmetry, natural pores, subtle skin imperfections and authentic human texture.\n\nIMPORTANT — CLOTHING LOCK:\n\nThe user MUST wear the EXACT ORIGINAL CLOTHES from the uploaded user photo.\n\nDo NOT copy the olive/green riding jacket, blue jeans, brown gloves or boots from the reference.\n\nPreserve the user's exact original:\n- shirt/top\n- jacket/outerwear if present\n- trousers/pants\n- footwear\n- accessories\n- colors\n- patterns\n- fabric texture\n- sleeves\n- collar\n- buttons\n- folds\n- fit\n\nThe clothing must look naturally worn by the user and must not be redesigned.\n\nMOTORCYCLE:\n\nUse a realistic Royal Enfield Classic 350 motorcycle.\n\nPreserve the characteristic Classic 350 design:\n\n- classic rounded chrome headlamp\n- large rounded fuel tank\n- traditional upright riding position\n- chrome mirrors\n- chrome exhaust\n- spoke-style wheels\n- classic round indicators\n- black/chrome mechanical components\n- realistic seat\n- realistic engine and frame\n- authentic proportions and construction\n\nThe motorcycle must look like a real physical Royal Enfield Classic 350 photographed in the real world.\n\nDo not turn it into a futuristic motorcycle.\n\nDo not exaggerate the motorcycle's size.\n\nDo not create unrealistic chrome reflections.\n\nThe motorcycle should have believable minor dust, road marks and natural surface imperfections.\n\nPOSE:\n\nThe user is seated naturally on the motorcycle in a relaxed stationary riding position.\n\nThe torso is upright but relaxed.\n\nOne hand naturally holds the left handlebar.\n\nThe other hand rests naturally around the opposite handlebar/tank area according to the user's anatomy and original pose.\n\nThe legs are positioned naturally on either side of the motorcycle.\n\nThe feet rest naturally near the foot controls/ground.\n\nThe user's body should physically interact correctly with the motorcycle.\n\nHands must correctly grip the handlebars.\n\nArms must connect naturally to the shoulders.\n\nLegs must align naturally with the motorcycle.\n\nDo not create a fashion-model pose.\n\nThe subject should look like someone who actually stopped during a mountain ride for a photograph.\n\nFACIAL EXPRESSION:\n\nNatural relaxed expression with a subtle genuine smile.\n\nThe user looks toward the camera.\n\nThe expression should feel spontaneous and comfortable rather than exaggerated.\n\nHAIR:\n\nPreserve the user's original hairstyle.\n\nIndividual hair strands should remain visible.\n\nAllow a small amount of natural movement from the outdoor mountain breeze.\n\nDo not create perfectly styled artificial hair.\n\nENVIRONMENT:\n\nA real mountain road surrounded by natural Himalayan-style scenery.\n\nThe road is broad and paved with realistic road texture.\n\nA metal roadside guardrail runs behind the motorcycle.\n\nBeyond the guardrail are dense green mountain trees and distant layered mountain slopes.\n\nThe distant mountains should appear slightly hazy because of atmospheric perspective.\n\nThe environment should feel like an actual mountain highway or scenic hill road.\n\nNo fantasy landscape.\n\nNo artificial mountains.\n\nSKY:\n\nClear bright blue daytime sky.\n\nVery light natural haze near the horizon.\n\nNo dramatic sunset.\n\nNo colorful clouds.\n\nNo fantasy sky.\n\nThe sky should resemble a normal clear mountain afternoon.\n\nLIGHTING:\n\nNatural outdoor daylight.\n\nBright sunlight comes from the upper-left/front-left direction.\n\nThe user's face receives soft but clearly directional daylight.\n\nNatural highlights appear on the forehead, cheekbones, nose and hair.\n\nThe motorcycle's chrome surfaces reflect the surrounding environment and sky realistically.\n\nThe road and motorcycle cast natural daylight shadows.\n\nUse physically believable sunlight.\n\nDo NOT use cinematic lighting.\n\nDo NOT use artificial rim lighting.\n\nDo NOT use studio lighting.\n\nDo NOT use golden-hour lighting.\n\nSHADOWS:\n\nNatural hard-to-soft outdoor daylight shadows.\n\nThe motorcycle casts a realistic shadow onto the road.\n\nThe user's body casts subtle shadows onto the motorcycle and seat.\n\nThe guardrail and surrounding objects create natural shadows.\n\nKeep shadow detail visible.\n\nDo not crush the dark areas.\n\nMOUNTAIN ATMOSPHERE:\n\nUse realistic atmospheric perspective.\n\nNearby trees are detailed and relatively sharp.\n\nDistant mountains have lower contrast and slightly bluish atmospheric haze.\n\nDo not make the background excessively blurred.\n\nThe mountain scenery should remain clearly recognizable.\n\nCAMERA:\n\nRealistic modern smartphone photograph.\n\nVertical portrait orientation.\n\nCamera positioned approximately at the user's chest/eye level, slightly in front of the motorcycle.\n\nUse a natural smartphone perspective similar to a modern flagship phone.\n\nModerate wide-angle field of view so the entire motorcycle and much of the surrounding landscape remain visible.\n\nAvoid extreme wide-angle distortion.\n\nThe motorcycle should not become unnaturally stretched.\n\nThe user's face and body should retain realistic proportions.\n\nCOMPOSITION:\n\nThe user and motorcycle occupy the central and lower portion of the frame.\n\nThe motorcycle's front wheel extends toward the lower-left foreground.\n\nThe user sits around the center-right portion of the motorcycle.\n\nThe mountain landscape and blue sky occupy the upper background.\n\nThe guardrail creates a horizontal visual line behind the subject.\n\nKeep enough surrounding environment visible to communicate the mountain-road setting.\n\nDo not crop the motorcycle awkwardly.\n\nDEPTH OF FIELD:\n\nUse realistic smartphone computational photography.\n\nThe user and motorcycle remain reasonably sharp.\n\nThe nearby road remains detailed.\n\nThe trees and mountains become progressively softer with distance because of natural atmospheric perspective.\n\nDo not use extreme DSLR bokeh.\n\nDo not blur the mountains artificially.\n\nMOTORCYCLE DETAILS:\n\nMaintain realistic mechanical geometry.\n\nCorrect wheel proportions.\n\nCorrect handlebar placement.\n\nCorrect mirrors.\n\nCorrect headlamp.\n\nCorrect engine structure.\n\nCorrect seat position.\n\nCorrect chrome reflections.\n\nCorrect tire contact with the road.\n\nThe motorcycle must physically sit on the road with believable weight and contact shadows.\n\nDo not make wheels float.\n\nDo not bend or distort the frame.\n\nREFLECTIONS:\n\nChrome surfaces should reflect the blue sky, road, trees and surrounding environment naturally.\n\nReflections must follow the curved geometry of the chrome components.\n\nAvoid mirror-like perfect CGI reflections.\n\nUse realistic imperfections, slight dirt and subtle surface variation.\n\nSKIN:\n\nNatural outdoor skin texture.\n\nVisible pores and subtle imperfections.\n\nNatural skin color under daylight.\n\nNo airbrushing.\n\nNo beauty filter.\n\nNo artificial glow.\n\nCOLOR:\n\nNatural real-world daylight colors.\n\nNatural green trees.\n\nRealistic gray asphalt.\n\nNatural metallic chrome.\n\nDeep but believable motorcycle blacks.\n\nNatural skin tones.\n\nClear blue sky.\n\nSlightly blue atmospheric mountain haze.\n\nModerate saturation.\n\nDo not make greens neon.\n\nDo not make the sky unnaturally deep blue.\n\nDo not apply teal-orange cinematic grading.\n\nDo not apply HDR.\n\nPHOTOGRAPHIC CHARACTER:\n\nThe final image should look like a genuine photograph captured during a real motorcycle road trip.\n\nIt should have subtle smartphone-camera characteristics:\n\nnatural exposure,\nrealistic dynamic range,\nmoderate computational sharpening,\nslight natural digital noise,\nrealistic highlights,\nnatural shadows,\nphysically believable reflections,\nsubtle lens rendering,\nreal-world imperfections.\n\nDo not make it look like a commercial motorcycle advertisement.\n\nDo not make it look like a movie still.\n\nDo not make it look like an AI-generated travel poster.\n\nFINAL RESULT:\n\nCreate an extremely realistic, natural photograph of the user riding/stopping on a Royal Enfield Classic 350 on a scenic mountain road.\n\nThe user's exact face, identity, hairstyle and ORIGINAL CLOTHES must remain unchanged.\n\nOnly the environment and motorcycle scene should follow the reference.\n\nThe final photograph must look like a real person genuinely photographed with a smartphone during a mountain motorcycle trip.\n\nNEGATIVE PROMPT:\n\nreference clothing, olive jacket, green jacket, blue jeans, brown riding gloves, brown boots, copied outfit, changed clothes, different outfit, altered face, different person, beautified face, plastic skin, beauty filter, excessive makeup, artificial hair, futuristic motorcycle, sports bike, wrong motorcycle, distorted motorcycle, oversized motorcycle, tiny motorcycle, floating motorcycle, incorrect wheels, malformed handlebars, incorrect mirrors, distorted engine, floating feet, disconnected limbs, malformed hands, extra fingers, extra limbs, duplicated person, CGI, 3D render, illustration, cartoon, anime, fantasy landscape, artificial mountains, fake sky, neon green grass, oversaturated colors, HDR, cinematic color grading, teal-orange, golden hour, sunset, dramatic rim light, studio lighting, excessive bokeh, fake chrome reflections, text, watermark, logo.",
     "isTrending": false,
@@ -10495,7 +10621,7 @@
       "Mens-style",
       "Travel"
     ],
-    "updatedAt": "2026-12-01T06:52:42.458Z",
+    "updatedAt": "2026-12-17T02:55:24.456Z",
     "imageHeight": 1536,
     "preferredGender": [
       "male",
@@ -10713,7 +10839,7 @@
     "parameters": {
       "isPremium": true
     },
-    "isNoIndex": true,
+    "isNoIndex": false,
     "negativePrompt": "",
     "imageHeight": 1536,
     "additionalImages": [],
@@ -10734,7 +10860,7 @@
     ],
     "imageAlt": "Cinematic Golden Hour Portrait in Art Gallery",
     "isFeatured": false,
-    "updatedAt": "2026-12-01T06:56:30.363Z",
+    "updatedAt": "2026-12-17T02:55:24.456Z",
     "imageWidth": 1024,
     "id": "prompt-1790604992796",
     "variables": [],
@@ -12760,7 +12886,7 @@
     "negativePrompt": "",
     "category": "Photorealistic & Portraits",
     "imageWidth": 1024,
-    "updatedAt": "2026-12-02T04:52:57.498Z",
+    "updatedAt": "2026-12-17T02:55:24.456Z",
     "isFeatured": false,
     "isTrending": false,
     "tags": [
@@ -12781,7 +12907,7 @@
     "promptText": "IMPORTANT — USER IDENTITY & ORIGINAL CLOTHES LOCK:\n\nUse the uploaded user's photo as the ONLY reference for the person.\n\nPreserve the user's exact recognizable facial identity, natural body proportions, hairstyle, hair texture and authentic appearance.\n\nMOST IMPORTANT — KEEP THE USER'S ORIGINAL CLOTHES EXACTLY AS THEY APPEAR IN THE UPLOADED PHOTO.\n\nDo NOT copy the clothing from the reference image.\n\nDo NOT change the user's shirt, T-shirt, jacket, trousers, jeans, shoes, colours, patterns, fabric, sleeves, collar, fit, accessories or any other clothing details.\n\nThe user's original outfit must remain 100% recognizable and physically consistent with the uploaded photo.\n\nOnly transform the ENVIRONMENT, CAMERA ANGLE, LIGHTING, ATMOSPHERE and overall photographic treatment to match the reference.\n\nCREATE:\n\nA highly realistic cinematic outdoor photograph of the uploaded user standing naturally beside a calm body of water surrounded by tall wild grasses and delicate reed plants.\n\nThe composition should closely recreate the visual feeling of the supplied reference image.\n\nCAMERA / COMPOSITION:\n\nUse a dramatic low-angle camera positioned close to the ground, looking upward toward the user.\n\nThe user should appear naturally tall against the enormous sky.\n\nFrame the person from approximately full body / three-quarter body depending on the original user's photograph, while keeping the entire environment visible.\n\nThe user is positioned slightly right of center.\n\nLeave a large amount of open sky above the user's head.\n\nThe camera should feel like a real handheld/full-frame camera photograph taken from a low position among the grass.\n\nUse a natural wide-angle cinematic perspective, approximately 28–35mm full-frame equivalent.\n\nDo NOT make the perspective excessively distorted.\n\nThe user's body must remain anatomically realistic.\n\nPOSE:\n\nPreserve the user's natural body proportions and clothing.\n\nAdapt the user's pose naturally into the scene without making the person look artificially posed.\n\nCreate a relaxed standing posture with the body naturally facing slightly sideways.\n\nThe user's head is tilted slightly upward toward the sky, creating a calm, contemplative silhouette.\n\nArms and hands must remain anatomically correct and naturally positioned.\n\nDo not create exaggerated fashion-model posing.\n\nENVIRONMENT:\n\nCreate a peaceful natural riverside/lakeside landscape.\n\nThe foreground is densely filled with tall wild grass and slender reed-like plants.\n\nSome grass blades rise into the lower and middle portions of the frame.\n\nSeveral delicate tall grass plumes/reeds are visible around the user's body, especially on the right side.\n\nThe vegetation should have natural variation in height, shape, density and direction.\n\nBehind the user is a wide calm body of water extending toward the horizon.\n\nThe water should have subtle realistic ripples and soft reflections of the sky.\n\nThe distant horizon should be low and unobtrusive.\n\nNo buildings.\nNo roads.\nNo city.\nNo people.\nNo mountains.\nNo artificial objects.\n\nSKY:\n\nCreate an enormous open daytime sky occupying roughly the upper two-thirds of the composition.\n\nThe sky is a rich turquoise/cyan-blue, gradually becoming slightly lighter and more washed-out toward the horizon.\n\nAdd large naturally shaped fluffy white cumulus clouds.\n\nThe clouds must have extremely detailed, soft cotton-like edges and realistic internal shadows.\n\nInclude several smaller scattered clouds throughout the sky.\n\nThe clouds should appear naturally illuminated from behind by the sun.\n\nSUN:\n\nPlace a very bright real sun in the upper-right portion of the frame.\n\nThe sun is partially intense/overexposed, creating a believable photographic highlight rather than a graphic glowing circle.\n\nStrong sunlight radiates outward naturally.\n\nCreate subtle real-camera lens flare extending diagonally downward from the sun.\n\nInclude several faint translucent lens flare artifacts and soft circular flare reflections.\n\nDo NOT create artificial neon rays.\n\nLIGHTING — EXTREMELY IMPORTANT:\n\nUse REALISTIC NATURAL BACKLIGHTING.\n\nThe sun is positioned behind and slightly to the right of the user.\n\nThis creates a strong warm backlight around the person's hair, shoulders and outer body edges.\n\nCreate a subtle golden-white rim light along the edges of the user's hair and clothing.\n\nThe user's front-facing side should naturally fall into slightly darker exposure because the camera is shooting toward the sun.\n\nHowever, do NOT turn the user into a completely black silhouette.\n\nPreserve visible details in the face, hair, clothing and body through natural ambient skylight.\n\nThe sky provides cool cyan ambient fill while the sun provides warm golden backlight.\n\nThis creates a realistic complementary lighting balance:\n\nCOOL cyan-blue ambient light on the shadow side\n+\nWARM golden sunlight around the rim and illuminated edges.\n\nThe sunlight should visibly pass through and around individual strands of hair.\n\nFine hair strands should become semi-translucent near the brightest rim-lit edges.\n\nThe user's original clothing should physically react to the sunlight:\n\nsubtle warm highlights on sun-facing folds,\nsoft shadows in fabric creases,\nrealistic fabric texture,\nnatural specular response depending on the original material.\n\nDo NOT recolour the clothing.\n\nDo NOT add artificial glowing outlines around the person.\n\nDo NOT use studio lighting.\n\nDo NOT use artificial cinematic orange-and-teal lighting.\n\nEverything must look like it was illuminated by ONE REAL SUN in the actual environment.\n\nATMOSPHERIC LIGHT:\n\nAdd very subtle humid atmospheric haze near the horizon.\n\nCreate soft volumetric sunlight passing through thin areas of cloud and atmospheric moisture.\n\nThe distant landscape and water should become slightly lighter and lower contrast due to natural atmospheric perspective.\n\nThe foreground grass should have stronger texture and contrast.\n\nThe air should feel warm, humid and peaceful.\n\nFOREGROUND:\n\nPlace several grass blades extremely close to the camera lens.\n\nSome foreground vegetation should be slightly soft because of natural depth of field, while important grass around the user remains detailed.\n\nDo NOT blur the entire foreground.\n\nThe grass should have realistic green/yellow tones with warm sunlight hitting selected blades.\n\nSome grass blades should catch bright golden highlights along their edges.\n\nWATER:\n\nThe water should look completely photographic.\n\nSubtle horizontal ripples.\n\nSoft reflection of the cyan sky.\n\nWarm sunlight reflection near the direction of the sun.\n\nNo artificial mirror-like water.\n\nNo fantasy glow.\n\nCOLOUR GRADING:\n\nUse a natural cinematic film colour grade inspired by high-end outdoor photography.\n\nDominant palette:\n\ncyan-blue sky\nsoft turquoise atmosphere\nwarm golden sunlight\nnatural green vegetation\nslightly warm neutral skin tones\nsoft white clouds.\n\nKeep skin tones natural.\n\nDo not make the user's skin cyan or orange.\n\nUse gentle highlight roll-off around the sun.\n\nPreserve deep but detailed shadows.\n\nSlightly muted cinematic contrast.\n\nNatural filmic dynamic range.\n\nSubtle fine film grain.\n\nNo excessive HDR.\n\nNo excessive saturation.\n\nNo artificial teal-orange blockbuster grade.\n\nPHOTOGRAPHIC REALISM:\n\nThe final image must look like a genuine photograph captured outdoors with a professional full-frame camera.\n\nRealistic skin pores.\nIndividual hair strands.\nRealistic fabric fibers.\nNatural wrinkles in clothing.\nPhysically accurate sunlight.\nRealistic lens flare.\nNatural atmospheric haze.\nRealistic water reflections.\nNatural grass translucency.\nRealistic shadows.\nRealistic depth and perspective.\n\nThe user must look physically present inside the environment, NOT cut out and pasted onto a generated background.\n\nIMPORTANT COMPOSITING:\n\nThe environment's light must physically interact with the user.\n\nThe user's edges must contain natural backlit rim light.\n\nSome nearby grass should overlap the lower body naturally.\n\nGrass should occasionally pass in front of parts of the clothing where physically appropriate.\n\nThe user should cast a subtle realistic shadow into the surrounding vegetation.\n\nThe colour temperature of the user and environment must match perfectly.\n\nThere must be NO visible cutout halo, artificial outline, mismatched sharpness, different camera quality or background replacement artifacts.\n\nThe final image should look as though the user was ACTUALLY photographed at this exact riverside location at this exact time of day.\n\nSTYLE:\n\nUltra-realistic professional outdoor photography.\nNatural cinematic realism.\nLow-angle environmental portrait.\nReal camera optics.\nNatural sunlight.\nAuthentic atmospheric depth.\nSubtle analog film character.\n\nNO TEXT.\nNO LOGOS.\nNO WATERMARKS.\n\nNEGATIVE PROMPT:\n\nfake background, pasted person, cutout effect, background replacement artifacts, artificial outline, halo around subject, CGI, 3D render, illustration, cartoon, anime, plastic skin, AI skin, excessive HDR, oversaturated colours, neon lighting, artificial rim light, fake sun, fake lens flare, excessive glow, completely black silhouette, crushed shadows, orange skin, blue skin, changed clothes, reference clothes, white outfit, altered outfit, different hairstyle, distorted body, bad anatomy, extra fingers, deformed hands, blurry subject, excessive bokeh, blurry environment, unrealistic grass, fantasy landscape, artificial water, mountains, buildings, text, logo, watermark.",
     "isPremium": false,
     "imageAlt": "Golden Hour Editorial Portrait",
-    "isNoIndex": true,
+    "isNoIndex": false,
     "title": "Golden Hour Editorial Portrait",
     "parameters": {
       "isPremium": false
@@ -14841,7 +14967,7 @@
   },
   {
     "additionalImages": [],
-    "updatedAt": "2026-12-07T04:47:14.596Z",
+    "updatedAt": "2026-12-17T02:55:24.456Z",
     "negativePrompt": "",
     "parameters": {
       "isPremium": true
@@ -14866,7 +14992,7 @@
     "imageAlt": "Luxury Lifestyle Portrait: The Modern Professional",
     "isTrending": false,
     "id": "prompt-1788506482978",
-    "isNoIndex": true,
+    "isNoIndex": false,
     "promptText": "A professional high-end lifestyle portrait of a handsome man standing against a vibrant yellow luxury sports car. The subject is wearing a crisp pastel yellow button-down shirt with the sleeves rolled up, dark navy blue tailored trousers, and a loose navy tie. Soft golden hour lighting illuminates his face with natural warmth, creating gentle highlights on the car's curves. Shot with a 85mm f/1.4 lens for professional depth of field, sharp focus on the subject, creamy blurred luxury dealership architecture in the background. High-fashion editorial aesthetic, 8k resolution, cinematic color grading, sophisticated urban vibe.",
     "slug": "luxury-lifestyle-portrait-the-modern-professional",
     "category": "Fashion & Editorial Photography",

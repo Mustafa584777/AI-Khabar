@@ -1,5 +1,131 @@
 [
   {
+    "id": "prompt-1797476124460",
+    "title": "Bengali Couple Traditional Wedding Gemini Prompt",
+    "slug": "bengali-couple-traditional-wedding-gemini-prompt",
+    "category": "Photorealistic & Portraits",
+    "promptText": "Create an ultra-realistic candid DSLR editorial portrait of the uploaded boy and girl reference photos together. Strictly preserve both exact facial identities, natural skin tones, bone structure, and smiles with zero facial alteration. The woman wears an authentic Bengali white and red-bordered Jamdani cotton-silk saree with red sindoor, small bindi, gold choker, and jhumka earrings with soft wavy hair. The man wears an ivory embroidered Bengali panjabi kurta with a crisp white dhoti and subtle wristwatch. Both stand close together on a sunlit Kolkata heritage courtyard balcony with marigold garlands and vintage wooden louvered windows in soft golden-hour bokeh. Shot on Sony A7IV 85mm f/1.4, natural skin texture, clean unwatermarked 3:4 portrait.",
+    "imageUrl": "/images/prompts/bengali-couple-traditional-wedding-gemini-prompt.jpg",
+    "imageAlt": "Bengali Couple Traditional Wedding Saree and Kurta Gemini Photo Prompt",
+    "imageFileName": "bengali-couple-traditional-wedding-gemini-prompt.jpg",
+    "tags": [
+      "Couple",
+      "Bengali Couple",
+      "Saree",
+      "Indian Wedding",
+      "Gemini Prompt",
+      "ChatGPT"
+    ],
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredAi": "Gemini",
+    "preferredGender": [
+      "male",
+      "female"
+    ],
+    "parameters": {
+      "aspectRatio": "3:4",
+      "lighting": "Warm Golden Hour",
+      "camera": "Sony A7IV 85mm f/1.4",
+      "style": "Photorealistic Editorial"
+    },
+    "updatedAt": "2026-12-17T02:55:28.456Z"
+  },
+  {
+    "id": "prompt-1797476124459",
+    "title": "Rajasthani Royal Couple Palace Portrait Prompt",
+    "slug": "rajasthani-royal-couple-palace-portrait-prompt",
+    "category": "Photorealistic & Portraits",
+    "promptText": "Hyperrealistic full-body royal editorial portrait using the uploaded man and woman reference photos. Preserve both exact faces, hairstyles, skin tones, and expressions 100% identically. The man wears a regal royal-blue velvet Bandhgala sherwani with gold collar embroidery and cream churidar; the woman wears an ornate dusty-pink and gold Rajasthani bridal lehenga with sheer embroidered dupatta and kundan jewelry. They stand together inside a grand carved sandstone Udaipur palace arched corridor bathed in warm 2700K sunset glow and soft glowing diyas along the floor. Shot on 85mm f/1.6 lens, rich fabric texture, magazine-grade sharpness, clean 3:4 vertical frame.",
+    "imageUrl": "/images/prompts/rajasthani-royal-couple-palace-portrait-prompt.jpg",
+    "imageAlt": "Rajasthani Royal Couple Heritage Palace Sherwani Lehenga Gemini Prompt",
+    "imageFileName": "rajasthani-royal-couple-palace-portrait-prompt.jpg",
+    "tags": [
+      "Couple",
+      "Rajasthani",
+      "Royal Wedding",
+      "Sherwani",
+      "Lehenga",
+      "Gemini Prompt"
+    ],
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredAi": "Gemini",
+    "preferredGender": [
+      "male",
+      "female"
+    ],
+    "parameters": {
+      "aspectRatio": "3:4",
+      "lighting": "2700K Sunset & Diya Glow",
+      "camera": "85mm f/1.6",
+      "style": "Royal Editorial"
+    },
+    "updatedAt": "2026-12-17T02:55:27.456Z"
+  },
+  {
+    "id": "prompt-1797476124458",
+    "title": "Indian Girl Birthday Cake Saree Gemini Prompt",
+    "slug": "indian-girl-birthday-cake-saree-prompt",
+    "category": "Lifestyle & Portrait Photography",
+    "promptText": "Create a hyperrealistic vertical portrait of the young Indian woman from the uploaded reference photo celebrating her birthday indoors. Strictly preserve her exact face, eyes, eyebrows, small bindi, warm smile, and long dark wavy hair. She is draped in an elegant shimmering pastel champagne-gold silk saree with delicate border embroidery and small gold jhumka earrings, holding a minimalist cream birthday cake topped with glowing slender candles. Chic warmly lit restaurant lounge background with soft ambient candlelight and golden fairy-light bokeh. Shot on 85mm f/1.8 lens, flattering warm skin tone, crisp textures, vertical 3:4 frame.",
+    "imageUrl": "/images/prompts/indian-girl-birthday-cake-saree-prompt.jpg",
+    "imageAlt": "Indian Girl Birthday Celebration Cake Champagne Saree Gemini Photo Prompt",
+    "imageFileName": "indian-girl-birthday-cake-saree-prompt.jpg",
+    "tags": [
+      "Girl",
+      "Birthday",
+      "Saree",
+      "Gemini Prompt",
+      "Instagram Trend",
+      "Aesthetic"
+    ],
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredAi": "Gemini",
+    "preferredGender": [
+      "female"
+    ],
+    "parameters": {
+      "aspectRatio": "3:4",
+      "lighting": "Warm Candlelight & Fairy Lights",
+      "camera": "85mm f/1.8",
+      "style": "Candid Birthday Editorial"
+    },
+    "updatedAt": "2026-12-17T02:55:26.456Z"
+  },
+  {
+    "id": "prompt-1797476124457",
+    "title": "Royal Enfield Bullet Bike Boy Attitude Prompt",
+    "slug": "royal-enfield-bullet-bike-boy-attitude-prompt",
+    "category": "Lifestyle & Travel Photography",
+    "promptText": "Ultra-realistic outdoor lifestyle portrait of the young man from the uploaded reference photo. Strictly preserve his exact facial identity, jawline, sharp eyebrows, and thick dark wavy hair. He wears a matte olive-green canvas biker jacket over a fitted black t-shirt, dark slim jeans, brown leather riding gloves, and dark aviator sunglasses tucked on his collar, leaning confidently beside a classic black and chrome Royal Enfield Bullet 350 motorcycle parked on a scenic misty mountain pass road at golden hour. Soft mountain ridges and warm sunlight rays in cinematic bokeh behind him. Shot on 50mm f/1.4 DSLR, natural lighting, crisp details.",
+    "imageUrl": "/images/prompts/royal-enfield-bullet-bike-boy-attitude-prompt.jpg",
+    "imageAlt": "Boy Attitude Portrait with Royal Enfield Bullet 350 in Mountains AI Prompt",
+    "imageFileName": "royal-enfield-bullet-bike-boy-attitude-prompt.jpg",
+    "tags": [
+      "Boy",
+      "Royal Enfield",
+      "Bullet Bike",
+      "Mountain",
+      "Gemini Prompt",
+      "ChatGPT"
+    ],
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredAi": "Gemini",
+    "preferredGender": [
+      "male"
+    ],
+    "parameters": {
+      "aspectRatio": "3:4",
+      "lighting": "Golden Hour Mountain Sun",
+      "camera": "50mm f/1.4 DSLR",
+      "style": "Outdoor Biker Lifestyle"
+    },
+    "updatedAt": "2026-12-17T02:55:25.456Z"
+  },
+  {
     "id": "prompt-1797142729685",
     "title": "Stylish Portrait Prompt For Boys",
     "slug": "stylish-portrait-prompt-for-boys",
@@ -388,138 +514,5 @@
       "isPremium": true
     },
     "updatedAt": "2026-12-13T05:49:12.454Z"
-  },
-  {
-    "id": "prompt-1797140769293",
-    "title": "Vintage Scrapbook Birthday Portrait Collage",
-    "slug": "vintage-scrapbook-birthday-portrait-collage",
-    "category": "Digital Art & Creative Portraiture",
-    "promptText": "SUBJECT: user featuring flawless, radiant skin with natural micro-texture, high cheekbones, and a soft, youthful appearance. EXPRESSION & GAZE: She wears a gentle, serene smile with a subtle, alluring gaze directed softly toward the camera, exuding elegance and warmth. POSE & BODY LANGUAGE: Mid-shot portrait, with her right hand delicately raised toward her hair, showcasing a graceful posture. COMPOSITION & FRAMING: Centered, medium shot with ample negative space around her, styled as an aesthetic collage graphic. CAMERA & OPTICS: 85mm portrait lens, f/1.8 aperture for soft, creamy background separation, tack-sharp focus on the eyes, professional studio quality. CLOTHING: She is wearing a sophisticated, cream-colored, heavily embroidered ethnic outfit, featuring intricate lace detailing and delicate gold embellishments on the neckline and shoulders, with soft folds and high-quality fabric texture. HAIR: Long, voluminous dark brown hair with loose, elegant waves cascading over her shoulders, with soft strands framing her face. LIGHTING & SHADOWS: Soft, flattering diffused studio lighting, with gentle fill light that illuminates her features and soft, natural shadows highlighting her facial contours. BACKGROUND & ENVIRONMENT: The image is styled as a 'Happy Birthday' aesthetic collage, incorporating vintage, tea-stained parchment paper textures, dried red rose illustrations, postal stamps, handwritten script typography, red chevron patterns, and star motifs. COLOR PALETTE: A harmonious blend of warm cream, deep red accents, soft browns, and muted vintage tones, creating a nostalgic, celebratory, and artistic visual aesthetic. IMAGE TEXTURE: The final composition combines the realism of high-end portrait photography with paper-textured overlays and digital graphic design elements, aspect ratio 3:4",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@68fab31b1d65e815c24c24fc668f29d1d7d360b6/prompts/vintage-scrapbook-birthday-portrait-collage.webp",
-    "imageAlt": "Vintage Scrapbook Birthday Portrait Collage",
-    "imageFileName": "vintage-scrapbook-birthday-portrait-collage.webp",
-    "additionalImages": [
-      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@7262e3a6e7358ebe68c983f50effd86cfcbc327c/prompts/vintage-scrapbook-birthday-portrait-collage-slide-1.webp"
-    ],
-    "variables": [],
-    "tags": [
-      "Birthday Poster",
-      "Scrapbook Aesthetic",
-      "Vintage Collage",
-      "Fashion Portrait",
-      "Traditional Attire",
-      "Graphic Design",
-      "Soft Lighting"
-    ],
-    "isPremium": true,
-    "isNoIndex": true,
-    "preferredAi": "Gemini",
-    "preferredGender": [
-      "female"
-    ],
-    "affiliateProducts": [],
-    "parameters": {
-      "isPremium": true
-    },
-    "updatedAt": "2026-12-13T05:49:26.024Z"
-  },
-  {
-    "id": "prompt-1796816797649",
-    "title": "Trending Boy Prompt For Gemini",
-    "slug": "trending-boy-prompt-for-gemini",
-    "category": "Photorealistic & Portraits",
-    "promptText": "A cinematic, tilted low-angle, full-body shot of user walking directly toward the camera, flanked on the left and right by two modern black Mercedes-Benz G-Wagons with headlights turned on. The man is wearing a premium black hooded zip-up sweatshirt over a light heather-grey crewneck tee, and washed black denim jeans. His right hand and wrist are similarly wrapped in thick, white medical athletic tape. He wears a rugged tactical-style sports watch on his left wrist. The environment is an open, paved road under a dark, heavy, dramatic storm-filled sky at dusk. The lighting is moody, cinematic, and cool-toned, with bright circular halo effects from the G-Wagon headlights piercing the gloom. Sharp focus on the subject, shallow depth of field, high-end professional photography, clean textures, matte finish, hyper-realistic, detailed fabric weave, desaturated color palette, gritty urban atmosphere, aspect ratio 3:4",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@72b7eb93dcea0a6e007835553b978a0affc85f99/prompts/1000133982.webp",
-    "imageAlt": "Trending Boy Prompt For Gemini",
-    "imageFileName": "trending-boy-prompt-for-gemini.webp",
-    "additionalImages": [],
-    "variables": [],
-    "tags": [
-      "Cinematic Portrait",
-      "Luxury Suv",
-      "Stormy Weather",
-      "Street Photography",
-      "Moody Lighting",
-      "Photorealistic",
-      "Fashion Editorial",
-      "Full-body Shot",
-      "Trending Boy Prompt For Gemini"
-    ],
-    "isPremium": false,
-    "isNoIndex": false,
-    "preferredAi": "Gemini",
-    "preferredGender": [
-      "male"
-    ],
-    "affiliateProducts": [],
-    "parameters": {
-      "isPremium": false
-    },
-    "updatedAt": "2026-12-09T11:46:38.102Z"
-  },
-  {
-    "id": "prompt-1796814713203",
-    "title": "Sad Boy AI Photo Editing Prompts for Gemini",
-    "slug": "sad-boy-ai-photo-editing-prompts-for-gemini",
-    "category": "Photorealistic & Portraits",
-    "promptText": "An artistic double exposure black and white photograph featuring a large, semi-transparent profile portrait of user with dark wavy hair, seamlessly superimposed over a full-body shot of the same man dressed in a dark suit standing on a beach looking out at a calm sea under an overcast sky. The image has a moody, contemplative atmosphere with high-contrast monochrome silver halide tones, fine film grain, and soft natural diffusion. Masterpiece, highly detailed, award-winning fine art photography, aspect ratio 3:4",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@0cfd36064c5026749768cda49828673e7727e022/prompts/1000133974.webp",
-    "imageAlt": "Sad Boy AI Photo Editing Prompts for Gemini",
-    "imageFileName": "sad-boy-ai-photo-editing-prompts-for-gemini.webp",
-    "additionalImages": [],
-    "variables": [],
-    "tags": [
-      "Double Exposure",
-      "Monochrome",
-      "Editorial Photography",
-      "Fine Art Portrait",
-      "Analog Film",
-      "Cinematic Lighting",
-      "Conceptual Portraiture",
-      "Sad Boy AI Photo Editing Prompts For Gemini"
-    ],
-    "isPremium": false,
-    "isNoIndex": false,
-    "preferredAi": "Gemini",
-    "preferredGender": [
-      "male"
-    ],
-    "affiliateProducts": [],
-    "parameters": {
-      "isPremium": false
-    },
-    "updatedAt": "2026-12-09T11:11:53.270Z"
-  },
-  {
-    "id": "prompt-1796620843666",
-    "title": "Monochromatic Masculine Portrait: Cinematic Studio Noir",
-    "slug": "monochromatic-masculine-portrait-cinematic-studio-noir",
-    "category": "Photorealistic & Portraits",
-    "promptText": "SUBJECT: A striking, ethnically ambiguous young man with sharp, angular facial features, sculpted jawline, and high cheekbones. His skin possesses realistic, pores-visible micro-texture with subtle, natural skin imperfections and matte finish. EXPRESSION & GAZE: The subject maintains a cool, stoic, and confident expression, eyes hidden behind dark sunglasses, gazing directly toward the camera with a sense of nonchalant authority. POSE & BODY LANGUAGE: Close-up head-and-shoulders portrait, head held perfectly straight and centered, shoulders square to the frame, conveying a composed, high-fashion attitude. COMPOSITION & FRAMING: Vertical composition, tight chest-up crop, subject perfectly centered, ample headroom, creating a classic studio portrait aesthetic. CAMERA & OPTICS: Captured with an 85mm lens at f/8 for tack-sharp facial clarity while maintaining a soft, subtle drop-off in focus towards the ears, professional studio photography style. CLOTHING & ACCESSORIES: Wearing a simple, high-quality, deep black crew-neck t-shirt made of soft, matte cotton fabric. He wears sleek, narrow rectangular black-framed sunglasses with dark lenses that hide his eyes. HAIR: Thick, voluminous, jet-black hair styled in a modern, slightly tousled pompadour, neatly swept back with natural texture and subtle sheen. LIGHTING & SHADOWS: Dramatic chiaroscuro studio lighting, key light from the upper front creating soft, defining highlights along the brow, nose bridge, and jawline, with deep, moody, well-controlled shadows shaping the contours of his face and neck. BACKGROUND & ENVIRONMENT: A solid, neutral grey backdrop with subtle vignette and texture, typical of professional portrait studio environments, ensuring no distractions. COLOR PALETTE & COLOR GRADING: Strictly monochromatic black and white aesthetic, deep blacks, rich mid-tones, bright, clean highlights, high contrast, film-noir inspired grading. IMAGE TEXTURE & PHOTOGRAPHIC CHARACTER: Crisp detail, subtle organic film grain, clean sensor data, professional studio portrait, hyper-realistic, 8k resolution, aspect ratio 3:4",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@dbf8e2615e512c0196b987249677820f5c6a7ca5/prompts/1000132574.webp",
-    "imageAlt": "Monochromatic Masculine Portrait: Cinematic Studio Noir",
-    "imageFileName": "monochromatic-masculine-portrait-cinematic-studio-noir.webp",
-    "additionalImages": [],
-    "variables": [],
-    "tags": [
-      "Black And White Portrait",
-      "Masculine Editorial",
-      "Minimalist Fashion",
-      "Studio Photography",
-      "Cinematic Noir",
-      "High Fashion Portrait",
-      "Sharp Focus"
-    ],
-    "isPremium": false,
-    "isNoIndex": true,
-    "preferredAi": "Gemini",
-    "preferredGender": [
-      "male"
-    ],
-    "affiliateProducts": [],
-    "parameters": {
-      "isPremium": false
-    },
-    "updatedAt": "2026-12-07T05:20:43.724Z"
   }
 ]
