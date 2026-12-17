@@ -61,7 +61,7 @@ export default async function Page() {
     <>
       {/* Lightweight Semantic Crawl-Friendly Links for Search Engine Crawlers */}
       <div className="sr-only" aria-hidden="false">
-        <h1>{settings?.heroHeadline || 'Trending Copy Paste AI Photo Prompts'}</h1>
+        <h2>{settings?.heroHeadline || 'Trending Copy Paste AI Photo Prompts'}</h2>
         <p>{settings?.heroSubheadline || settings?.siteTagline || 'Discover and copy high-converting Midjourney, ChatGPT, Flux, and Stable Diffusion photo prompts.'}</p>
 
         <h2>Categories</h2>

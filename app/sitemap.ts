@@ -3,7 +3,7 @@ import { ServerStorage } from '@/lib/server-storage';
 import { getPromptSlug, getOptimizedImageUrl, getOptimizedVideoUrl, getPromptMetaDescription } from '@/lib/utils';
 import { isVideoPrompt } from '@/lib/post-visibility';
 
-export const revalidate = false;
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://zeenaprompt.com';

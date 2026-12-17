@@ -220,16 +220,6 @@ export default async function SinglePromptDetailPage({ params }: PageProps) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(videoSchema) }}
         />
       )}
-      {/* Semantic Crawl-Friendly Content for Search Engines without Design Impact */}
-      {post && (
-        <article className="sr-only" aria-hidden="false">
-          <h1>{post.title}</h1>
-          <p>{getPromptMetaDescription(post)}</p>
-          <blockquote>{post.promptText}</blockquote>
-          <div>Category: {post.category}</div>
-          {post.tags && <div>Tags: {post.tags.join(', ')}</div>}
-        </article>
-      )}
       <DirectPromptLoader id={id} initialPost={post} />
     </>
   );
