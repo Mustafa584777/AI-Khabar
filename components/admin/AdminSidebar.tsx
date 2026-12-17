@@ -19,6 +19,7 @@ import {
   Bell,
   MessageSquare,
   Video,
+  BarChart3,
 } from 'lucide-react';
 import { getEmailAvatarUrl } from '@/lib/utils';
 import { isVideoPrompt } from '@/lib/post-visibility';
@@ -83,6 +84,11 @@ export const AdminSidebar = () => {
       id: 'search-history',
       label: 'User Search History',
       icon: Search,
+    },
+    {
+      id: 'seo-analytics',
+      label: 'GSC & GA4 Analytics',
+      icon: BarChart3,
     },
   ];
 

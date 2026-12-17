@@ -10,6 +10,7 @@ import { CategoriesManager } from './CategoriesManager';
 import { SearchHistoryManager } from './SearchHistoryManager';
 import { UsersManager } from './UsersManager';
 import { PushNotificationsManager } from './PushNotificationsManager';
+import { SeoAnalyticsManager } from './SeoAnalyticsManager';
 import { X } from 'lucide-react';
 
 export const AdminLayout = () => {
@@ -55,6 +56,8 @@ export const AdminLayout = () => {
         return <SearchHistoryManager />;
       case 'users':
         return <UsersManager />;
+      case 'seo-analytics':
+        return <SeoAnalyticsManager />;
       default:
         return <PostsManager key="image" mediaType="image" />;
     }
