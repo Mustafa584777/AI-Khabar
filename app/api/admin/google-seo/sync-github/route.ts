@@ -6,6 +6,7 @@ import {
   resolveGitHubSiteRepoConfig,
 } from '@/lib/github-assets-server';
 import { SeoAnalyticsSnapshot } from '@/types/seo-analytics';
+import { getServiceAccountStatus } from '@/lib/google-service-account';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -92,6 +93,8 @@ export async function GET() {
     }
   }
 
+  const serviceAccount = getServiceAccountStatus();
+
   return NextResponse.json(
     {
       configured: cfg.isConfigured,
@@ -100,6 +103,7 @@ export async function GET() {
       branch: cfg.branch,
       snapshotPath: SNAPSHOT_REPO_PATH,
       source,
+      serviceAccount,
       existingSummary: extractSnapshotSummary(remoteSnapshot),
       existingSnapshot: remoteSnapshot,
     },

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Ga4PropertyEntry, GscSiteEntry } from '@/types/seo-analytics';
+import { getServiceAccountAccessToken } from '@/lib/google-service-account';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -12,7 +13,27 @@ function extractBearerToken(req: NextRequest): string | null {
 }
 
 export async function GET(req: NextRequest) {
-  const accessToken = extractBearerToken(req);
+  let accessToken = extractBearerToken(req);
+  let authSource: 'oauth' | 'service-account' = 'oauth';
+
+  if (!accessToken) {
+    try {
+      const saToken = await getServiceAccountAccessToken();
+      if (saToken) {
+        accessToken = saToken;
+        authSource = 'service-account';
+      }
+    } catch (err: any) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: err?.message || 'Service Account authentication failed.',
+        },
+        { status: 500 }
+      );
+    }
+  }
+
   if (!accessToken) {
     return NextResponse.json(
       { success: false, error: 'Missing Google access token. Please sign in with Google.' },
@@ -100,6 +121,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json(
       {
         success: true,
+        authSource,
         sites,
         ga4Properties,
         warnings,

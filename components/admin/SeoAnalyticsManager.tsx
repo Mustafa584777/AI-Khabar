@@ -1,16 +1,18 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import type { User } from 'firebase/auth';
 import {
   AlertTriangle,
   ArrowUpRight,
   BarChart3,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Download,
   ExternalLink,
   FileCode2,
   Globe,
+  KeyRound,
   Layers,
   Loader2,
   LogOut,
@@ -29,7 +31,7 @@ import {
 import { useApp } from '@/context/AppContext';
 import {
   clearCachedSeoAccessToken,
-  initSeoGoogleAuth,
+  getCachedSeoAccessToken,
   signInWithGoogleForSeo,
   signOutSeoGoogle,
 } from '@/lib/google-seo-auth';
@@ -49,6 +51,10 @@ interface GitHubRepoStatus {
   repo: string;
   branch: string;
   snapshotPath: string;
+  serviceAccount?: {
+    configured: boolean;
+    clientEmail: string | null;
+  };
   existingSummary: {
     generatedAt: string;
     siteUrl: string;
@@ -83,13 +89,15 @@ function calcDeltaPercent(current: number, previous: number): number | null {
 export const SeoAnalyticsManager = () => {
   const { showToast } = useApp();
 
-  // Auth state (token strictly kept in memory)
+  // Auth state (100% Firebase-free: Server Service Account or in-memory GIS OAuth token)
   const [isCheckingAuth, setIsCheckingAuth] = useState(true);
   const [needsAuth, setNeedsAuth] = useState(true);
-  const [googleUser, setGoogleUser] = useState<User | null>(null);
+  const [authMode, setAuthMode] = useState<'none' | 'oauth' | 'service-account'>('none');
+  const [serviceAccountEmail, setServiceAccountEmail] = useState<string | null>(null);
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [isSigningIn, setIsSigningIn] = useState(false);
   const [authNotice, setAuthNotice] = useState<string | null>(null);
+  const [showServiceAccountGuide, setShowServiceAccountGuide] = useState(false);
 
   // Properties & controls
   const [isDiscovering, setIsDiscovering] = useState(false);
@@ -124,45 +132,26 @@ export const SeoAnalyticsManager = () => {
   const [pageFilter, setPageFilter] = useState('');
   const [pageSource, setPageSource] = useState<'gsc' | 'ga4'>('gsc');
 
-  const loadGitHubStatus = useCallback(async () => {
+  const loadGitHubStatus = useCallback(async (): Promise<GitHubRepoStatus | null> => {
     try {
       const res = await fetch(`/api/admin/google-seo/sync-github?t=${Date.now()}`, {
         cache: 'no-store',
       });
       if (res.ok) {
-        const data = await res.json();
+        const data: GitHubRepoStatus = await res.json();
         setGithubStatus(data);
+        return data;
       }
     } catch {
       // Non-blocking status check
     }
-  }, []);
-
-  useEffect(() => {
-    void loadGitHubStatus();
-  }, [loadGitHubStatus]);
-
-  useEffect(() => {
-    const unsubscribe = initSeoGoogleAuth(
-      (user, token) => {
-        setGoogleUser(user);
-        setAccessToken(token);
-        setNeedsAuth(false);
-        setIsCheckingAuth(false);
-      },
-      () => {
-        setGoogleUser(null);
-        setAccessToken(null);
-        setNeedsAuth(true);
-        setIsCheckingAuth(false);
-      }
-    );
-    return unsubscribe;
+    return null;
   }, []);
 
   const handleAuthExpired = useCallback((message?: string) => {
     clearCachedSeoAccessToken();
     setAccessToken(null);
+    setAuthMode('none');
     setNeedsAuth(true);
     setAuthNotice(
       message || 'Your Google API session expired. Please sign in with Google again to continue.'
@@ -171,12 +160,12 @@ export const SeoAnalyticsManager = () => {
 
   const fetchLiveMetrics = useCallback(
     async (
-      tokenToUse: string,
+      tokenToUse: string | null,
       siteUrlToUse: string,
       ga4IdToUse: string,
       daysToUse: number
     ) => {
-      if (!tokenToUse || !siteUrlToUse) return;
+      if (!siteUrlToUse) return;
       setIsFetchingData(true);
       setFetchError(null);
       setFetchWarnings([]);
@@ -184,12 +173,16 @@ export const SeoAnalyticsManager = () => {
 
       try {
         const matchedGa4 = ga4Properties.find((p) => p.propertyId === ga4IdToUse);
+        const headers: Record<string, string> = {
+          'Content-Type': 'application/json',
+        };
+        if (tokenToUse) {
+          headers.Authorization = `Bearer ${tokenToUse}`;
+        }
+
         const res = await fetch('/api/admin/google-seo/fetch', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${tokenToUse}`,
-          },
+          headers,
           body: JSON.stringify({
             siteUrl: siteUrlToUse,
             ga4PropertyId: ga4IdToUse || undefined,
@@ -232,17 +225,19 @@ export const SeoAnalyticsManager = () => {
   );
 
   const discoverProperties = useCallback(
-    async (tokenToUse: string, autoFetchFirst = true) => {
-      if (!tokenToUse) return;
+    async (tokenToUse: string | null, autoFetchFirst = true) => {
       setIsDiscovering(true);
       setFetchError(null);
       setDiscoveryWarnings([]);
 
       try {
+        const headers: Record<string, string> = {};
+        if (tokenToUse) {
+          headers.Authorization = `Bearer ${tokenToUse}`;
+        }
+
         const res = await fetch('/api/admin/google-seo/discover', {
-          headers: {
-            Authorization: `Bearer ${tokenToUse}`,
-          },
+          headers,
           cache: 'no-store',
         });
         const data = await res.json().catch(() => ({}));
@@ -298,24 +293,54 @@ export const SeoAnalyticsManager = () => {
     [days, fetchLiveMetrics, handleAuthExpired]
   );
 
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      const status = await loadGitHubStatus();
+      if (!active) return;
+
+      if (status?.serviceAccount?.configured) {
+        setAuthMode('service-account');
+        setServiceAccountEmail(status.serviceAccount.clientEmail);
+        setNeedsAuth(false);
+        setIsCheckingAuth(false);
+        void discoverProperties(null, true);
+        return;
+      }
+
+      const memToken = getCachedSeoAccessToken();
+      if (memToken) {
+        setAuthMode('oauth');
+        setAccessToken(memToken);
+        setNeedsAuth(false);
+        setIsCheckingAuth(false);
+        void discoverProperties(memToken, true);
+        return;
+      }
+
+      setAuthMode('none');
+      setNeedsAuth(true);
+      setIsCheckingAuth(false);
+    })();
+
+    return () => {
+      active = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const handleGoogleSignIn = async () => {
     setIsSigningIn(true);
     setAuthNotice(null);
     setFetchError(null);
     try {
-      const { user, accessToken: freshToken } = await signInWithGoogleForSeo();
-      setGoogleUser(user);
+      const { accessToken: freshToken } = await signInWithGoogleForSeo();
       setAccessToken(freshToken);
+      setAuthMode('oauth');
       setNeedsAuth(false);
       await discoverProperties(freshToken, true);
     } catch (err: any) {
-      const msg =
-        err?.code === 'auth/popup-closed-by-user'
-          ? 'Sign-in popup was closed before finishing. Please try again.'
-          : err?.code === 'auth/popup-blocked'
-            ? 'Browser blocked the Google sign-in popup. Allow pop-ups for this site and retry.'
-            : err?.message || 'Google sign-in failed. Please try again.';
-      setAuthNotice(msg);
+      setAuthNotice(err?.message || 'Google sign-in failed. Please try again.');
     } finally {
       setIsSigningIn(false);
     }
@@ -323,8 +348,8 @@ export const SeoAnalyticsManager = () => {
 
   const handleDisconnect = async () => {
     await signOutSeoGoogle();
-    setGoogleUser(null);
     setAccessToken(null);
+    setAuthMode('none');
     setNeedsAuth(true);
     setSites([]);
     setGa4Properties([]);
@@ -484,7 +509,17 @@ export const SeoAnalyticsManager = () => {
             {authNotice && (
               <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-xs flex items-start gap-2.5">
                 <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
-                <span>{authNotice}</span>
+                <div className="space-y-1">
+                  <p>{authNotice}</p>
+                  {typeof window !== 'undefined' && (
+                    <p className="text-[11px] opacity-80">
+                      Current origin:{' '}
+                      <code className="font-mono">{window.location.origin}</code> — if Google OAuth
+                      shows an origin error on a custom domain, add this origin in Google Cloud
+                      Console or enable Zero-Login Server Mode below.
+                    </p>
+                  )}
+                </div>
               </div>
             )}
 
@@ -538,6 +573,53 @@ export const SeoAnalyticsManager = () => {
                 </div>
               )}
             </div>
+
+            {/* Optional Zero-Login Server Mode (Google Service Account) */}
+            <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800">
+              <button
+                type="button"
+                onClick={() => setShowServiceAccountGuide((v) => !v)}
+                className="inline-flex items-center gap-2 text-xs font-bold text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white cursor-pointer"
+              >
+                <KeyRound className="w-3.5 h-3.5 text-indigo-500" />
+                <span>Optional: Zero-Login Mode via Google Service Account (No Pop-up Needed)</span>
+                {showServiceAccountGuide ? (
+                  <ChevronUp className="w-3.5 h-3.5" />
+                ) : (
+                  <ChevronDown className="w-3.5 h-3.5" />
+                )}
+              </button>
+
+              {showServiceAccountGuide && (
+                <div className="mt-3 p-4 rounded-2xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 text-xs text-neutral-600 dark:text-neutral-400 space-y-2">
+                  <p className="font-bold text-neutral-900 dark:text-white">
+                    1-Click Popup-Free Setup (Works on any domain including zeenaprompt.com):
+                  </p>
+                  <ol className="list-decimal pl-4 space-y-1">
+                    <li>
+                      In Google Cloud Console, enable <strong>Google Search Console API</strong>,{' '}
+                      <strong>Google Analytics Admin API</strong>, and{' '}
+                      <strong>Google Analytics Data API</strong>.
+                    </li>
+                    <li>
+                      Create a <strong>Service Account</strong> &amp; download its JSON key.
+                    </li>
+                    <li>
+                      Add the Service Account email (e.g.{' '}
+                      <code className="font-mono">seo-bot@....iam.gserviceaccount.com</code>) as a{' '}
+                      <strong>Restricted User</strong> in Search Console and{' '}
+                      <strong>Viewer</strong> in GA4.
+                    </li>
+                    <li>
+                      Add <code className="font-mono">GOOGLE_SERVICE_ACCOUNT_JSON</code> (or{' '}
+                      <code className="font-mono">GOOGLE_SERVICE_ACCOUNT_EMAIL</code> +{' '}
+                      <code className="font-mono">GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY</code>) to
+                      Cloudflare Workers Secrets / <code className="font-mono">.env.local</code>.
+                    </li>
+                  </ol>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -568,10 +650,15 @@ export const SeoAnalyticsManager = () => {
               <h1 className="text-lg sm:text-xl font-extrabold text-neutral-900 dark:text-white tracking-tight">
                 Live Search Console &amp; GA4 Telemetry
               </h1>
-              {googleUser?.email && (
+              {authMode === 'service-account' ? (
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">
                   <CheckCircle2 className="w-3 h-3" />
-                  <span>{googleUser.email}</span>
+                  <span>Service Account{serviceAccountEmail ? `: ${serviceAccountEmail}` : ''}</span>
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">
+                  <CheckCircle2 className="w-3 h-3" />
+                  <span>Google OAuth Connected</span>
                 </span>
               )}
               {lastPushCommit && (
@@ -597,16 +684,18 @@ export const SeoAnalyticsManager = () => {
               disabled={isSigningIn}
               className="px-3 py-2 rounded-xl border border-neutral-200 dark:border-neutral-700 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors"
             >
-              Switch Google Account
+              {authMode === 'service-account' ? 'Use Google Sign-In Instead' : 'Switch Google Account'}
             </button>
-            <button
-              type="button"
-              onClick={handleDisconnect}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-red-200 dark:border-red-900/60 text-xs font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-              <span>Disconnect</span>
-            </button>
+            {authMode === 'oauth' && (
+              <button
+                type="button"
+                onClick={handleDisconnect}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-red-200 dark:border-red-900/60 text-xs font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span>Disconnect</span>
+              </button>
+            )}
           </div>
         </div>
 
@@ -674,11 +763,20 @@ export const SeoAnalyticsManager = () => {
             <button
               type="button"
               onClick={() =>
-                accessToken &&
                 selectedSiteUrl &&
-                fetchLiveMetrics(accessToken, selectedSiteUrl, selectedGa4Id, days)
+                fetchLiveMetrics(
+                  authMode === 'service-account' ? null : accessToken,
+                  selectedSiteUrl,
+                  selectedGa4Id,
+                  days
+                )
               }
-              disabled={!accessToken || !selectedSiteUrl || isFetchingData || isDiscovering}
+              disabled={
+                (authMode !== 'service-account' && !accessToken) ||
+                !selectedSiteUrl ||
+                isFetchingData ||
+                isDiscovering
+              }
               className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer"
               id="seo-fetch-live-btn"
             >
@@ -760,11 +858,16 @@ export const SeoAnalyticsManager = () => {
               <p>{fetchError}</p>
             </div>
           </div>
-          {accessToken && selectedSiteUrl && (
+          {(authMode === 'service-account' || accessToken) && selectedSiteUrl && (
             <button
               type="button"
               onClick={() =>
-                fetchLiveMetrics(accessToken, selectedSiteUrl, selectedGa4Id, days)
+                fetchLiveMetrics(
+                  authMode === 'service-account' ? null : accessToken,
+                  selectedSiteUrl,
+                  selectedGa4Id,
+                  days
+                )
               }
               className="px-3 py-1.5 rounded-lg bg-red-600 text-white font-bold shrink-0"
             >

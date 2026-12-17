@@ -13,6 +13,7 @@ import {
   GscSitemapEntry,
   SeoAnalyticsSnapshot,
 } from '@/types/seo-analytics';
+import { getServiceAccountAccessToken } from '@/lib/google-service-account';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -152,7 +153,18 @@ function normalizeGa4Date(raw: string): string {
 }
 
 export async function POST(req: NextRequest) {
-  const accessToken = extractBearerToken(req);
+  let accessToken = extractBearerToken(req);
+  if (!accessToken) {
+    try {
+      accessToken = await getServiceAccountAccessToken();
+    } catch (err: any) {
+      return NextResponse.json(
+        { success: false, error: err?.message || 'Google Service Account authentication failed.' },
+        { status: 500 }
+      );
+    }
+  }
+
   if (!accessToken) {
     return NextResponse.json(
       { success: false, error: 'Missing Google access token. Please sign in with Google.' },
