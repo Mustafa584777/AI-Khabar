@@ -1,0 +1,3532 @@
+{
+  "propertyId": "556114571",
+  "propertyName": "ZEENA prompt",
+  "accountName": "ZEENA prompt",
+  "rangePreset": "16m",
+  "dateRange": {
+    "startDate": "2025-08-20",
+    "endDate": "2026-12-17"
+  },
+  "totals": {
+    "activeUsers": 6952,
+    "newUsers": 6999,
+    "sessions": 10979,
+    "pageViews": 35462,
+    "avgSessionDuration": 205.4,
+    "userEngagementDuration": 527210,
+    "avgEngagementTimePerUser": 75.8,
+    "engagementRate": 55.75,
+    "bounceRate": 44.25,
+    "engagedSessions": 6121,
+    "realtimeActiveUsers": 2
+  },
+  "sources": [
+    {
+      "channelGroup": "Direct",
+      "sourceMedium": "(direct) / (none)",
+      "sessions": 9840,
+      "activeUsers": 6270,
+      "engagementRate": 54.97,
+      "pageViews": 28633
+    },
+    {
+      "channelGroup": "Organic Search",
+      "sourceMedium": "google / organic",
+      "sessions": 641,
+      "activeUsers": 581,
+      "engagementRate": 57.25,
+      "pageViews": 1640
+    },
+    {
+      "channelGroup": "Referral",
+      "sourceMedium": "accounts.google.com / referral",
+      "sessions": 226,
+      "activeUsers": 1,
+      "engagementRate": 85.4,
+      "pageViews": 2956
+    },
+    {
+      "channelGroup": "Organic Search",
+      "sourceMedium": "search.google.com / referral",
+      "sessions": 140,
+      "activeUsers": 1,
+      "engagementRate": 87.14,
+      "pageViews": 2011
+    },
+    {
+      "channelGroup": "Unassigned",
+      "sourceMedium": "(not set)",
+      "sessions": 27,
+      "activeUsers": 24,
+      "engagementRate": 0,
+      "pageViews": 76
+    },
+    {
+      "channelGroup": "Organic Social",
+      "sourceMedium": "facebook.com / referral",
+      "sessions": 16,
+      "activeUsers": 16,
+      "engagementRate": 75,
+      "pageViews": 16
+    },
+    {
+      "channelGroup": "Organic Social",
+      "sourceMedium": "lm.facebook.com / referral",
+      "sessions": 13,
+      "activeUsers": 13,
+      "engagementRate": 23.08,
+      "pageViews": 13
+    },
+    {
+      "channelGroup": "AI Assistant",
+      "sourceMedium": "chatgpt.com / ai-assistant",
+      "sessions": 7,
+      "activeUsers": 7,
+      "engagementRate": 71.43,
+      "pageViews": 13
+    },
+    {
+      "channelGroup": "Organic Social",
+      "sourceMedium": "instagram.com / referral",
+      "sessions": 6,
+      "activeUsers": 6,
+      "engagementRate": 66.67,
+      "pageViews": 18
+    },
+    {
+      "channelGroup": "Organic Social",
+      "sourceMedium": "m.facebook.com / referral",
+      "sessions": 5,
+      "activeUsers": 5,
+      "engagementRate": 0,
+      "pageViews": 5
+    },
+    {
+      "channelGroup": "Organic Social",
+      "sourceMedium": "ig / social",
+      "sessions": 3,
+      "activeUsers": 3,
+      "engagementRate": 100,
+      "pageViews": 12
+    },
+    {
+      "channelGroup": "Organic Social",
+      "sourceMedium": "l.instagram.com / referral",
+      "sessions": 3,
+      "activeUsers": 3,
+      "engagementRate": 66.67,
+      "pageViews": 16
+    },
+    {
+      "channelGroup": "Referral",
+      "sourceMedium": "norse-field-lcbh2.firebaseapp.com / referral",
+      "sessions": 3,
+      "activeUsers": 1,
+      "engagementRate": 100,
+      "pageViews": 48
+    },
+    {
+      "channelGroup": "Referral",
+      "sourceMedium": "vercel.com / referral",
+      "sessions": 3,
+      "activeUsers": 1,
+      "engagementRate": 33.33,
+      "pageViews": 4
+    },
+    {
+      "channelGroup": "Organic Search",
+      "sourceMedium": "duckduckgo / organic",
+      "sessions": 1,
+      "activeUsers": 1,
+      "engagementRate": 100,
+      "pageViews": 1
+    }
+  ],
+  "pages": [
+    {
+      "pagePath": "/",
+      "pageTitle": "Trending Copy Paste Photo Prompts",
+      "pageViews": 4440,
+      "activeUsers": 1106,
+      "sessions": 1893,
+      "engagementRate": 80.19,
+      "avgSessionDuration": 175
+    },
+    {
+      "pagePath": "/create",
+      "pageTitle": "Trending Copy Paste Photo Prompts",
+      "pageViews": 1107,
+      "activeUsers": 385,
+      "sessions": 589,
+      "engagementRate": 95.93,
+      "avgSessionDuration": 166.5
+    },
+    {
+      "pagePath": "/pricing",
+      "pageTitle": "Pricing Plans | Zeenaprompt",
+      "pageViews": 939,
+      "activeUsers": 558,
+      "sessions": 655,
+      "engagementRate": 93.74,
+      "avgSessionDuration": 57.3
+    },
+    {
+      "pagePath": "/cms-login",
+      "pageTitle": "Trending Copy Paste Photo Prompts",
+      "pageViews": 717,
+      "activeUsers": 3,
+      "sessions": 194,
+      "engagementRate": 95.36,
+      "avgSessionDuration": 869.7
+    },
+    {
+      "pagePath": "/ethereal-watercolor-indian-couple-portrait",
+      "pageTitle": "Ethereal Watercolor Indian Couple Portrait",
+      "pageViews": 653,
+      "activeUsers": 431,
+      "sessions": 501,
+      "engagementRate": 56.89,
+      "avgSessionDuration": 37.6
+    },
+    {
+      "pagePath": "/neon-mirror-reflection-fashion-portrait",
+      "pageTitle": "Neon Mirror Reflection Fashion Portrait",
+      "pageViews": 583,
+      "activeUsers": 363,
+      "sessions": 461,
+      "engagementRate": 60.74,
+      "avgSessionDuration": 51.7
+    },
+    {
+      "pagePath": "/coastal-melancholy-cinematic-portrait-photography",
+      "pageTitle": "Coastal Melancholy: Cinematic Portrait Photography",
+      "pageViews": 548,
+      "activeUsers": 369,
+      "sessions": 430,
+      "engagementRate": 64.42,
+      "avgSessionDuration": 36.4
+    },
+    {
+      "pagePath": "/ethereal-autumn-field-cinematic-portrait",
+      "pageTitle": "Ethereal Autumn Field Cinematic Portrait",
+      "pageViews": 521,
+      "activeUsers": 346,
+      "sessions": 395,
+      "engagementRate": 67.85,
+      "avgSessionDuration": 37.7
+    },
+    {
+      "pagePath": "/timeless-elegance-masculine-editorial-portrait",
+      "pageTitle": "Timeless Elegance: Masculine Editorial Portrait",
+      "pageViews": 500,
+      "activeUsers": 302,
+      "sessions": 402,
+      "engagementRate": 62.44,
+      "avgSessionDuration": 65.6
+    },
+    {
+      "pagePath": "/golden-hour-lakeview-sunset-portrait",
+      "pageTitle": "Golden Hour Lakeview Sunset Portrait",
+      "pageViews": 431,
+      "activeUsers": 298,
+      "sessions": 347,
+      "engagementRate": 67.72,
+      "avgSessionDuration": 40.8
+    },
+    {
+      "pagePath": "/trending-sheru-bhai-ai-photo-editing-prompt",
+      "pageTitle": "Trending Sheru Bhai AI Photo Editing Prompt",
+      "pageViews": 427,
+      "activeUsers": 323,
+      "sessions": 356,
+      "engagementRate": 45.22,
+      "avgSessionDuration": 75.9
+    },
+    {
+      "pagePath": "/crowd-formed-mosaic-portrait",
+      "pageTitle": "Crowd-Formed Mosaic Portrait",
+      "pageViews": 403,
+      "activeUsers": 282,
+      "sessions": 327,
+      "engagementRate": 63,
+      "avgSessionDuration": 36.2
+    },
+    {
+      "pagePath": "/dashboard",
+      "pageTitle": "Creator Dashboard | Zeenaprompt",
+      "pageViews": 382,
+      "activeUsers": 77,
+      "sessions": 185,
+      "engagementRate": 92.97,
+      "avgSessionDuration": 141.8
+    },
+    {
+      "pagePath": "/minimalist-black-and-white-fashion-editorial",
+      "pageTitle": "Minimalist Black and White Fashion Editorial",
+      "pageViews": 372,
+      "activeUsers": 242,
+      "sessions": 292,
+      "engagementRate": 64.73,
+      "avgSessionDuration": 71.7
+    },
+    {
+      "pagePath": "/cinematic-silhouette-portraiture-the-contemplative-traveler",
+      "pageTitle": "Cinematic Silhouette Portraiture: The Contemplative Traveler",
+      "pageViews": 363,
+      "activeUsers": 245,
+      "sessions": 288,
+      "engagementRate": 69.79,
+      "avgSessionDuration": 58.2
+    },
+    {
+      "pagePath": "/aesthetic-travel-portrait-in-italian-ruins",
+      "pageTitle": "Aesthetic Travel Portrait in Italian Ruins",
+      "pageViews": 339,
+      "activeUsers": 221,
+      "sessions": 281,
+      "engagementRate": 70.11,
+      "avgSessionDuration": 62.2
+    },
+    {
+      "pagePath": "/free-gemini-watermark-remover-online",
+      "pageTitle": "Free Gemini Watermark Remover Online Without Blur | Zeena Prompt",
+      "pageViews": 339,
+      "activeUsers": 214,
+      "sessions": 261,
+      "engagementRate": 60.54,
+      "avgSessionDuration": 61.1
+    },
+    {
+      "pagePath": "/ethereal-golden-hour-couple-portrait",
+      "pageTitle": "Ethereal Golden Hour Couple Portrait",
+      "pageViews": 310,
+      "activeUsers": 208,
+      "sessions": 259,
+      "engagementRate": 59.07,
+      "avgSessionDuration": 39
+    },
+    {
+      "pagePath": "/ethereal-grassland-scooter-portrait",
+      "pageTitle": "Ethereal Grassland Scooter Portrait",
+      "pageViews": 299,
+      "activeUsers": 204,
+      "sessions": 239,
+      "engagementRate": 57.74,
+      "avgSessionDuration": 65.9
+    },
+    {
+      "pagePath": "/modern-urban-lifestyle-portrait",
+      "pageTitle": "Modern Urban Lifestyle Portrait",
+      "pageViews": 299,
+      "activeUsers": 201,
+      "sessions": 259,
+      "engagementRate": 64.48,
+      "avgSessionDuration": 79.6
+    },
+    {
+      "pagePath": "/golden-hour-urban-nomad-portrait",
+      "pageTitle": "Golden Hour Urban Nomad Portrait",
+      "pageViews": 297,
+      "activeUsers": 189,
+      "sessions": 230,
+      "engagementRate": 64.35,
+      "avgSessionDuration": 56.1
+    },
+    {
+      "pagePath": "/ethereal-dual-exposure-cinematic-portrait",
+      "pageTitle": "Ethereal Dual-Exposure Cinematic Portrait",
+      "pageViews": 295,
+      "activeUsers": 186,
+      "sessions": 219,
+      "engagementRate": 65.75,
+      "avgSessionDuration": 47.8
+    },
+    {
+      "pagePath": "/pricing",
+      "pageTitle": "Pro Yearly Plan (₹99/year) | Zeenaprompt",
+      "pageViews": 271,
+      "activeUsers": 147,
+      "sessions": 188,
+      "engagementRate": 98.94,
+      "avgSessionDuration": 25.6
+    },
+    {
+      "pagePath": "/ethereal-golden-hour-meadow-portrait",
+      "pageTitle": "Ethereal Golden Hour Meadow Portrait",
+      "pageViews": 270,
+      "activeUsers": 182,
+      "sessions": 205,
+      "engagementRate": 72.2,
+      "avgSessionDuration": 63.4
+    },
+    {
+      "pagePath": "/golden-hour-cinematic-portrait-triptych",
+      "pageTitle": "Golden Hour Cinematic Portrait Triptych",
+      "pageViews": 266,
+      "activeUsers": 198,
+      "sessions": 234,
+      "engagementRate": 66.24,
+      "avgSessionDuration": 39.7
+    },
+    {
+      "pagePath": "/cinematic-mountain-portrait-photography",
+      "pageTitle": "Cinematic Mountain Portrait Photography",
+      "pageViews": 256,
+      "activeUsers": 164,
+      "sessions": 217,
+      "engagementRate": 69.59,
+      "avgSessionDuration": 51.6
+    },
+    {
+      "pagePath": "/cinematic-dual-tone-rim-light-portrait",
+      "pageTitle": "Cinematic Dual-Tone Rim Light Portrait",
+      "pageViews": 254,
+      "activeUsers": 186,
+      "sessions": 213,
+      "engagementRate": 65.26,
+      "avgSessionDuration": 36.2
+    },
+    {
+      "pagePath": "/notifications",
+      "pageTitle": "Notifications | Zeenaprompt",
+      "pageViews": 254,
+      "activeUsers": 86,
+      "sessions": 158,
+      "engagementRate": 99.37,
+      "avgSessionDuration": 86.1
+    },
+    {
+      "pagePath": "/golden-hour-editorial-portraiture",
+      "pageTitle": "Golden Hour Editorial Portraiture",
+      "pageViews": 253,
+      "activeUsers": 167,
+      "sessions": 202,
+      "engagementRate": 71.29,
+      "avgSessionDuration": 45.2
+    },
+    {
+      "pagePath": "/golden-hour-solitude-portrait",
+      "pageTitle": "Golden Hour Solitude Portrait",
+      "pageViews": 250,
+      "activeUsers": 184,
+      "sessions": 203,
+      "engagementRate": 71.43,
+      "avgSessionDuration": 35.7
+    },
+    {
+      "pagePath": "/natural-outdoor-portrait-with-acid-wash-denim",
+      "pageTitle": "Natural Outdoor Portrait with Acid Wash Denim",
+      "pageViews": 241,
+      "activeUsers": 152,
+      "sessions": 195,
+      "engagementRate": 69.23,
+      "avgSessionDuration": 75
+    },
+    {
+      "pagePath": "/minimalist-typographic-ego-portrait",
+      "pageTitle": "Minimalist Typographic Ego Portrait",
+      "pageViews": 226,
+      "activeUsers": 140,
+      "sessions": 175,
+      "engagementRate": 62.86,
+      "avgSessionDuration": 49.2
+    },
+    {
+      "pagePath": "/free-gemini-watermark-remover-online",
+      "pageTitle": "Free Gemini Watermark Remover Online | Gemini Logo Remover",
+      "pageViews": 220,
+      "activeUsers": 144,
+      "sessions": 168,
+      "engagementRate": 58.93,
+      "avgSessionDuration": 61.7
+    },
+    {
+      "pagePath": "/aspirations-low-angle-editorial-portrait",
+      "pageTitle": "Aspirations: Low Angle Editorial Portrait",
+      "pageViews": 205,
+      "activeUsers": 138,
+      "sessions": 176,
+      "engagementRate": 59.09,
+      "avgSessionDuration": 57.4
+    },
+    {
+      "pagePath": "/ethereal-south-asian-bridal-portrait",
+      "pageTitle": "Ethereal South Asian Bridal Portrait",
+      "pageViews": 199,
+      "activeUsers": 119,
+      "sessions": 154,
+      "engagementRate": 66.23,
+      "avgSessionDuration": 82.6
+    },
+    {
+      "pagePath": "/cinematic-golden-hour-portrait-in-misty-meadows",
+      "pageTitle": "Cinematic Golden Hour Portrait in Misty Meadows",
+      "pageViews": 189,
+      "activeUsers": 124,
+      "sessions": 150,
+      "engagementRate": 79.33,
+      "avgSessionDuration": 77.6
+    },
+    {
+      "pagePath": "/autumnal-romance-golden-hour-portrait",
+      "pageTitle": "Autumnal Romance: Golden Hour Portrait",
+      "pageViews": 176,
+      "activeUsers": 118,
+      "sessions": 149,
+      "engagementRate": 63.76,
+      "avgSessionDuration": 63.1
+    },
+    {
+      "pagePath": "/melancholic-alpine-editorial-portrait",
+      "pageTitle": "Melancholic Alpine Editorial Portrait",
+      "pageViews": 175,
+      "activeUsers": 118,
+      "sessions": 143,
+      "engagementRate": 65.73,
+      "avgSessionDuration": 46.2
+    },
+    {
+      "pagePath": "/ethereal-rainbow-prism-portrait",
+      "pageTitle": "Ethereal Rainbow Prism Portrait",
+      "pageViews": 168,
+      "activeUsers": 119,
+      "sessions": 140,
+      "engagementRate": 70,
+      "avgSessionDuration": 57.8
+    },
+    {
+      "pagePath": "/golden-hour-romantic-road-trip",
+      "pageTitle": "Golden Hour Romantic Road Trip",
+      "pageViews": 152,
+      "activeUsers": 100,
+      "sessions": 123,
+      "engagementRate": 68.29,
+      "avgSessionDuration": 77.6
+    },
+    {
+      "pagePath": "/rooftop-sunset-portrait-over-rural-village",
+      "pageTitle": "Rooftop Sunset Portrait Over Rural Village",
+      "pageViews": 143,
+      "activeUsers": 96,
+      "sessions": 117,
+      "engagementRate": 70.94,
+      "avgSessionDuration": 47.7
+    },
+    {
+      "pagePath": "/golden-hour-solitude-cinematic-portrait",
+      "pageTitle": "Golden Hour Solitude Cinematic Portrait",
+      "pageViews": 135,
+      "activeUsers": 86,
+      "sessions": 107,
+      "engagementRate": 87.85,
+      "avgSessionDuration": 60.9
+    },
+    {
+      "pagePath": "/neon-streetwear-editorial-portrait",
+      "pageTitle": "Neon Streetwear Editorial Portrait",
+      "pageViews": 134,
+      "activeUsers": 85,
+      "sessions": 101,
+      "engagementRate": 69.31,
+      "avgSessionDuration": 93.4
+    },
+    {
+      "pagePath": "/golden-hour-leisure-portrait",
+      "pageTitle": "Golden Hour Leisure Portrait",
+      "pageViews": 128,
+      "activeUsers": 83,
+      "sessions": 110,
+      "engagementRate": 55.45,
+      "avgSessionDuration": 80
+    },
+    {
+      "pagePath": "/graceful-indian-portrait-with-rose-petals-and-gajra",
+      "pageTitle": "Graceful Indian Portrait with Rose Petals and Gajra",
+      "pageViews": 123,
+      "activeUsers": 65,
+      "sessions": 79,
+      "engagementRate": 77.22,
+      "avgSessionDuration": 105.8
+    },
+    {
+      "pagePath": "/cinematic-35mm-film-strip-portrait",
+      "pageTitle": "Cinematic 35mm Film Strip Portrait",
+      "pageViews": 118,
+      "activeUsers": 89,
+      "sessions": 103,
+      "engagementRate": 46.6,
+      "avgSessionDuration": 39.6
+    },
+    {
+      "pagePath": "/minimalist-festive-birthday-portrait-concept",
+      "pageTitle": "Minimalist Festive Birthday Portrait Concept",
+      "pageViews": 116,
+      "activeUsers": 87,
+      "sessions": 100,
+      "engagementRate": 67,
+      "avgSessionDuration": 45
+    },
+    {
+      "pagePath": "/golden-hour-mountain-vista-editorial-portrait",
+      "pageTitle": "Golden Hour Mountain Vista Editorial Portrait",
+      "pageViews": 105,
+      "activeUsers": 82,
+      "sessions": 87,
+      "engagementRate": 97.7,
+      "avgSessionDuration": 90.5
+    },
+    {
+      "pagePath": "/indian-husband-and-wife-prompt-chatgpt",
+      "pageTitle": "Indian husband and wife prompt ChatGPT",
+      "pageViews": 104,
+      "activeUsers": 17,
+      "sessions": 34,
+      "engagementRate": 97.06,
+      "avgSessionDuration": 385.6
+    },
+    {
+      "pagePath": "/golden-hour-romantic-couples-portrait-collection",
+      "pageTitle": "Golden Hour Romantic Couples Portrait Collection",
+      "pageViews": 103,
+      "activeUsers": 65,
+      "sessions": 82,
+      "engagementRate": 73.17,
+      "avgSessionDuration": 61.4
+    },
+    {
+      "pagePath": "/golden-hour-sunflower-field-couple-portrait",
+      "pageTitle": "Golden Hour Sunflower Field Couple Portrait",
+      "pageViews": 103,
+      "activeUsers": 65,
+      "sessions": 79,
+      "engagementRate": 74.68,
+      "avgSessionDuration": 56
+    },
+    {
+      "pagePath": "/golden-hour-serenity-ethereal-portrait-in-wildflower-field",
+      "pageTitle": "Golden Hour Serenity: Ethereal Portrait in Wildflower Field",
+      "pageViews": 102,
+      "activeUsers": 78,
+      "sessions": 82,
+      "engagementRate": 74.39,
+      "avgSessionDuration": 87.8
+    },
+    {
+      "pagePath": "/viral-gta-6-trending-photo-prompt",
+      "pageTitle": "Viral GTA 6 Trending Photo Prompt",
+      "pageViews": 101,
+      "activeUsers": 54,
+      "sessions": 76,
+      "engagementRate": 69.74,
+      "avgSessionDuration": 140.9
+    },
+    {
+      "pagePath": "/ethereal-sunset-rider-cinematic-portraiture",
+      "pageTitle": "Ethereal Sunset Rider: Cinematic Portraiture",
+      "pageViews": 100,
+      "activeUsers": 63,
+      "sessions": 76,
+      "engagementRate": 89.47,
+      "avgSessionDuration": 95.1
+    },
+    {
+      "pagePath": "/minimalist-cinematic-monochrome-portrait",
+      "pageTitle": "Minimalist Cinematic Monochrome Portrait",
+      "pageViews": 97,
+      "activeUsers": 65,
+      "sessions": 74,
+      "engagementRate": 95.95,
+      "avgSessionDuration": 136.1
+    },
+    {
+      "pagePath": "/trending-mirror-selfie-prompt-instagram",
+      "pageTitle": "Trending Mirror Selfie Prompt Instagram",
+      "pageViews": 95,
+      "activeUsers": 63,
+      "sessions": 70,
+      "engagementRate": 65.71,
+      "avgSessionDuration": 88.7
+    },
+    {
+      "pagePath": "/urban-twilight-streetwear-portrait",
+      "pageTitle": "Urban Twilight Streetwear Portrait",
+      "pageViews": 92,
+      "activeUsers": 66,
+      "sessions": 78,
+      "engagementRate": 73.08,
+      "avgSessionDuration": 67.6
+    },
+    {
+      "pagePath": "/rustic-minimalist-male-fashion-portrait",
+      "pageTitle": "Rustic Minimalist Male Fashion Portrait",
+      "pageViews": 90,
+      "activeUsers": 66,
+      "sessions": 73,
+      "engagementRate": 95.89,
+      "avgSessionDuration": 73.1
+    },
+    {
+      "pagePath": "/sun-drenched-cinematic-lifestyle-portrait",
+      "pageTitle": "Sun-Drenched Cinematic Lifestyle Portrait",
+      "pageViews": 89,
+      "activeUsers": 66,
+      "sessions": 82,
+      "engagementRate": 87.8,
+      "avgSessionDuration": 66.3
+    },
+    {
+      "pagePath": "/cinematic-waterfall-fitness-portrait",
+      "pageTitle": "Cinematic Waterfall Fitness Portrait",
+      "pageViews": 88,
+      "activeUsers": 65,
+      "sessions": 73,
+      "engagementRate": 97.26,
+      "avgSessionDuration": 62.7
+    },
+    {
+      "pagePath": "/intimate-cinematic-couple-portrait",
+      "pageTitle": "Intimate Cinematic Couple Portrait",
+      "pageViews": 88,
+      "activeUsers": 62,
+      "sessions": 67,
+      "engagementRate": 83.58,
+      "avgSessionDuration": 132
+    },
+    {
+      "pagePath": "/modern-minimalist-masculine-portrait",
+      "pageTitle": "Modern Minimalist Masculine Portrait",
+      "pageViews": 87,
+      "activeUsers": 64,
+      "sessions": 71,
+      "engagementRate": 73.24,
+      "avgSessionDuration": 81.1
+    },
+    {
+      "pagePath": "/surreal-double-exposure-himalayan-vision",
+      "pageTitle": "Surreal Double Exposure Himalayan Vision",
+      "pageViews": 86,
+      "activeUsers": 60,
+      "sessions": 69,
+      "engagementRate": 95.65,
+      "avgSessionDuration": 63.3
+    },
+    {
+      "pagePath": "/natural-beauty-golden-hour-mountain-portrait",
+      "pageTitle": "Natural Beauty: Golden Hour Mountain Portrait",
+      "pageViews": 85,
+      "activeUsers": 58,
+      "sessions": 73,
+      "engagementRate": 63.01,
+      "avgSessionDuration": 30.8
+    },
+    {
+      "pagePath": "/golden-hour-rural-portraiture",
+      "pageTitle": "Golden Hour Rural Portraiture",
+      "pageViews": 84,
+      "activeUsers": 49,
+      "sessions": 62,
+      "engagementRate": 90.32,
+      "avgSessionDuration": 62.1
+    },
+    {
+      "pagePath": "/naturalistic-summer-professional-portrait",
+      "pageTitle": "Naturalistic Summer Professional Portrait",
+      "pageViews": 84,
+      "activeUsers": 52,
+      "sessions": 65,
+      "engagementRate": 90.77,
+      "avgSessionDuration": 72.4
+    },
+    {
+      "pagePath": "/urban-aesthetic-lifestyle-portrait",
+      "pageTitle": "Urban Aesthetic Lifestyle Portrait",
+      "pageViews": 84,
+      "activeUsers": 62,
+      "sessions": 76,
+      "engagementRate": 78.95,
+      "avgSessionDuration": 66.2
+    },
+    {
+      "pagePath": "/eyes-speak-when-words-fail-surreal-portrait-montage",
+      "pageTitle": "Eyes Speak When Words Fail: Surreal Portrait Montage",
+      "pageViews": 82,
+      "activeUsers": 50,
+      "sessions": 64,
+      "engagementRate": 84.38,
+      "avgSessionDuration": 67.4
+    },
+    {
+      "pagePath": "/luxury-airport-tarmac-travel-portrait",
+      "pageTitle": "Luxury Airport Tarmac Travel Portrait",
+      "pageViews": 79,
+      "activeUsers": 60,
+      "sessions": 69,
+      "engagementRate": 75.36,
+      "avgSessionDuration": 51.8
+    },
+    {
+      "pagePath": "/moody-melancholy-portrait-in-tall-grass",
+      "pageTitle": "Moody Melancholy Portrait in Tall Grass",
+      "pageViews": 77,
+      "activeUsers": 54,
+      "sessions": 59,
+      "engagementRate": 94.92,
+      "avgSessionDuration": 91.3
+    },
+    {
+      "pagePath": "/golden-hour-silhouette-portrait-masterpiece",
+      "pageTitle": "Golden Hour Silhouette Portrait Masterpiece",
+      "pageViews": 74,
+      "activeUsers": 48,
+      "sessions": 54,
+      "engagementRate": 100,
+      "avgSessionDuration": 65.8
+    },
+    {
+      "pagePath": "/radiant-heritage-traditional-indian-portraiture",
+      "pageTitle": "Radiant Heritage: Traditional Indian Portraiture",
+      "pageViews": 74,
+      "activeUsers": 45,
+      "sessions": 60,
+      "engagementRate": 83.33,
+      "avgSessionDuration": 70.1
+    },
+    {
+      "pagePath": "/minimalist-birthday-calendar-portrait",
+      "pageTitle": "Minimalist Birthday Calendar Portrait",
+      "pageViews": 72,
+      "activeUsers": 45,
+      "sessions": 51,
+      "engagementRate": 96.08,
+      "avgSessionDuration": 90.1
+    },
+    {
+      "pagePath": "/golden-hour-portrait-in-mustard-fields",
+      "pageTitle": "Golden Hour Portrait in Mustard Fields",
+      "pageViews": 71,
+      "activeUsers": 45,
+      "sessions": 52,
+      "engagementRate": 86.54,
+      "avgSessionDuration": 61.3
+    },
+    {
+      "pagePath": "/prompt-seen-gemini-boy",
+      "pageTitle": "prompt seen gemini boy",
+      "pageViews": 70,
+      "activeUsers": 35,
+      "sessions": 48,
+      "engagementRate": 89.58,
+      "avgSessionDuration": 94
+    },
+    {
+      "pagePath": "/ethereal-south-asian-portrait-photography",
+      "pageTitle": "Ethereal South Asian Portrait Photography",
+      "pageViews": 69,
+      "activeUsers": 58,
+      "sessions": 63,
+      "engagementRate": 74.6,
+      "avgSessionDuration": 56.6
+    },
+    {
+      "pagePath": "/serene-mountain-solitude-portrait",
+      "pageTitle": "Serene Mountain Solitude Portrait",
+      "pageViews": 69,
+      "activeUsers": 31,
+      "sessions": 52,
+      "engagementRate": 69.23,
+      "avgSessionDuration": 97
+    },
+    {
+      "pagePath": "/maharashtrian-couple-look-prompt",
+      "pageTitle": "Maharashtrian Couple Look Prompt",
+      "pageViews": 68,
+      "activeUsers": 45,
+      "sessions": 48,
+      "engagementRate": 70.83,
+      "avgSessionDuration": 84.9
+    },
+    {
+      "pagePath": "/ethereal-moonlit-saree-portrait-prompt",
+      "pageTitle": "Ethereal Moonlit Saree Portrait Prompt",
+      "pageViews": 67,
+      "activeUsers": 47,
+      "sessions": 50,
+      "engagementRate": 84,
+      "avgSessionDuration": 85.1
+    },
+    {
+      "pagePath": "/ethereal-sunset-serenity-portrait",
+      "pageTitle": "Ethereal Sunset Serenity Portrait",
+      "pageViews": 67,
+      "activeUsers": 42,
+      "sessions": 51,
+      "engagementRate": 94.12,
+      "avgSessionDuration": 61.5
+    },
+    {
+      "pagePath": "/free-gemini-watermark-remover-online",
+      "pageTitle": "Trending Copy Paste Photo Prompts",
+      "pageViews": 67,
+      "activeUsers": 33,
+      "sessions": 39,
+      "engagementRate": 100,
+      "avgSessionDuration": 23.7
+    },
+    {
+      "pagePath": "/golden-hour-mountain-retreat-portrait",
+      "pageTitle": "Golden Hour Mountain Retreat Portrait",
+      "pageViews": 66,
+      "activeUsers": 47,
+      "sessions": 55,
+      "engagementRate": 94.55,
+      "avgSessionDuration": 75.4
+    },
+    {
+      "pagePath": "/golden-hour-mountain-summit-portrait",
+      "pageTitle": "Golden Hour Mountain Summit Portrait",
+      "pageViews": 66,
+      "activeUsers": 47,
+      "sessions": 54,
+      "engagementRate": 90.74,
+      "avgSessionDuration": 278.4
+    },
+    {
+      "pagePath": "/cinematic-silhouette-interaction-portrait",
+      "pageTitle": "Cinematic Silhouette Interaction Portrait",
+      "pageViews": 64,
+      "activeUsers": 43,
+      "sessions": 48,
+      "engagementRate": 91.67,
+      "avgSessionDuration": 107.4
+    },
+    {
+      "pagePath": "/mountain-road-biker-portrait",
+      "pageTitle": "Mountain Road Biker Portrait",
+      "pageViews": 62,
+      "activeUsers": 47,
+      "sessions": 55,
+      "engagementRate": 87.27,
+      "avgSessionDuration": 76.3
+    },
+    {
+      "pagePath": "/luxury-bathroom-mirror-selfie-cinematic-portrait",
+      "pageTitle": "Luxury Bathroom Mirror Selfie Cinematic Portrait",
+      "pageViews": 61,
+      "activeUsers": 43,
+      "sessions": 54,
+      "engagementRate": 94.44,
+      "avgSessionDuration": 58.9
+    },
+    {
+      "pagePath": "/urban-luxury-lifestyle-portrait",
+      "pageTitle": "Urban Luxury Lifestyle Portrait",
+      "pageViews": 61,
+      "activeUsers": 42,
+      "sessions": 45,
+      "engagementRate": 75.56,
+      "avgSessionDuration": 70.8
+    },
+    {
+      "pagePath": "/dreamy-romantic-cinematographic-poster-art",
+      "pageTitle": "Dreamy Romantic Cinematographic Poster Art",
+      "pageViews": 59,
+      "activeUsers": 37,
+      "sessions": 43,
+      "engagementRate": 95.35,
+      "avgSessionDuration": 152.6
+    },
+    {
+      "pagePath": "/golden-hour-road-trip-portrait",
+      "pageTitle": "Golden Hour Road Trip Portrait",
+      "pageViews": 59,
+      "activeUsers": 42,
+      "sessions": 52,
+      "engagementRate": 82.69,
+      "avgSessionDuration": 73.7
+    },
+    {
+      "pagePath": "/muslim-couple-prompt-chatgpt",
+      "pageTitle": "muslim couple prompt chatgpt",
+      "pageViews": 59,
+      "activeUsers": 40,
+      "sessions": 50,
+      "engagementRate": 70,
+      "avgSessionDuration": 91.7
+    },
+    {
+      "pagePath": "/ethereal-wanderlust-the-bohemian-morning-portrait",
+      "pageTitle": "Ethereal Wanderlust: The Bohemian Morning Portrait",
+      "pageViews": 58,
+      "activeUsers": 36,
+      "sessions": 44,
+      "engagementRate": 77.27,
+      "avgSessionDuration": 141.9
+    },
+    {
+      "pagePath": "/golden-hour-portrait-masterclass",
+      "pageTitle": "Golden Hour Portrait Masterclass",
+      "pageViews": 58,
+      "activeUsers": 35,
+      "sessions": 47,
+      "engagementRate": 78.72,
+      "avgSessionDuration": 56.1
+    },
+    {
+      "pagePath": "/modern-fashion-editorial-composite-portrait",
+      "pageTitle": "Modern Fashion Editorial Composite Portrait",
+      "pageViews": 58,
+      "activeUsers": 38,
+      "sessions": 41,
+      "engagementRate": 95.12,
+      "avgSessionDuration": 131.7
+    },
+    {
+      "pagePath": "/punjabi-suit-prompt-for-gemini-girl",
+      "pageTitle": "Punjabi suit prompt for Gemini girl",
+      "pageViews": 58,
+      "activeUsers": 34,
+      "sessions": 38,
+      "engagementRate": 92.11,
+      "avgSessionDuration": 33.9
+    },
+    {
+      "pagePath": "/romantic-couple-golden-hour-portrait",
+      "pageTitle": "Romantic Couple Golden Hour Portrait",
+      "pageViews": 57,
+      "activeUsers": 44,
+      "sessions": 48,
+      "engagementRate": 97.92,
+      "avgSessionDuration": 95.2
+    },
+    {
+      "pagePath": "/3d-instagram-frame-optical-illusion-portrait",
+      "pageTitle": "3D Instagram Frame Optical Illusion Portrait",
+      "pageViews": 55,
+      "activeUsers": 33,
+      "sessions": 39,
+      "engagementRate": 97.44,
+      "avgSessionDuration": 48.1
+    },
+    {
+      "pagePath": "/dramatic-red-rim-light-cinematic-portrait",
+      "pageTitle": "Dramatic Red Rim-Light Cinematic Portrait",
+      "pageViews": 54,
+      "activeUsers": 39,
+      "sessions": 46,
+      "engagementRate": 82.61,
+      "avgSessionDuration": 84.2
+    },
+    {
+      "pagePath": "/ethereal-beachside-saree-portrait",
+      "pageTitle": "Ethereal Beachside Saree Portrait",
+      "pageViews": 54,
+      "activeUsers": 34,
+      "sessions": 41,
+      "engagementRate": 87.8,
+      "avgSessionDuration": 85
+    },
+    {
+      "pagePath": "/maharashtrian-wedding-look-couple-prompt-free",
+      "pageTitle": "Maharashtrian wedding look Couple Prompt Free",
+      "pageViews": 53,
+      "activeUsers": 36,
+      "sessions": 42,
+      "engagementRate": 78.57,
+      "avgSessionDuration": 76.4
+    },
+    {
+      "pagePath": "/minimalist-suede-editorial-portrait",
+      "pageTitle": "Minimalist Suede Editorial Portrait",
+      "pageViews": 53,
+      "activeUsers": 24,
+      "sessions": 34,
+      "engagementRate": 100,
+      "avgSessionDuration": 88.1
+    },
+    {
+      "pagePath": "/summer-mediterranean-style-portrait",
+      "pageTitle": "Summer Mediterranean Style Portrait",
+      "pageViews": 53,
+      "activeUsers": 38,
+      "sessions": 42,
+      "engagementRate": 92.86,
+      "avgSessionDuration": 73.1
+    },
+    {
+      "pagePath": "/ethereal-cliffside-editorial-portrait",
+      "pageTitle": "Ethereal Cliffside Editorial Portrait",
+      "pageViews": 52,
+      "activeUsers": 35,
+      "sessions": 42,
+      "engagementRate": 88.1,
+      "avgSessionDuration": 62
+    },
+    {
+      "pagePath": "/golden-hour-ethnic-portrait-photography",
+      "pageTitle": "Golden Hour Ethnic Portrait Photography",
+      "pageViews": 52,
+      "activeUsers": 36,
+      "sessions": 42,
+      "engagementRate": 92.86,
+      "avgSessionDuration": 122.2
+    },
+    {
+      "pagePath": "/punjabi-look-prompt-for-girl",
+      "pageTitle": "Punjabi look prompt for girl",
+      "pageViews": 52,
+      "activeUsers": 23,
+      "sessions": 36,
+      "engagementRate": 72.22,
+      "avgSessionDuration": 89.5
+    },
+    {
+      "pagePath": "/sun-kissed-meadow-radiance-portrait",
+      "pageTitle": "Sun-Kissed Meadow Radiance Portrait",
+      "pageViews": 51,
+      "activeUsers": 32,
+      "sessions": 41,
+      "engagementRate": 97.56,
+      "avgSessionDuration": 70.9
+    },
+    {
+      "pagePath": "/urban-aesthetic-luxury-car-portrait",
+      "pageTitle": "Urban Aesthetic Luxury Car Portrait",
+      "pageViews": 51,
+      "activeUsers": 37,
+      "sessions": 44,
+      "engagementRate": 93.18,
+      "avgSessionDuration": 88.2
+    },
+    {
+      "pagePath": "/urban-lifestyle-biker-portrait",
+      "pageTitle": "Urban Lifestyle Biker Portrait",
+      "pageViews": 51,
+      "activeUsers": 33,
+      "sessions": 38,
+      "engagementRate": 97.37,
+      "avgSessionDuration": 208.2
+    },
+    {
+      "pagePath": "/golden-hour-editorial-portrait-in-mustard-field",
+      "pageTitle": "Golden Hour Editorial Portrait in Mustard Field",
+      "pageViews": 50,
+      "activeUsers": 36,
+      "sessions": 42,
+      "engagementRate": 90.48,
+      "avgSessionDuration": 80.4
+    },
+    {
+      "pagePath": "/midnight-glow-portrait-photography",
+      "pageTitle": "Midnight Glow Portrait Photography",
+      "pageViews": 50,
+      "activeUsers": 39,
+      "sessions": 42,
+      "engagementRate": 97.62,
+      "avgSessionDuration": 58.4
+    },
+    {
+      "pagePath": "/neon-wave-mirror-selfie-portrait",
+      "pageTitle": "Neon wave mirror selfie portrait",
+      "pageViews": 50,
+      "activeUsers": 29,
+      "sessions": 36,
+      "engagementRate": 94.44,
+      "avgSessionDuration": 35
+    },
+    {
+      "pagePath": "/cinematic-minimalist-editorial-portrait",
+      "pageTitle": "Cinematic Minimalist Editorial Portrait",
+      "pageViews": 49,
+      "activeUsers": 27,
+      "sessions": 36,
+      "engagementRate": 100,
+      "avgSessionDuration": 151.7
+    },
+    {
+      "pagePath": "/cinematic-urban-editorial-poster",
+      "pageTitle": "Cinematic Urban Editorial Poster",
+      "pageViews": 49,
+      "activeUsers": 27,
+      "sessions": 37,
+      "engagementRate": 91.89,
+      "avgSessionDuration": 145.8
+    },
+    {
+      "pagePath": "/natural-garden-portrait-masterclass",
+      "pageTitle": "Natural Garden Portrait Masterclass",
+      "pageViews": 49,
+      "activeUsers": 32,
+      "sessions": 44,
+      "engagementRate": 90.91,
+      "avgSessionDuration": 57.9
+    },
+    {
+      "pagePath": "/sun-kissed-duo-romantic-heart-gesture-aesthetic",
+      "pageTitle": "Sun-Kissed Duo: Romantic Heart Gesture Aesthetic",
+      "pageViews": 49,
+      "activeUsers": 33,
+      "sessions": 38,
+      "engagementRate": 92.11,
+      "avgSessionDuration": 77.8
+    },
+    {
+      "pagePath": "/viral-instagram-trend-jida-rang-milde-ne-prompt",
+      "pageTitle": "Viral Instagram Trend Jida Rang Milde Ne Prompt",
+      "pageViews": 49,
+      "activeUsers": 30,
+      "sessions": 42,
+      "engagementRate": 92.86,
+      "avgSessionDuration": 104.3
+    },
+    {
+      "pagePath": "/cinematic-film-strip-vintage-noir-portrait",
+      "pageTitle": "Cinematic Film Strip Vintage Noir Portrait",
+      "pageViews": 48,
+      "activeUsers": 39,
+      "sessions": 41,
+      "engagementRate": 100,
+      "avgSessionDuration": 41
+    },
+    {
+      "pagePath": "/misty-mountain-travel-portrait",
+      "pageTitle": "Misty Mountain Travel Portrait",
+      "pageViews": 47,
+      "activeUsers": 35,
+      "sessions": 41,
+      "engagementRate": 95.12,
+      "avgSessionDuration": 93.8
+    },
+    {
+      "pagePath": "/nocturnal-portrait-aesthetic-urban-night-photography",
+      "pageTitle": "Nocturnal Portrait Aesthetic: Urban Night Photography",
+      "pageViews": 47,
+      "activeUsers": 33,
+      "sessions": 35,
+      "engagementRate": 97.14,
+      "avgSessionDuration": 104
+    },
+    {
+      "pagePath": "/sun-drenched-minimalism-the-golden-hour-portrait",
+      "pageTitle": "Sun-Drenched Minimalism: The Golden Hour Portrait",
+      "pageViews": 47,
+      "activeUsers": 37,
+      "sessions": 41,
+      "engagementRate": 97.56,
+      "avgSessionDuration": 53
+    },
+    {
+      "pagePath": "/cinematic-golden-hour-portraiture",
+      "pageTitle": "Cinematic Golden Hour Portraiture",
+      "pageViews": 46,
+      "activeUsers": 31,
+      "sessions": 39,
+      "engagementRate": 92.31,
+      "avgSessionDuration": 103
+    },
+    {
+      "pagePath": "/editorial-urban-portrait-with-bold-typography",
+      "pageTitle": "Editorial Urban Portrait with Bold Typography",
+      "pageViews": 46,
+      "activeUsers": 30,
+      "sessions": 34,
+      "engagementRate": 97.06,
+      "avgSessionDuration": 57.7
+    },
+    {
+      "pagePath": "/ethereal-lavender-portrait",
+      "pageTitle": "Ethereal Lavender Portrait",
+      "pageViews": 46,
+      "activeUsers": 30,
+      "sessions": 34,
+      "engagementRate": 97.06,
+      "avgSessionDuration": 52.9
+    },
+    {
+      "pagePath": "/golden-hour-meadow-muse-portrait",
+      "pageTitle": "Golden Hour Meadow Muse Portrait",
+      "pageViews": 46,
+      "activeUsers": 30,
+      "sessions": 34,
+      "engagementRate": 73.53,
+      "avgSessionDuration": 36.1
+    },
+    {
+      "pagePath": "/low-key-rim-lit-editorial-male-portrait",
+      "pageTitle": "Low-Key Rim Lit Editorial Male Portrait",
+      "pageViews": 46,
+      "activeUsers": 32,
+      "sessions": 37,
+      "engagementRate": 94.59,
+      "avgSessionDuration": 73.6
+    },
+    {
+      "pagePath": "/moonlit-solitude-cinematic-portrait",
+      "pageTitle": "Moonlit Solitude Cinematic Portrait",
+      "pageViews": 46,
+      "activeUsers": 31,
+      "sessions": 36,
+      "engagementRate": 97.22,
+      "avgSessionDuration": 40.6
+    },
+    {
+      "pagePath": "/sophisticated-mirror-selfie-portrait",
+      "pageTitle": "Sophisticated Mirror Selfie Portrait",
+      "pageViews": 46,
+      "activeUsers": 33,
+      "sessions": 36,
+      "engagementRate": 91.67,
+      "avgSessionDuration": 41.3
+    },
+    {
+      "pagePath": "/surreal-cinematic-dual-exposure-portrait",
+      "pageTitle": "Surreal Cinematic Dual-Exposure Portrait",
+      "pageViews": 46,
+      "activeUsers": 31,
+      "sessions": 38,
+      "engagementRate": 92.11,
+      "avgSessionDuration": 76.8
+    },
+    {
+      "pagePath": "/double-exposure-cinematic-motorcycle-portrait",
+      "pageTitle": "Double Exposure Cinematic Motorcycle Portrait",
+      "pageViews": 45,
+      "activeUsers": 31,
+      "sessions": 33,
+      "engagementRate": 96.97,
+      "avgSessionDuration": 46.2
+    },
+    {
+      "pagePath": "/south-indian-husband-and-wife-prompt-in-english",
+      "pageTitle": "South Indian husband and wife prompt in English",
+      "pageViews": 45,
+      "activeUsers": 26,
+      "sessions": 32,
+      "engagementRate": 87.5,
+      "avgSessionDuration": 91.5
+    },
+    {
+      "pagePath": "/trending-2027-chatgpt-photo-editing-prompt",
+      "pageTitle": "Trending 2027 ChatGPT Photo Editing Prompt",
+      "pageViews": 45,
+      "activeUsers": 23,
+      "sessions": 32,
+      "engagementRate": 81.25,
+      "avgSessionDuration": 102.9
+    },
+    {
+      "pagePath": "/creative-shadow-doodle-couple-portrait",
+      "pageTitle": "Creative Shadow Doodle Couple Portrait",
+      "pageViews": 44,
+      "activeUsers": 30,
+      "sessions": 37,
+      "engagementRate": 89.19,
+      "avgSessionDuration": 63.9
+    },
+    {
+      "pagePath": "/dramatic-dual-tone-studio-male-portrait",
+      "pageTitle": "Dramatic Dual-Tone Studio Male Portrait",
+      "pageViews": 44,
+      "activeUsers": 28,
+      "sessions": 33,
+      "engagementRate": 93.94,
+      "avgSessionDuration": 142
+    },
+    {
+      "pagePath": "/pubg-epic-battle-royale-throne-concept-poster",
+      "pageTitle": "PUBG Epic Battle Royale Throne Concept Poster",
+      "pageViews": 44,
+      "activeUsers": 25,
+      "sessions": 34,
+      "engagementRate": 97.06,
+      "avgSessionDuration": 140.2
+    },
+    {
+      "pagePath": "/serene-meadow-portrait-masterpiece",
+      "pageTitle": "Serene Meadow Portrait Masterpiece",
+      "pageViews": 44,
+      "activeUsers": 29,
+      "sessions": 33,
+      "engagementRate": 100,
+      "avgSessionDuration": 45.9
+    },
+    {
+      "pagePath": "/sun-kissed-river-voyager-photography",
+      "pageTitle": "Sun-Kissed River Voyager Photography",
+      "pageViews": 44,
+      "activeUsers": 25,
+      "sessions": 29,
+      "engagementRate": 96.55,
+      "avgSessionDuration": 65.7
+    },
+    {
+      "pagePath": "/vintage-editorial-saree-portrait-poster",
+      "pageTitle": "Vintage Editorial Saree Portrait Poster",
+      "pageViews": 44,
+      "activeUsers": 23,
+      "sessions": 27,
+      "engagementRate": 85.19,
+      "avgSessionDuration": 72.7
+    },
+    {
+      "pagePath": "/candid-atmospheric-contemplation",
+      "pageTitle": "Candid Atmospheric Contemplation",
+      "pageViews": 43,
+      "activeUsers": 20,
+      "sessions": 26,
+      "engagementRate": 96.15,
+      "avgSessionDuration": 66.7
+    },
+    {
+      "pagePath": "/dramatic-rim-lit-male-studio-portrait",
+      "pageTitle": "Dramatic Rim-Lit Male Studio Portrait",
+      "pageViews": 43,
+      "activeUsers": 27,
+      "sessions": 33,
+      "engagementRate": 93.94,
+      "avgSessionDuration": 48.1
+    },
+    {
+      "pagePath": "/dreamy-double-exposure-garden-portrait",
+      "pageTitle": "Dreamy Double-Exposure Garden Portrait",
+      "pageViews": 43,
+      "activeUsers": 30,
+      "sessions": 32,
+      "engagementRate": 100,
+      "avgSessionDuration": 144.3
+    },
+    {
+      "pagePath": "/cinematic-solitude-the-lone-traveler-portrait",
+      "pageTitle": "Cinematic Solitude: The Lone Traveler Portrait",
+      "pageViews": 42,
+      "activeUsers": 34,
+      "sessions": 38,
+      "engagementRate": 97.37,
+      "avgSessionDuration": 55.2
+    },
+    {
+      "pagePath": "/elegant-traditional-indian-saree-mirror-selfie",
+      "pageTitle": "Elegant Traditional Indian Saree Mirror Selfie",
+      "pageViews": 42,
+      "activeUsers": 31,
+      "sessions": 34,
+      "engagementRate": 82.35,
+      "avgSessionDuration": 86.7
+    },
+    {
+      "pagePath": "/ethereal-sunset-silhouette-portrait",
+      "pageTitle": "Ethereal Sunset Silhouette Portrait",
+      "pageViews": 42,
+      "activeUsers": 29,
+      "sessions": 32,
+      "engagementRate": 100,
+      "avgSessionDuration": 81.3
+    },
+    {
+      "pagePath": "/prismatic-light-portrait-masterclass",
+      "pageTitle": "Prismatic Light Portrait Masterclass",
+      "pageViews": 42,
+      "activeUsers": 29,
+      "sessions": 32,
+      "engagementRate": 100,
+      "avgSessionDuration": 121.4
+    },
+    {
+      "pagePath": "/dark-elegance-cinematic-supernatural-portrait",
+      "pageTitle": "Dark Elegance: Cinematic Supernatural Portrait",
+      "pageViews": 41,
+      "activeUsers": 25,
+      "sessions": 27,
+      "engagementRate": 100,
+      "avgSessionDuration": 107.6
+    },
+    {
+      "pagePath": "/editorial-urban-rider-portrait-prompt",
+      "pageTitle": "Editorial Urban Rider Portrait Prompt",
+      "pageViews": 41,
+      "activeUsers": 30,
+      "sessions": 35,
+      "engagementRate": 97.14,
+      "avgSessionDuration": 45.3
+    },
+    {
+      "pagePath": "/muslim-wedding-prompt-for-gemini",
+      "pageTitle": "Muslim Wedding Prompt For Gemini",
+      "pageViews": 41,
+      "activeUsers": 15,
+      "sessions": 24,
+      "engagementRate": 95.83,
+      "avgSessionDuration": 218.3
+    },
+    {
+      "pagePath": "/neon-rim-light-street-style-portrait",
+      "pageTitle": "Neon Rim-Light Street Style Portrait",
+      "pageViews": 41,
+      "activeUsers": 29,
+      "sessions": 36,
+      "engagementRate": 100,
+      "avgSessionDuration": 82.5
+    },
+    {
+      "pagePath": "/sukuna-prompt-for-chatgpt",
+      "pageTitle": "Sukuna Prompt For ChatGPT",
+      "pageViews": 41,
+      "activeUsers": 24,
+      "sessions": 32,
+      "engagementRate": 93.75,
+      "avgSessionDuration": 48.6
+    },
+    {
+      "pagePath": "/crescent-moon-rooftop-saree-portrait",
+      "pageTitle": "Crescent Moon Rooftop Saree Portrait",
+      "pageViews": 40,
+      "activeUsers": 24,
+      "sessions": 28,
+      "engagementRate": 96.43,
+      "avgSessionDuration": 92
+    },
+    {
+      "pagePath": "/elegant-midnight-saree-portrait",
+      "pageTitle": "Elegant Midnight Saree Portrait",
+      "pageViews": 40,
+      "activeUsers": 26,
+      "sessions": 29,
+      "engagementRate": 89.66,
+      "avgSessionDuration": 162.4
+    },
+    {
+      "pagePath": "/ethereal-golden-hour-portrait-collage",
+      "pageTitle": "Ethereal Golden Hour Portrait Collage",
+      "pageViews": 40,
+      "activeUsers": 27,
+      "sessions": 32,
+      "engagementRate": 100,
+      "avgSessionDuration": 92.9
+    },
+    {
+      "pagePath": "/golden-hour-desert-lifestyle-portrait",
+      "pageTitle": "Golden Hour Desert Lifestyle Portrait",
+      "pageViews": 40,
+      "activeUsers": 29,
+      "sessions": 32,
+      "engagementRate": 100,
+      "avgSessionDuration": 43.3
+    },
+    {
+      "pagePath": "/sun-dappled-natural-male-portraiture",
+      "pageTitle": "Sun-Dappled Natural Male Portraiture",
+      "pageViews": 40,
+      "activeUsers": 28,
+      "sessions": 32,
+      "engagementRate": 87.5,
+      "avgSessionDuration": 117.2
+    },
+    {
+      "pagePath": "/trending-paper-cutout-effect-prompt",
+      "pageTitle": "Trending Paper Cutout Effect Prompt",
+      "pageViews": 40,
+      "activeUsers": 11,
+      "sessions": 23,
+      "engagementRate": 100,
+      "avgSessionDuration": 52.3
+    },
+    {
+      "pagePath": "/ethereal-motion-ethnic-portraiture",
+      "pageTitle": "Ethereal Motion Ethnic Portraiture",
+      "pageViews": 39,
+      "activeUsers": 27,
+      "sessions": 30,
+      "engagementRate": 93.33,
+      "avgSessionDuration": 119.9
+    },
+    {
+      "pagePath": "/indian-girl-in-saare-gemini-prompt",
+      "pageTitle": "Indian Girl in Saare Gemini Prompt",
+      "pageViews": 39,
+      "activeUsers": 24,
+      "sessions": 30,
+      "engagementRate": 76.67,
+      "avgSessionDuration": 84.8
+    },
+    {
+      "pagePath": "/minimalist-streetwear-editorial-photography",
+      "pageTitle": "Minimalist Streetwear Editorial Photography",
+      "pageViews": 39,
+      "activeUsers": 27,
+      "sessions": 34,
+      "engagementRate": 88.24,
+      "avgSessionDuration": 88.2
+    },
+    {
+      "pagePath": "/prompt-for-pahadi-look-for-girl",
+      "pageTitle": "Prompt for Pahadi look for girl",
+      "pageViews": 39,
+      "activeUsers": 21,
+      "sessions": 25,
+      "engagementRate": 92,
+      "avgSessionDuration": 76.7
+    },
+    {
+      "pagePath": "/serene-mountain-lookout-portrait",
+      "pageTitle": "Serene Mountain Lookout Portrait",
+      "pageViews": 39,
+      "activeUsers": 29,
+      "sessions": 31,
+      "engagementRate": 100,
+      "avgSessionDuration": 59.2
+    },
+    {
+      "pagePath": "/coastal-sophistication-modern-summer-editorial",
+      "pageTitle": "Coastal Sophistication: Modern Summer Editorial",
+      "pageViews": 38,
+      "activeUsers": 30,
+      "sessions": 30,
+      "engagementRate": 100,
+      "avgSessionDuration": 114
+    },
+    {
+      "pagePath": "/ethereal-south-asian-bridal-editorial-collection",
+      "pageTitle": "Ethereal South Asian Bridal Editorial Collection",
+      "pageViews": 38,
+      "activeUsers": 21,
+      "sessions": 29,
+      "engagementRate": 93.1,
+      "avgSessionDuration": 46
+    },
+    {
+      "pagePath": "/prompt-seen-girl-prompt",
+      "pageTitle": "prompt seen girl prompt",
+      "pageViews": 38,
+      "activeUsers": 20,
+      "sessions": 27,
+      "engagementRate": 100,
+      "avgSessionDuration": 80.5
+    },
+    {
+      "pagePath": "/urban-streetwear-casual-suv-portrait",
+      "pageTitle": "Urban Streetwear Casual SUV Portrait",
+      "pageViews": 38,
+      "activeUsers": 26,
+      "sessions": 35,
+      "engagementRate": 85.71,
+      "avgSessionDuration": 49.5
+    },
+    {
+      "pagePath": "/1990s-nostalgic-cinematic-portrait",
+      "pageTitle": "1990s Nostalgic Cinematic Portrait",
+      "pageViews": 37,
+      "activeUsers": 28,
+      "sessions": 33,
+      "engagementRate": 90.91,
+      "avgSessionDuration": 49.2
+    },
+    {
+      "pagePath": "/aesthetic-lifestyle-editorial-collage",
+      "pageTitle": "Aesthetic Lifestyle Editorial Collage",
+      "pageViews": 37,
+      "activeUsers": 24,
+      "sessions": 27,
+      "engagementRate": 92.59,
+      "avgSessionDuration": 58.6
+    },
+    {
+      "pagePath": "/candid-nighttime-connection-portrait",
+      "pageTitle": "Candid Nighttime Connection Portrait",
+      "pageViews": 37,
+      "activeUsers": 26,
+      "sessions": 33,
+      "engagementRate": 84.85,
+      "avgSessionDuration": 71.2
+    },
+    {
+      "pagePath": "/ethereal-floral-portrait-with-floating-butterflies",
+      "pageTitle": "Ethereal Floral Portrait with Floating Butterflies",
+      "pageViews": 37,
+      "activeUsers": 13,
+      "sessions": 22,
+      "engagementRate": 100,
+      "avgSessionDuration": 53.2
+    },
+    {
+      "pagePath": "/ethereal-multi-panel-butterfly-portrait-aesthetic",
+      "pageTitle": "Ethereal Multi-Panel Butterfly Portrait Aesthetic",
+      "pageViews": 37,
+      "activeUsers": 25,
+      "sessions": 29,
+      "engagementRate": 96.55,
+      "avgSessionDuration": 74.8
+    },
+    {
+      "pagePath": "/golden-hour-desert-luxury-portrait",
+      "pageTitle": "Golden Hour Desert Luxury Portrait",
+      "pageViews": 37,
+      "activeUsers": 26,
+      "sessions": 28,
+      "engagementRate": 96.43,
+      "avgSessionDuration": 123.6
+    },
+    {
+      "pagePath": "/minimalist-layered-papercraft-desert-portrait",
+      "pageTitle": "Minimalist Layered Papercraft Desert Portrait",
+      "pageViews": 37,
+      "activeUsers": 18,
+      "sessions": 25,
+      "engagementRate": 80,
+      "avgSessionDuration": 56.7
+    },
+    {
+      "pagePath": "/trending-bike-prompt-for-boy",
+      "pageTitle": "Trending Bike Prompt For Boy",
+      "pageViews": 37,
+      "activeUsers": 23,
+      "sessions": 29,
+      "engagementRate": 93.1,
+      "avgSessionDuration": 40.2
+    },
+    {
+      "pagePath": "/alpine-solitude-editorial-portrait",
+      "pageTitle": "Alpine Solitude Editorial Portrait",
+      "pageViews": 36,
+      "activeUsers": 28,
+      "sessions": 33,
+      "engagementRate": 93.94,
+      "avgSessionDuration": 64.7
+    },
+    {
+      "pagePath": "/boy-aesthetic-photo-prompt-for-gemini",
+      "pageTitle": "Boy Aesthetic Photo Prompt For Gemini",
+      "pageViews": 36,
+      "activeUsers": 20,
+      "sessions": 27,
+      "engagementRate": 100,
+      "avgSessionDuration": 153.6
+    },
+    {
+      "pagePath": "/cinematic-golden-hour-portrait-in-art-gallery",
+      "pageTitle": "Cinematic Golden Hour Portrait in Art Gallery",
+      "pageViews": 36,
+      "activeUsers": 28,
+      "sessions": 32,
+      "engagementRate": 87.5,
+      "avgSessionDuration": 43.5
+    },
+    {
+      "pagePath": "/ethereal-crimson-floral-portrait",
+      "pageTitle": "Ethereal Crimson Floral Portrait",
+      "pageViews": 36,
+      "activeUsers": 24,
+      "sessions": 25,
+      "engagementRate": 96,
+      "avgSessionDuration": 50.9
+    },
+    {
+      "pagePath": "/ethereal-forest-muse-portrait",
+      "pageTitle": "Ethereal Forest Muse Portrait",
+      "pageViews": 36,
+      "activeUsers": 30,
+      "sessions": 32,
+      "engagementRate": 100,
+      "avgSessionDuration": 62.1
+    },
+    {
+      "pagePath": "/gemini-beach-photo-prompt",
+      "pageTitle": "Gemini Beach Photo Prompt",
+      "pageViews": 36,
+      "activeUsers": 17,
+      "sessions": 26,
+      "engagementRate": 96.15,
+      "avgSessionDuration": 51.5
+    },
+    {
+      "pagePath": "/neon-wave-mirror-selfie-portrait",
+      "pageTitle": "Neon Wave Mirror Selfie Portrait",
+      "pageViews": 36,
+      "activeUsers": 23,
+      "sessions": 27,
+      "engagementRate": 81.48,
+      "avgSessionDuration": 39.5
+    },
+    {
+      "pagePath": "/sun-drenched-lotus-lake-portrait",
+      "pageTitle": "Sun-Drenched Lotus Lake Portrait",
+      "pageViews": 36,
+      "activeUsers": 23,
+      "sessions": 25,
+      "engagementRate": 100,
+      "avgSessionDuration": 116
+    },
+    {
+      "pagePath": "/surveillance-hud-cinematic-portrait",
+      "pageTitle": "Surveillance HUD Cinematic Portrait",
+      "pageViews": 36,
+      "activeUsers": 28,
+      "sessions": 32,
+      "engagementRate": 81.25,
+      "avgSessionDuration": 96.7
+    },
+    {
+      "pagePath": "/viral-instagram-trending-boys-aura-farming-ai-video-editing-prompt",
+      "pageTitle": "Viral Instagram Trending Boys Aura Farming Ai Video Editing Prompt",
+      "pageViews": 36,
+      "activeUsers": 8,
+      "sessions": 18,
+      "engagementRate": 88.89,
+      "avgSessionDuration": 63
+    },
+    {
+      "pagePath": "/",
+      "pageTitle": "(not set)",
+      "pageViews": 35,
+      "activeUsers": 48,
+      "sessions": 65,
+      "engagementRate": 100,
+      "avgSessionDuration": 83.1
+    },
+    {
+      "pagePath": "/1980s-vintage-studio-portrait",
+      "pageTitle": "1980s Vintage Studio Portrait",
+      "pageViews": 35,
+      "activeUsers": 27,
+      "sessions": 31,
+      "engagementRate": 96.77,
+      "avgSessionDuration": 83.4
+    },
+    {
+      "pagePath": "/candid-romantic-couple-heart-gesture-portrait",
+      "pageTitle": "Candid Romantic Couple Heart Gesture Portrait",
+      "pageViews": 35,
+      "activeUsers": 24,
+      "sessions": 26,
+      "engagementRate": 100,
+      "avgSessionDuration": 136.2
+    },
+    {
+      "pagePath": "/himalayan-ethnic-elegance-portrait",
+      "pageTitle": "Himalayan Ethnic Elegance Portrait",
+      "pageViews": 35,
+      "activeUsers": 24,
+      "sessions": 30,
+      "engagementRate": 80,
+      "avgSessionDuration": 45.4
+    },
+    {
+      "pagePath": "/hyper-realistic-gym-fitness-selfie-portrait",
+      "pageTitle": "Hyper-Realistic Gym Fitness Selfie Portrait",
+      "pageViews": 35,
+      "activeUsers": 23,
+      "sessions": 27,
+      "engagementRate": 92.59,
+      "avgSessionDuration": 182.2
+    },
+    {
+      "pagePath": "/indian-wedding-couple-prompts-free",
+      "pageTitle": "Indian Wedding Couple Prompts Free",
+      "pageViews": 35,
+      "activeUsers": 13,
+      "sessions": 21,
+      "engagementRate": 90.48,
+      "avgSessionDuration": 150.9
+    },
+    {
+      "pagePath": "/indian-woman-in-blue-saree-with-cherry-blossoms",
+      "pageTitle": "Indian Woman in Blue Saree with Cherry Blossoms",
+      "pageViews": 35,
+      "activeUsers": 31,
+      "sessions": 34,
+      "engagementRate": 76.47,
+      "avgSessionDuration": 68.5
+    },
+    {
+      "pagePath": "/liquid-paint-fusion-portraiture",
+      "pageTitle": "Liquid Paint Fusion Portraiture",
+      "pageViews": 35,
+      "activeUsers": 27,
+      "sessions": 29,
+      "engagementRate": 96.55,
+      "avgSessionDuration": 144
+    },
+    {
+      "pagePath": "/natural-outdoor-portrait-with-creamy-bokeh",
+      "pageTitle": "Natural Outdoor Portrait with Creamy Bokeh",
+      "pageViews": 35,
+      "activeUsers": 22,
+      "sessions": 25,
+      "engagementRate": 92,
+      "avgSessionDuration": 73.7
+    },
+    {
+      "pagePath": "/urban-lifestyle-professional-rider-portrait",
+      "pageTitle": "Urban Lifestyle Professional Rider Portrait",
+      "pageViews": 35,
+      "activeUsers": 29,
+      "sessions": 34,
+      "engagementRate": 94.12,
+      "avgSessionDuration": 78.2
+    },
+    {
+      "pagePath": "/urban-motion-editorial-portrait",
+      "pageTitle": "Urban Motion Editorial Portrait",
+      "pageViews": 35,
+      "activeUsers": 21,
+      "sessions": 24,
+      "engagementRate": 100,
+      "avgSessionDuration": 58
+    },
+    {
+      "pagePath": "/authentic-nighttime-couple-portrait",
+      "pageTitle": "Authentic Nighttime Couple Portrait",
+      "pageViews": 34,
+      "activeUsers": 27,
+      "sessions": 29,
+      "engagementRate": 100,
+      "avgSessionDuration": 60.3
+    },
+    {
+      "pagePath": "/enchanted-moonlight-vista-romantic-couple-portrait",
+      "pageTitle": "Enchanted Moonlight Vista Romantic Couple Portrait",
+      "pageViews": 34,
+      "activeUsers": 22,
+      "sessions": 26,
+      "engagementRate": 96.15,
+      "avgSessionDuration": 34.3
+    },
+    {
+      "pagePath": "/ethereal-garden-editorial-portrait",
+      "pageTitle": "Ethereal Garden Editorial Portrait",
+      "pageViews": 34,
+      "activeUsers": 17,
+      "sessions": 24,
+      "engagementRate": 87.5,
+      "avgSessionDuration": 39.8
+    },
+    {
+      "pagePath": "/ethereal-golden-hour-portraiture",
+      "pageTitle": "Ethereal Golden Hour Portraiture",
+      "pageViews": 34,
+      "activeUsers": 21,
+      "sessions": 24,
+      "engagementRate": 95.83,
+      "avgSessionDuration": 51.2
+    },
+    {
+      "pagePath": "/master-of-elements-cinematic-fire-manipulator-portrait",
+      "pageTitle": "Master of Elements: Cinematic Fire Manipulator Portrait",
+      "pageViews": 34,
+      "activeUsers": 24,
+      "sessions": 27,
+      "engagementRate": 88.89,
+      "avgSessionDuration": 180.6
+    },
+    {
+      "pagePath": "/minimalist-streetwear-editorial-portrait",
+      "pageTitle": "Minimalist Streetwear Editorial Portrait",
+      "pageViews": 34,
+      "activeUsers": 25,
+      "sessions": 32,
+      "engagementRate": 68.75,
+      "avgSessionDuration": 114
+    },
+    {
+      "pagePath": "/naturalistic-male-portrait-in-vibrant-grasslands",
+      "pageTitle": "Naturalistic Male Portrait in Vibrant Grasslands",
+      "pageViews": 34,
+      "activeUsers": 21,
+      "sessions": 25,
+      "engagementRate": 92,
+      "avgSessionDuration": 43.6
+    },
+    {
+      "pagePath": "/romantic-polaroids-aesthetic-collage",
+      "pageTitle": "Romantic Polaroids Aesthetic Collage",
+      "pageViews": 34,
+      "activeUsers": 23,
+      "sessions": 29,
+      "engagementRate": 55.17,
+      "avgSessionDuration": 15.4
+    },
+    {
+      "pagePath": "/cinematic-demon-slayer-anime-cosplay-portrait",
+      "pageTitle": "Cinematic Demon Slayer Anime Cosplay Portrait",
+      "pageViews": 33,
+      "activeUsers": 17,
+      "sessions": 23,
+      "engagementRate": 95.65,
+      "avgSessionDuration": 61
+    },
+    {
+      "pagePath": "/golden-hour-park-reading-portrait",
+      "pageTitle": "Golden Hour Park Reading Portrait",
+      "pageViews": 33,
+      "activeUsers": 23,
+      "sessions": 28,
+      "engagementRate": 89.29,
+      "avgSessionDuration": 54.7
+    },
+    {
+      "pagePath": "/indian-girl-in-saree-chatgpt-prompt",
+      "pageTitle": "Indian girl in Saree ChatGPT Prompt",
+      "pageViews": 33,
+      "activeUsers": 16,
+      "sessions": 21,
+      "engagementRate": 95.24,
+      "avgSessionDuration": 105.3
+    },
+    {
+      "pagePath": "/romantic-sunset-waterfront-portrait",
+      "pageTitle": "Romantic Sunset Waterfront Portrait",
+      "pageViews": 33,
+      "activeUsers": 24,
+      "sessions": 25,
+      "engagementRate": 100,
+      "avgSessionDuration": 159.7
+    },
+    {
+      "pagePath": "/sun-drenched-floral-portrait-masterpiece",
+      "pageTitle": "Sun-Drenched Floral Portrait Masterpiece",
+      "pageViews": 33,
+      "activeUsers": 20,
+      "sessions": 25,
+      "engagementRate": 96,
+      "avgSessionDuration": 99.9
+    },
+    {
+      "pagePath": "/urban-street-style-editorial-portrait",
+      "pageTitle": "Urban Street Style Editorial Portrait",
+      "pageViews": 33,
+      "activeUsers": 24,
+      "sessions": 28,
+      "engagementRate": 89.29,
+      "avgSessionDuration": 52.9
+    },
+    {
+      "pagePath": "/cinematic-lighter-flame-portrait",
+      "pageTitle": "Cinematic Lighter Flame Portrait",
+      "pageViews": 32,
+      "activeUsers": 23,
+      "sessions": 26,
+      "engagementRate": 96.15,
+      "avgSessionDuration": 72.9
+    },
+    {
+      "pagePath": "/ethereal-romance-cinematic-couple-portrait-in-sakura-spring",
+      "pageTitle": "Ethereal Romance: Cinematic Couple Portrait in Sakura Spring",
+      "pageViews": 32,
+      "activeUsers": 24,
+      "sessions": 26,
+      "engagementRate": 88.46,
+      "avgSessionDuration": 116.5
+    },
+    {
+      "pagePath": "/professional-studio-portrait-the-inviting-gesture",
+      "pageTitle": "Professional Studio Portrait: The Inviting Gesture",
+      "pageViews": 32,
+      "activeUsers": 25,
+      "sessions": 28,
+      "engagementRate": 92.86,
+      "avgSessionDuration": 56.5
+    },
+    {
+      "pagePath": "/sun-drenched-editorial-portrait-in-cotton-fields",
+      "pageTitle": "Sun-Drenched Editorial Portrait in Cotton Fields",
+      "pageViews": 32,
+      "activeUsers": 24,
+      "sessions": 29,
+      "engagementRate": 89.66,
+      "avgSessionDuration": 50.9
+    },
+    {
+      "pagePath": "/contact",
+      "pageTitle": "Trending Copy Paste Photo Prompts",
+      "pageViews": 31,
+      "activeUsers": 8,
+      "sessions": 19,
+      "engagementRate": 89.47,
+      "avgSessionDuration": 22.9
+    },
+    {
+      "pagePath": "/editorial-minimalist-mens-lifestyle-portrait",
+      "pageTitle": "Editorial Minimalist Men's Lifestyle Portrait",
+      "pageViews": 31,
+      "activeUsers": 24,
+      "sessions": 25,
+      "engagementRate": 100,
+      "avgSessionDuration": 147.9
+    },
+    {
+      "pagePath": "/ethereal-autumn-field-cinematic-portrait",
+      "pageTitle": "Prompt Not Found | Trending Copy Paste Photo Prompts",
+      "pageViews": 31,
+      "activeUsers": 25,
+      "sessions": 29,
+      "engagementRate": 79.31,
+      "avgSessionDuration": 68.9
+    },
+    {
+      "pagePath": "/minimalist-colorblock-menswear-lookbook",
+      "pageTitle": "Minimalist Colorblock Menswear Lookbook",
+      "pageViews": 31,
+      "activeUsers": 25,
+      "sessions": 28,
+      "engagementRate": 92.86,
+      "avgSessionDuration": 133.9
+    },
+    {
+      "pagePath": "/surreal-cinematic-chronos-portrait",
+      "pageTitle": "Surreal Cinematic Chronos Portrait",
+      "pageViews": 31,
+      "activeUsers": 24,
+      "sessions": 25,
+      "engagementRate": 100,
+      "avgSessionDuration": 135.9
+    },
+    {
+      "pagePath": "/cinematic-motion-blur-editorial-portrait",
+      "pageTitle": "Cinematic Motion Blur Editorial Portrait",
+      "pageViews": 30,
+      "activeUsers": 21,
+      "sessions": 23,
+      "engagementRate": 100,
+      "avgSessionDuration": 127.2
+    },
+    {
+      "pagePath": "/double-exposure-ink-splatter-fashion-portrait",
+      "pageTitle": "Double Exposure Ink Splatter Fashion Portrait",
+      "pageViews": 30,
+      "activeUsers": 21,
+      "sessions": 23,
+      "engagementRate": 100,
+      "avgSessionDuration": 139
+    },
+    {
+      "pagePath": "/ethereal-lavender-ethnic-portraiture",
+      "pageTitle": "Ethereal Lavender Ethnic Portraiture",
+      "pageViews": 30,
+      "activeUsers": 25,
+      "sessions": 27,
+      "engagementRate": 85.19,
+      "avgSessionDuration": 36.1
+    },
+    {
+      "pagePath": "/golden-hour-aesthetic-lifestyle-portrait-trio",
+      "pageTitle": "Golden Hour Aesthetic Lifestyle Portrait Trio",
+      "pageViews": 30,
+      "activeUsers": 18,
+      "sessions": 23,
+      "engagementRate": 100,
+      "avgSessionDuration": 69.9
+    },
+    {
+      "pagePath": "/low-angle-surreal-nature-perspective",
+      "pageTitle": "Low-Angle Surreal Nature Perspective",
+      "pageViews": 30,
+      "activeUsers": 19,
+      "sessions": 25,
+      "engagementRate": 96,
+      "avgSessionDuration": 39.3
+    },
+    {
+      "pagePath": "/luxury-automotive-lifestyle-portrait",
+      "pageTitle": "Luxury Automotive Lifestyle Portrait",
+      "pageViews": 30,
+      "activeUsers": 21,
+      "sessions": 24,
+      "engagementRate": 83.33,
+      "avgSessionDuration": 43.9
+    },
+    {
+      "pagePath": "/luxury-editorial-portrait-with-exotic-wildlife",
+      "pageTitle": "Luxury Editorial Portrait with Exotic Wildlife",
+      "pageViews": 30,
+      "activeUsers": 19,
+      "sessions": 21,
+      "engagementRate": 100,
+      "avgSessionDuration": 70.3
+    },
+    {
+      "pagePath": "/luxury-lifestyle-portrait-the-modern-professional",
+      "pageTitle": "Luxury Lifestyle Portrait: The Modern Professional",
+      "pageViews": 30,
+      "activeUsers": 24,
+      "sessions": 28,
+      "engagementRate": 100,
+      "avgSessionDuration": 73.4
+    },
+    {
+      "pagePath": "/minimalist-studio-male-editorial-portrait",
+      "pageTitle": "Minimalist Studio Male Editorial Portrait",
+      "pageViews": 30,
+      "activeUsers": 20,
+      "sessions": 26,
+      "engagementRate": 100,
+      "avgSessionDuration": 67.8
+    },
+    {
+      "pagePath": "/surreal-vortex-portrait-photography",
+      "pageTitle": "Surreal Vortex Portrait Photography",
+      "pageViews": 30,
+      "activeUsers": 23,
+      "sessions": 28,
+      "engagementRate": 100,
+      "avgSessionDuration": 109.6
+    },
+    {
+      "pagePath": "/cinematic-noir-mirror-selfie-portrait",
+      "pageTitle": "Cinematic Noir Mirror Selfie Portrait",
+      "pageViews": 29,
+      "activeUsers": 17,
+      "sessions": 20,
+      "engagementRate": 90,
+      "avgSessionDuration": 123.4
+    },
+    {
+      "pagePath": "/cinematic-rim-lit-male-editorial-portrait",
+      "pageTitle": "Cinematic Rim-Lit Male Editorial Portrait",
+      "pageViews": 29,
+      "activeUsers": 24,
+      "sessions": 24,
+      "engagementRate": 100,
+      "avgSessionDuration": 136.9
+    },
+    {
+      "pagePath": "/editorial-indian-saree-portrait-collage-with-social-media-frame",
+      "pageTitle": "Editorial Indian Saree Portrait Collage with Social Media Frame",
+      "pageViews": 29,
+      "activeUsers": 16,
+      "sessions": 20,
+      "engagementRate": 95,
+      "avgSessionDuration": 36.5
+    },
+    {
+      "pagePath": "/ethereal-wheat-field-cinematic-portrait",
+      "pageTitle": "Ethereal Wheat Field Cinematic Portrait",
+      "pageViews": 29,
+      "activeUsers": 25,
+      "sessions": 25,
+      "engagementRate": 100,
+      "avgSessionDuration": 37.6
+    },
+    {
+      "pagePath": "/high-contrast-monochrome-portrait-on-crimson-backdrop",
+      "pageTitle": "High-Contrast Monochrome Portrait on Crimson Backdrop",
+      "pageViews": 29,
+      "activeUsers": 17,
+      "sessions": 22,
+      "engagementRate": 86.36,
+      "avgSessionDuration": 147.2
+    },
+    {
+      "pagePath": "/minimalist-chic-mirror-selfie-portrait",
+      "pageTitle": "Minimalist Chic Mirror Selfie Portrait",
+      "pageViews": 29,
+      "activeUsers": 15,
+      "sessions": 18,
+      "engagementRate": 100,
+      "avgSessionDuration": 85.8
+    },
+    {
+      "pagePath": "/minimalist-high-fashion-editorial-studio-portrait",
+      "pageTitle": "Minimalist High-Fashion Editorial Studio Portrait",
+      "pageViews": 29,
+      "activeUsers": 16,
+      "sessions": 22,
+      "engagementRate": 100,
+      "avgSessionDuration": 70.5
+    },
+    {
+      "pagePath": "/nostalgic-1990s-south-asian-portraiture",
+      "pageTitle": "Nostalgic 1990s South Asian Portraiture",
+      "pageViews": 29,
+      "activeUsers": 25,
+      "sessions": 27,
+      "engagementRate": 88.89,
+      "avgSessionDuration": 78.5
+    },
+    {
+      "pagePath": "/scenic-lakeside-off-road-adventure-thar-portrait",
+      "pageTitle": "Scenic Lakeside Off-Road Adventure Thar Portrait",
+      "pageViews": 29,
+      "activeUsers": 21,
+      "sessions": 23,
+      "engagementRate": 100,
+      "avgSessionDuration": 153.9
+    },
+    {
+      "pagePath": "/sunlit-meadow-editorial-portrait",
+      "pageTitle": "Sunlit Meadow Editorial Portrait",
+      "pageViews": 29,
+      "activeUsers": 23,
+      "sessions": 24,
+      "engagementRate": 100,
+      "avgSessionDuration": 114.5
+    },
+    {
+      "pagePath": "/trendy-monochrome-collage-mirror-selfie-portrait",
+      "pageTitle": "Trendy Monochrome Collage Mirror Selfie Portrait",
+      "pageViews": 29,
+      "activeUsers": 26,
+      "sessions": 28,
+      "engagementRate": 92.86,
+      "avgSessionDuration": 79.4
+    },
+    {
+      "pagePath": "/urban-streetwear-mirror-selfie-aesthetic",
+      "pageTitle": "Urban Streetwear Mirror Selfie Aesthetic",
+      "pageViews": 29,
+      "activeUsers": 21,
+      "sessions": 24,
+      "engagementRate": 95.83,
+      "avgSessionDuration": 96.1
+    },
+    {
+      "pagePath": "/alpine-adventure-lifestyle-portrait",
+      "pageTitle": "Alpine Adventure Lifestyle Portrait",
+      "pageViews": 28,
+      "activeUsers": 22,
+      "sessions": 23,
+      "engagementRate": 100,
+      "avgSessionDuration": 91.6
+    },
+    {
+      "pagePath": "/ethereal-spring-serenity-portrait",
+      "pageTitle": "Ethereal Spring Serenity Portrait",
+      "pageViews": 28,
+      "activeUsers": 20,
+      "sessions": 22,
+      "engagementRate": 95.45,
+      "avgSessionDuration": 202.4
+    },
+    {
+      "pagePath": "/green-ballpoint-pen-notebook-portrait-sketch-prompt",
+      "pageTitle": "Green Ballpoint Pen Notebook Portrait Sketch Prompt",
+      "pageViews": 28,
+      "activeUsers": 17,
+      "sessions": 22,
+      "engagementRate": 77.27,
+      "avgSessionDuration": 34.9
+    },
+    {
+      "pagePath": "/minimalist-high-angle-fashion-portrait",
+      "pageTitle": "Minimalist High-Angle Fashion Portrait",
+      "pageViews": 28,
+      "activeUsers": 17,
+      "sessions": 20,
+      "engagementRate": 100,
+      "avgSessionDuration": 52.6
+    },
+    {
+      "pagePath": "/pahadi-look-prompt-chatgpt-copy-and-paste",
+      "pageTitle": "Pahadi look Prompt chatgpt copy and paste",
+      "pageViews": 28,
+      "activeUsers": 16,
+      "sessions": 19,
+      "engagementRate": 78.95,
+      "avgSessionDuration": 48.1
+    },
+    {
+      "pagePath": "/pubg-gemini-prompt",
+      "pageTitle": "PUBG Gemini Prompt",
+      "pageViews": 28,
+      "activeUsers": 12,
+      "sessions": 18,
+      "engagementRate": 100,
+      "avgSessionDuration": 37.5
+    },
+    {
+      "pagePath": "/rugged-adventure-explorer-portrait",
+      "pageTitle": "Rugged Adventure Explorer Portrait",
+      "pageViews": 28,
+      "activeUsers": 22,
+      "sessions": 22,
+      "engagementRate": 100,
+      "avgSessionDuration": 70
+    },
+    {
+      "pagePath": "/streetwear-studio-editorial-on-red-plinth",
+      "pageTitle": "Streetwear Studio Editorial on Red Plinth",
+      "pageViews": 28,
+      "activeUsers": 15,
+      "sessions": 24,
+      "engagementRate": 79.17,
+      "avgSessionDuration": 86.1
+    },
+    {
+      "pagePath": "/elegant-minimalist-indian-fashion-portrait",
+      "pageTitle": "Elegant Minimalist Indian Fashion Portrait",
+      "pageViews": 27,
+      "activeUsers": 17,
+      "sessions": 17,
+      "engagementRate": 100,
+      "avgSessionDuration": 117.7
+    },
+    {
+      "pagePath": "/golden-hour-silhouette-photographer-portrait",
+      "pageTitle": "Golden Hour Silhouette Photographer Portrait",
+      "pageViews": 27,
+      "activeUsers": 19,
+      "sessions": 23,
+      "engagementRate": 91.3,
+      "avgSessionDuration": 49.4
+    },
+    {
+      "pagePath": "/greyscale-gemini-prompt-for-boys",
+      "pageTitle": "Greyscale Gemini Prompt For Boys",
+      "pageViews": 27,
+      "activeUsers": 19,
+      "sessions": 21,
+      "engagementRate": 100,
+      "avgSessionDuration": 41.4
+    },
+    {
+      "pagePath": "/minimalist-editorial-portrait-with-bold-typography",
+      "pageTitle": "Minimalist Editorial Portrait with Bold Typography",
+      "pageViews": 27,
+      "activeUsers": 20,
+      "sessions": 24,
+      "engagementRate": 100,
+      "avgSessionDuration": 33.6
+    },
+    {
+      "pagePath": "/mirror-selfie-prompt-gemini",
+      "pageTitle": "mirror selfie prompt gemini",
+      "pageViews": 27,
+      "activeUsers": 14,
+      "sessions": 22,
+      "engagementRate": 95.45,
+      "avgSessionDuration": 189
+    }
+  ],
+  "countries": [
+    {
+      "key": "India",
+      "sessions": 10490,
+      "activeUsers": 6538,
+      "pageViews": 34534
+    },
+    {
+      "key": "United States",
+      "sessions": 108,
+      "activeUsers": 108,
+      "pageViews": 103
+    },
+    {
+      "key": "United Arab Emirates",
+      "sessions": 73,
+      "activeUsers": 46,
+      "pageViews": 244
+    },
+    {
+      "key": "Saudi Arabia",
+      "sessions": 61,
+      "activeUsers": 26,
+      "pageViews": 146
+    },
+    {
+      "key": "Sri Lanka",
+      "sessions": 28,
+      "activeUsers": 22,
+      "pageViews": 53
+    },
+    {
+      "key": "Pakistan",
+      "sessions": 25,
+      "activeUsers": 25,
+      "pageViews": 39
+    },
+    {
+      "key": "Germany",
+      "sessions": 17,
+      "activeUsers": 15,
+      "pageViews": 26
+    },
+    {
+      "key": "Netherlands",
+      "sessions": 17,
+      "activeUsers": 15,
+      "pageViews": 20
+    },
+    {
+      "key": "China",
+      "sessions": 16,
+      "activeUsers": 16,
+      "pageViews": 16
+    },
+    {
+      "key": "France",
+      "sessions": 15,
+      "activeUsers": 15,
+      "pageViews": 15
+    },
+    {
+      "key": "Bangladesh",
+      "sessions": 14,
+      "activeUsers": 13,
+      "pageViews": 22
+    },
+    {
+      "key": "Kuwait",
+      "sessions": 14,
+      "activeUsers": 10,
+      "pageViews": 36
+    },
+    {
+      "key": "Singapore",
+      "sessions": 13,
+      "activeUsers": 9,
+      "pageViews": 27
+    },
+    {
+      "key": "Poland",
+      "sessions": 12,
+      "activeUsers": 12,
+      "pageViews": 12
+    },
+    {
+      "key": "Qatar",
+      "sessions": 9,
+      "activeUsers": 9,
+      "pageViews": 20
+    },
+    {
+      "key": "Oman",
+      "sessions": 8,
+      "activeUsers": 6,
+      "pageViews": 17
+    },
+    {
+      "key": "Indonesia",
+      "sessions": 7,
+      "activeUsers": 7,
+      "pageViews": 7
+    },
+    {
+      "key": "Brazil",
+      "sessions": 5,
+      "activeUsers": 5,
+      "pageViews": 6
+    },
+    {
+      "key": "Canada",
+      "sessions": 5,
+      "activeUsers": 5,
+      "pageViews": 5
+    },
+    {
+      "key": "Malaysia",
+      "sessions": 5,
+      "activeUsers": 5,
+      "pageViews": 5
+    },
+    {
+      "key": "United Kingdom",
+      "sessions": 5,
+      "activeUsers": 5,
+      "pageViews": 5
+    },
+    {
+      "key": "Armenia",
+      "sessions": 4,
+      "activeUsers": 3,
+      "pageViews": 4
+    },
+    {
+      "key": "Ireland",
+      "sessions": 4,
+      "activeUsers": 4,
+      "pageViews": 4
+    },
+    {
+      "key": "Taiwan",
+      "sessions": 4,
+      "activeUsers": 4,
+      "pageViews": 4
+    },
+    {
+      "key": "Egypt",
+      "sessions": 3,
+      "activeUsers": 3,
+      "pageViews": 12
+    },
+    {
+      "key": "Romania",
+      "sessions": 3,
+      "activeUsers": 1,
+      "pageViews": 9
+    },
+    {
+      "key": "South Korea",
+      "sessions": 3,
+      "activeUsers": 3,
+      "pageViews": 3
+    },
+    {
+      "key": "Sweden",
+      "sessions": 3,
+      "activeUsers": 3,
+      "pageViews": 3
+    },
+    {
+      "key": "Thailand",
+      "sessions": 3,
+      "activeUsers": 3,
+      "pageViews": 3
+    },
+    {
+      "key": "Türkiye",
+      "sessions": 3,
+      "activeUsers": 3,
+      "pageViews": 2
+    },
+    {
+      "key": "Bahrain",
+      "sessions": 2,
+      "activeUsers": 2,
+      "pageViews": 2
+    },
+    {
+      "key": "Italy",
+      "sessions": 2,
+      "activeUsers": 2,
+      "pageViews": 2
+    },
+    {
+      "key": "Japan",
+      "sessions": 2,
+      "activeUsers": 2,
+      "pageViews": 3
+    },
+    {
+      "key": "Maldives",
+      "sessions": 2,
+      "activeUsers": 2,
+      "pageViews": 15
+    },
+    {
+      "key": "Mexico",
+      "sessions": 2,
+      "activeUsers": 1,
+      "pageViews": 2
+    },
+    {
+      "key": "Moldova",
+      "sessions": 2,
+      "activeUsers": 1,
+      "pageViews": 2
+    },
+    {
+      "key": "Nepal",
+      "sessions": 2,
+      "activeUsers": 2,
+      "pageViews": 3
+    },
+    {
+      "key": "Switzerland",
+      "sessions": 2,
+      "activeUsers": 2,
+      "pageViews": 2
+    },
+    {
+      "key": "(not set)",
+      "sessions": 1,
+      "activeUsers": 1,
+      "pageViews": 7
+    },
+    {
+      "key": "Afghanistan",
+      "sessions": 1,
+      "activeUsers": 1,
+      "pageViews": 4
+    },
+    {
+      "key": "Angola",
+      "sessions": 1,
+      "activeUsers": 1,
+      "pageViews": 2
+    },
+    {
+      "key": "Australia",
+      "sessions": 1,
+      "activeUsers": 1,
+      "pageViews": 2
+    },
+    {
+      "key": "Brunei",
+      "sessions": 1,
+      "activeUsers": 1,
+      "pageViews": 1
+    },
+    {
+      "key": "Cambodia",
+      "sessions": 1,
+      "activeUsers": 1,
+      "pageViews": 1
+    },
+    {
+      "key": "Congo - Kinshasa",
+      "sessions": 1,
+      "activeUsers": 1,
+      "pageViews": 1
+    },
+    {
+      "key": "Cyprus",
+      "sessions": 1,
+      "activeUsers": 1,
+      "pageViews": 1
+    },
+    {
+      "key": "Israel",
+      "sessions": 1,
+      "activeUsers": 1,
+      "pageViews": 1
+    },
+    {
+      "key": "Philippines",
+      "sessions": 1,
+      "activeUsers": 1,
+      "pageViews": 1
+    },
+    {
+      "key": "Portugal",
+      "sessions": 1,
+      "activeUsers": 1,
+      "pageViews": 3
+    },
+    {
+      "key": "Russia",
+      "sessions": 1,
+      "activeUsers": 1,
+      "pageViews": 1
+    }
+  ],
+  "devices": [
+    {
+      "key": "mobile",
+      "sessions": 10492,
+      "activeUsers": 6586,
+      "pageViews": 34499
+    },
+    {
+      "key": "desktop",
+      "sessions": 471,
+      "activeUsers": 371,
+      "pageViews": 931
+    },
+    {
+      "key": "tablet",
+      "sessions": 23,
+      "activeUsers": 19,
+      "pageViews": 32
+    }
+  ],
+  "dates": [
+    {
+      "date": "2026-09-28",
+      "activeUsers": 40,
+      "newUsers": 40,
+      "sessions": 46,
+      "pageViews": 176,
+      "engagementRate": 19.57,
+      "bounceRate": 80.43,
+      "avgSessionDuration": 337.2
+    },
+    {
+      "date": "2026-09-29",
+      "activeUsers": 139,
+      "newUsers": 138,
+      "sessions": 174,
+      "pageViews": 553,
+      "engagementRate": 43.1,
+      "bounceRate": 56.9,
+      "avgSessionDuration": 254.8
+    },
+    {
+      "date": "2026-09-30",
+      "activeUsers": 60,
+      "newUsers": 51,
+      "sessions": 76,
+      "pageViews": 149,
+      "engagementRate": 40.79,
+      "bounceRate": 59.21,
+      "avgSessionDuration": 153.7
+    },
+    {
+      "date": "2026-10-01",
+      "activeUsers": 158,
+      "newUsers": 144,
+      "sessions": 205,
+      "pageViews": 510,
+      "engagementRate": 46.34,
+      "bounceRate": 53.66,
+      "avgSessionDuration": 163.1
+    },
+    {
+      "date": "2026-10-02",
+      "activeUsers": 99,
+      "newUsers": 82,
+      "sessions": 134,
+      "pageViews": 293,
+      "engagementRate": 47.01,
+      "bounceRate": 52.99,
+      "avgSessionDuration": 143.7
+    },
+    {
+      "date": "2026-10-03",
+      "activeUsers": 132,
+      "newUsers": 102,
+      "sessions": 173,
+      "pageViews": 488,
+      "engagementRate": 54.34,
+      "bounceRate": 45.66,
+      "avgSessionDuration": 164.6
+    },
+    {
+      "date": "2026-10-04",
+      "activeUsers": 187,
+      "newUsers": 142,
+      "sessions": 260,
+      "pageViews": 906,
+      "engagementRate": 60.77,
+      "bounceRate": 39.23,
+      "avgSessionDuration": 244.5
+    },
+    {
+      "date": "2026-10-05",
+      "activeUsers": 232,
+      "newUsers": 190,
+      "sessions": 310,
+      "pageViews": 836,
+      "engagementRate": 53.87,
+      "bounceRate": 46.13,
+      "avgSessionDuration": 163
+    },
+    {
+      "date": "2026-10-06",
+      "activeUsers": 261,
+      "newUsers": 213,
+      "sessions": 331,
+      "pageViews": 918,
+      "engagementRate": 57.1,
+      "bounceRate": 42.9,
+      "avgSessionDuration": 180.8
+    },
+    {
+      "date": "2026-10-07",
+      "activeUsers": 316,
+      "newUsers": 253,
+      "sessions": 410,
+      "pageViews": 1318,
+      "engagementRate": 53.41,
+      "bounceRate": 46.59,
+      "avgSessionDuration": 164.7
+    },
+    {
+      "date": "2026-10-08",
+      "activeUsers": 216,
+      "newUsers": 180,
+      "sessions": 295,
+      "pageViews": 927,
+      "engagementRate": 52.88,
+      "bounceRate": 47.12,
+      "avgSessionDuration": 178.1
+    },
+    {
+      "date": "2026-10-09",
+      "activeUsers": 143,
+      "newUsers": 111,
+      "sessions": 218,
+      "pageViews": 613,
+      "engagementRate": 46.33,
+      "bounceRate": 53.67,
+      "avgSessionDuration": 181.2
+    },
+    {
+      "date": "2026-10-10",
+      "activeUsers": 56,
+      "newUsers": 39,
+      "sessions": 94,
+      "pageViews": 289,
+      "engagementRate": 41.49,
+      "bounceRate": 58.51,
+      "avgSessionDuration": 166
+    },
+    {
+      "date": "2026-10-11",
+      "activeUsers": 53,
+      "newUsers": 36,
+      "sessions": 83,
+      "pageViews": 165,
+      "engagementRate": 46.99,
+      "bounceRate": 53.01,
+      "avgSessionDuration": 150.2
+    },
+    {
+      "date": "2026-10-12",
+      "activeUsers": 77,
+      "newUsers": 60,
+      "sessions": 116,
+      "pageViews": 383,
+      "engagementRate": 49.14,
+      "bounceRate": 50.86,
+      "avgSessionDuration": 282.6
+    },
+    {
+      "date": "2026-10-13",
+      "activeUsers": 127,
+      "newUsers": 101,
+      "sessions": 168,
+      "pageViews": 611,
+      "engagementRate": 57.74,
+      "bounceRate": 42.26,
+      "avgSessionDuration": 242.3
+    },
+    {
+      "date": "2026-10-14",
+      "activeUsers": 117,
+      "newUsers": 87,
+      "sessions": 161,
+      "pageViews": 525,
+      "engagementRate": 60.25,
+      "bounceRate": 39.75,
+      "avgSessionDuration": 200.1
+    },
+    {
+      "date": "2026-10-15",
+      "activeUsers": 104,
+      "newUsers": 76,
+      "sessions": 131,
+      "pageViews": 426,
+      "engagementRate": 59.54,
+      "bounceRate": 40.46,
+      "avgSessionDuration": 176.8
+    },
+    {
+      "date": "2026-10-16",
+      "activeUsers": 161,
+      "newUsers": 128,
+      "sessions": 212,
+      "pageViews": 631,
+      "engagementRate": 53.77,
+      "bounceRate": 46.23,
+      "avgSessionDuration": 195.2
+    },
+    {
+      "date": "2026-10-17",
+      "activeUsers": 155,
+      "newUsers": 135,
+      "sessions": 205,
+      "pageViews": 566,
+      "engagementRate": 54.63,
+      "bounceRate": 45.37,
+      "avgSessionDuration": 167.4
+    },
+    {
+      "date": "2026-10-18",
+      "activeUsers": 167,
+      "newUsers": 144,
+      "sessions": 211,
+      "pageViews": 560,
+      "engagementRate": 49.76,
+      "bounceRate": 50.24,
+      "avgSessionDuration": 133.4
+    },
+    {
+      "date": "2026-10-19",
+      "activeUsers": 145,
+      "newUsers": 126,
+      "sessions": 184,
+      "pageViews": 517,
+      "engagementRate": 57.07,
+      "bounceRate": 42.93,
+      "avgSessionDuration": 153.2
+    },
+    {
+      "date": "2026-10-20",
+      "activeUsers": 115,
+      "newUsers": 100,
+      "sessions": 166,
+      "pageViews": 496,
+      "engagementRate": 46.39,
+      "bounceRate": 53.61,
+      "avgSessionDuration": 179.8
+    },
+    {
+      "date": "2026-10-21",
+      "activeUsers": 111,
+      "newUsers": 92,
+      "sessions": 141,
+      "pageViews": 349,
+      "engagementRate": 48.94,
+      "bounceRate": 51.06,
+      "avgSessionDuration": 243.9
+    },
+    {
+      "date": "2026-10-22",
+      "activeUsers": 104,
+      "newUsers": 89,
+      "sessions": 157,
+      "pageViews": 426,
+      "engagementRate": 52.23,
+      "bounceRate": 47.77,
+      "avgSessionDuration": 200.6
+    },
+    {
+      "date": "2026-10-23",
+      "activeUsers": 129,
+      "newUsers": 114,
+      "sessions": 174,
+      "pageViews": 570,
+      "engagementRate": 62.07,
+      "bounceRate": 37.93,
+      "avgSessionDuration": 302.4
+    },
+    {
+      "date": "2026-10-24",
+      "activeUsers": 119,
+      "newUsers": 100,
+      "sessions": 184,
+      "pageViews": 528,
+      "engagementRate": 52.72,
+      "bounceRate": 47.28,
+      "avgSessionDuration": 211.9
+    },
+    {
+      "date": "2026-10-25",
+      "activeUsers": 202,
+      "newUsers": 172,
+      "sessions": 256,
+      "pageViews": 891,
+      "engagementRate": 56.64,
+      "bounceRate": 43.36,
+      "avgSessionDuration": 264.4
+    },
+    {
+      "date": "2026-10-26",
+      "activeUsers": 178,
+      "newUsers": 165,
+      "sessions": 230,
+      "pageViews": 747,
+      "engagementRate": 52.61,
+      "bounceRate": 47.39,
+      "avgSessionDuration": 250
+    },
+    {
+      "date": "2026-10-27",
+      "activeUsers": 2,
+      "newUsers": 0,
+      "sessions": 5,
+      "pageViews": 5,
+      "engagementRate": 60,
+      "bounceRate": 40,
+      "avgSessionDuration": 35.1
+    },
+    {
+      "date": "2026-10-28",
+      "activeUsers": 167,
+      "newUsers": 162,
+      "sessions": 202,
+      "pageViews": 667,
+      "engagementRate": 61.39,
+      "bounceRate": 38.61,
+      "avgSessionDuration": 233.3
+    },
+    {
+      "date": "2026-10-29",
+      "activeUsers": 279,
+      "newUsers": 263,
+      "sessions": 360,
+      "pageViews": 1116,
+      "engagementRate": 54.17,
+      "bounceRate": 45.83,
+      "avgSessionDuration": 287.4
+    },
+    {
+      "date": "2026-10-30",
+      "activeUsers": 273,
+      "newUsers": 247,
+      "sessions": 348,
+      "pageViews": 1111,
+      "engagementRate": 58.33,
+      "bounceRate": 41.67,
+      "avgSessionDuration": 165.1
+    },
+    {
+      "date": "2026-10-31",
+      "activeUsers": 152,
+      "newUsers": 120,
+      "sessions": 193,
+      "pageViews": 657,
+      "engagementRate": 61.14,
+      "bounceRate": 38.86,
+      "avgSessionDuration": 215.8
+    },
+    {
+      "date": "2026-11-01",
+      "activeUsers": 273,
+      "newUsers": 253,
+      "sessions": 329,
+      "pageViews": 1070,
+      "engagementRate": 55.93,
+      "bounceRate": 44.07,
+      "avgSessionDuration": 149.5
+    },
+    {
+      "date": "2026-11-02",
+      "activeUsers": 325,
+      "newUsers": 306,
+      "sessions": 385,
+      "pageViews": 1378,
+      "engagementRate": 62.86,
+      "bounceRate": 37.14,
+      "avgSessionDuration": 202.7
+    },
+    {
+      "date": "2026-11-03",
+      "activeUsers": 268,
+      "newUsers": 240,
+      "sessions": 332,
+      "pageViews": 1293,
+      "engagementRate": 60.24,
+      "bounceRate": 39.76,
+      "avgSessionDuration": 212.5
+    },
+    {
+      "date": "2026-11-04",
+      "activeUsers": 112,
+      "newUsers": 105,
+      "sessions": 141,
+      "pageViews": 525,
+      "engagementRate": 57.45,
+      "bounceRate": 42.55,
+      "avgSessionDuration": 234.7
+    },
+    {
+      "date": "2026-11-05",
+      "activeUsers": 97,
+      "newUsers": 79,
+      "sessions": 129,
+      "pageViews": 414,
+      "engagementRate": 56.59,
+      "bounceRate": 43.41,
+      "avgSessionDuration": 135.4
+    },
+    {
+      "date": "2026-11-06",
+      "activeUsers": 100,
+      "newUsers": 85,
+      "sessions": 124,
+      "pageViews": 398,
+      "engagementRate": 52.42,
+      "bounceRate": 47.58,
+      "avgSessionDuration": 140.5
+    },
+    {
+      "date": "2026-11-07",
+      "activeUsers": 61,
+      "newUsers": 48,
+      "sessions": 87,
+      "pageViews": 381,
+      "engagementRate": 62.07,
+      "bounceRate": 37.93,
+      "avgSessionDuration": 301.2
+    },
+    {
+      "date": "2026-11-08",
+      "activeUsers": 57,
+      "newUsers": 46,
+      "sessions": 83,
+      "pageViews": 394,
+      "engagementRate": 59.04,
+      "bounceRate": 40.96,
+      "avgSessionDuration": 262.6
+    },
+    {
+      "date": "2026-11-09",
+      "activeUsers": 52,
+      "newUsers": 44,
+      "sessions": 66,
+      "pageViews": 204,
+      "engagementRate": 50,
+      "bounceRate": 50,
+      "avgSessionDuration": 94.5
+    },
+    {
+      "date": "2026-11-10",
+      "activeUsers": 58,
+      "newUsers": 45,
+      "sessions": 83,
+      "pageViews": 373,
+      "engagementRate": 62.65,
+      "bounceRate": 37.35,
+      "avgSessionDuration": 229.6
+    },
+    {
+      "date": "2026-11-11",
+      "activeUsers": 34,
+      "newUsers": 28,
+      "sessions": 45,
+      "pageViews": 167,
+      "engagementRate": 66.67,
+      "bounceRate": 33.33,
+      "avgSessionDuration": 318
+    },
+    {
+      "date": "2026-11-12",
+      "activeUsers": 26,
+      "newUsers": 18,
+      "sessions": 34,
+      "pageViews": 89,
+      "engagementRate": 47.06,
+      "bounceRate": 52.94,
+      "avgSessionDuration": 136.8
+    },
+    {
+      "date": "2026-11-13",
+      "activeUsers": 63,
+      "newUsers": 57,
+      "sessions": 76,
+      "pageViews": 297,
+      "engagementRate": 73.68,
+      "bounceRate": 26.32,
+      "avgSessionDuration": 174
+    },
+    {
+      "date": "2026-11-14",
+      "activeUsers": 43,
+      "newUsers": 37,
+      "sessions": 54,
+      "pageViews": 245,
+      "engagementRate": 79.63,
+      "bounceRate": 20.37,
+      "avgSessionDuration": 270.7
+    },
+    {
+      "date": "2026-11-15",
+      "activeUsers": 26,
+      "newUsers": 17,
+      "sessions": 31,
+      "pageViews": 112,
+      "engagementRate": 74.19,
+      "bounceRate": 25.81,
+      "avgSessionDuration": 210.3
+    },
+    {
+      "date": "2026-11-16",
+      "activeUsers": 97,
+      "newUsers": 87,
+      "sessions": 115,
+      "pageViews": 339,
+      "engagementRate": 53.04,
+      "bounceRate": 46.96,
+      "avgSessionDuration": 244.5
+    },
+    {
+      "date": "2026-11-17",
+      "activeUsers": 312,
+      "newUsers": 268,
+      "sessions": 356,
+      "pageViews": 1115,
+      "engagementRate": 57.02,
+      "bounceRate": 42.98,
+      "avgSessionDuration": 172.5
+    },
+    {
+      "date": "2026-11-18",
+      "activeUsers": 137,
+      "newUsers": 114,
+      "sessions": 159,
+      "pageViews": 428,
+      "engagementRate": 49.69,
+      "bounceRate": 50.31,
+      "avgSessionDuration": 109.2
+    },
+    {
+      "date": "2026-11-19",
+      "activeUsers": 97,
+      "newUsers": 76,
+      "sessions": 112,
+      "pageViews": 548,
+      "engagementRate": 69.64,
+      "bounceRate": 30.36,
+      "avgSessionDuration": 317.6
+    },
+    {
+      "date": "2026-11-20",
+      "activeUsers": 152,
+      "newUsers": 124,
+      "sessions": 178,
+      "pageViews": 565,
+      "engagementRate": 61.24,
+      "bounceRate": 38.76,
+      "avgSessionDuration": 159.3
+    },
+    {
+      "date": "2026-11-21",
+      "activeUsers": 86,
+      "newUsers": 67,
+      "sessions": 103,
+      "pageViews": 413,
+      "engagementRate": 62.14,
+      "bounceRate": 37.86,
+      "avgSessionDuration": 234.2
+    },
+    {
+      "date": "2026-11-22",
+      "activeUsers": 93,
+      "newUsers": 74,
+      "sessions": 105,
+      "pageViews": 495,
+      "engagementRate": 60.95,
+      "bounceRate": 39.05,
+      "avgSessionDuration": 297.6
+    },
+    {
+      "date": "2026-11-23",
+      "activeUsers": 86,
+      "newUsers": 67,
+      "sessions": 103,
+      "pageViews": 284,
+      "engagementRate": 58.25,
+      "bounceRate": 41.75,
+      "avgSessionDuration": 149.3
+    },
+    {
+      "date": "2026-11-24",
+      "activeUsers": 68,
+      "newUsers": 55,
+      "sessions": 77,
+      "pageViews": 420,
+      "engagementRate": 50.65,
+      "bounceRate": 49.35,
+      "avgSessionDuration": 129.2
+    },
+    {
+      "date": "2026-11-25",
+      "activeUsers": 45,
+      "newUsers": 33,
+      "sessions": 61,
+      "pageViews": 369,
+      "engagementRate": 62.3,
+      "bounceRate": 37.7,
+      "avgSessionDuration": 215.3
+    },
+    {
+      "date": "2026-11-26",
+      "activeUsers": 49,
+      "newUsers": 39,
+      "sessions": 59,
+      "pageViews": 170,
+      "engagementRate": 59.32,
+      "bounceRate": 40.68,
+      "avgSessionDuration": 320.5
+    },
+    {
+      "date": "2026-11-27",
+      "activeUsers": 51,
+      "newUsers": 40,
+      "sessions": 72,
+      "pageViews": 225,
+      "engagementRate": 59.72,
+      "bounceRate": 40.28,
+      "avgSessionDuration": 274.7
+    },
+    {
+      "date": "2026-11-28",
+      "activeUsers": 14,
+      "newUsers": 10,
+      "sessions": 24,
+      "pageViews": 174,
+      "engagementRate": 83.33,
+      "bounceRate": 16.67,
+      "avgSessionDuration": 503.9
+    },
+    {
+      "date": "2026-11-29",
+      "activeUsers": 25,
+      "newUsers": 17,
+      "sessions": 39,
+      "pageViews": 144,
+      "engagementRate": 64.1,
+      "bounceRate": 35.9,
+      "avgSessionDuration": 362.6
+    },
+    {
+      "date": "2026-11-30",
+      "activeUsers": 15,
+      "newUsers": 10,
+      "sessions": 28,
+      "pageViews": 117,
+      "engagementRate": 46.43,
+      "bounceRate": 53.57,
+      "avgSessionDuration": 451.3
+    },
+    {
+      "date": "2026-12-01",
+      "activeUsers": 19,
+      "newUsers": 13,
+      "sessions": 33,
+      "pageViews": 234,
+      "engagementRate": 75.76,
+      "bounceRate": 24.24,
+      "avgSessionDuration": 837.6
+    },
+    {
+      "date": "2026-12-02",
+      "activeUsers": 16,
+      "newUsers": 13,
+      "sessions": 24,
+      "pageViews": 76,
+      "engagementRate": 58.33,
+      "bounceRate": 41.67,
+      "avgSessionDuration": 368.8
+    },
+    {
+      "date": "2026-12-03",
+      "activeUsers": 12,
+      "newUsers": 11,
+      "sessions": 16,
+      "pageViews": 29,
+      "engagementRate": 18.75,
+      "bounceRate": 81.25,
+      "avgSessionDuration": 189.7
+    },
+    {
+      "date": "2026-12-04",
+      "activeUsers": 18,
+      "newUsers": 13,
+      "sessions": 22,
+      "pageViews": 100,
+      "engagementRate": 72.73,
+      "bounceRate": 27.27,
+      "avgSessionDuration": 313.8
+    },
+    {
+      "date": "2026-12-05",
+      "activeUsers": 19,
+      "newUsers": 18,
+      "sessions": 25,
+      "pageViews": 90,
+      "engagementRate": 56,
+      "bounceRate": 44,
+      "avgSessionDuration": 113
+    },
+    {
+      "date": "2026-12-06",
+      "activeUsers": 27,
+      "newUsers": 22,
+      "sessions": 36,
+      "pageViews": 149,
+      "engagementRate": 55.56,
+      "bounceRate": 44.44,
+      "avgSessionDuration": 144.2
+    },
+    {
+      "date": "2026-12-07",
+      "activeUsers": 60,
+      "newUsers": 47,
+      "sessions": 75,
+      "pageViews": 379,
+      "engagementRate": 69.33,
+      "bounceRate": 30.67,
+      "avgSessionDuration": 327.6
+    },
+    {
+      "date": "2026-12-08",
+      "activeUsers": 34,
+      "newUsers": 24,
+      "sessions": 43,
+      "pageViews": 119,
+      "engagementRate": 65.12,
+      "bounceRate": 34.88,
+      "avgSessionDuration": 139.1
+    },
+    {
+      "date": "2026-12-09",
+      "activeUsers": 47,
+      "newUsers": 42,
+      "sessions": 60,
+      "pageViews": 247,
+      "engagementRate": 55,
+      "bounceRate": 45,
+      "avgSessionDuration": 322.2
+    },
+    {
+      "date": "2026-12-10",
+      "activeUsers": 37,
+      "newUsers": 26,
+      "sessions": 49,
+      "pageViews": 232,
+      "engagementRate": 69.39,
+      "bounceRate": 30.61,
+      "avgSessionDuration": 523.8
+    },
+    {
+      "date": "2026-12-11",
+      "activeUsers": 25,
+      "newUsers": 18,
+      "sessions": 31,
+      "pageViews": 208,
+      "engagementRate": 61.29,
+      "bounceRate": 38.71,
+      "avgSessionDuration": 286
+    },
+    {
+      "date": "2026-12-12",
+      "activeUsers": 20,
+      "newUsers": 16,
+      "sessions": 24,
+      "pageViews": 95,
+      "engagementRate": 54.17,
+      "bounceRate": 45.83,
+      "avgSessionDuration": 219.9
+    },
+    {
+      "date": "2026-12-13",
+      "activeUsers": 19,
+      "newUsers": 14,
+      "sessions": 24,
+      "pageViews": 87,
+      "engagementRate": 58.33,
+      "bounceRate": 41.67,
+      "avgSessionDuration": 294
+    },
+    {
+      "date": "2026-12-14",
+      "activeUsers": 13,
+      "newUsers": 9,
+      "sessions": 17,
+      "pageViews": 54,
+      "engagementRate": 58.82,
+      "bounceRate": 41.18,
+      "avgSessionDuration": 131.2
+    },
+    {
+      "date": "2026-12-15",
+      "activeUsers": 11,
+      "newUsers": 8,
+      "sessions": 13,
+      "pageViews": 51,
+      "engagementRate": 61.54,
+      "bounceRate": 38.46,
+      "avgSessionDuration": 309.4
+    },
+    {
+      "date": "2026-12-16",
+      "activeUsers": 14,
+      "newUsers": 5,
+      "sessions": 16,
+      "pageViews": 86,
+      "engagementRate": 81.25,
+      "bounceRate": 18.75,
+      "avgSessionDuration": 870.9
+    },
+    {
+      "date": "2026-12-17",
+      "activeUsers": 17,
+      "newUsers": 9,
+      "sessions": 29,
+      "pageViews": 157,
+      "engagementRate": 65.52,
+      "bounceRate": 34.48,
+      "avgSessionDuration": 411.9
+    }
+  ],
+  "syncedAt": "2026-12-18T05:51:56.626Z"
+}
