@@ -38,6 +38,10 @@ declare global {
   }
 }
 
+// Public OAuth 2.0 Web Client ID for zeenaprompt.com (no client secret used on client)
+const DEFAULT_GOOGLE_SEO_OAUTH_CLIENT_ID =
+  '827001002424-5i8fuf6msudh3ighh3ve36ho7ps3p5cb.apps.googleusercontent.com';
+
 // Strictly in-memory OAuth access token cache (never stored in localStorage/sessionStorage)
 let cachedSeoAccessToken: string | null = null;
 let cachedTokenExpiresAt = 0;
@@ -46,7 +50,11 @@ let gsiScriptPromise: Promise<void> | null = null;
 export function getGoogleOAuthClientId(): string {
   const envClientId = process.env.NEXT_PUBLIC_GOOGLE_OAUTH_CLIENT_ID?.trim();
   if (envClientId) return envClientId;
-  return (firebaseConfig as { oAuthClientId?: string }).oAuthClientId?.trim() || '';
+  return (
+    DEFAULT_GOOGLE_SEO_OAUTH_CLIENT_ID ||
+    (firebaseConfig as { oAuthClientId?: string }).oAuthClientId?.trim() ||
+    ''
+  );
 }
 
 export function getCachedSeoAccessToken(): string | null {
