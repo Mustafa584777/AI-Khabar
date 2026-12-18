@@ -15,7 +15,7 @@ interface GoogleTokenResponse {
 }
 
 interface GoogleTokenClient {
-  requestAccessToken: (overrideConfig?: { prompt?: string }) => void;
+  requestAccessToken: (overrideConfig?: { prompt?: string; hint?: string }) => void;
 }
 
 declare global {
@@ -26,6 +26,8 @@ declare global {
           initTokenClient: (config: {
             client_id: string;
             scope: string;
+            prompt?: string;
+            login_hint?: string;
             callback: (resp: GoogleTokenResponse) => void;
             error_callback?: (err: { type?: string; message?: string }) => void;
           }) => GoogleTokenClient;
@@ -109,7 +111,10 @@ function loadGoogleIdentityScript(): Promise<void> {
  * Firebase-free Google OAuth 2.0 popup sign-in using Google Identity Services (GIS).
  * Works directly with Google Cloud OAuth Client ID without Firebase Auth domain locks.
  */
-export async function signInWithGoogleForSeo(): Promise<{ accessToken: string }> {
+export async function signInWithGoogleForSeo(options?: {
+  loginHint?: string;
+  forceAccountChooser?: boolean;
+}): Promise<{ accessToken: string }> {
   const clientId = getGoogleOAuthClientId();
   if (!clientId) {
     throw new Error(
@@ -124,10 +129,17 @@ export async function signInWithGoogleForSeo(): Promise<{ accessToken: string }>
     throw new Error('Google Identity Services failed to initialize.');
   }
 
+  const cleanHint = options?.forceAccountChooser
+    ? ''
+    : options?.loginHint?.trim() || '';
+
   return new Promise<{ accessToken: string }>((resolve, reject) => {
+    const promptMode = cleanHint ? 'consent' : 'select_account';
     const tokenClient = initTokenClient({
       client_id: clientId,
       scope: SEO_OAUTH_SCOPES.join(' '),
+      prompt: promptMode,
+      ...(cleanHint ? { login_hint: cleanHint } : {}),
       callback: (resp: GoogleTokenResponse) => {
         if (resp.error || !resp.access_token) {
           reject(
@@ -158,7 +170,10 @@ export async function signInWithGoogleForSeo(): Promise<{ accessToken: string }>
       },
     });
 
-    tokenClient.requestAccessToken({ prompt: 'consent select_account' });
+    tokenClient.requestAccessToken({
+      prompt: promptMode,
+      ...(cleanHint ? { hint: cleanHint } : {}),
+    });
   });
 }
 
