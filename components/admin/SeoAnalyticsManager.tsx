@@ -55,7 +55,6 @@ import type {
 const PREF_SITE_KEY = 'zeena_seo_pref_site_url';
 const PREF_GA4_KEY = 'zeena_seo_pref_ga4_id';
 const PREF_RANGE_KEY = 'zeena_seo_pref_range';
-const PREF_EMAIL_HINT_KEY = 'zeena_seo_pref_email_hint';
 const CACHED_GSC_JSON_KEY = 'zeena_gsc_report_cache_v1';
 const CACHED_GA4_JSON_KEY = 'zeena_ga4_report_cache_v1';
 
@@ -92,10 +91,6 @@ export const SeoAnalyticsManager = () => {
   const [isSigningIn, setIsSigningIn] = useState(false);
   const [authNotice, setAuthNotice] = useState<string | null>(null);
   const [originCopied, setOriginCopied] = useState(false);
-  const [googleEmailHint, setGoogleEmailHint] = useState<string>(() => {
-    if (typeof window === 'undefined') return '';
-    return localStorage.getItem(PREF_EMAIL_HINT_KEY) || '';
-  });
 
   // Shared platform controls
   const [platformTab, setPlatformTab] = useState<PlatformTab>('gsc');
@@ -364,20 +359,12 @@ export const SeoAnalyticsManager = () => {
     [fetchBothReports, handleAuthExpired]
   );
 
-  const handleGoogleSignIn = async (forceAccountChooser = false) => {
+  const handleGoogleSignIn = async () => {
     setIsSigningIn(true);
     setAuthNotice(null);
     setApiError(null);
     try {
-      const cleanHint = googleEmailHint.trim();
-      if (typeof window !== 'undefined') {
-        if (cleanHint) localStorage.setItem(PREF_EMAIL_HINT_KEY, cleanHint);
-        else localStorage.removeItem(PREF_EMAIL_HINT_KEY);
-      }
-      const { accessToken: freshToken } = await signInWithGoogleForSeo({
-        loginHint: cleanHint || undefined,
-        forceAccountChooser,
-      });
+      const { accessToken: freshToken } = await signInWithGoogleForSeo();
       setAccessToken(freshToken);
       setNeedsAuth(false);
       await discoverAndLoad(freshToken, rangePreset);
@@ -690,7 +677,7 @@ export const SeoAnalyticsManager = () => {
               <>
                 <button
                   type="button"
-                  onClick={() => handleGoogleSignIn(true)}
+                  onClick={handleGoogleSignIn}
                   disabled={isSigningIn}
                   className="px-3 py-2 rounded-xl border border-neutral-200 dark:border-neutral-700 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-800 cursor-pointer"
                 >
@@ -741,29 +728,23 @@ export const SeoAnalyticsManager = () => {
         {/* Google Sign-In Gate / Origin Diagnostics */}
         {needsAuth && (
           <div className="p-4 sm:p-5 rounded-2xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div className="space-y-2 flex-1 max-w-md">
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-500">
-                  Google Account Email (Optional — blank = manual account picker)
-                </label>
-                <input
-                  type="email"
-                  value={googleEmailHint}
-                  onChange={(e) => setGoogleEmailHint(e.target.value)}
-                  placeholder="e.g. iphone15covers@gmail.com"
-                  className="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 text-xs font-medium text-neutral-900 dark:text-white"
-                  id="seo-google-email-hint"
-                />
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <p className="text-xs font-bold text-neutral-900 dark:text-white">
+                  Connect Search Console &amp; Google Analytics
+                </p>
+                <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
+                  Clicking Sign in with Google opens Google&apos;s account picker so you can select any Gmail (e.g. iphone15covers@gmail.com).
+                </p>
               </div>
 
-              <div className="flex items-center gap-2.5 flex-wrap">
-                <button
-                  type="button"
-                  onClick={() => handleGoogleSignIn(false)}
-                  disabled={isSigningIn}
-                  className="inline-flex items-center justify-center gap-3 px-5 py-2.5 rounded-xl bg-white hover:bg-neutral-100 text-neutral-900 border border-neutral-300 shadow-sm font-semibold text-sm transition-all disabled:opacity-60 cursor-pointer"
-                  id="seo-google-signin-btn"
-                >
+              <button
+                type="button"
+                onClick={handleGoogleSignIn}
+                disabled={isSigningIn}
+                className="inline-flex items-center justify-center gap-3 px-5 py-2.5 rounded-xl bg-white hover:bg-neutral-100 text-neutral-900 border border-neutral-300 shadow-sm font-semibold text-sm transition-all disabled:opacity-60 cursor-pointer shrink-0"
+                id="seo-google-signin-btn"
+              >
                   {isSigningIn ? (
                     <Loader2 className="w-5 h-5 animate-spin text-blue-600" />
                   ) : (
@@ -795,7 +776,6 @@ export const SeoAnalyticsManager = () => {
                   )}
                   <span>{isSigningIn ? 'Connecting...' : 'Sign in with Google'}</span>
                 </button>
-              </div>
             </div>
 
             {authNotice && (

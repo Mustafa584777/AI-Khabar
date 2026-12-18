@@ -111,10 +111,7 @@ function loadGoogleIdentityScript(): Promise<void> {
  * Pure client-side OAuth 2.0 popup via Google Identity Services (GIS).
  * Requests ONLY webmasters.readonly and analytics.readonly with prompt: 'select_account'.
  */
-export async function signInWithGoogleForSeo(options?: {
-  loginHint?: string;
-  forceAccountChooser?: boolean;
-}): Promise<{ accessToken: string }> {
+export async function signInWithGoogleForSeo(): Promise<{ accessToken: string }> {
   const clientId = getGoogleOAuthClientId();
   if (!clientId) {
     throw new Error(
@@ -129,17 +126,11 @@ export async function signInWithGoogleForSeo(options?: {
     throw new Error('Google Identity Services failed to initialize.');
   }
 
-  const cleanHint = options?.forceAccountChooser
-    ? ''
-    : options?.loginHint?.trim() || '';
-
   return new Promise<{ accessToken: string }>((resolve, reject) => {
-    const promptMode = cleanHint ? 'consent' : 'select_account';
     const tokenClient = initTokenClient({
       client_id: clientId,
       scope: SEO_OAUTH_SCOPES.join(' '),
-      prompt: promptMode,
-      ...(cleanHint ? { login_hint: cleanHint } : {}),
+      prompt: 'select_account',
       callback: (resp: GoogleTokenResponse) => {
         if (resp.error || !resp.access_token) {
           reject(
@@ -170,10 +161,7 @@ export async function signInWithGoogleForSeo(options?: {
       },
     });
 
-    tokenClient.requestAccessToken({
-      prompt: promptMode,
-      ...(cleanHint ? { hint: cleanHint } : {}),
-    });
+    tokenClient.requestAccessToken({ prompt: 'select_account' });
   });
 }
 
