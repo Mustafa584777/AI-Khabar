@@ -10,12 +10,17 @@ export const revalidate = 0;
 
 export async function GET() {
   const cfg = resolveGitHubSiteRepoConfig();
+  const runtimeOAuthClientId =
+    process.env.NEXT_PUBLIC_GOOGLE_OAUTH_CLIENT_ID?.trim() ||
+    process.env.GOOGLE_OAUTH_CLIENT_ID?.trim() ||
+    '';
   return NextResponse.json(
     {
       configured: cfg.isConfigured,
       owner: cfg.owner,
       repo: cfg.repo,
       branch: cfg.branch,
+      oauthClientId: runtimeOAuthClientId,
       files: [
         'data/gsc-data.json',
         'public/gsc-data.json',
