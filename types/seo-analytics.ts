@@ -1,3 +1,5 @@
+export type SeoRangePreset = '28d' | '3m' | '6m' | '16m';
+
 export interface GscSiteEntry {
   siteUrl: string;
   permissionLevel: string;
@@ -9,27 +11,36 @@ export interface Ga4PropertyEntry {
   accountName: string;
 }
 
-export interface GscMetricTotals {
+export interface GscQueryRow {
+  query: string;
   clicks: number;
   impressions: number;
   ctr: number;
   position: number;
 }
 
-export interface GscDailyPoint extends GscMetricTotals {
-  date: string;
-}
-
-export interface GscQueryRow extends GscMetricTotals {
-  query: string;
-}
-
-export interface GscPageRow extends GscMetricTotals {
+export interface GscPageRow {
   page: string;
+  clicks: number;
+  impressions: number;
+  ctr: number;
+  position: number;
 }
 
-export interface GscDimensionRow extends GscMetricTotals {
+export interface GscDimensionRow {
   key: string;
+  clicks: number;
+  impressions: number;
+  ctr: number;
+  position: number;
+}
+
+export interface GscDateRow {
+  date: string;
+  clicks: number;
+  impressions: number;
+  ctr: number;
+  position: number;
 }
 
 export interface GscSitemapEntry {
@@ -47,28 +58,62 @@ export interface GscSitemapEntry {
   }>;
 }
 
+export interface CrawlAuditItem {
+  url: string;
+  verdict?: string;
+  coverageState: string;
+  indexingState?: string;
+  pageFetchState?: string;
+  robotsTxtState?: string;
+  lastCrawlTime?: string;
+  googleCanonical?: string;
+  userCanonical?: string;
+  crawledAs?: string;
+  source: 'api' | 'csv';
+}
+
+export interface CrawlAuditSummary {
+  totalChecked: number;
+  auditedAt: string;
+  source: 'api' | 'csv' | 'mixed';
+  groups: Record<string, number>;
+  items: CrawlAuditItem[];
+}
+
+export interface GscSyncData {
+  siteUrl: string;
+  rangePreset: SeoRangePreset;
+  dateRange: {
+    startDate: string;
+    endDate: string;
+  };
+  totalClicks: number;
+  totalImpressions: number;
+  averageCtr: number;
+  averagePosition: number;
+  rows: GscQueryRow[];
+  pages: GscPageRow[];
+  countries: GscDimensionRow[];
+  devices: GscDimensionRow[];
+  dates: GscDateRow[];
+  searchAppearance: GscDimensionRow[];
+  sitemaps: GscSitemapEntry[];
+  crawlAudit: CrawlAuditSummary | null;
+  syncedAt: string;
+}
+
 export interface Ga4Totals {
   activeUsers: number;
   newUsers: number;
   sessions: number;
-  screenPageViews: number;
+  pageViews: number;
+  avgSessionDuration: number;
+  userEngagementDuration: number;
+  avgEngagementTimePerUser: number;
   engagementRate: number;
-  averageSessionDuration: number;
   bounceRate: number;
-}
-
-export interface Ga4DailyPoint extends Ga4Totals {
-  date: string;
-}
-
-export interface Ga4PageRow {
-  pagePath: string;
-  pageTitle: string;
-  screenPageViews: number;
-  activeUsers: number;
-  sessions: number;
-  engagementRate: number;
-  averageSessionDuration: number;
+  engagedSessions: number;
+  realtimeActiveUsers: number;
 }
 
 export interface Ga4SourceRow {
@@ -77,53 +122,51 @@ export interface Ga4SourceRow {
   sessions: number;
   activeUsers: number;
   engagementRate: number;
-  screenPageViews: number;
+  pageViews: number;
+}
+
+export interface Ga4PageRow {
+  pagePath: string;
+  pageTitle: string;
+  pageViews: number;
+  activeUsers: number;
+  sessions: number;
+  engagementRate: number;
+  avgSessionDuration: number;
 }
 
 export interface Ga4SimpleRow {
   key: string;
   sessions: number;
   activeUsers: number;
-  screenPageViews: number;
+  pageViews: number;
 }
 
-export interface SeoOpportunityInsights {
-  zeroClickHighImpressionQueries: GscQueryRow[];
-  strikingDistanceQueries: GscQueryRow[];
-  lowCtrTopPages: GscPageRow[];
+export interface Ga4DateRow {
+  date: string;
+  activeUsers: number;
+  newUsers: number;
+  sessions: number;
+  pageViews: number;
+  engagementRate: number;
+  bounceRate: number;
+  avgSessionDuration: number;
 }
 
-export interface SeoAnalyticsSnapshot {
-  schemaVersion: 1;
-  generatedAt: string;
-  siteUrl: string;
-  ga4PropertyId?: string;
-  ga4PropertyName?: string;
+export interface Ga4SyncData {
+  propertyId: string;
+  propertyName: string;
+  accountName: string;
+  rangePreset: SeoRangePreset;
   dateRange: {
     startDate: string;
     endDate: string;
-    days: number;
   };
-  gsc: {
-    totals: GscMetricTotals;
-    recent7dTotals: GscMetricTotals;
-    previous7dTotals: GscMetricTotals;
-    dailyChart: GscDailyPoint[];
-    topQueries: GscQueryRow[];
-    topPages: GscPageRow[];
-    countries: GscDimensionRow[];
-    devices: GscDimensionRow[];
-    searchAppearance: GscDimensionRow[];
-    sitemaps: GscSitemapEntry[];
-  };
-  ga4: {
-    totals: Ga4Totals;
-    dailyChart: Ga4DailyPoint[];
-    topPages: Ga4PageRow[];
-    trafficSources: Ga4SourceRow[];
-    countries: Ga4SimpleRow[];
-    devices: Ga4SimpleRow[];
-  } | null;
-  ga4Error?: string;
-  insights: SeoOpportunityInsights;
+  totals: Ga4Totals;
+  sources: Ga4SourceRow[];
+  pages: Ga4PageRow[];
+  countries: Ga4SimpleRow[];
+  devices: Ga4SimpleRow[];
+  dates: Ga4DateRow[];
+  syncedAt: string;
 }

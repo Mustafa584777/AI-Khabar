@@ -108,8 +108,8 @@ function loadGoogleIdentityScript(): Promise<void> {
 }
 
 /**
- * Firebase-free Google OAuth 2.0 popup sign-in using Google Identity Services (GIS).
- * Works directly with Google Cloud OAuth Client ID without Firebase Auth domain locks.
+ * Pure client-side OAuth 2.0 popup via Google Identity Services (GIS).
+ * Requests ONLY webmasters.readonly and analytics.readonly with prompt: 'select_account'.
  */
 export async function signInWithGoogleForSeo(options?: {
   loginHint?: string;
@@ -118,7 +118,7 @@ export async function signInWithGoogleForSeo(options?: {
   const clientId = getGoogleOAuthClientId();
   if (!clientId) {
     throw new Error(
-      'Google OAuth Client ID is missing. Configure NEXT_PUBLIC_GOOGLE_OAUTH_CLIENT_ID or a server-side Service Account.'
+      'Google OAuth Client ID is missing. Set NEXT_PUBLIC_GOOGLE_OAUTH_CLIENT_ID in environment.'
     );
   }
 

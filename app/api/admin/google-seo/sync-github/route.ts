@@ -1,111 +1,27 @@
 import { NextRequest, NextResponse } from 'next/server';
-import fs from 'fs';
-import path from 'path';
 import {
   pushFilesToGitHubRepo,
   resolveGitHubSiteRepoConfig,
 } from '@/lib/github-assets-server';
-import { SeoAnalyticsSnapshot } from '@/types/seo-analytics';
-import { getServiceAccountStatus } from '@/lib/google-service-account';
+import type { Ga4SyncData, GscSyncData } from '@/types/seo-analytics';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
-const SNAPSHOT_REPO_PATH = 'data/seo-analytics-snapshot.json';
-
-function extractSnapshotSummary(snapshot: SeoAnalyticsSnapshot | null) {
-  if (!snapshot || typeof snapshot !== 'object') return null;
-  return {
-    generatedAt: snapshot.generatedAt,
-    siteUrl: snapshot.siteUrl,
-    ga4PropertyId: snapshot.ga4PropertyId || null,
-    ga4PropertyName: snapshot.ga4PropertyName || null,
-    dateRange: snapshot.dateRange,
-    gscTotals: snapshot.gsc?.totals || null,
-    queriesCount: Array.isArray(snapshot.gsc?.topQueries) ? snapshot.gsc.topQueries.length : 0,
-    pagesCount: Array.isArray(snapshot.gsc?.topPages) ? snapshot.gsc.topPages.length : 0,
-    ga4Totals: snapshot.ga4?.totals || null,
-  };
-}
-
 export async function GET() {
   const cfg = resolveGitHubSiteRepoConfig();
-  let remoteSnapshot: SeoAnalyticsSnapshot | null = null;
-  let source: 'github' | 'local' | null = null;
-
-  if (cfg.token && cfg.owner && cfg.repo) {
-    try {
-      const res = await fetch(
-        `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${SNAPSHOT_REPO_PATH}?ref=${encodeURIComponent(
-          cfg.branch
-        )}`,
-        {
-          headers: {
-            Authorization: `Bearer ${cfg.token}`,
-            Accept: 'application/vnd.github+json',
-            'User-Agent': 'ZeenaPrompt-Admin',
-          },
-          cache: 'no-store',
-          signal: AbortSignal.timeout(8000),
-        }
-      );
-      if (res.ok) {
-        const meta = await res.json().catch(() => null);
-        if (meta && typeof meta.content === 'string' && meta.content.length > 0) {
-          const decoded = Buffer.from(meta.content.replace(/\n/g, ''), 'base64').toString('utf-8');
-          const parsed = JSON.parse(decoded);
-          if (parsed && parsed.schemaVersion === 1) {
-            remoteSnapshot = parsed;
-            source = 'github';
-          }
-        } else if (meta && typeof meta.download_url === 'string') {
-          const dlRes = await fetch(meta.download_url, {
-            cache: 'no-store',
-            signal: AbortSignal.timeout(8000),
-          });
-          if (dlRes.ok) {
-            const parsed = await dlRes.json().catch(() => null);
-            if (parsed && parsed.schemaVersion === 1) {
-              remoteSnapshot = parsed;
-              source = 'github';
-            }
-          }
-        }
-      }
-    } catch {
-      // Fall back below
-    }
-  }
-
-  if (!remoteSnapshot) {
-    try {
-      const localPath = path.join(process.cwd(), 'data', 'seo-analytics-snapshot.json');
-      if (fs.existsSync(localPath)) {
-        const raw = fs.readFileSync(localPath, 'utf-8');
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.schemaVersion === 1) {
-          remoteSnapshot = parsed;
-          source = 'local';
-        }
-      }
-    } catch {
-      // Local disk fallback unavailable in Workers or file doesn't exist yet
-    }
-  }
-
-  const serviceAccount = getServiceAccountStatus();
-
   return NextResponse.json(
     {
       configured: cfg.isConfigured,
       owner: cfg.owner,
       repo: cfg.repo,
       branch: cfg.branch,
-      snapshotPath: SNAPSHOT_REPO_PATH,
-      source,
-      serviceAccount,
-      existingSummary: extractSnapshotSummary(remoteSnapshot),
-      existingSnapshot: remoteSnapshot,
+      files: [
+        'data/gsc-data.json',
+        'public/gsc-data.json',
+        'data/ga4-data.json',
+        'public/ga4-data.json',
+      ],
     },
     {
       headers: {
@@ -118,43 +34,50 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => ({}));
-    const snapshot = body?.snapshot as SeoAnalyticsSnapshot | undefined;
+    const gscData = (body?.gscData || null) as GscSyncData | null;
+    const ga4Data = (body?.ga4Data || null) as Ga4SyncData | null;
 
-    if (
-      !snapshot ||
-      snapshot.schemaVersion !== 1 ||
-      typeof snapshot.siteUrl !== 'string' ||
-      !snapshot.siteUrl.trim() ||
-      !snapshot.gsc
-    ) {
+    if (!gscData && !ga4Data) {
       return NextResponse.json(
-        { success: false, error: 'Invalid SEO analytics snapshot payload.' },
+        { success: false, error: 'Provide gscData and/or ga4Data to push to GitHub.' },
         { status: 400 }
       );
     }
 
-    const serialized = JSON.stringify(snapshot, null, 2);
-    const dateStamp = (snapshot.generatedAt || new Date().toISOString()).slice(0, 10);
-    const commitMessage =
-      typeof body?.message === 'string' && body.message.trim()
-        ? body.message.trim()
-        : `Update ${SNAPSHOT_REPO_PATH} (${snapshot.siteUrl}, ${dateStamp})`;
+    const filesToPush: Array<{ path: string; content: string }> = [];
 
-    const pushResult = await pushFilesToGitHubRepo(
-      [
-        {
-          path: SNAPSHOT_REPO_PATH,
-          content: serialized,
-        },
-      ],
-      commitMessage
-    );
+    if (gscData && typeof gscData.siteUrl === 'string' && gscData.siteUrl.trim()) {
+      const gscJson = JSON.stringify(gscData, null, 2);
+      filesToPush.push({ path: 'data/gsc-data.json', content: gscJson });
+      filesToPush.push({ path: 'public/gsc-data.json', content: gscJson });
+    }
+
+    if (ga4Data && typeof ga4Data.propertyId === 'string' && ga4Data.propertyId.trim()) {
+      const ga4Json = JSON.stringify(ga4Data, null, 2);
+      filesToPush.push({ path: 'data/ga4-data.json', content: ga4Json });
+      filesToPush.push({ path: 'public/ga4-data.json', content: ga4Json });
+    }
+
+    if (filesToPush.length === 0) {
+      return NextResponse.json(
+        { success: false, error: 'No valid GSC or GA4 report payload found to push.' },
+        { status: 400 }
+      );
+    }
+
+    const dateStamp = new Date().toISOString().slice(0, 10);
+    const customMsg = typeof body?.message === 'string' ? body.message.trim() : '';
+    const commitMessage =
+      customMsg ||
+      `Sync GSC & GA4 SEO telemetry (${filesToPush.map((f) => f.path).join(', ')}) [${dateStamp}]`;
+
+    const pushResult = await pushFilesToGitHubRepo(filesToPush, commitMessage);
 
     if (!pushResult.success) {
       return NextResponse.json(
         {
           success: false,
-          error: pushResult.error || 'Failed to push SEO analytics snapshot to GitHub.',
+          error: pushResult.error || 'Failed to push GSC/GA4 JSON files to GitHub.',
           repo: pushResult.repo,
           branch: pushResult.branch,
         },
@@ -168,8 +91,8 @@ export async function POST(req: NextRequest) {
         commitSha: pushResult.commitSha,
         repo: pushResult.repo,
         branch: pushResult.branch,
-        path: SNAPSHOT_REPO_PATH,
-        message: `Pushed live GSC + GA4 snapshot (${dateStamp}) to ${pushResult.repo} (${pushResult.branch})!`,
+        pushedPaths: filesToPush.map((f) => f.path),
+        message: `Synced ${filesToPush.length} files to ${pushResult.repo} (${pushResult.branch})!`,
       },
       {
         headers: {
@@ -181,7 +104,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        error: err?.message || 'Failed to sync SEO analytics snapshot to GitHub.',
+        error: err?.message || 'Failed to push SEO telemetry to GitHub.',
       },
       { status: 500 }
     );

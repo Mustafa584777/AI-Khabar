@@ -1,360 +1,386 @@
 'use client';
 
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
-  ArrowUpRight,
   BarChart3,
+  Check,
   CheckCircle2,
-  ChevronDown,
-  ChevronUp,
-  Download,
+  ClipboardCopy,
+  Copy,
   ExternalLink,
-  FileCode2,
+  FileSpreadsheet,
   Globe,
-  KeyRound,
   Layers,
   Loader2,
   LogOut,
   MapPin,
   MonitorSmartphone,
+  Radio,
   RefreshCw,
   Search,
-  Sparkles,
-  Target,
-  TrendingDown,
+  ShieldAlert,
   TrendingUp,
   UploadCloud,
   Users,
-  X,
 } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import {
   clearCachedSeoAccessToken,
   getCachedSeoAccessToken,
+  getGoogleOAuthClientId,
   signInWithGoogleForSeo,
   signOutSeoGoogle,
 } from '@/lib/google-seo-auth';
+import {
+  buildAiSeoReportText,
+  fetchGa4Properties,
+  fetchGa4Report,
+  fetchGscReport,
+  fetchGscSites,
+  GoogleApiAuthError,
+  inspectUrlsBatch,
+  parseGscIndexingCsv,
+  SEO_RANGE_PRESETS,
+} from '@/lib/google-seo-client';
+import { getPromptSlug } from '@/lib/utils';
 import type {
   Ga4PropertyEntry,
+  Ga4SyncData,
   GscSiteEntry,
-  SeoAnalyticsSnapshot,
+  GscSyncData,
+  SeoRangePreset,
 } from '@/types/seo-analytics';
 
 const PREF_SITE_KEY = 'zeena_seo_pref_site_url';
 const PREF_GA4_KEY = 'zeena_seo_pref_ga4_id';
-const PREF_DAYS_KEY = 'zeena_seo_pref_days';
+const PREF_RANGE_KEY = 'zeena_seo_pref_range';
 const PREF_EMAIL_HINT_KEY = 'zeena_seo_pref_email_hint';
+const CACHED_GSC_JSON_KEY = 'zeena_gsc_report_cache_v1';
+const CACHED_GA4_JSON_KEY = 'zeena_ga4_report_cache_v1';
 
-interface GitHubRepoStatus {
-  configured: boolean;
-  owner: string;
-  repo: string;
-  branch: string;
-  snapshotPath: string;
-  serviceAccount?: {
-    configured: boolean;
-    clientEmail: string | null;
-  };
-  existingSummary: {
-    generatedAt: string;
-    siteUrl: string;
-    ga4PropertyId: string | null;
-    ga4PropertyName: string | null;
-    dateRange: { startDate: string; endDate: string; days: number };
-    queriesCount: number;
-    pagesCount: number;
-  } | null;
-}
+type PlatformTab = 'gsc' | 'ga4';
+type GscSubTab =
+  | 'queries'
+  | 'pages'
+  | 'countries'
+  | 'devices'
+  | 'dates'
+  | 'sitemaps'
+  | 'crawl-audit';
+type Ga4SubTab = 'sources' | 'pages' | 'countries' | 'devices' | 'dates';
 
-type DashboardTab = 'overview' | 'queries' | 'pages' | 'audience';
-
-function formatNumber(n: number | undefined | null): string {
+function fmtNum(n: number | undefined | null): string {
   if (typeof n !== 'number' || !Number.isFinite(n)) return '0';
   return n.toLocaleString();
 }
 
-function formatDuration(seconds: number | undefined | null): string {
+function fmtDuration(seconds: number | undefined | null): string {
   if (typeof seconds !== 'number' || !Number.isFinite(seconds) || seconds <= 0) return '0s';
-  const mins = Math.floor(seconds / 60);
-  const secs = Math.round(seconds % 60);
-  if (mins === 0) return `${secs}s`;
-  return `${mins}m ${secs}s`;
-}
-
-function calcDeltaPercent(current: number, previous: number): number | null {
-  if (!Number.isFinite(previous) || previous <= 0) return null;
-  return Math.round(((current - previous) / previous) * 1000) / 10;
+  const m = Math.floor(seconds / 60);
+  const s = Math.round(seconds % 60);
+  return m > 0 ? `${m}m ${s}s` : `${s}s`;
 }
 
 export const SeoAnalyticsManager = () => {
-  const { showToast } = useApp();
+  const { showToast, posts, settings } = useApp();
 
-  // Auth state (100% Firebase-free: Server Service Account or in-memory GIS OAuth token)
+  // OAuth session state (access token in memory only; never saved in localStorage)
   const [isCheckingAuth, setIsCheckingAuth] = useState(true);
   const [needsAuth, setNeedsAuth] = useState(true);
-  const [authMode, setAuthMode] = useState<'none' | 'oauth' | 'service-account'>('none');
-  const [serviceAccountEmail, setServiceAccountEmail] = useState<string | null>(null);
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [isSigningIn, setIsSigningIn] = useState(false);
   const [authNotice, setAuthNotice] = useState<string | null>(null);
-  const [showServiceAccountGuide, setShowServiceAccountGuide] = useState(false);
+  const [originCopied, setOriginCopied] = useState(false);
   const [googleEmailHint, setGoogleEmailHint] = useState<string>(() => {
     if (typeof window === 'undefined') return '';
     return localStorage.getItem(PREF_EMAIL_HINT_KEY) || '';
   });
 
-  // Properties & controls
-  const [isDiscovering, setIsDiscovering] = useState(false);
-  const [sites, setSites] = useState<GscSiteEntry[]>([]);
-  const [ga4Properties, setGa4Properties] = useState<Ga4PropertyEntry[]>([]);
-  const [selectedSiteUrl, setSelectedSiteUrl] = useState<string>('');
-  const [selectedGa4Id, setSelectedGa4Id] = useState<string>('');
-  const [days, setDays] = useState<number>(() => {
-    if (typeof window === 'undefined') return 90;
-    const saved = Number(localStorage.getItem(PREF_DAYS_KEY));
-    return saved === 7 || saved === 28 || saved === 90 ? saved : 90;
+  // Shared platform controls
+  const [platformTab, setPlatformTab] = useState<PlatformTab>('gsc');
+  const [rangePreset, setRangePreset] = useState<SeoRangePreset>(() => {
+    if (typeof window === 'undefined') return '3m';
+    const saved = localStorage.getItem(PREF_RANGE_KEY) as SeoRangePreset | null;
+    return saved === '28d' || saved === '3m' || saved === '6m' || saved === '16m' ? saved : '3m';
   });
-  const [discoveryWarnings, setDiscoveryWarnings] = useState<string[]>([]);
 
-  // Live fetched snapshot state
-  const [isFetchingData, setIsFetchingData] = useState(false);
-  const [fetchError, setFetchError] = useState<string | null>(null);
-  const [fetchWarnings, setFetchWarnings] = useState<string[]>([]);
-  const [snapshot, setSnapshot] = useState<SeoAnalyticsSnapshot | null>(null);
+  // Properties
+  const [isDiscovering, setIsDiscovering] = useState(false);
+  const [gscSites, setGscSites] = useState<GscSiteEntry[]>([]);
+  const [selectedSiteUrl, setSelectedSiteUrl] = useState<string>('');
+  const [ga4Properties, setGa4Properties] = useState<Ga4PropertyEntry[]>([]);
+  const [selectedGa4Id, setSelectedGa4Id] = useState<string>('');
 
-  // GitHub sync state
-  const [githubStatus, setGithubStatus] = useState<GitHubRepoStatus | null>(null);
-  const [isConfirmPushOpen, setIsConfirmPushOpen] = useState(false);
-  const [customCommitMsg, setCustomCommitMsg] = useState('');
-  const [isPushingGitHub, setIsPushingGitHub] = useState(false);
-  const [lastPushCommit, setLastPushCommit] = useState<string | null>(null);
+  // Report Data (real fetched JSON cached in localStorage + server JSON)
+  const [gscData, setGscData] = useState<GscSyncData | null>(null);
+  const [ga4Data, setGa4Data] = useState<Ga4SyncData | null>(null);
+  const [isFetchingGsc, setIsFetchingGsc] = useState(false);
+  const [isFetchingGa4, setIsFetchingGa4] = useState(false);
+  const [apiError, setApiError] = useState<string | null>(null);
 
-  // Table & tab UI state
-  const [activeTab, setActiveTab] = useState<DashboardTab>('overview');
-  const [queryFilter, setQueryFilter] = useState('');
-  const [querySort, setQuerySort] = useState<'clicks' | 'impressions' | 'ctr' | 'position'>('impressions');
-  const [pageFilter, setPageFilter] = useState('');
-  const [pageSource, setPageSource] = useState<'gsc' | 'ga4'>('gsc');
+  // Sync Data for AI Chat (Local + GitHub 4 files)
+  const [isSyncingAll, setIsSyncingAll] = useState(false);
+  const [githubCommitSha, setGithubCommitSha] = useState<string | null>(null);
+  const [githubRepoLabel, setGithubRepoLabel] = useState<string>('Mustafa584777/AI-Khabar');
+  const [reportCopied, setReportCopied] = useState(false);
 
-  const loadGitHubStatus = useCallback(async (): Promise<GitHubRepoStatus | null> => {
-    try {
-      const res = await fetch(`/api/admin/google-seo/sync-github?t=${Date.now()}`, {
-        cache: 'no-store',
-      });
-      if (res.ok) {
-        const data: GitHubRepoStatus = await res.json();
-        setGithubStatus(data);
-        return data;
-      }
-    } catch {
-      // Non-blocking status check
+  // GSC Sub-Tabs & Filters
+  const [gscSubTab, setGscSubTab] = useState<GscSubTab>('queries');
+  const [querySearch, setQuerySearch] = useState('');
+  const [querySort, setQuerySort] = useState<'clicks' | 'impressions' | 'ctr' | 'position'>(
+    'impressions'
+  );
+  const [gscPageSearch, setGscPageSearch] = useState('');
+
+  // Crawl & Index Audit
+  const [isInspecting, setIsInspecting] = useState(false);
+  const [inspectProgress, setInspectProgress] = useState<{ checked: number; total: number } | null>(
+    null
+  );
+  const [auditFilter, setAuditFilter] = useState<string>('ALL');
+  const csvInputRef = useRef<HTMLInputElement | null>(null);
+
+  // GA4 Sub-Tabs & Filters
+  const [ga4SubTab, setGa4SubTab] = useState<Ga4SubTab>('sources');
+  const [ga4PageSearch, setGa4PageSearch] = useState('');
+
+  const persistGscLocally = useCallback(async (data: GscSyncData) => {
+    setGscData(data);
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.setItem(CACHED_GSC_JSON_KEY, JSON.stringify(data));
+      } catch {}
     }
-    return null;
+    try {
+      await fetch('/api/gsc/sync', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+    } catch {}
   }, []);
 
-  const handleAuthExpired = useCallback((message?: string) => {
-    clearCachedSeoAccessToken();
-    setAccessToken(null);
-    setAuthMode('none');
-    setNeedsAuth(true);
-    setAuthNotice(
-      message || 'Your Google API session expired. Please sign in with Google again to continue.'
-    );
+  const persistGa4Locally = useCallback(async (data: Ga4SyncData) => {
+    setGa4Data(data);
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.setItem(CACHED_GA4_JSON_KEY, JSON.stringify(data));
+      } catch {}
+    }
+    try {
+      await fetch('/api/ga4/sync', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+    } catch {}
   }, []);
 
-  const fetchLiveMetrics = useCallback(
-    async (
-      tokenToUse: string | null,
-      siteUrlToUse: string,
-      ga4IdToUse: string,
-      daysToUse: number
-    ) => {
-      if (!siteUrlToUse) return;
-      setIsFetchingData(true);
-      setFetchError(null);
-      setFetchWarnings([]);
-      setLastPushCommit(null);
-
-      try {
-        const matchedGa4 = ga4Properties.find((p) => p.propertyId === ga4IdToUse);
-        const headers: Record<string, string> = {
-          'Content-Type': 'application/json',
-        };
-        if (tokenToUse) {
-          headers.Authorization = `Bearer ${tokenToUse}`;
-        }
-
-        const res = await fetch('/api/admin/google-seo/fetch', {
-          method: 'POST',
-          headers,
-          body: JSON.stringify({
-            siteUrl: siteUrlToUse,
-            ga4PropertyId: ga4IdToUse || undefined,
-            ga4PropertyName: matchedGa4?.displayName || undefined,
-            days: daysToUse,
-          }),
-          cache: 'no-store',
-        });
-
-        const data = await res.json().catch(() => ({}));
-        if (res.status === 401) {
-          handleAuthExpired(data?.error);
-          return;
-        }
-
-        if (!res.ok || !data?.success || !data?.snapshot) {
-          setFetchError(data?.error || `Failed to fetch GSC/GA4 telemetry (HTTP ${res.status}).`);
-          return;
-        }
-
-        setSnapshot(data.snapshot);
-        if (Array.isArray(data.warnings) && data.warnings.length > 0) {
-          setFetchWarnings(data.warnings);
-        }
-
-        if (typeof window !== 'undefined') {
-          localStorage.setItem(PREF_SITE_KEY, siteUrlToUse);
-          if (ga4IdToUse) localStorage.setItem(PREF_GA4_KEY, ga4IdToUse);
-          localStorage.setItem(PREF_DAYS_KEY, String(daysToUse));
-        }
-
-        showToast('Live Google Search Console & Analytics data loaded!');
-      } catch (err: any) {
-        setFetchError(err?.message || 'Network error while fetching live SEO telemetry.');
-      } finally {
-        setIsFetchingData(false);
-      }
-    },
-    [ga4Properties, handleAuthExpired, showToast]
-  );
-
-  const discoverProperties = useCallback(
-    async (tokenToUse: string | null, autoFetchFirst = true) => {
-      setIsDiscovering(true);
-      setFetchError(null);
-      setDiscoveryWarnings([]);
-
-      try {
-        const headers: Record<string, string> = {};
-        if (tokenToUse) {
-          headers.Authorization = `Bearer ${tokenToUse}`;
-        }
-
-        const res = await fetch('/api/admin/google-seo/discover', {
-          headers,
-          cache: 'no-store',
-        });
-        const data = await res.json().catch(() => ({}));
-
-        if (res.status === 401) {
-          handleAuthExpired(data?.error);
-          return;
-        }
-
-        if (!res.ok || !data?.success) {
-          setFetchError(data?.error || 'Could not list Search Console or Analytics properties.');
-          return;
-        }
-
-        const discoveredSites: GscSiteEntry[] = Array.isArray(data.sites) ? data.sites : [];
-        const discoveredGa4: Ga4PropertyEntry[] = Array.isArray(data.ga4Properties)
-          ? data.ga4Properties
-          : [];
-
-        setSites(discoveredSites);
-        setGa4Properties(discoveredGa4);
-        if (Array.isArray(data.warnings)) {
-          setDiscoveryWarnings(data.warnings);
-        }
-
-        const savedSite = typeof window !== 'undefined' ? localStorage.getItem(PREF_SITE_KEY) : null;
-        const savedGa4 = typeof window !== 'undefined' ? localStorage.getItem(PREF_GA4_KEY) : null;
-
-        const bestSite =
-          discoveredSites.find((s) => s.siteUrl === savedSite)?.siteUrl ||
-          discoveredSites.find((s) => s.siteUrl.toLowerCase().includes('zeenaprompt'))?.siteUrl ||
-          discoveredSites[0]?.siteUrl ||
-          '';
-
-        const bestGa4 =
-          discoveredGa4.find((p) => p.propertyId === savedGa4)?.propertyId ||
-          discoveredGa4.find((p) => p.displayName.toLowerCase().includes('zeenaprompt'))?.propertyId ||
-          discoveredGa4[0]?.propertyId ||
-          '';
-
-        setSelectedSiteUrl(bestSite);
-        setSelectedGa4Id(bestGa4);
-
-        if (autoFetchFirst && bestSite) {
-          await fetchLiveMetrics(tokenToUse, bestSite, bestGa4, days);
-        }
-      } catch (err: any) {
-        setFetchError(err?.message || 'Failed to discover Google properties.');
-      } finally {
-        setIsDiscovering(false);
-      }
-    },
-    [days, fetchLiveMetrics, handleAuthExpired]
-  );
-
+  // Load any previously synced report cache + check in-memory OAuth token
   useEffect(() => {
     let active = true;
     (async () => {
-      const status = await loadGitHubStatus();
-      if (!active) return;
+      try {
+        if (typeof window !== 'undefined') {
+          const cachedGsc = localStorage.getItem(CACHED_GSC_JSON_KEY);
+          if (cachedGsc) {
+            const parsed = JSON.parse(cachedGsc) as GscSyncData;
+            if (parsed?.siteUrl) setGscData(parsed);
+          }
+          const cachedGa4 = localStorage.getItem(CACHED_GA4_JSON_KEY);
+          if (cachedGa4) {
+            const parsed = JSON.parse(cachedGa4) as Ga4SyncData;
+            if (parsed?.propertyId) setGa4Data(parsed);
+          }
+        }
 
-      if (status?.serviceAccount?.configured) {
-        setAuthMode('service-account');
-        setServiceAccountEmail(status.serviceAccount.clientEmail);
-        setNeedsAuth(false);
-        setIsCheckingAuth(false);
-        void discoverProperties(null, true);
-        return;
+        const [gscRes, ga4Res, ghRes] = await Promise.all([
+          fetch('/api/gsc/sync', { cache: 'no-store' }).catch(() => null),
+          fetch('/api/ga4/sync', { cache: 'no-store' }).catch(() => null),
+          fetch('/api/admin/google-seo/sync-github', { cache: 'no-store' }).catch(() => null),
+        ]);
+
+        if (!active) return;
+
+        if (gscRes?.ok) {
+          const json = await gscRes.json().catch(() => null);
+          if (json?.data?.siteUrl) setGscData(json.data);
+        }
+        if (ga4Res?.ok) {
+          const json = await ga4Res.json().catch(() => null);
+          if (json?.data?.propertyId) setGa4Data(json.data);
+        }
+        if (ghRes?.ok) {
+          const json = await ghRes.json().catch(() => null);
+          if (json?.owner && json?.repo) {
+            setGithubRepoLabel(`${json.owner}/${json.repo}`);
+          }
+        }
+      } finally {
+        if (active) {
+          const token = getCachedSeoAccessToken();
+          if (token) {
+            setAccessToken(token);
+            setNeedsAuth(false);
+          } else {
+            setNeedsAuth(true);
+          }
+          setIsCheckingAuth(false);
+        }
       }
-
-      const memToken = getCachedSeoAccessToken();
-      if (memToken) {
-        setAuthMode('oauth');
-        setAccessToken(memToken);
-        setNeedsAuth(false);
-        setIsCheckingAuth(false);
-        void discoverProperties(memToken, true);
-        return;
-      }
-
-      setAuthMode('none');
-      setNeedsAuth(true);
-      setIsCheckingAuth(false);
     })();
 
     return () => {
       active = false;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const handleAuthExpired = useCallback((message?: string) => {
+    clearCachedSeoAccessToken();
+    setAccessToken(null);
+    setNeedsAuth(true);
+    setAuthNotice(
+      message || 'Your Google OAuth session expired. Please sign in with Google again.'
+    );
+  }, []);
+
+  const fetchBothReports = useCallback(
+    async (
+      token: string,
+      siteUrl: string,
+      ga4Prop: Ga4PropertyEntry | undefined,
+      preset: SeoRangePreset
+    ) => {
+      setApiError(null);
+      if (typeof window !== 'undefined') {
+        localStorage.setItem(PREF_RANGE_KEY, preset);
+        if (siteUrl) localStorage.setItem(PREF_SITE_KEY, siteUrl);
+        if (ga4Prop?.propertyId) localStorage.setItem(PREF_GA4_KEY, ga4Prop.propertyId);
+      }
+
+      const tasks: Promise<void>[] = [];
+
+      if (siteUrl) {
+        setIsFetchingGsc(true);
+        tasks.push(
+          fetchGscReport(token, siteUrl, preset, gscData?.crawlAudit || null)
+            .then((report) => persistGscLocally(report))
+            .catch((err: any) => {
+              if (err instanceof GoogleApiAuthError || err?.status === 401) {
+                throw err;
+              }
+              setApiError((prev) => prev || `GSC Error: ${err?.message || 'Fetch failed'}`);
+            })
+            .finally(() => setIsFetchingGsc(false))
+        );
+      }
+
+      if (ga4Prop) {
+        setIsFetchingGa4(true);
+        tasks.push(
+          fetchGa4Report(token, ga4Prop, preset)
+            .then((report) => persistGa4Locally(report))
+            .catch((err: any) => {
+              if (err instanceof GoogleApiAuthError || err?.status === 401) {
+                throw err;
+              }
+              setApiError((prev) =>
+                prev
+                  ? `${prev} | GA4 Error: ${err?.message || 'Fetch failed'}`
+                  : `GA4 Error: ${err?.message || 'Fetch failed'}`
+              );
+            })
+            .finally(() => setIsFetchingGa4(false))
+        );
+      }
+
+      try {
+        await Promise.all(tasks);
+      } catch (err: any) {
+        if (err instanceof GoogleApiAuthError || err?.status === 401) {
+          handleAuthExpired(err.message);
+        }
+      }
+    },
+    [gscData?.crawlAudit, handleAuthExpired, persistGa4Locally, persistGscLocally]
+  );
+
+  const discoverAndLoad = useCallback(
+    async (token: string, presetToUse: SeoRangePreset) => {
+      setIsDiscovering(true);
+      setApiError(null);
+      try {
+        const [sitesList, propsList] = await Promise.all([
+          fetchGscSites(token).catch((err) => {
+            if (err instanceof GoogleApiAuthError) throw err;
+            setApiError(`Search Console Sites: ${err?.message || 'Failed to list sites'}`);
+            return [] as GscSiteEntry[];
+          }),
+          fetchGa4Properties(token).catch((err) => {
+            if (err instanceof GoogleApiAuthError) throw err;
+            setApiError((prev) =>
+              prev
+                ? `${prev} | GA4 Properties: ${err?.message || 'Failed'}`
+                : `GA4 Properties: ${err?.message || 'Failed'}`
+            );
+            return [] as Ga4PropertyEntry[];
+          }),
+        ]);
+
+        setGscSites(sitesList);
+        setGa4Properties(propsList);
+
+        const savedSite = typeof window !== 'undefined' ? localStorage.getItem(PREF_SITE_KEY) : null;
+        const savedGa4 = typeof window !== 'undefined' ? localStorage.getItem(PREF_GA4_KEY) : null;
+
+        const bestSite =
+          sitesList.find((s) => s.siteUrl === savedSite)?.siteUrl ||
+          sitesList.find((s) => s.siteUrl.toLowerCase().includes('zeenaprompt'))?.siteUrl ||
+          sitesList[0]?.siteUrl ||
+          '';
+
+        const bestGa4Prop =
+          propsList.find((p) => p.propertyId === savedGa4) ||
+          propsList.find((p) => p.displayName.toLowerCase().includes('zeenaprompt')) ||
+          propsList[0];
+
+        setSelectedSiteUrl(bestSite);
+        setSelectedGa4Id(bestGa4Prop?.propertyId || '');
+
+        if (bestSite || bestGa4Prop) {
+          await fetchBothReports(token, bestSite, bestGa4Prop, presetToUse);
+        }
+      } catch (err: any) {
+        if (err instanceof GoogleApiAuthError || err?.status === 401) {
+          handleAuthExpired(err.message);
+          return;
+        }
+        setApiError(err?.message || 'Failed to connect to Google APIs.');
+      } finally {
+        setIsDiscovering(false);
+      }
+    },
+    [fetchBothReports, handleAuthExpired]
+  );
 
   const handleGoogleSignIn = async (forceAccountChooser = false) => {
     setIsSigningIn(true);
     setAuthNotice(null);
-    setFetchError(null);
+    setApiError(null);
     try {
-      const cleanEmailHint = googleEmailHint.trim();
+      const cleanHint = googleEmailHint.trim();
       if (typeof window !== 'undefined') {
-        if (cleanEmailHint) {
-          localStorage.setItem(PREF_EMAIL_HINT_KEY, cleanEmailHint);
-        } else {
-          localStorage.removeItem(PREF_EMAIL_HINT_KEY);
-        }
+        if (cleanHint) localStorage.setItem(PREF_EMAIL_HINT_KEY, cleanHint);
+        else localStorage.removeItem(PREF_EMAIL_HINT_KEY);
       }
       const { accessToken: freshToken } = await signInWithGoogleForSeo({
-        loginHint: cleanEmailHint || undefined,
+        loginHint: cleanHint || undefined,
         forceAccountChooser,
       });
       setAccessToken(freshToken);
-      setAuthMode('oauth');
       setNeedsAuth(false);
-      await discoverProperties(freshToken, true);
+      await discoverAndLoad(freshToken, rangePreset);
     } catch (err: any) {
       setAuthNotice(err?.message || 'Google sign-in failed. Please try again.');
     } finally {
@@ -365,201 +391,377 @@ export const SeoAnalyticsManager = () => {
   const handleDisconnect = async () => {
     await signOutSeoGoogle();
     setAccessToken(null);
-    setAuthMode('none');
     setNeedsAuth(true);
-    setSites([]);
-    setGa4Properties([]);
-    setSnapshot(null);
-    setFetchError(null);
-    setAuthNotice(null);
+    setApiError(null);
   };
 
-  const handleConfirmPushToGitHub = async () => {
-    if (!snapshot || isPushingGitHub) return;
-    setIsPushingGitHub(true);
-    try {
-      const res = await fetch('/api/admin/google-seo/sync-github', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          snapshot,
-          message: customCommitMsg.trim() || undefined,
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data?.success) {
-        showToast(data?.error || 'Failed to push snapshot to GitHub.');
-        return;
-      }
-      setLastPushCommit(data.commitSha || 'committed');
-      setIsConfirmPushOpen(false);
-      setCustomCommitMsg('');
-      showToast(data.message || 'SEO snapshot pushed to GitHub successfully!');
-      await loadGitHubStatus();
-    } catch (err: any) {
-      showToast(err?.message || 'Network error pushing snapshot to GitHub.');
-    } finally {
-      setIsPushingGitHub(false);
+  const handleRangeChange = async (newPreset: SeoRangePreset) => {
+    setRangePreset(newPreset);
+    if (accessToken) {
+      const matchedGa4 = ga4Properties.find((p) => p.propertyId === selectedGa4Id);
+      await fetchBothReports(accessToken, selectedSiteUrl, matchedGa4, newPreset);
     }
   };
 
-  const handleDownloadSnapshotJson = () => {
-    if (!snapshot) return;
-    const blob = new Blob([JSON.stringify(snapshot, null, 2)], {
-      type: 'application/json',
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `seo-analytics-snapshot-${snapshot.dateRange.endDate}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast('Downloaded seo-analytics-snapshot.json');
+  // Single "Sync Data for AI Chat" button -> fetches fresh if signed in, saves /api/gsc/sync + /api/ga4/sync, pushes 4 files to GitHub
+  const handleSyncDataForAiChat = async () => {
+    if (isSyncingAll) return;
+    setIsSyncingAll(true);
+    setApiError(null);
+
+    try {
+      let latestGsc = gscData;
+      let latestGa4 = ga4Data;
+
+      if (accessToken) {
+        const matchedGa4 = ga4Properties.find((p) => p.propertyId === selectedGa4Id);
+        const [freshGsc, freshGa4] = await Promise.all([
+          selectedSiteUrl
+            ? fetchGscReport(
+                accessToken,
+                selectedSiteUrl,
+                rangePreset,
+                gscData?.crawlAudit || null
+              ).catch(() => null)
+            : Promise.resolve(null),
+          matchedGa4
+            ? fetchGa4Report(accessToken, matchedGa4, rangePreset).catch(() => null)
+            : Promise.resolve(null),
+        ]);
+
+        if (freshGsc) {
+          latestGsc = freshGsc;
+          await persistGscLocally(freshGsc);
+        }
+        if (freshGa4) {
+          latestGa4 = freshGa4;
+          await persistGa4Locally(freshGa4);
+        }
+      } else {
+        if (latestGsc) await persistGscLocally(latestGsc);
+        if (latestGa4) await persistGa4Locally(latestGa4);
+      }
+
+      if (!latestGsc && !latestGa4) {
+        showToast('Sign in with Google first to fetch GSC or GA4 data before syncing.');
+        return;
+      }
+
+      const pushRes = await fetch('/api/admin/google-seo/sync-github', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          gscData: latestGsc,
+          ga4Data: latestGa4,
+        }),
+      });
+      const pushJson = await pushRes.json().catch(() => ({}));
+      if (!pushRes.ok || !pushJson?.success) {
+        setApiError(pushJson?.error || 'GitHub sync failed.');
+        showToast(pushJson?.error || 'GitHub sync failed.');
+        return;
+      }
+
+      setGithubCommitSha(pushJson.commitSha || 'synced');
+      showToast(
+        pushJson.message ||
+          'Synced GSC + GA4 JSON files to local & GitHub (4 files)!'
+      );
+    } catch (err: any) {
+      if (err instanceof GoogleApiAuthError || err?.status === 401) {
+        handleAuthExpired(err.message);
+        return;
+      }
+      setApiError(err?.message || 'Failed to sync SEO data.');
+    } finally {
+      setIsSyncingAll(false);
+    }
+  };
+
+  const handleCopyAiReport = async () => {
+    if (!gscData && !ga4Data) {
+      showToast('Fetch GSC or GA4 data first.');
+      return;
+    }
+    const text = buildAiSeoReportText(gscData, ga4Data);
+    try {
+      await navigator.clipboard.writeText(text);
+      setReportCopied(true);
+      showToast('AI SEO Report copied to clipboard!');
+      setTimeout(() => setReportCopied(false), 2500);
+    } catch {
+      showToast('Failed to copy report.');
+    }
+  };
+
+  const handleRunCrawlAudit = async () => {
+    if (!accessToken || !selectedSiteUrl || isInspecting) return;
+    setIsInspecting(true);
+    setApiError(null);
+
+    try {
+      const cleanBaseUrl = (
+        settings?.siteUrl || 'https://zeenaprompt.com'
+      ).replace(/\/+$/, '');
+
+      const candidateUrls: string[] = [];
+      candidateUrls.push(`${cleanBaseUrl}/`);
+
+      if (gscData?.pages) {
+        for (const p of gscData.pages) {
+          if (p.page) candidateUrls.push(p.page);
+        }
+      }
+
+      for (const post of posts) {
+        if (post?.status === 'published') {
+          const slug = getPromptSlug(post);
+          if (slug) candidateUrls.push(`${cleanBaseUrl}/${slug}`);
+        }
+      }
+
+      const uniqueUrls = Array.from(new Set(candidateUrls)).slice(0, 200);
+      setInspectProgress({ checked: 0, total: uniqueUrls.length });
+
+      const summary = await inspectUrlsBatch(
+        accessToken,
+        selectedSiteUrl,
+        uniqueUrls,
+        (checked, total) => setInspectProgress({ checked, total })
+      );
+
+      if (gscData) {
+        await persistGscLocally({ ...gscData, crawlAudit: summary });
+      }
+      showToast(`Crawl & Index Audit completed (${summary.totalChecked} URLs checked).`);
+    } catch (err: any) {
+      if (err instanceof GoogleApiAuthError || err?.status === 401) {
+        handleAuthExpired(err.message);
+        return;
+      }
+      setApiError(err?.message || 'URL Inspection audit failed.');
+    } finally {
+      setIsInspecting(false);
+      setInspectProgress(null);
+    }
+  };
+
+  const handleCsvUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const parsedSummary = parseGscIndexingCsv(
+        text,
+        file.name.replace(/\.csv$/i, '')
+      );
+
+      const baseGsc: GscSyncData = gscData || {
+        siteUrl: selectedSiteUrl || 'sc-domain:zeenaprompt.com',
+        rangePreset,
+        dateRange: { startDate: '', endDate: '' },
+        totalClicks: 0,
+        totalImpressions: 0,
+        averageCtr: 0,
+        averagePosition: 0,
+        rows: [],
+        pages: [],
+        countries: [],
+        devices: [],
+        dates: [],
+        searchAppearance: [],
+        sitemaps: [],
+        crawlAudit: parsedSummary,
+        syncedAt: new Date().toISOString(),
+      };
+
+      await persistGscLocally({
+        ...baseGsc,
+        crawlAudit: parsedSummary,
+      });
+      showToast(`Imported ${parsedSummary.totalChecked} URLs from ${file.name}!`);
+    } catch (err: any) {
+      showToast(err?.message || 'Failed to parse GSC CSV file.');
+    } finally {
+      e.target.value = '';
+    }
   };
 
   const filteredQueries = useMemo(() => {
-    if (!snapshot?.gsc?.topQueries) return [];
-    const term = queryFilter.trim().toLowerCase();
-    const base = term
-      ? snapshot.gsc.topQueries.filter((q) => q.query.toLowerCase().includes(term))
-      : snapshot.gsc.topQueries;
-
-    return [...base].sort((a, b) => {
-      if (querySort === 'position') return a.position - b.position;
-      return b[querySort] - a[querySort];
-    });
-  }, [snapshot, queryFilter, querySort]);
+    if (!gscData?.rows) return [];
+    const term = querySearch.trim().toLowerCase();
+    const list = term
+      ? gscData.rows.filter((q) => q.query.toLowerCase().includes(term))
+      : gscData.rows;
+    return [...list].sort((a, b) =>
+      querySort === 'position' ? a.position - b.position : b[querySort] - a[querySort]
+    );
+  }, [gscData, querySearch, querySort]);
 
   const filteredGscPages = useMemo(() => {
-    if (!snapshot?.gsc?.topPages) return [];
-    const term = pageFilter.trim().toLowerCase();
-    return term
-      ? snapshot.gsc.topPages.filter((p) => p.page.toLowerCase().includes(term))
-      : snapshot.gsc.topPages;
-  }, [snapshot, pageFilter]);
+    if (!gscData?.pages) return [];
+    const term = gscPageSearch.trim().toLowerCase();
+    return term ? gscData.pages.filter((p) => p.page.toLowerCase().includes(term)) : gscData.pages;
+  }, [gscData, gscPageSearch]);
 
   const filteredGa4Pages = useMemo(() => {
-    if (!snapshot?.ga4?.topPages) return [];
-    const term = pageFilter.trim().toLowerCase();
+    if (!ga4Data?.pages) return [];
+    const term = ga4PageSearch.trim().toLowerCase();
     return term
-      ? snapshot.ga4.topPages.filter(
+      ? ga4Data.pages.filter(
           (p) =>
             p.pagePath.toLowerCase().includes(term) ||
             p.pageTitle.toLowerCase().includes(term)
         )
-      : snapshot.ga4.topPages;
-  }, [snapshot, pageFilter]);
+      : ga4Data.pages;
+  }, [ga4Data, ga4PageSearch]);
 
-  // 1. Initial Auth Check State
+  const filteredAuditItems = useMemo(() => {
+    const items = gscData?.crawlAudit?.items || [];
+    if (auditFilter === 'ALL') return items;
+    return items.filter((i) => i.coverageState === auditFilter);
+  }, [gscData?.crawlAudit, auditFilter]);
+
+  const currentOrigin = typeof window !== 'undefined' ? window.location.origin : '';
+  const activeOAuthClientId = getGoogleOAuthClientId();
+
   if (isCheckingAuth) {
     return (
       <div className="p-6 sm:p-8 max-w-6xl mx-auto">
         <div className="bg-white dark:bg-neutral-900 rounded-3xl border border-neutral-200 dark:border-neutral-800 p-10 flex flex-col items-center justify-center gap-3">
           <Loader2 className="w-7 h-7 animate-spin text-blue-600" />
           <p className="text-sm font-semibold text-neutral-600 dark:text-neutral-300">
-            Checking Google Search Console &amp; Analytics connection...
+            Initializing Google Search Console &amp; GA4 Workspace...
           </p>
         </div>
       </div>
     );
   }
 
-  // 2. Signed-Out Connect Landing Screen (no fake/mock data)
-  if (needsAuth) {
-    return (
-      <div className="p-4 sm:p-8 max-w-4xl mx-auto">
-        <div className="bg-white dark:bg-neutral-900 rounded-3xl border border-neutral-200 dark:border-neutral-800 shadow-sm overflow-hidden">
-          <div className="p-6 sm:p-10 space-y-6">
-            <div className="flex items-start justify-between gap-4 flex-wrap">
-              <div className="space-y-2 max-w-2xl">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800/70 text-blue-700 dark:text-blue-300 text-xs font-bold">
-                  <BarChart3 className="w-3.5 h-3.5" />
-                  <span>GSC + GA4 Live SEO Sync</span>
-                </div>
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 dark:text-white tracking-tight">
-                  Connect Google Search Console &amp; Google Analytics
-                </h1>
-                <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                  Sign in with the Google account that owns your Search Console property and GA4 property.
-                  You can inspect live search queries, CTR gaps, landing page views, and push a daily{' '}
-                  <code className="px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 text-xs font-mono">
-                    data/seo-analytics-snapshot.json
-                  </code>{' '}
-                  directly to GitHub for AI SEO planning &amp; core-update defense.
-                </p>
-              </div>
+  return (
+    <div className="p-4 sm:p-6 max-w-7xl mx-auto space-y-5">
+      {/* Shared Controls & Connection Header */}
+      <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-4 sm:p-5 space-y-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div className="flex items-center gap-2 flex-wrap">
+              <h1 className="text-lg sm:text-xl font-extrabold text-neutral-900 dark:text-white tracking-tight">
+                Google Search Console &amp; Analytics (GA4)
+              </h1>
+              {!needsAuth && accessToken ? (
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">
+                  <CheckCircle2 className="w-3 h-3" />
+                  <span>Google Connected</span>
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 text-[11px] font-bold">
+                  <span>Sign-In Required for Live Fetch</span>
+                </span>
+              )}
+              {githubCommitSha && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-[11px] font-mono font-bold">
+                  GitHub: {githubCommitSha.slice(0, 7)}
+                </span>
+              )}
             </div>
+            <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
+              {gscData?.syncedAt || ga4Data?.syncedAt ? (
+                <>
+                  Synced summary —{' '}
+                  {gscData?.syncedAt
+                    ? `GSC (${gscData.rangePreset}): ${new Date(gscData.syncedAt).toLocaleString()}`
+                    : 'GSC: Not synced'}
+                  {' • '}
+                  {ga4Data?.syncedAt
+                    ? `GA4 (${ga4Data.rangePreset}): ${new Date(ga4Data.syncedAt).toLocaleString()}`
+                    : 'GA4: Not synced'}
+                </>
+              ) : (
+                <>
+                  Sign in with your Google account to pull live Search Console + GA4 data and push
+                  JSON files to <span className="font-mono">{githubRepoLabel}</span>.
+                </>
+              )}
+            </p>
+          </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="p-4 rounded-2xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200/80 dark:border-neutral-800 space-y-1.5">
-                <Search className="w-4 h-4 text-blue-600" />
-                <p className="text-xs font-bold text-neutral-900 dark:text-white">
-                  Google Search Console
-                </p>
-                <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
-                  Reads live clicks, impressions, CTR, positions, top 1,000 queries, pages, and sitemaps.
-                </p>
-              </div>
-              <div className="p-4 rounded-2xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200/80 dark:border-neutral-800 space-y-1.5">
-                <TrendingUp className="w-4 h-4 text-emerald-600" />
-                <p className="text-xs font-bold text-neutral-900 dark:text-white">
-                  Google Analytics (GA4)
-                </p>
-                <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
-                  Reads active users, sessions, engagement rate, top pages, and organic traffic channels.
-                </p>
-              </div>
-              <div className="p-4 rounded-2xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200/80 dark:border-neutral-800 space-y-1.5">
-                <UploadCloud className="w-4 h-4 text-indigo-600" />
-                <p className="text-xs font-bold text-neutral-900 dark:text-white">
-                  1-Click GitHub Snapshot
-                </p>
-                <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
-                  Commits fresh live telemetry to{' '}
-                  <span className="font-mono">{githubStatus?.repo || 'Mustafa584777/AI-Khabar'}</span>{' '}
-                  for instant analysis.
-                </p>
-              </div>
-            </div>
+          <div className="flex items-center gap-2 flex-wrap">
+            {!needsAuth && accessToken ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => handleGoogleSignIn(true)}
+                  disabled={isSigningIn}
+                  className="px-3 py-2 rounded-xl border border-neutral-200 dark:border-neutral-700 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-800 cursor-pointer"
+                >
+                  Switch Account
+                </button>
+                <button
+                  type="button"
+                  onClick={handleDisconnect}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-red-200 dark:border-red-900/60 text-xs font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 cursor-pointer"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span>Disconnect</span>
+                </button>
+              </>
+            ) : null}
 
-            {authNotice && (
-              <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-xs flex items-start gap-2.5">
-                <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
-                <div className="space-y-1">
-                  <p>{authNotice}</p>
-                  {typeof window !== 'undefined' && (
-                    <p className="text-[11px] opacity-80">
-                      Current origin:{' '}
-                      <code className="font-mono">{window.location.origin}</code> — if Google OAuth
-                      shows an origin error on a custom domain, add this origin in Google Cloud
-                      Console or enable Zero-Login Server Mode below.
-                    </p>
-                  )}
-                </div>
+            <button
+              type="button"
+              onClick={handleCopyAiReport}
+              disabled={!gscData && !ga4Data}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-50 dark:hover:bg-neutral-800 disabled:opacity-40 text-xs font-bold text-neutral-800 dark:text-neutral-200 cursor-pointer"
+            >
+              {reportCopied ? (
+                <Check className="w-3.5 h-3.5 text-emerald-500" />
+              ) : (
+                <ClipboardCopy className="w-3.5 h-3.5" />
+              )}
+              <span>{reportCopied ? 'Copied!' : 'Copy AI Report'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleSyncDataForAiChat}
+              disabled={isSyncingAll || (!accessToken && !gscData && !ga4Data)}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white text-xs font-bold shadow-sm cursor-pointer"
+              id="seo-sync-ai-chat-btn"
+            >
+              {isSyncingAll ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <UploadCloud className="w-3.5 h-3.5" />
+              )}
+              <span>{isSyncingAll ? 'Syncing to GitHub...' : 'Sync Data for AI Chat'}</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Google Sign-In Gate / Origin Diagnostics */}
+        {needsAuth && (
+          <div className="p-4 sm:p-5 rounded-2xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="space-y-2 flex-1 max-w-md">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-500">
+                  Google Account Email (Optional — blank = manual account picker)
+                </label>
+                <input
+                  type="email"
+                  value={googleEmailHint}
+                  onChange={(e) => setGoogleEmailHint(e.target.value)}
+                  placeholder="e.g. iphone15covers@gmail.com"
+                  className="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 text-xs font-medium text-neutral-900 dark:text-white"
+                  id="seo-google-email-hint"
+                />
               </div>
-            )}
 
-            <div className="space-y-2 pt-2 border-t border-neutral-200 dark:border-neutral-800">
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-500">
-                Google Account Email (Optional — leave blank to pick account manually in pop-up)
-              </label>
-              <input
-                type="email"
-                value={googleEmailHint}
-                onChange={(e) => setGoogleEmailHint(e.target.value)}
-                placeholder="e.g. iphone15covers@gmail.com"
-                className="w-full sm:max-w-sm px-3.5 py-2 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-700 text-xs font-medium text-neutral-900 dark:text-white"
-                id="seo-google-email-hint"
-              />
-            </div>
-
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-2.5 flex-wrap">
                 <button
                   type="button"
                   onClick={() => handleGoogleSignIn(false)}
                   disabled={isSigningIn}
-                  className="inline-flex items-center justify-center gap-3 px-5 py-3 rounded-xl bg-white hover:bg-neutral-50 text-neutral-900 border border-neutral-300 shadow-sm font-semibold text-sm transition-all disabled:opacity-60 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-3 px-5 py-2.5 rounded-xl bg-white hover:bg-neutral-100 text-neutral-900 border border-neutral-300 shadow-sm font-semibold text-sm transition-all disabled:opacity-60 cursor-pointer"
                   id="seo-google-signin-btn"
                 >
                   {isSigningIn ? (
@@ -591,780 +793,327 @@ export const SeoAnalyticsManager = () => {
                       <path fill="none" d="M0 0h48v48H0z" />
                     </svg>
                   )}
-                  <span>{isSigningIn ? 'Connecting to Google...' : 'Sign in with Google'}</span>
+                  <span>{isSigningIn ? 'Connecting...' : 'Sign in with Google'}</span>
                 </button>
-
-                {googleEmailHint.trim() && (
-                  <button
-                    type="button"
-                    onClick={() => handleGoogleSignIn(true)}
-                    disabled={isSigningIn}
-                    className="px-3.5 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-700 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-800 cursor-pointer"
-                  >
-                    Choose Another Account
-                  </button>
-                )}
               </div>
-
-              {githubStatus?.existingSummary && (
-                <div className="text-xs text-neutral-500 dark:text-neutral-400">
-                  Last GitHub snapshot:{' '}
-                  <span className="font-semibold text-neutral-800 dark:text-neutral-200">
-                    {new Date(githubStatus.existingSummary.generatedAt).toLocaleDateString()}
-                  </span>{' '}
-                  ({githubStatus.existingSummary.siteUrl})
-                </div>
-              )}
             </div>
 
-            {/* Optional Zero-Login Server Mode (Google Service Account) */}
-            <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800">
-              <button
-                type="button"
-                onClick={() => setShowServiceAccountGuide((v) => !v)}
-                className="inline-flex items-center gap-2 text-xs font-bold text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white cursor-pointer"
-              >
-                <KeyRound className="w-3.5 h-3.5 text-indigo-500" />
-                <span>Optional: Zero-Login Mode via Google Service Account (No Pop-up Needed)</span>
-                {showServiceAccountGuide ? (
-                  <ChevronUp className="w-3.5 h-3.5" />
-                ) : (
-                  <ChevronDown className="w-3.5 h-3.5" />
-                )}
-              </button>
+            {authNotice && (
+              <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-xs flex items-start gap-2">
+                <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+                <span>{authNotice}</span>
+              </div>
+            )}
 
-              {showServiceAccountGuide && (
-                <div className="mt-3 p-4 rounded-2xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 text-xs text-neutral-600 dark:text-neutral-400 space-y-2">
-                  <p className="font-bold text-neutral-900 dark:text-white">
-                    1-Click Popup-Free Setup (Works on any domain including zeenaprompt.com):
+            {/* Helpful origin_mismatch check info */}
+            {currentOrigin && (
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-neutral-500 dark:text-neutral-400 pt-2 border-t border-neutral-200/70 dark:border-neutral-800">
+                <div className="space-y-0.5">
+                  <p>
+                    Authorized JavaScript Origin needed in Google Cloud OAuth Client (
+                    <code className="font-mono">{activeOAuthClientId.slice(0, 22)}...</code>):{' '}
+                    <code className="font-mono font-bold text-neutral-800 dark:text-neutral-200">
+                      {currentOrigin}
+                    </code>
                   </p>
-                  <ol className="list-decimal pl-4 space-y-1">
-                    <li>
-                      In Google Cloud Console, enable <strong>Google Search Console API</strong>,{' '}
-                      <strong>Google Analytics Admin API</strong>, and{' '}
-                      <strong>Google Analytics Data API</strong>.
-                    </li>
-                    <li>
-                      Create a <strong>Service Account</strong> &amp; download its JSON key.
-                    </li>
-                    <li>
-                      Add the Service Account email (e.g.{' '}
-                      <code className="font-mono">seo-bot@....iam.gserviceaccount.com</code>) as a{' '}
-                      <strong>Restricted User</strong> in Search Console and{' '}
-                      <strong>Viewer</strong> in GA4.
-                    </li>
-                    <li>
-                      Add <code className="font-mono">GOOGLE_SERVICE_ACCOUNT_JSON</code> (or{' '}
-                      <code className="font-mono">GOOGLE_SERVICE_ACCOUNT_EMAIL</code> +{' '}
-                      <code className="font-mono">GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY</code>) to
-                      Cloudflare Workers Secrets / <code className="font-mono">.env.local</code>.
-                    </li>
-                  </ol>
                 </div>
-              )}
-            </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigator.clipboard.writeText(currentOrigin);
+                    setOriginCopied(true);
+                    setTimeout(() => setOriginCopied(false), 2000);
+                  }}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-neutral-200 dark:border-neutral-700 hover:bg-white dark:hover:bg-neutral-900 font-semibold shrink-0 cursor-pointer"
+                >
+                  {originCopied ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
+                  <span>{originCopied ? 'Copied Origin' : 'Copy Origin'}</span>
+                </button>
+              </div>
+            )}
           </div>
-        </div>
-      </div>
-    );
-  }
+        )}
 
-  // 3. Authenticated Workspace
-  const maxDailyImpressions = snapshot
-    ? Math.max(1, ...snapshot.gsc.dailyChart.map((d) => d.impressions))
-    : 1;
-  const clicksDelta = snapshot
-    ? calcDeltaPercent(snapshot.gsc.recent7dTotals.clicks, snapshot.gsc.previous7dTotals.clicks)
-    : null;
-  const impressionsDelta = snapshot
-    ? calcDeltaPercent(
-        snapshot.gsc.recent7dTotals.impressions,
-        snapshot.gsc.previous7dTotals.impressions
-      )
-    : null;
-
-  return (
-    <div className="p-4 sm:p-6 max-w-7xl mx-auto space-y-5">
-      {/* Top Control Bar */}
-      <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-4 sm:p-5 space-y-4">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="text-lg sm:text-xl font-extrabold text-neutral-900 dark:text-white tracking-tight">
-                Live Search Console &amp; GA4 Telemetry
-              </h1>
-              {authMode === 'service-account' ? (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">
-                  <CheckCircle2 className="w-3 h-3" />
-                  <span>Service Account{serviceAccountEmail ? `: ${serviceAccountEmail}` : ''}</span>
-                </span>
-              ) : (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">
-                  <CheckCircle2 className="w-3 h-3" />
-                  <span>Google OAuth Connected</span>
-                </span>
-              )}
-              {lastPushCommit && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-[11px] font-mono font-bold">
-                  GitHub: {lastPushCommit.slice(0, 7)}
-                </span>
-              )}
-            </div>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
-              Fetch real-time Search Console + Google Analytics data and commit{' '}
-              <code className="font-mono text-[11px]">data/seo-analytics-snapshot.json</code> to{' '}
-              <span className="font-semibold">
-                {githubStatus?.owner || 'Mustafa584777'}/{githubStatus?.repo || 'AI-Khabar'}
-              </span>
-              .
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2 flex-wrap">
+        {/* Shared Controls: Date Range Presets + Property Pickers + Platform Tabs */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-3 border-t border-neutral-100 dark:border-neutral-800">
+          {/* Platform Switcher */}
+          <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => handleGoogleSignIn(true)}
-              disabled={isSigningIn}
-              className="px-3 py-2 rounded-xl border border-neutral-200 dark:border-neutral-700 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors"
+              onClick={() => setPlatformTab('gsc')}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                platformTab === 'gsc'
+                  ? 'bg-blue-600 text-white shadow-sm'
+                  : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white'
+              }`}
             >
-              {authMode === 'service-account' ? 'Use Google Sign-In Instead' : 'Switch Google Account'}
+              <Search className="w-3.5 h-3.5" />
+              <span>Google Search Console</span>
             </button>
-            {authMode === 'oauth' && (
+            <button
+              type="button"
+              onClick={() => setPlatformTab('ga4')}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                platformTab === 'ga4'
+                  ? 'bg-emerald-600 text-white shadow-sm'
+                  : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white'
+              }`}
+            >
+              <BarChart3 className="w-3.5 h-3.5" />
+              <span>Google Analytics (GA4)</span>
+            </button>
+          </div>
+
+          {/* 4 Date Presets + Live Refresh */}
+          <div className="flex items-center gap-2 flex-wrap">
+            <div className="inline-flex items-center rounded-xl bg-neutral-100 dark:bg-neutral-800 p-1">
+              {SEO_RANGE_PRESETS.map((preset) => (
+                <button
+                  key={preset.id}
+                  type="button"
+                  onClick={() => handleRangeChange(preset.id)}
+                  disabled={isFetchingGsc || isFetchingGa4}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                    rangePreset === preset.id
+                      ? 'bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white shadow-xs'
+                      : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
+                  }`}
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
+
+            {accessToken && (
               <button
                 type="button"
-                onClick={handleDisconnect}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-red-200 dark:border-red-900/60 text-xs font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors"
+                onClick={() => {
+                  const matchedGa4 = ga4Properties.find((p) => p.propertyId === selectedGa4Id);
+                  void fetchBothReports(accessToken, selectedSiteUrl, matchedGa4, rangePreset);
+                }}
+                disabled={isDiscovering || isFetchingGsc || isFetchingGa4}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
               >
-                <LogOut className="w-3.5 h-3.5" />
-                <span>Disconnect</span>
+                <RefreshCw
+                  className={`w-3.5 h-3.5 ${isDiscovering || isFetchingGsc || isFetchingGa4 ? 'animate-spin' : ''}`}
+                />
+                <span>Refresh Live</span>
               </button>
             )}
           </div>
         </div>
+      </div>
 
-        {/* Selectors + Actions */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-end pt-3 border-t border-neutral-100 dark:border-neutral-800">
-          <div className="md:col-span-4 space-y-1">
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-500">
-              Search Console Property
-            </label>
-            <select
-              value={selectedSiteUrl}
-              onChange={(e) => setSelectedSiteUrl(e.target.value)}
-              disabled={isDiscovering || sites.length === 0}
-              className="w-full px-3 py-2 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-700 text-xs font-semibold text-neutral-900 dark:text-white"
-            >
-              {sites.length === 0 ? (
-                <option value="">
-                  {isDiscovering ? 'Loading Search Console properties...' : 'No Search Console sites found'}
-                </option>
-              ) : (
-                sites.map((s) => (
+      {apiError && (
+        <div className="p-4 rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-xs flex items-start gap-2.5">
+          <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+          <span>{apiError}</span>
+        </div>
+      )}
+
+      {/* ==================== GOOGLE SEARCH CONSOLE TAB ==================== */}
+      {platformTab === 'gsc' && (
+        <div className="space-y-4">
+          {/* Property Selector */}
+          {gscSites.length > 0 && (
+            <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-xs font-bold text-neutral-700 dark:text-neutral-300">
+                <Globe className="w-4 h-4 text-blue-600" />
+                <span>Search Console Property:</span>
+              </div>
+              <select
+                value={selectedSiteUrl}
+                onChange={(e) => {
+                  const nextUrl = e.target.value;
+                  setSelectedSiteUrl(nextUrl);
+                  if (accessToken && nextUrl) {
+                    const matchedGa4 = ga4Properties.find((p) => p.propertyId === selectedGa4Id);
+                    void fetchBothReports(accessToken, nextUrl, matchedGa4, rangePreset);
+                  }
+                }}
+                className="px-3 py-2 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-700 text-xs font-semibold text-neutral-900 dark:text-white"
+              >
+                {gscSites.map((s) => (
                   <option key={s.siteUrl} value={s.siteUrl}>
                     {s.siteUrl} ({s.permissionLevel.replace('site', '')})
                   </option>
-                ))
-              )}
-            </select>
-          </div>
+                ))}
+              </select>
+            </div>
+          )}
 
-          <div className="md:col-span-4 space-y-1">
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-500">
-              Google Analytics (GA4) Property
-            </label>
-            <select
-              value={selectedGa4Id}
-              onChange={(e) => setSelectedGa4Id(e.target.value)}
-              disabled={isDiscovering}
-              className="w-full px-3 py-2 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-700 text-xs font-semibold text-neutral-900 dark:text-white"
-            >
-              <option value="">Skip GA4 (Search Console only)</option>
-              {ga4Properties.map((p) => (
-                <option key={p.propertyId} value={p.propertyId}>
-                  {p.displayName} — ID {p.propertyId} ({p.accountName})
-                </option>
+          {isFetchingGsc && !gscData && (
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              {[1, 2, 3, 4].map((i) => (
+                <div
+                  key={i}
+                  className="h-24 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 animate-pulse"
+                />
               ))}
-            </select>
-          </div>
-
-          <div className="md:col-span-2 space-y-1">
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-500">
-              Date Range
-            </label>
-            <select
-              value={days}
-              onChange={(e) => setDays(Number(e.target.value))}
-              className="w-full px-3 py-2 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-700 text-xs font-semibold text-neutral-900 dark:text-white"
-            >
-              <option value={7}>Last 7 days</option>
-              <option value={28}>Last 28 days</option>
-              <option value={90}>Last 90 days</option>
-            </select>
-          </div>
-
-          <div className="md:col-span-2 flex gap-2">
-            <button
-              type="button"
-              onClick={() =>
-                selectedSiteUrl &&
-                fetchLiveMetrics(
-                  authMode === 'service-account' ? null : accessToken,
-                  selectedSiteUrl,
-                  selectedGa4Id,
-                  days
-                )
-              }
-              disabled={
-                (authMode !== 'service-account' && !accessToken) ||
-                !selectedSiteUrl ||
-                isFetchingData ||
-                isDiscovering
-              }
-              className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer"
-              id="seo-fetch-live-btn"
-            >
-              <RefreshCw className={`w-3.5 h-3.5 ${isFetchingData ? 'animate-spin' : ''}`} />
-              <span>{isFetchingData ? 'Fetching...' : 'Fetch Live'}</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Action Strip when Snapshot Exists */}
-        {snapshot && (
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-neutral-100 dark:border-neutral-800">
-            <div className="text-xs text-neutral-500 dark:text-neutral-400 flex items-center gap-3 flex-wrap">
-              <span>
-                Range:{' '}
-                <strong className="text-neutral-900 dark:text-neutral-200">
-                  {snapshot.dateRange.startDate} → {snapshot.dateRange.endDate}
-                </strong>
-              </span>
-              <span>•</span>
-              <span>
-                Queries:{' '}
-                <strong className="text-neutral-900 dark:text-neutral-200">
-                  {formatNumber(snapshot.gsc.topQueries.length)}
-                </strong>
-              </span>
-              <span>•</span>
-              <span>
-                Pages:{' '}
-                <strong className="text-neutral-900 dark:text-neutral-200">
-                  {formatNumber(snapshot.gsc.topPages.length)}
-                </strong>
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2 flex-wrap">
-              <button
-                type="button"
-                onClick={handleDownloadSnapshotJson}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-50 dark:hover:bg-neutral-800 text-xs font-bold text-neutral-800 dark:text-neutral-200 transition-colors"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>Download JSON</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setIsConfirmPushOpen(true)}
-                disabled={isPushingGitHub || !githubStatus?.configured}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer"
-                id="seo-push-github-btn"
-              >
-                <UploadCloud className="w-3.5 h-3.5" />
-                <span>Push Snapshot to GitHub</span>
-              </button>
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* Warnings & Errors */}
-      {(discoveryWarnings.length > 0 || fetchWarnings.length > 0) && (
-        <div className="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-xs space-y-1">
-          {[...discoveryWarnings, ...fetchWarnings].map((w, idx) => (
-            <div key={idx} className="flex items-start gap-2">
-              <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
-              <span>{w}</span>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {fetchError && (
-        <div className="p-4 rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-xs flex items-start justify-between gap-3">
-          <div className="flex items-start gap-2.5">
-            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
-            <div className="space-y-1">
-              <p className="font-bold">Google API Notice</p>
-              <p>{fetchError}</p>
-            </div>
-          </div>
-          {(authMode === 'service-account' || accessToken) && selectedSiteUrl && (
-            <button
-              type="button"
-              onClick={() =>
-                fetchLiveMetrics(
-                  authMode === 'service-account' ? null : accessToken,
-                  selectedSiteUrl,
-                  selectedGa4Id,
-                  days
-                )
-              }
-              className="px-3 py-1.5 rounded-lg bg-red-600 text-white font-bold shrink-0"
-            >
-              Retry
-            </button>
-          )}
-        </div>
-      )}
-
-      {/* Loading Skeletons */}
-      {(isDiscovering || isFetchingData) && !snapshot && (
-        <div className="space-y-4">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {[1, 2, 3, 4].map((i) => (
-              <div
-                key={i}
-                className="h-28 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 animate-pulse p-4"
-              />
-            ))}
-          </div>
-          <div className="h-64 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 animate-pulse" />
-        </div>
-      )}
-
-      {/* Empty State when discovered 0 sites */}
-      {!isDiscovering && !isFetchingData && sites.length === 0 && !fetchError && (
-        <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-8 text-center space-y-2">
-          <Globe className="w-8 h-8 text-neutral-400 mx-auto" />
-          <h3 className="text-sm font-bold text-neutral-900 dark:text-white">
-            No Search Console Properties Found
-          </h3>
-          <p className="text-xs text-neutral-500 max-w-md mx-auto">
-            This Google account does not have verified properties in Google Search Console yet, or
-            the Search Console API needs to be enabled in Google Cloud Console.
-          </p>
-        </div>
-      )}
-
-      {/* Live Data Dashboard */}
-      {snapshot && (
-        <>
-          {/* Sub-Navigation Tabs */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1">
-            {[
-              { id: 'overview', label: 'Overview & Opportunities', icon: Sparkles },
-              {
-                id: 'queries',
-                label: `Top Queries (${snapshot.gsc.topQueries.length})`,
-                icon: Search,
-              },
-              {
-                id: 'pages',
-                label: `Pages & Sitemaps (${snapshot.gsc.topPages.length})`,
-                icon: Layers,
-              },
-              { id: 'audience', label: 'Traffic, Geo & Devices', icon: Users },
-            ].map((tab) => {
-              const Icon = tab.icon;
-              const isActive = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveTab(tab.id as DashboardTab)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
-                    isActive
-                      ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 shadow-sm'
-                      : 'bg-white dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 border border-neutral-200 dark:border-neutral-800 hover:text-neutral-900 dark:hover:text-white'
-                  }`}
-                >
-                  <Icon className="w-3.5 h-3.5" />
-                  <span>{tab.label}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          {activeTab === 'overview' && (
-            <div className="space-y-5">
-              {/* GSC KPI Row */}
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-4">
-                  <div className="flex items-center justify-between text-xs font-semibold text-neutral-500">
-                    <span>Search Clicks</span>
-                    {clicksDelta !== null && (
-                      <span
-                        className={`inline-flex items-center gap-0.5 font-bold ${
-                          clicksDelta >= 0 ? 'text-emerald-600' : 'text-red-500'
-                        }`}
-                      >
-                        {clicksDelta >= 0 ? (
-                          <TrendingUp className="w-3 h-3" />
-                        ) : (
-                          <TrendingDown className="w-3 h-3" />
-                        )}
-                        {clicksDelta >= 0 ? '+' : ''}
-                        {clicksDelta}% (7d)
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-2xl font-extrabold text-neutral-900 dark:text-white mt-2">
-                    {formatNumber(snapshot.gsc.totals.clicks)}
-                  </p>
-                  <p className="text-[11px] text-neutral-500 mt-1">
-                    Last 7d: {formatNumber(snapshot.gsc.recent7dTotals.clicks)} clicks
-                  </p>
-                </div>
-
-                <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-4">
-                  <div className="flex items-center justify-between text-xs font-semibold text-neutral-500">
-                    <span>Search Impressions</span>
-                    {impressionsDelta !== null && (
-                      <span
-                        className={`inline-flex items-center gap-0.5 font-bold ${
-                          impressionsDelta >= 0 ? 'text-emerald-600' : 'text-red-500'
-                        }`}
-                      >
-                        {impressionsDelta >= 0 ? '+' : ''}
-                        {impressionsDelta}% (7d)
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-2xl font-extrabold text-neutral-900 dark:text-white mt-2">
-                    {formatNumber(snapshot.gsc.totals.impressions)}
-                  </p>
-                  <p className="text-[11px] text-neutral-500 mt-1">
-                    Last 7d: {formatNumber(snapshot.gsc.recent7dTotals.impressions)} impr.
-                  </p>
-                </div>
-
-                <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-4">
-                  <div className="text-xs font-semibold text-neutral-500">Average CTR</div>
-                  <p className="text-2xl font-extrabold text-neutral-900 dark:text-white mt-2">
-                    {snapshot.gsc.totals.ctr}%
-                  </p>
-                  <p className="text-[11px] text-neutral-500 mt-1">
-                    Last 7d: {snapshot.gsc.recent7dTotals.ctr}%
-                  </p>
-                </div>
-
-                <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-4">
-                  <div className="text-xs font-semibold text-neutral-500">Avg. Position</div>
-                  <p className="text-2xl font-extrabold text-neutral-900 dark:text-white mt-2">
-                    #{snapshot.gsc.totals.position}
-                  </p>
-                  <p className="text-[11px] text-neutral-500 mt-1">
-                    Last 7d: #{snapshot.gsc.recent7dTotals.position}
-                  </p>
-                </div>
-              </div>
-
-              {/* GA4 KPI Row */}
-              {snapshot.ga4 && (
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                  <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-emerald-200/70 dark:border-emerald-900/50 p-4">
-                    <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-                      GA4 Active Users
-                    </div>
-                    <p className="text-2xl font-extrabold text-neutral-900 dark:text-white mt-2">
-                      {formatNumber(snapshot.ga4.totals.activeUsers)}
-                    </p>
-                    <p className="text-[11px] text-neutral-500 mt-1">
-                      New users: {formatNumber(snapshot.ga4.totals.newUsers)}
-                    </p>
-                  </div>
-
-                  <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-emerald-200/70 dark:border-emerald-900/50 p-4">
-                    <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-                      GA4 Sessions
-                    </div>
-                    <p className="text-2xl font-extrabold text-neutral-900 dark:text-white mt-2">
-                      {formatNumber(snapshot.ga4.totals.sessions)}
-                    </p>
-                    <p className="text-[11px] text-neutral-500 mt-1">
-                      Bounce rate: {snapshot.ga4.totals.bounceRate}%
-                    </p>
-                  </div>
-
-                  <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-emerald-200/70 dark:border-emerald-900/50 p-4">
-                    <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-                      Pageviews
-                    </div>
-                    <p className="text-2xl font-extrabold text-neutral-900 dark:text-white mt-2">
-                      {formatNumber(snapshot.ga4.totals.screenPageViews)}
-                    </p>
-                    <p className="text-[11px] text-neutral-500 mt-1">
-                      Pages/session:{' '}
-                      {snapshot.ga4.totals.sessions > 0
-                        ? (
-                            snapshot.ga4.totals.screenPageViews / snapshot.ga4.totals.sessions
-                          ).toFixed(2)
-                        : '0'}
-                    </p>
-                  </div>
-
-                  <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-emerald-200/70 dark:border-emerald-900/50 p-4">
-                    <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-                      Engagement Rate
-                    </div>
-                    <p className="text-2xl font-extrabold text-neutral-900 dark:text-white mt-2">
-                      {snapshot.ga4.totals.engagementRate}%
-                    </p>
-                    <p className="text-[11px] text-neutral-500 mt-1">
-                      Avg time: {formatDuration(snapshot.ga4.totals.averageSessionDuration)}
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              {/* Daily Search Trend Bars */}
-              <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 space-y-4">
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <div>
-                    <h2 className="text-sm font-bold text-neutral-900 dark:text-white">
-                      Daily Search Impressions &amp; Clicks ({snapshot.gsc.dailyChart.length} days)
-                    </h2>
-                    <p className="text-xs text-neutral-500">
-                      Blue bar = Impressions, Emerald overlay = Clicks
-                    </p>
-                  </div>
-                </div>
-
-                {snapshot.gsc.dailyChart.length === 0 ? (
-                  <div className="py-10 text-center text-xs text-neutral-500">
-                    No daily Search Console data returned for this date range.
-                  </div>
-                ) : (
-                  <div className="h-44 flex items-end gap-[2px] pt-4 overflow-x-auto">
-                    {snapshot.gsc.dailyChart.map((d) => {
-                      const impPct = Math.max(4, Math.round((d.impressions / maxDailyImpressions) * 100));
-                      const clkPct = d.impressions > 0
-                        ? Math.min(impPct, Math.max(d.clicks > 0 ? 4 : 0, Math.round((d.clicks / maxDailyImpressions) * 100 * 8)))
-                        : 0;
-                      return (
-                        <div
-                          key={d.date}
-                          className="group relative flex-1 min-w-[4px] h-full flex flex-col justify-end"
-                          title={`${d.date}: ${d.clicks} clicks, ${d.impressions} impressions (CTR ${d.ctr}%, Pos #${d.position})`}
-                        >
-                          <div
-                            className="w-full rounded-t bg-blue-500/25 dark:bg-blue-500/35 relative transition-colors group-hover:bg-blue-500/50"
-                            style={{ height: `${impPct}%` }}
-                          >
-                            {clkPct > 0 && (
-                              <div
-                                className="absolute bottom-0 left-0 right-0 rounded-t bg-emerald-500"
-                                style={{ height: `${Math.min(100, Math.round((clkPct / impPct) * 100))}%` }}
-                              />
-                            )}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-
-              {/* Actionable SEO Opportunity Cards */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <Target className="w-4 h-4 text-blue-600" />
-                      <h3 className="text-sm font-bold text-neutral-900 dark:text-white">
-                        Striking Distance Keywords (Pos 4–20)
-                      </h3>
-                    </div>
-                    <span className="text-[11px] font-bold text-neutral-500">
-                      {snapshot.insights.strikingDistanceQueries.length} found
-                    </span>
-                  </div>
-                  <p className="text-xs text-neutral-500">
-                    Queries already close to Page 1 top spots — best targets for title, prompt detail, and internal link boosts.
-                  </p>
-                  <div className="divide-y divide-neutral-100 dark:divide-neutral-800 max-h-72 overflow-y-auto">
-                    {snapshot.insights.strikingDistanceQueries.slice(0, 12).map((q) => (
-                      <div key={q.query} className="py-2 flex items-center justify-between gap-3 text-xs">
-                        <span className="font-medium text-neutral-900 dark:text-neutral-200 truncate">
-                          {q.query}
-                        </span>
-                        <div className="flex items-center gap-3 shrink-0 text-[11px] text-neutral-500">
-                          <span>{formatNumber(q.impressions)} imp</span>
-                          <span>{q.clicks} clk</span>
-                          <span className="font-bold text-blue-600">#{q.position}</span>
-                        </div>
-                      </div>
-                    ))}
-                    {snapshot.insights.strikingDistanceQueries.length === 0 && (
-                      <p className="py-6 text-center text-xs text-neutral-500">
-                        No striking-distance queries in this range yet.
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-amber-500" />
-                      <h3 className="text-sm font-bold text-neutral-900 dark:text-white">
-                        Zero-Click High-Impression Queries
-                      </h3>
-                    </div>
-                    <span className="text-[11px] font-bold text-neutral-500">
-                      {snapshot.insights.zeroClickHighImpressionQueries.length} found
-                    </span>
-                  </div>
-                  <p className="text-xs text-neutral-500">
-                    Queries getting 20+ impressions with 0 clicks — ideal for dedicated prompt pages or sharper meta titles.
-                  </p>
-                  <div className="divide-y divide-neutral-100 dark:divide-neutral-800 max-h-72 overflow-y-auto">
-                    {snapshot.insights.zeroClickHighImpressionQueries.slice(0, 12).map((q) => (
-                      <div key={q.query} className="py-2 flex items-center justify-between gap-3 text-xs">
-                        <span className="font-medium text-neutral-900 dark:text-neutral-200 truncate">
-                          {q.query}
-                        </span>
-                        <div className="flex items-center gap-3 shrink-0 text-[11px] text-neutral-500">
-                          <span className="font-bold text-amber-600">{formatNumber(q.impressions)} imp</span>
-                          <span>#{q.position}</span>
-                        </div>
-                      </div>
-                    ))}
-                    {snapshot.insights.zeroClickHighImpressionQueries.length === 0 && (
-                      <p className="py-6 text-center text-xs text-neutral-500">
-                        No zero-click high-impression queries found.
-                      </p>
-                    )}
-                  </div>
-                </div>
-              </div>
             </div>
           )}
 
-          {activeTab === 'queries' && (
-            <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="relative flex-1 max-w-md">
-                  <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="text"
-                    value={queryFilter}
-                    onChange={(e) => setQueryFilter(e.target.value)}
-                    placeholder="Filter search queries..."
-                    className="w-full pl-9 pr-3 py-2 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-700 text-xs"
-                  />
+          {!isFetchingGsc && !gscData && (
+            <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-8 text-center space-y-2">
+              <Search className="w-7 h-7 text-neutral-400 mx-auto" />
+              <p className="text-sm font-bold text-neutral-900 dark:text-white">
+                No Search Console Report Loaded Yet
+              </p>
+              <p className="text-xs text-neutral-500">
+                Sign in with Google above to fetch live queries, pages, sitemaps, and index coverage.
+              </p>
+            </div>
+          )}
+
+          {gscData && (
+            <>
+              {/* GSC KPI Cards */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-4">
+                  <p className="text-xs font-semibold text-neutral-500">Total Clicks</p>
+                  <p className="text-2xl font-extrabold text-neutral-900 dark:text-white mt-1.5">
+                    {fmtNum(gscData.totalClicks)}
+                  </p>
+                  <p className="text-[11px] text-neutral-500 mt-1">
+                    {gscData.dateRange.startDate} → {gscData.dateRange.endDate}
+                  </p>
                 </div>
-                <div className="flex items-center gap-2 text-xs">
-                  <span className="text-neutral-500 font-semibold">Sort by:</span>
-                  {(['impressions', 'clicks', 'ctr', 'position'] as const).map((field) => (
+                <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-4">
+                  <p className="text-xs font-semibold text-neutral-500">Total Impressions</p>
+                  <p className="text-2xl font-extrabold text-neutral-900 dark:text-white mt-1.5">
+                    {fmtNum(gscData.totalImpressions)}
+                  </p>
+                  <p className="text-[11px] text-neutral-500 mt-1">
+                    {fmtNum(gscData.rows.length)} queries tracked
+                  </p>
+                </div>
+                <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-4">
+                  <p className="text-xs font-semibold text-neutral-500">Average CTR</p>
+                  <p className="text-2xl font-extrabold text-neutral-900 dark:text-white mt-1.5">
+                    {gscData.averageCtr}%
+                  </p>
+                  <p className="text-[11px] text-neutral-500 mt-1">
+                    {fmtNum(gscData.pages.length)} ranking URLs
+                  </p>
+                </div>
+                <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-4">
+                  <p className="text-xs font-semibold text-neutral-500">Average Position</p>
+                  <p className="text-2xl font-extrabold text-neutral-900 dark:text-white mt-1.5">
+                    #{gscData.averagePosition}
+                  </p>
+                  <p className="text-[11px] text-neutral-500 mt-1">{gscData.siteUrl}</p>
+                </div>
+              </div>
+
+              {/* 7 GSC Sub-Tabs */}
+              <div className="flex items-center gap-2 overflow-x-auto pb-1">
+                {[
+                  { id: 'queries', label: `Queries (${gscData.rows.length})`, icon: Search },
+                  { id: 'pages', label: `Pages (${gscData.pages.length})`, icon: Layers },
+                  { id: 'countries', label: 'Countries', icon: MapPin },
+                  { id: 'devices', label: 'Devices', icon: MonitorSmartphone },
+                  { id: 'dates', label: 'Daily Trend', icon: TrendingUp },
+                  { id: 'sitemaps', label: 'Sitemaps & Appearance', icon: Globe },
+                  { id: 'crawl-audit', label: 'Crawl & Index Audit', icon: ShieldAlert },
+                ].map((t) => {
+                  const Icon = t.icon;
+                  const active = gscSubTab === t.id;
+                  return (
                     <button
-                      key={field}
+                      key={t.id}
                       type="button"
-                      onClick={() => setQuerySort(field)}
-                      className={`px-2.5 py-1.5 rounded-lg font-bold capitalize cursor-pointer ${
-                        querySort === field
-                          ? 'bg-blue-600 text-white'
-                          : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300'
+                      onClick={() => setGscSubTab(t.id as GscSubTab)}
+                      className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer ${
+                        active
+                          ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-900'
+                          : 'bg-white dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 border border-neutral-200 dark:border-neutral-800'
                       }`}
                     >
-                      {field}
+                      <Icon className="w-3.5 h-3.5" />
+                      <span>{t.label}</span>
                     </button>
-                  ))}
+                  );
+                })}
+              </div>
+
+              {/* Sub-Tab Views */}
+              {gscSubTab === 'queries' && (
+                <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="relative flex-1 max-w-md">
+                      <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                      <input
+                        type="text"
+                        value={querySearch}
+                        onChange={(e) => setQuerySearch(e.target.value)}
+                        placeholder="Search queries..."
+                        className="w-full pl-9 pr-3 py-2 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-700 text-xs"
+                      />
+                    </div>
+                    <div className="flex items-center gap-1.5 text-xs">
+                      {(['impressions', 'clicks', 'ctr', 'position'] as const).map((col) => (
+                        <button
+                          key={col}
+                          type="button"
+                          onClick={() => setQuerySort(col)}
+                          className={`px-2.5 py-1.5 rounded-lg font-bold capitalize cursor-pointer ${
+                            querySort === col
+                              ? 'bg-blue-600 text-white'
+                              : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300'
+                          }`}
+                        >
+                          {col}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="overflow-x-auto max-h-[520px]">
+                    <table className="w-full text-left text-xs">
+                      <thead className="sticky top-0 bg-white dark:bg-neutral-900">
+                        <tr className="border-b border-neutral-200 dark:border-neutral-800 text-neutral-500 uppercase text-[10px]">
+                          <th className="py-2.5 pr-4">Query</th>
+                          <th className="py-2.5 px-3 text-right">Clicks</th>
+                          <th className="py-2.5 px-3 text-right">Impressions</th>
+                          <th className="py-2.5 px-3 text-right">CTR</th>
+                          <th className="py-2.5 pl-3 text-right">Position</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
+                        {filteredQueries.slice(0, 200).map((q) => (
+                          <tr key={q.query} className="hover:bg-neutral-50 dark:hover:bg-neutral-800/40">
+                            <td className="py-2.5 pr-4 font-medium text-neutral-900 dark:text-neutral-100">
+                              {q.query}
+                            </td>
+                            <td className="py-2.5 px-3 text-right font-bold">{fmtNum(q.clicks)}</td>
+                            <td className="py-2.5 px-3 text-right">{fmtNum(q.impressions)}</td>
+                            <td className="py-2.5 px-3 text-right">{q.ctr}%</td>
+                            <td className="py-2.5 pl-3 text-right font-bold text-blue-600">
+                              #{q.position}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
-              </div>
+              )}
 
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs">
-                  <thead>
-                    <tr className="border-b border-neutral-200 dark:border-neutral-800 text-neutral-500 uppercase text-[10px] tracking-wider">
-                      <th className="py-2.5 pr-4">Query</th>
-                      <th className="py-2.5 px-3 text-right">Clicks</th>
-                      <th className="py-2.5 px-3 text-right">Impressions</th>
-                      <th className="py-2.5 px-3 text-right">CTR</th>
-                      <th className="py-2.5 pl-3 text-right">Position</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
-                    {filteredQueries.slice(0, 150).map((row) => (
-                      <tr key={row.query} className="hover:bg-neutral-50 dark:hover:bg-neutral-800/40">
-                        <td className="py-2.5 pr-4 font-medium text-neutral-900 dark:text-neutral-100">
-                          {row.query}
-                        </td>
-                        <td className="py-2.5 px-3 text-right font-bold text-neutral-900 dark:text-white">
-                          {formatNumber(row.clicks)}
-                        </td>
-                        <td className="py-2.5 px-3 text-right text-neutral-600 dark:text-neutral-300">
-                          {formatNumber(row.impressions)}
-                        </td>
-                        <td className="py-2.5 px-3 text-right text-neutral-600 dark:text-neutral-300">
-                          {row.ctr}%
-                        </td>
-                        <td className="py-2.5 pl-3 text-right font-semibold text-blue-600 dark:text-blue-400">
-                          #{row.position}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-                {filteredQueries.length === 0 && (
-                  <p className="py-8 text-center text-xs text-neutral-500">
-                    No queries match &ldquo;{queryFilter}&rdquo;.
-                  </p>
-                )}
-              </div>
-            </div>
-          )}
-
-          {activeTab === 'pages' && (
-            <div className="space-y-4">
-              <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="relative flex-1 max-w-md">
+              {gscSubTab === 'pages' && (
+                <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 space-y-4">
+                  <div className="relative max-w-md">
                     <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
-                      value={pageFilter}
-                      onChange={(e) => setPageFilter(e.target.value)}
-                      placeholder="Filter URLs..."
+                      value={gscPageSearch}
+                      onChange={(e) => setGscPageSearch(e.target.value)}
+                      placeholder="Filter ranking URLs..."
                       className="w-full pl-9 pr-3 py-2 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-700 text-xs"
                     />
                   </div>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setPageSource('gsc')}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
-                        pageSource === 'gsc'
-                          ? 'bg-blue-600 text-white'
-                          : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300'
-                      }`}
-                    >
-                      Search Console Pages
-                    </button>
-                    {snapshot.ga4 && (
-                      <button
-                        type="button"
-                        onClick={() => setPageSource('ga4')}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
-                          pageSource === 'ga4'
-                            ? 'bg-emerald-600 text-white'
-                            : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300'
-                        }`}
-                      >
-                        GA4 Top Pages
-                      </button>
-                    )}
-                  </div>
-                </div>
-
-                {pageSource === 'gsc' ? (
-                  <div className="overflow-x-auto">
+                  <div className="overflow-x-auto max-h-[520px]">
                     <table className="w-full text-left text-xs">
-                      <thead>
-                        <tr className="border-b border-neutral-200 dark:border-neutral-800 text-neutral-500 uppercase text-[10px] tracking-wider">
+                      <thead className="sticky top-0 bg-white dark:bg-neutral-900">
+                        <tr className="border-b border-neutral-200 dark:border-neutral-800 text-neutral-500 uppercase text-[10px]">
                           <th className="py-2.5 pr-4">Page URL</th>
                           <th className="py-2.5 px-3 text-right">Clicks</th>
                           <th className="py-2.5 px-3 text-right">Impressions</th>
@@ -1373,297 +1122,579 @@ export const SeoAnalyticsManager = () => {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
-                        {filteredGscPages.slice(0, 150).map((row) => (
-                          <tr key={row.page} className="hover:bg-neutral-50 dark:hover:bg-neutral-800/40">
-                            <td className="py-2.5 pr-4 max-w-md truncate font-mono text-[11px] text-neutral-900 dark:text-neutral-200">
+                        {filteredGscPages.slice(0, 200).map((p) => (
+                          <tr key={p.page} className="hover:bg-neutral-50 dark:hover:bg-neutral-800/40">
+                            <td className="py-2.5 pr-4 font-mono text-[11px] max-w-md truncate">
                               <a
-                                href={row.page}
+                                href={p.page}
                                 target="_blank"
                                 rel="noreferrer"
                                 className="inline-flex items-center gap-1 hover:text-blue-600"
                               >
-                                <span className="truncate max-w-md">{row.page}</span>
+                                <span className="truncate max-w-md">{p.page}</span>
                                 <ExternalLink className="w-3 h-3 shrink-0 opacity-60" />
                               </a>
                             </td>
-                            <td className="py-2.5 px-3 text-right font-bold">{formatNumber(row.clicks)}</td>
-                            <td className="py-2.5 px-3 text-right">{formatNumber(row.impressions)}</td>
-                            <td className="py-2.5 px-3 text-right">{row.ctr}%</td>
-                            <td className="py-2.5 pl-3 text-right font-semibold text-blue-600">
-                              #{row.position}
+                            <td className="py-2.5 px-3 text-right font-bold">{fmtNum(p.clicks)}</td>
+                            <td className="py-2.5 px-3 text-right">{fmtNum(p.impressions)}</td>
+                            <td className="py-2.5 px-3 text-right">{p.ctr}%</td>
+                            <td className="py-2.5 pl-3 text-right font-bold text-blue-600">
+                              #{p.position}
                             </td>
                           </tr>
                         ))}
                       </tbody>
                     </table>
-                    {filteredGscPages.length === 0 && (
-                      <p className="py-8 text-center text-xs text-neutral-500">No pages found.</p>
-                    )}
                   </div>
-                ) : (
-                  <div className="overflow-x-auto">
+                </div>
+              )}
+
+              {gscSubTab === 'countries' && (
+                <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead>
+                      <tr className="border-b border-neutral-200 dark:border-neutral-800 text-neutral-500 uppercase text-[10px]">
+                        <th className="py-2.5 pr-4">Country</th>
+                        <th className="py-2.5 px-3 text-right">Clicks</th>
+                        <th className="py-2.5 px-3 text-right">Impressions</th>
+                        <th className="py-2.5 px-3 text-right">CTR</th>
+                        <th className="py-2.5 pl-3 text-right">Position</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
+                      {gscData.countries.map((c) => (
+                        <tr key={c.key}>
+                          <td className="py-2.5 pr-4 font-bold uppercase">{c.key}</td>
+                          <td className="py-2.5 px-3 text-right font-bold">{fmtNum(c.clicks)}</td>
+                          <td className="py-2.5 px-3 text-right">{fmtNum(c.impressions)}</td>
+                          <td className="py-2.5 px-3 text-right">{c.ctr}%</td>
+                          <td className="py-2.5 pl-3 text-right">#{c.position}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+              {gscSubTab === 'devices' && (
+                <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead>
+                      <tr className="border-b border-neutral-200 dark:border-neutral-800 text-neutral-500 uppercase text-[10px]">
+                        <th className="py-2.5 pr-4">Device</th>
+                        <th className="py-2.5 px-3 text-right">Clicks</th>
+                        <th className="py-2.5 px-3 text-right">Impressions</th>
+                        <th className="py-2.5 px-3 text-right">CTR</th>
+                        <th className="py-2.5 pl-3 text-right">Position</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
+                      {gscData.devices.map((d) => (
+                        <tr key={d.key}>
+                          <td className="py-2.5 pr-4 font-bold uppercase">{d.key}</td>
+                          <td className="py-2.5 px-3 text-right font-bold">{fmtNum(d.clicks)}</td>
+                          <td className="py-2.5 px-3 text-right">{fmtNum(d.impressions)}</td>
+                          <td className="py-2.5 px-3 text-right">{d.ctr}%</td>
+                          <td className="py-2.5 pl-3 text-right">#{d.position}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+              {gscSubTab === 'dates' && (
+                <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 space-y-4">
+                  <div className="h-44 flex items-end gap-[2px] overflow-x-auto">
+                    {(() => {
+                      const maxImp = Math.max(1, ...gscData.dates.map((d) => d.impressions));
+                      return gscData.dates.map((d) => {
+                        const pct = Math.max(4, Math.round((d.impressions / maxImp) * 100));
+                        return (
+                          <div
+                            key={d.date}
+                            className="flex-1 min-w-[4px] h-full flex items-end"
+                            title={`${d.date}: ${d.clicks} clicks, ${d.impressions} imp, pos #${d.position}`}
+                          >
+                            <div
+                              className="w-full rounded-t bg-blue-500/40 hover:bg-blue-600 transition-colors"
+                              style={{ height: `${pct}%` }}
+                            />
+                          </div>
+                        );
+                      });
+                    })()}
+                  </div>
+                  <div className="overflow-x-auto max-h-72">
                     <table className="w-full text-left text-xs">
                       <thead>
-                        <tr className="border-b border-neutral-200 dark:border-neutral-800 text-neutral-500 uppercase text-[10px] tracking-wider">
-                          <th className="py-2.5 pr-4">Page Path &amp; Title</th>
-                          <th className="py-2.5 px-3 text-right">Views</th>
+                        <tr className="border-b border-neutral-200 dark:border-neutral-800 text-neutral-500 uppercase text-[10px]">
+                          <th className="py-2 pr-4">Date</th>
+                          <th className="py-2 px-3 text-right">Clicks</th>
+                          <th className="py-2 px-3 text-right">Impressions</th>
+                          <th className="py-2 px-3 text-right">CTR</th>
+                          <th className="py-2 pl-3 text-right">Position</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
+                        {[...gscData.dates].reverse().slice(0, 90).map((d) => (
+                          <tr key={d.date}>
+                            <td className="py-2 pr-4 font-mono">{d.date}</td>
+                            <td className="py-2 px-3 text-right font-bold">{fmtNum(d.clicks)}</td>
+                            <td className="py-2 px-3 text-right">{fmtNum(d.impressions)}</td>
+                            <td className="py-2 px-3 text-right">{d.ctr}%</td>
+                            <td className="py-2 pl-3 text-right">#{d.position}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
+              {gscSubTab === 'sitemaps' && (
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                  <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 space-y-3">
+                    <h3 className="text-sm font-bold">Sitemaps ({gscData.sitemaps.length})</h3>
+                    {gscData.sitemaps.length === 0 ? (
+                      <p className="text-xs text-neutral-500">No sitemaps found.</p>
+                    ) : (
+                      <div className="divide-y divide-neutral-100 dark:divide-neutral-800 text-xs">
+                        {gscData.sitemaps.map((sm) => (
+                          <div key={sm.path} className="py-2.5 space-y-1">
+                            <p className="font-mono font-semibold break-all">{sm.path}</p>
+                            <p className="text-[11px] text-neutral-500">
+                              Errors: {sm.errors || '0'} • Warnings: {sm.warnings || '0'}
+                              {sm.lastDownloaded
+                                ? ` • Last downloaded: ${new Date(sm.lastDownloaded).toLocaleDateString()}`
+                                : ''}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 space-y-3">
+                    <h3 className="text-sm font-bold">
+                      Search Appearance ({gscData.searchAppearance.length})
+                    </h3>
+                    {gscData.searchAppearance.length === 0 ? (
+                      <p className="text-xs text-neutral-500">No rich appearance breakdown returned.</p>
+                    ) : (
+                      <div className="divide-y divide-neutral-100 dark:divide-neutral-800 text-xs">
+                        {gscData.searchAppearance.map((sa) => (
+                          <div key={sa.key} className="py-2.5 flex justify-between">
+                            <span className="font-bold">{sa.key}</span>
+                            <span className="text-neutral-500">
+                              {fmtNum(sa.clicks)} clk / {fmtNum(sa.impressions)} imp
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {gscSubTab === 'crawl-audit' && (
+                <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                      <h3 className="text-sm font-bold text-neutral-900 dark:text-white">
+                        Crawl &amp; Index Audit (URL Inspection + GSC CSV Import)
+                      </h3>
+                      <p className="text-xs text-neutral-500">
+                        Inspects up to 200 URLs from ranking pages &amp; published prompts, or import a GSC Page Indexing CSV.
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <input
+                        ref={csvInputRef}
+                        type="file"
+                        accept=".csv,text/csv"
+                        onChange={handleCsvUpload}
+                        className="hidden"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => csvInputRef.current?.click()}
+                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-50 dark:hover:bg-neutral-800 text-xs font-bold cursor-pointer"
+                      >
+                        <FileSpreadsheet className="w-3.5 h-3.5" />
+                        <span>Import GSC Indexing CSV</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleRunCrawlAudit}
+                        disabled={!accessToken || !selectedSiteUrl || isInspecting}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
+                      >
+                        {isInspecting ? (
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        ) : (
+                          <ShieldAlert className="w-3.5 h-3.5" />
+                        )}
+                        <span>
+                          {isInspecting && inspectProgress
+                            ? `Inspecting ${inspectProgress.checked}/${inspectProgress.total}...`
+                            : 'Run Live URL Audit (200 URLs)'}
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {gscData.crawlAudit ? (
+                    <div className="space-y-4">
+                      <div className="flex flex-wrap gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setAuditFilter('ALL')}
+                          className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
+                            auditFilter === 'ALL'
+                              ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-900'
+                              : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300'
+                          }`}
+                        >
+                          All ({gscData.crawlAudit.totalChecked})
+                        </button>
+                        {Object.entries(gscData.crawlAudit.groups).map(([state, count]) => (
+                          <button
+                            key={state}
+                            type="button"
+                            onClick={() => setAuditFilter(state)}
+                            className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
+                              auditFilter === state
+                                ? 'bg-blue-600 text-white'
+                                : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300'
+                            }`}
+                          >
+                            {state} ({count})
+                          </button>
+                        ))}
+                      </div>
+
+                      <div className="overflow-x-auto max-h-96">
+                        <table className="w-full text-left text-xs">
+                          <thead>
+                            <tr className="border-b border-neutral-200 dark:border-neutral-800 text-neutral-500 uppercase text-[10px]">
+                              <th className="py-2 pr-4">URL</th>
+                              <th className="py-2 px-3">Coverage State</th>
+                              <th className="py-2 px-3">Last Crawled</th>
+                              <th className="py-2 pl-3">Verdict</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
+                            {filteredAuditItems.map((item, idx) => (
+                              <tr key={`${item.url}-${idx}`}>
+                                <td className="py-2 pr-4 font-mono text-[11px] max-w-md truncate">
+                                  {item.url}
+                                </td>
+                                <td className="py-2 px-3 font-semibold">{item.coverageState}</td>
+                                <td className="py-2 px-3 text-neutral-500">
+                                  {item.lastCrawlTime
+                                    ? new Date(item.lastCrawlTime).toLocaleDateString()
+                                    : '—'}
+                                </td>
+                                <td className="py-2 pl-3 font-bold">{item.verdict || item.source}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  ) : (
+                    <p className="py-6 text-center text-xs text-neutral-500">
+                      Run a live URL inspection audit or upload a GSC Page Indexing CSV to group indexed vs non-indexed URLs.
+                    </p>
+                  )}
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      )}
+
+      {/* ==================== GOOGLE ANALYTICS (GA4) TAB ==================== */}
+      {platformTab === 'ga4' && (
+        <div className="space-y-4">
+          {ga4Properties.length > 0 && (
+            <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-xs font-bold text-neutral-700 dark:text-neutral-300">
+                <BarChart3 className="w-4 h-4 text-emerald-600" />
+                <span>GA4 Property:</span>
+              </div>
+              <select
+                value={selectedGa4Id}
+                onChange={(e) => {
+                  const nextId = e.target.value;
+                  setSelectedGa4Id(nextId);
+                  if (accessToken && nextId) {
+                    const matched = ga4Properties.find((p) => p.propertyId === nextId);
+                    void fetchBothReports(accessToken, selectedSiteUrl, matched, rangePreset);
+                  }
+                }}
+                className="px-3 py-2 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-700 text-xs font-semibold text-neutral-900 dark:text-white"
+              >
+                {ga4Properties.map((p) => (
+                  <option key={p.propertyId} value={p.propertyId}>
+                    {p.displayName} (ID {p.propertyId} — {p.accountName})
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+
+          {isFetchingGa4 && !ga4Data && (
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              {[1, 2, 3, 4].map((i) => (
+                <div
+                  key={i}
+                  className="h-24 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 animate-pulse"
+                />
+              ))}
+            </div>
+          )}
+
+          {!isFetchingGa4 && !ga4Data && (
+            <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-8 text-center space-y-2">
+              <BarChart3 className="w-7 h-7 text-neutral-400 mx-auto" />
+              <p className="text-sm font-bold text-neutral-900 dark:text-white">
+                No GA4 Report Loaded Yet
+              </p>
+              <p className="text-xs text-neutral-500">
+                Sign in with Google above to load your GA4 active users, sessions, engagement time, and realtime users.
+              </p>
+            </div>
+          )}
+
+          {ga4Data && (
+            <>
+              {/* GA4 KPI Cards */}
+              <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
+                <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-4">
+                  <p className="text-xs font-semibold text-neutral-500">Active Users</p>
+                  <p className="text-2xl font-extrabold mt-1.5">
+                    {fmtNum(ga4Data.totals.activeUsers)}
+                  </p>
+                  <p className="text-[11px] text-neutral-500 mt-1">
+                    New: {fmtNum(ga4Data.totals.newUsers)}
+                  </p>
+                </div>
+                <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-4">
+                  <p className="text-xs font-semibold text-neutral-500">Sessions</p>
+                  <p className="text-2xl font-extrabold mt-1.5">
+                    {fmtNum(ga4Data.totals.sessions)}
+                  </p>
+                  <p className="text-[11px] text-neutral-500 mt-1">
+                    Engaged: {fmtNum(ga4Data.totals.engagedSessions)}
+                  </p>
+                </div>
+                <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-4">
+                  <p className="text-xs font-semibold text-neutral-500">Page Views</p>
+                  <p className="text-2xl font-extrabold mt-1.5">
+                    {fmtNum(ga4Data.totals.pageViews)}
+                  </p>
+                  <p className="text-[11px] text-neutral-500 mt-1">
+                    Bounce: {ga4Data.totals.bounceRate}%
+                  </p>
+                </div>
+                <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-4">
+                  <p className="text-xs font-semibold text-neutral-500">Engagement Rate</p>
+                  <p className="text-2xl font-extrabold mt-1.5">
+                    {ga4Data.totals.engagementRate}%
+                  </p>
+                  <p className="text-[11px] text-neutral-500 mt-1">
+                    Avg/user: {fmtDuration(ga4Data.totals.avgEngagementTimePerUser)}
+                  </p>
+                </div>
+                <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-emerald-200 dark:border-emerald-900/60 p-4">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-600">
+                    <Radio className="w-3.5 h-3.5" />
+                    <span>Realtime Active</span>
+                  </div>
+                  <p className="text-2xl font-extrabold mt-1.5">
+                    {fmtNum(ga4Data.totals.realtimeActiveUsers)}
+                  </p>
+                  <p className="text-[11px] text-neutral-500 mt-1">Last 30 minutes</p>
+                </div>
+              </div>
+
+              {/* 5 GA4 Sub-Tabs */}
+              <div className="flex items-center gap-2 overflow-x-auto pb-1">
+                {[
+                  { id: 'sources', label: 'Traffic Sources', icon: Users },
+                  { id: 'pages', label: `Top Pages (${ga4Data.pages.length})`, icon: Layers },
+                  { id: 'countries', label: 'Countries', icon: MapPin },
+                  { id: 'devices', label: 'Devices', icon: MonitorSmartphone },
+                  { id: 'dates', label: 'Daily Trend', icon: TrendingUp },
+                ].map((t) => {
+                  const Icon = t.icon;
+                  const active = ga4SubTab === t.id;
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => setGa4SubTab(t.id as Ga4SubTab)}
+                      className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer ${
+                        active
+                          ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-900'
+                          : 'bg-white dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 border border-neutral-200 dark:border-neutral-800'
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                      <span>{t.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {ga4SubTab === 'sources' && (
+                <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead>
+                      <tr className="border-b border-neutral-200 dark:border-neutral-800 text-neutral-500 uppercase text-[10px]">
+                        <th className="py-2.5 pr-4">Channel Group</th>
+                        <th className="py-2.5 px-3">Source / Medium</th>
+                        <th className="py-2.5 px-3 text-right">Sessions</th>
+                        <th className="py-2.5 px-3 text-right">Users</th>
+                        <th className="py-2.5 pl-3 text-right">Eng. Rate</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
+                      {ga4Data.sources.map((s, idx) => (
+                        <tr key={`${s.channelGroup}-${s.sourceMedium}-${idx}`}>
+                          <td className="py-2.5 pr-4 font-bold">{s.channelGroup}</td>
+                          <td className="py-2.5 px-3 font-mono text-[11px]">{s.sourceMedium}</td>
+                          <td className="py-2.5 px-3 text-right font-bold">{fmtNum(s.sessions)}</td>
+                          <td className="py-2.5 px-3 text-right">{fmtNum(s.activeUsers)}</td>
+                          <td className="py-2.5 pl-3 text-right">{s.engagementRate}%</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+              {ga4SubTab === 'pages' && (
+                <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 space-y-4">
+                  <div className="relative max-w-md">
+                    <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      value={ga4PageSearch}
+                      onChange={(e) => setGa4PageSearch(e.target.value)}
+                      placeholder="Filter page paths or titles..."
+                      className="w-full pl-9 pr-3 py-2 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-700 text-xs"
+                    />
+                  </div>
+                  <div className="overflow-x-auto max-h-[520px]">
+                    <table className="w-full text-left text-xs">
+                      <thead>
+                        <tr className="border-b border-neutral-200 dark:border-neutral-800 text-neutral-500 uppercase text-[10px]">
+                          <th className="py-2.5 pr-4">Page</th>
+                          <th className="py-2.5 px-3 text-right">Page Views</th>
                           <th className="py-2.5 px-3 text-right">Users</th>
                           <th className="py-2.5 px-3 text-right">Eng. Rate</th>
                           <th className="py-2.5 pl-3 text-right">Avg Time</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
-                        {filteredGa4Pages.slice(0, 150).map((row, i) => (
-                          <tr key={`${row.pagePath}-${i}`} className="hover:bg-neutral-50 dark:hover:bg-neutral-800/40">
+                        {filteredGa4Pages.slice(0, 200).map((p, idx) => (
+                          <tr key={`${p.pagePath}-${idx}`}>
                             <td className="py-2.5 pr-4 max-w-md">
-                              <p className="font-mono text-[11px] font-semibold text-neutral-900 dark:text-white truncate">
-                                {row.pagePath}
-                              </p>
-                              <p className="text-[11px] text-neutral-500 truncate">{row.pageTitle}</p>
+                              <p className="font-mono text-[11px] font-bold truncate">{p.pagePath}</p>
+                              <p className="text-[11px] text-neutral-500 truncate">{p.pageTitle}</p>
                             </td>
-                            <td className="py-2.5 px-3 text-right font-bold">{formatNumber(row.screenPageViews)}</td>
-                            <td className="py-2.5 px-3 text-right">{formatNumber(row.activeUsers)}</td>
-                            <td className="py-2.5 px-3 text-right">{row.engagementRate}%</td>
-                            <td className="py-2.5 pl-3 text-right">
-                              {formatDuration(row.averageSessionDuration)}
-                            </td>
+                            <td className="py-2.5 px-3 text-right font-bold">{fmtNum(p.pageViews)}</td>
+                            <td className="py-2.5 px-3 text-right">{fmtNum(p.activeUsers)}</td>
+                            <td className="py-2.5 px-3 text-right">{p.engagementRate}%</td>
+                            <td className="py-2.5 pl-3 text-right">{fmtDuration(p.avgSessionDuration)}</td>
                           </tr>
                         ))}
                       </tbody>
                     </table>
                   </div>
-                )}
-              </div>
+                </div>
+              )}
 
-              {/* Sitemaps Table */}
-              <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 space-y-3">
-                <h3 className="text-sm font-bold text-neutral-900 dark:text-white">
-                  Submitted Sitemaps ({snapshot.gsc.sitemaps.length})
-                </h3>
-                {snapshot.gsc.sitemaps.length === 0 ? (
-                  <p className="text-xs text-neutral-500">No sitemaps reported for this Search Console property.</p>
-                ) : (
-                  <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
-                    {snapshot.gsc.sitemaps.map((sm) => (
-                      <div key={sm.path} className="py-2.5 flex items-center justify-between gap-3 text-xs flex-wrap">
-                        <div className="font-mono text-[11px] font-semibold text-neutral-900 dark:text-neutral-200">
-                          {sm.path}
-                        </div>
-                        <div className="flex items-center gap-3 text-[11px] text-neutral-500">
-                          {sm.lastDownloaded && (
-                            <span>Last read: {new Date(sm.lastDownloaded).toLocaleDateString()}</span>
-                          )}
-                          <span>Errors: {sm.errors || '0'}</span>
-                          <span>Warnings: {sm.warnings || '0'}</span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
-
-          {activeTab === 'audience' && (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              {/* GA4 Traffic Sources */}
-              <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 space-y-3 lg:col-span-2">
-                <h3 className="text-sm font-bold text-neutral-900 dark:text-white">
-                  Traffic Channels &amp; Source / Medium (GA4)
-                </h3>
-                {!snapshot.ga4 || snapshot.ga4.trafficSources.length === 0 ? (
-                  <p className="text-xs text-neutral-500">
-                    {snapshot.ga4
-                      ? 'No traffic source rows returned for this range.'
-                      : 'Select a GA4 property above to view traffic channels.'}
-                  </p>
-                ) : (
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs">
-                      <thead>
-                        <tr className="border-b border-neutral-200 dark:border-neutral-800 text-neutral-500 uppercase text-[10px]">
-                          <th className="py-2 pr-4">Channel Group</th>
-                          <th className="py-2 px-3">Source / Medium</th>
-                          <th className="py-2 px-3 text-right">Sessions</th>
-                          <th className="py-2 px-3 text-right">Users</th>
-                          <th className="py-2 pl-3 text-right">Eng. Rate</th>
+              {ga4SubTab === 'countries' && (
+                <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead>
+                      <tr className="border-b border-neutral-200 dark:border-neutral-800 text-neutral-500 uppercase text-[10px]">
+                        <th className="py-2.5 pr-4">Country</th>
+                        <th className="py-2.5 px-3 text-right">Sessions</th>
+                        <th className="py-2.5 px-3 text-right">Active Users</th>
+                        <th className="py-2.5 pl-3 text-right">Page Views</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
+                      {ga4Data.countries.map((c) => (
+                        <tr key={c.key}>
+                          <td className="py-2.5 pr-4 font-bold">{c.key}</td>
+                          <td className="py-2.5 px-3 text-right font-bold">{fmtNum(c.sessions)}</td>
+                          <td className="py-2.5 px-3 text-right">{fmtNum(c.activeUsers)}</td>
+                          <td className="py-2.5 pl-3 text-right">{fmtNum(c.pageViews)}</td>
                         </tr>
-                      </thead>
-                      <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
-                        {snapshot.ga4.trafficSources.slice(0, 25).map((src, idx) => (
-                          <tr key={`${src.channelGroup}-${src.sourceMedium}-${idx}`}>
-                            <td className="py-2 pr-4 font-bold text-neutral-900 dark:text-white">
-                              {src.channelGroup}
-                            </td>
-                            <td className="py-2 px-3 font-mono text-[11px] text-neutral-600 dark:text-neutral-300">
-                              {src.sourceMedium}
-                            </td>
-                            <td className="py-2 px-3 text-right font-bold">{formatNumber(src.sessions)}</td>
-                            <td className="py-2 px-3 text-right">{formatNumber(src.activeUsers)}</td>
-                            <td className="py-2 pl-3 text-right">{src.engagementRate}%</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
-              </div>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
 
-              {/* Countries */}
-              <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 space-y-3">
-                <div className="flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-blue-600" />
-                  <h3 className="text-sm font-bold text-neutral-900 dark:text-white">
-                    Top Countries (Search Console)
-                  </h3>
+              {ga4SubTab === 'devices' && (
+                <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead>
+                      <tr className="border-b border-neutral-200 dark:border-neutral-800 text-neutral-500 uppercase text-[10px]">
+                        <th className="py-2.5 pr-4">Device Category</th>
+                        <th className="py-2.5 px-3 text-right">Sessions</th>
+                        <th className="py-2.5 px-3 text-right">Active Users</th>
+                        <th className="py-2.5 pl-3 text-right">Page Views</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
+                      {ga4Data.devices.map((d) => (
+                        <tr key={d.key}>
+                          <td className="py-2.5 pr-4 font-bold capitalize">{d.key}</td>
+                          <td className="py-2.5 px-3 text-right font-bold">{fmtNum(d.sessions)}</td>
+                          <td className="py-2.5 px-3 text-right">{fmtNum(d.activeUsers)}</td>
+                          <td className="py-2.5 pl-3 text-right">{fmtNum(d.pageViews)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
-                <div className="divide-y divide-neutral-100 dark:divide-neutral-800 max-h-72 overflow-y-auto">
-                  {snapshot.gsc.countries.slice(0, 20).map((c) => (
-                    <div key={c.key} className="py-2 flex items-center justify-between text-xs">
-                      <span className="font-bold uppercase text-neutral-800 dark:text-neutral-200">
-                        {c.key}
-                      </span>
-                      <div className="flex items-center gap-3 text-[11px] text-neutral-500">
-                        <span className="font-bold text-neutral-900 dark:text-white">
-                          {formatNumber(c.clicks)} clk
-                        </span>
-                        <span>{formatNumber(c.impressions)} imp</span>
-                        <span>{c.ctr}%</span>
-                      </div>
-                    </div>
-                  ))}
-                  {snapshot.gsc.countries.length === 0 && (
-                    <p className="py-6 text-center text-xs text-neutral-500">No country data available.</p>
-                  )}
-                </div>
-              </div>
+              )}
 
-              {/* Devices */}
-              <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 space-y-3">
-                <div className="flex items-center gap-2">
-                  <MonitorSmartphone className="w-4 h-4 text-indigo-600" />
-                  <h3 className="text-sm font-bold text-neutral-900 dark:text-white">
-                    Devices (Search Console)
-                  </h3>
+              {ga4SubTab === 'dates' && (
+                <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 overflow-x-auto max-h-[500px]">
+                  <table className="w-full text-left text-xs">
+                    <thead>
+                      <tr className="border-b border-neutral-200 dark:border-neutral-800 text-neutral-500 uppercase text-[10px]">
+                        <th className="py-2.5 pr-4">Date</th>
+                        <th className="py-2.5 px-3 text-right">Active Users</th>
+                        <th className="py-2.5 px-3 text-right">Sessions</th>
+                        <th className="py-2.5 px-3 text-right">Page Views</th>
+                        <th className="py-2.5 pl-3 text-right">Eng. Rate</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
+                      {[...ga4Data.dates].reverse().map((d) => (
+                        <tr key={d.date}>
+                          <td className="py-2 pr-4 font-mono">{d.date}</td>
+                          <td className="py-2 px-3 text-right font-bold">{fmtNum(d.activeUsers)}</td>
+                          <td className="py-2 px-3 text-right">{fmtNum(d.sessions)}</td>
+                          <td className="py-2 px-3 text-right">{fmtNum(d.pageViews)}</td>
+                          <td className="py-2 pl-3 text-right">{d.engagementRate}%</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
-                <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
-                  {snapshot.gsc.devices.map((d) => (
-                    <div key={d.key} className="py-2.5 flex items-center justify-between text-xs">
-                      <span className="font-bold uppercase text-neutral-800 dark:text-neutral-200">
-                        {d.key}
-                      </span>
-                      <div className="flex items-center gap-3 text-[11px] text-neutral-500">
-                        <span className="font-bold text-neutral-900 dark:text-white">
-                          {formatNumber(d.clicks)} clk
-                        </span>
-                        <span>{formatNumber(d.impressions)} imp</span>
-                        <span>{d.ctr}%</span>
-                        <span>#{d.position}</span>
-                      </div>
-                    </div>
-                  ))}
-                  {snapshot.gsc.devices.length === 0 && (
-                    <p className="py-6 text-center text-xs text-neutral-500">No device data available.</p>
-                  )}
-                </div>
-              </div>
-            </div>
+              )}
+            </>
           )}
-        </>
-      )}
-
-      {/* Confirmation Modal for Pushing Snapshot to GitHub */}
-      {isConfirmPushOpen && snapshot && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-neutral-900 rounded-3xl border border-neutral-200 dark:border-neutral-800 max-w-md w-full p-6 space-y-4 shadow-2xl">
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-950 flex items-center justify-center text-emerald-600">
-                  <FileCode2 className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-sm font-extrabold text-neutral-900 dark:text-white">
-                    Push Live SEO Snapshot to GitHub?
-                  </h3>
-                  <p className="text-[11px] text-neutral-500">
-                    This will update <code className="font-mono">data/seo-analytics-snapshot.json</code>
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsConfirmPushOpen(false)}
-                className="p-1 rounded-lg text-neutral-400 hover:text-neutral-700"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="p-3.5 rounded-2xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 text-xs space-y-1.5">
-              <div className="flex justify-between">
-                <span className="text-neutral-500">Repository:</span>
-                <span className="font-mono font-bold text-neutral-900 dark:text-white">
-                  {githubStatus?.owner}/{githubStatus?.repo} ({githubStatus?.branch})
-                </span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-neutral-500">Property:</span>
-                <span className="font-semibold text-neutral-900 dark:text-white truncate max-w-[200px]">
-                  {snapshot.siteUrl}
-                </span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-neutral-500">Range:</span>
-                <span className="font-semibold text-neutral-900 dark:text-white">
-                  {snapshot.dateRange.startDate} → {snapshot.dateRange.endDate}
-                </span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-neutral-500">Payload:</span>
-                <span className="font-semibold text-neutral-900 dark:text-white">
-                  {snapshot.gsc.topQueries.length} queries, {snapshot.gsc.topPages.length} pages
-                </span>
-              </div>
-            </div>
-
-            <div className="space-y-1">
-              <label className="block text-[11px] font-bold text-neutral-500">
-                Optional Commit Message
-              </label>
-              <input
-                type="text"
-                value={customCommitMsg}
-                onChange={(e) => setCustomCommitMsg(e.target.value)}
-                placeholder={`Update data/seo-analytics-snapshot.json (${snapshot.dateRange.endDate})`}
-                className="w-full px-3 py-2 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-700 text-xs"
-              />
-            </div>
-
-            <div className="flex items-center justify-end gap-2 pt-2">
-              <button
-                type="button"
-                onClick={() => setIsConfirmPushOpen(false)}
-                disabled={isPushingGitHub}
-                className="px-4 py-2 rounded-xl border border-neutral-200 dark:border-neutral-700 text-xs font-bold text-neutral-700 dark:text-neutral-300"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                onClick={handleConfirmPushToGitHub}
-                disabled={isPushingGitHub}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold disabled:opacity-60 cursor-pointer"
-                id="seo-confirm-push-github-btn"
-              >
-                {isPushingGitHub ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                ) : (
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                )}
-                <span>{isPushingGitHub ? 'Pushing...' : 'Confirm & Push'}</span>
-              </button>
-            </div>
-          </div>
         </div>
       )}
     </div>
