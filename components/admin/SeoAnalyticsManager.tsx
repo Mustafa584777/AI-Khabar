@@ -56,7 +56,7 @@ const PREF_SITE_KEY = 'zeena_seo_pref_site_url';
 const PREF_GA4_KEY = 'zeena_seo_pref_ga4_id';
 const PREF_RANGE_KEY = 'zeena_seo_pref_range';
 const PREF_EMAIL_HINT_KEY = 'zeena_seo_preferred_email_hint';
-const DEFAULT_SEO_EMAIL_HINT = 'iphone15covers@gmail.com';
+const DEFAULT_SEO_EMAIL_HINT = '';
 const CACHED_GSC_JSON_KEY = 'zeena_gsc_report_cache_v1';
 const CACHED_GA4_JSON_KEY = 'zeena_ga4_report_cache_v1';
 
@@ -97,7 +97,8 @@ export const SeoAnalyticsManager = () => {
   const [preferredEmailHint, setPreferredEmailHint] = useState<string>(() => {
     if (typeof window === 'undefined') return DEFAULT_SEO_EMAIL_HINT;
     const saved = localStorage.getItem(PREF_EMAIL_HINT_KEY);
-    return saved !== null ? saved : DEFAULT_SEO_EMAIL_HINT;
+    if (!saved || saved === 'iphone15covers@gmail.com') return DEFAULT_SEO_EMAIL_HINT;
+    return saved;
   });
 
   // Shared platform controls
@@ -802,7 +803,7 @@ export const SeoAnalyticsManager = () => {
                         localStorage.setItem(PREF_EMAIL_HINT_KEY, val);
                       }
                     }}
-                    placeholder="Optional default Gmail hint (e.g. iphone15covers@gmail.com)"
+                    placeholder="Optional Gmail hint (leave empty to choose any account)"
                     className="w-full sm:w-80 px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 text-xs font-medium text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                   {preferredEmailHint && (
