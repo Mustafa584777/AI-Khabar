@@ -234,6 +234,26 @@ const nextConfig: NextConfig = {
         destination: '/:slug*',
         permanent: true,
       },
+      {
+        source: '/girl-in-kurti-birthday-collage-prompt',
+        destination: '/indian-girl-birthday-cake-saree-prompt',
+        permanent: true,
+      },
+      {
+        source: '/golden-hour-mountain-balcony-portrait',
+        destination: '/pahadi-look-prompt-generator',
+        permanent: true,
+      },
+      {
+        source: '/coastal-elegance-lifestyle-portrait',
+        destination: '/gemini-beach-photo-prompt',
+        permanent: true,
+      },
+      {
+        source: '/ethereal-garden-editorial-portrait',
+        destination: '/',
+        permanent: true,
+      },
     ];
   },
   webpack: (config, {dev}) => {

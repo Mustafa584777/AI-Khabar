@@ -5,6 +5,14 @@ import { isVideoPrompt } from '@/lib/post-visibility';
 
 export const revalidate = 3600;
 
+function sanitizeSitemapXmlText(value: string): string {
+  return String(value || '')
+    .replace(/&/g, 'and')
+    .replace(/[<>]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://zeenaprompt.com';
 
@@ -115,18 +123,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const thumbUrl = post.imageUrl ? getOptimizedImageUrl(post.imageUrl, 1200) : `${baseUrl}/logo.png`;
       return {
         url: `${baseUrl}/${slug}`,
-        lastModified: new Date(post.updatedAt || post.publishedAt || post.createdAt || new Date()),
+        lastModified: new Date(post.updatedAt || post.publishedAt || post.createdAt || '2026-12-01T00:00:00.000Z'),
         changeFrequency: 'weekly',
         priority: 0.9,
         ...(videoUrl
           ? {
               videos: [
                 {
-                  title: post.title,
+                  title: sanitizeSitemapXmlText(post.title),
                   thumbnail_loc: thumbUrl,
-                  description: getPromptMetaDescription(post),
+                  description: sanitizeSitemapXmlText(getPromptMetaDescription(post)),
                   content_loc: videoUrl,
-                  publication_date: new Date(post.publishedAt || post.createdAt || new Date()).toISOString(),
+                  publication_date: new Date(
+                    post.publishedAt || post.createdAt || post.updatedAt || '2026-12-01T09:51:53.465Z'
+                  ).toISOString(),
                   family_friendly: 'yes' as const,
                 },
               ],
