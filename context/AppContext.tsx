@@ -1358,10 +1358,22 @@ export const AppProvider = ({
     setCatalogLoadError(false);
 
     fullCatalogPromiseRef.current = (async () => {
-      // 1. Primary zero-origin path: fetch published catalog directly from GitHub + jsDelivr CDN
-      const catalogPosts = (await fetchPublicCatalogFromCdn()) || [];
+      // Fetch published catalog from CDN and /api/posts so newly published local/overlay prompts always appear
+      const [cdnRes, apiRes] = await Promise.allSettled([
+        fetchPublicCatalogFromCdn(),
+        typeof window !== 'undefined'
+          ? fetch('/api/posts', { cache: 'no-cache' })
+              .then((r) => (r.ok ? r.json() : null))
+              .then((d) => (Array.isArray(d?.posts) ? (d.posts as PromptPost[]) : []))
+              .catch(() => [] as PromptPost[])
+          : Promise.resolve([] as PromptPost[]),
+      ]);
 
-      const mergedBase = mergeCatalogByVersion(postsRef.current, catalogPosts);
+      const cdnPosts = cdnRes.status === 'fulfilled' && Array.isArray(cdnRes.value) ? cdnRes.value : [];
+      const apiPosts = apiRes.status === 'fulfilled' && Array.isArray(apiRes.value) ? apiRes.value : [];
+
+      const afterCdn = mergeCatalogByVersion(postsRef.current, cdnPosts);
+      const mergedBase = apiPosts.length > 0 ? mergeCatalogByVersion(afterCdn, apiPosts) : afterCdn;
       const merged = StorageService.hasPendingPostChanges()
         ? StorageService.applyPendingChangesToPosts(mergedBase, false)
         : mergedBase;

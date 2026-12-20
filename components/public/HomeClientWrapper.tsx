@@ -51,7 +51,31 @@ export function HomeClientWrapper({ initialPosts }: HomeClientWrapperProps) {
 
   React.useEffect(() => {
     if (initialPosts && initialPosts.length > 0) {
-      setPosts((prev) => (prev && prev.length >= initialPosts.length ? prev : initialPosts));
+      setPosts((prev) => {
+        if (!prev || prev.length === 0) return initialPosts;
+        const byId = new Map<string, PromptPost>();
+        for (const p of prev) {
+          if (p?.id) byId.set(p.id, p);
+        }
+        const newTop: PromptPost[] = [];
+        for (const p of initialPosts) {
+          if (!p?.id) continue;
+          const existing = byId.get(p.id);
+          if (!existing) {
+            newTop.push(p);
+          } else {
+            const pTime = new Date(p.updatedAt || p.publishedAt || p.createdAt || 0).getTime() || 0;
+            const eTime = new Date(existing.updatedAt || existing.publishedAt || existing.createdAt || 0).getTime() || 0;
+            if (pTime >= eTime) {
+              byId.set(p.id, { ...existing, ...p });
+            }
+          }
+        }
+        if (newTop.length === 0) {
+          return Array.from(byId.values());
+        }
+        return [...newTop, ...Array.from(byId.values())];
+      });
       prepareViewportPromptCards(initialPosts, 10);
     }
   }, [initialPosts, setPosts]);
