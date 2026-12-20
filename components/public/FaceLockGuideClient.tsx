@@ -102,6 +102,11 @@ const HUB_SHORTCUTS = [
   { label: 'Royal Enfield Bullet Boy Prompts', href: '/trending-bullet-bike-prompt-for-chatgpt' },
   { label: 'Minimalist 1:1 Boy DP Prompts', href: '/trending-minimal-dp-prompt-for-boys-chatgpt' },
   { label: 'Sheru Bhai Viral Edits', href: '/trending-sheru-bhai-ai-photo-editing-prompt' },
+  { label: 'Kashmir Snow Pheran Portrait', href: '/kashmir-snow-pheran-realistic-portrait-prompt' },
+  { label: 'New Year Rooftop Couple Sparklers', href: '/new-year-couple-rooftop-sparkler-portrait-prompt' },
+  { label: 'Makar Sankranti Kite Festival', href: '/makar-sankranti-kite-festival-portrait-prompt' },
+  { label: 'Haldi Ceremony Couple Portrait', href: '/haldi-ceremony-yellow-couple-portrait-prompt' },
+  { label: '26 January Republic Day Portrait', href: '/republic-day-26-january-portrait-prompt' },
 ];
 
 export interface GuideFaqItem {

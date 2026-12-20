@@ -1,5 +1,434 @@
 [
   {
+    "id": "prompt-1797752000001",
+    "title": "Kashmir Snow Pheran Realistic Portrait Prompt",
+    "slug": "kashmir-snow-pheran-realistic-portrait-prompt",
+    "category": "Photorealistic & Portraits",
+    "promptText": "Use the uploaded photo as the strict identity reference and keep 100% of the subject's exact face, eyes, natural skin pores, subtly cold-flushed cheeks, and genuine smile unchanged. Everyday candid DSLR winter portrait standing outdoors in gentle falling snow in Gulmarg Kashmir. Wearing a traditional maroon wool Kashmiri pheran with delicate golden tilla embroidery around the neckline, a cozy knit winter beanie, warm woolen gloves, and draped shawl. Snow-dusted pine trees and a wooden mountain cabin blurred softly in the background. Overcast winter daylight, 50mm f/2.0 lens, authentic realistic photography, zero studio polish.",
+    "imageUrl": "/images/prompts/kashmir-snow-pheran-realistic-portrait-prompt.jpg",
+    "imageAlt": "Smiling woman in maroon embroidered Kashmiri pheran and knit beanie standing in Gulmarg falling snow realistic AI prompt",
+    "imageFileName": "kashmir-snow-pheran-realistic-portrait-prompt.jpg",
+    "imageWidth": 896,
+    "imageHeight": 1200,
+    "tags": [
+      "Kashmir Snow",
+      "Pheran",
+      "Gulmarg",
+      "Winter Portrait",
+      "Realistic Photo",
+      "Gemini Prompt",
+      "ChatGPT"
+    ],
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredAi": "Gemini",
+    "preferredGender": [
+      "male",
+      "female"
+    ],
+    "parameters": {
+      "aspectRatio": "3:4",
+      "lighting": "Soft Overcast Snow Daylight",
+      "camera": "50mm f/2.0 Candid Portrait",
+      "style": "Authentic Winter Travel Photo"
+    },
+    "seoTitle": "Kashmir Snow & Pheran AI Photo Prompt — Realistic Gulmarg & Dal Lake Edits",
+    "seoDescription": "Copy-paste realistic Kashmir snow & traditional Pheran AI photo prompts for Gemini & ChatGPT. Gulmarg snowfall, Dal Lake Shikara & boy winter jacket edits.",
+    "publishedAt": "2026-12-20T07:25:26.474Z",
+    "createdAt": "2026-12-20T07:25:26.474Z",
+    "updatedAt": "2026-12-20T07:25:26.474Z",
+    "howToSteps": [
+      "Upload a clean front selfie with soft indoor/shade light (avoid harsh yellow flash so snowy daylight matches your face).",
+      "Copy the Gulmarg Pheran prompt above for girls or pick the Boy Snow Pheran / Dal Lake Shikara variations below.",
+      "Generated with Gemini? Remove the corner logo privately in 3 seconds using our Free Watermark Remover."
+    ],
+    "promptVariations": [
+      {
+        "label": "1. Boy Traditional Wool Pheran & Snow Pine Trail Portrait",
+        "useCase": "Realistic Kashmir winter travel photo for boys",
+        "aspectRatio": "3:4",
+        "prompt": "Use the uploaded photo as strict identity reference (keep 100% exact jawline, beard, hair, and natural skin pores unchanged). Candid everyday winter travel photograph of the young man standing outdoors on a snow-covered Gulmarg pine forest path during light snowfall, wearing a classic charcoal-grey wool Kashmiri pheran layered over a dark turtleneck with a woven kani muffler. Subtle snowflakes on hair and wool shoulders, soft overcast winter daylight, 50mm realistic DSLR look."
+      },
+      {
+        "label": "2. Dal Lake Winter Morning Wooden Shikara Boat Portrait",
+        "useCase": "Serene Srinagar Dal Lake aesthetic photo",
+        "aspectRatio": "4:5",
+        "prompt": "Authentic candid morning photograph of the person from the uploaded reference photo seated calmly inside a traditional wooden Shikara boat gliding across misty Dal Lake in winter, wearing an emerald green embroidered Kashmiri pheran and warm shawl, distant snow-capped Zabarwan mountains softly reflected in calm morning water, natural smartphone camera colors."
+      },
+      {
+        "label": "3. Couple Holding Hot Kahwa Cups in Falling Snow",
+        "useCase": "Cozy Kashmir winter couple keepsake",
+        "aspectRatio": "9:16",
+        "prompt": "Vertical 9:16 candid outdoor winter photo of the couple from the uploaded collage standing together beside snow-covered pine trees holding small traditional clay cups of steaming Kashmiri kahwa, dressed in matching warm wool pherans and knit caps, genuine happy smiles and rosy winter cheeks, realistic everyday photography."
+      }
+    ],
+    "expertTips": [
+      "Use \"overcast winter daylight with natural cool shadow\" instead of dramatic studio backlighting so your uploaded face blends naturally with real snow.",
+      "Mention \"delicate golden tilla embroidery along neckline and cuffs\" for authentic Kashmiri Pheran craftsmanship."
+    ],
+    "faqs": [
+      {
+        "question": "How do I get natural winter rosy cheeks without looking heavily made-up?",
+        "answer": "Include \"natural unretouched skin texture with faint cold-air warmth on nose and cheeks\" — Gemini renders natural winter skin remarkably well with that phrasing."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Pahadi Look Prompt Generator",
+        "href": "/pahadi-look-prompt-generator"
+      },
+      {
+        "label": "Face-Lock Consistency Guide",
+        "href": "/ai-face-consistency-guide"
+      },
+      {
+        "label": "Free Gemini Watermark Remover",
+        "href": "/free-gemini-watermark-remover-online"
+      }
+    ]
+  },
+  {
+    "id": "prompt-1797752000002",
+    "title": "New Year Couple Rooftop Sparkler Portrait Prompt",
+    "slug": "new-year-couple-rooftop-sparkler-portrait-prompt",
+    "category": "Instagram Trend",
+    "promptText": "Use the uploaded two-person side-by-side reference photo strictly: keep the exact face, warm smile, and hairline of the man on the left and the exact face, eyes, and smile of the woman on the right unchanged. Authentic candid smartphone night photograph of the happy couple standing close together on a cozy home rooftop terrace during New Year celebrations. Man wearing a dark charcoal wool sweater over a crisp white shirt collar, woman wearing a burgundy knitted cardigan holding two glowing golden handheld sparklers. Soft warm string fairy lights and gently blurred distant city buildings behind them. Natural low-light smartphone camera grain, realistic everyday skin texture, zero studio lighting.",
+    "imageUrl": "/images/prompts/new-year-couple-rooftop-sparkler-portrait-prompt.jpg",
+    "imageAlt": "Happy Indian couple laughing on decorated rooftop holding New Year sparklers at night candid smartphone photo prompt",
+    "imageFileName": "new-year-couple-rooftop-sparkler-portrait-prompt.jpg",
+    "imageWidth": 896,
+    "imageHeight": 1200,
+    "tags": [
+      "New Year 2027",
+      "Couple Portrait",
+      "Rooftop Sparklers",
+      "Realistic Night Photo",
+      "ChatGPT",
+      "Gemini"
+    ],
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredAi": "ChatGPT",
+    "preferredGender": [
+      "male",
+      "female"
+    ],
+    "parameters": {
+      "aspectRatio": "3:4",
+      "lighting": "Warm Sparkler & Fairy Light",
+      "camera": "Everyday Smartphone Night Mode",
+      "style": "Authentic Low-Light Candid"
+    },
+    "seoTitle": "New Year 2027 Couple Photo Prompt — Realistic Rooftop Sparkler & Winter Edits",
+    "seoDescription": "Copy-paste realistic New Year couple & solo night photo prompts for ChatGPT & Gemini. Cozy rooftop fairy lights, handheld sparklers & natural phone camera look.",
+    "publishedAt": "2026-12-20T07:25:26.474Z",
+    "createdAt": "2026-12-20T07:25:26.474Z",
+    "updatedAt": "2026-12-20T07:25:26.474Z",
+    "howToSteps": [
+      "Create a single side-by-side collage of both partners' smiling selfies before uploading so identities never swap.",
+      "Paste the prompt above for couples, or pick the solo Polaroid/cafe variations below.",
+      "Use our AI Prompt Editor if you want to add a custom \"2027\" banner or change winter sweater colors."
+    ],
+    "promptVariations": [
+      {
+        "label": "1. Cozy Rooftop 2027 Fairy Lights & Coffee Night Candid (Solo)",
+        "useCase": "Authentic solo New Year Eve & winter post",
+        "aspectRatio": "4:5",
+        "prompt": "Use the uploaded photo as strict identity reference (preserve exact face, skin pores, and natural gentle smile). Candid smartphone night portrait sitting on a wooden rooftop bench wrapped in a warm beige knit scarf holding a ceramic mug, soft warm fairy lights and blurred midnight city skyline behind, natural low-light smartphone grain, zero plastic smoothing."
+      },
+      {
+        "label": "2. Couple Flash-Photo Polaroid Aesthetic Living Room 2027",
+        "useCase": "Trending 90s direct-flash house party couple edit",
+        "aspectRatio": "3:4",
+        "prompt": "Authentic candid 35mm direct-flash snapshot of the couple from the uploaded collage laughing naturally in a cozy decorated living room with simple silver \"2027\" foil balloons softly visible behind them, casual winter knitwear, realistic direct-flash shadows and authentic everyday skin texture."
+      }
+    ],
+    "expertTips": [
+      "Ask for \"everyday smartphone night mode grain\" instead of \"cinematic neon bokeh\" — it makes sparkler light reflect naturally on real skin.",
+      "If you want the exact year shown cleanly in decorations, write \"clean silver balloons clearly spelling 2027\" so the model never guesses old years."
+    ],
+    "faqs": [
+      {
+        "question": "Why do handheld sparklers sometimes look fake or overly huge in AI photos?",
+        "answer": "Specify \"thin everyday wire fuljhadi sparkler emitting delicate golden sparks\" so the scale stays realistic around fingers and knit sweaters."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Trending 2027 Photo Hub",
+        "href": "/trending-2027-chatgpt-photo-editing-prompt"
+      },
+      {
+        "label": "Face-Lock Consistency Guide",
+        "href": "/ai-face-consistency-guide"
+      },
+      {
+        "label": "AI Prompt Editor",
+        "href": "/prompt-editor"
+      }
+    ]
+  },
+  {
+    "id": "prompt-1797752000003",
+    "title": "Makar Sankranti Kite Festival Portrait Prompt",
+    "slug": "makar-sankranti-kite-festival-portrait-prompt",
+    "category": "Photorealistic & Portraits",
+    "promptText": "Use the uploaded photo as strict identity reference and keep 100% of the subject's exact face, natural skin pores, beard, and genuine smile unchanged. Natural candid morning sunlight photograph standing on a sunlit Indian residential terrace during Makar Sankranti kite festival. Wearing a crisp sky-blue cotton kurta with sunglasses tucked at the collar, holding a colorful diamond paper kite and wooden firki thread spool in his hands. Clear winter blue sky filled with tiny distant paper kites flying overhead and neighboring rooftops softly out of focus. Realistic 35mm everyday sunlight photography, natural shadows.",
+    "imageUrl": "/images/prompts/makar-sankranti-kite-festival-portrait-prompt.jpg",
+    "imageAlt": "Smiling Indian young man in blue cotton kurta holding colorful kite and firki on sunny rooftop Makar Sankranti AI prompt",
+    "imageFileName": "makar-sankranti-kite-festival-portrait-prompt.jpg",
+    "imageWidth": 896,
+    "imageHeight": 1200,
+    "tags": [
+      "Makar Sankranti",
+      "Uttarayan",
+      "Kite Festival",
+      "Kurta",
+      "Realistic Photo",
+      "Gemini Prompt"
+    ],
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredAi": "Gemini",
+    "preferredGender": [
+      "male",
+      "female"
+    ],
+    "parameters": {
+      "aspectRatio": "3:4",
+      "lighting": "Crisp Morning Rooftop Sun",
+      "camera": "35mm Natural Daylight",
+      "style": "Everyday Festival Snapshot"
+    },
+    "seoTitle": "Makar Sankranti & Uttarayan AI Photo Prompt — Realistic Kite Terrace Edits",
+    "seoDescription": "Copy-paste realistic Makar Sankranti & Uttarayan terrace photo prompts for Gemini & ChatGPT. Paper kites, wooden firki, cotton kurta & black saree edits.",
+    "publishedAt": "2026-12-20T07:25:26.474Z",
+    "createdAt": "2026-12-20T07:25:26.474Z",
+    "updatedAt": "2026-12-20T07:25:26.474Z",
+    "howToSteps": [
+      "Upload a bright outdoor or window-lit front selfie so the winter rooftop sunlight matches naturally.",
+      "Choose the boy kurta terrace prompt above or copy the girl black-saree Uttarayan variation below.",
+      "Generate in Gemini or ChatGPT and clean any corner badge locally with our Watermark Remover."
+    ],
+    "promptVariations": [
+      {
+        "label": "1. Girl Black Cotton Saree & Kite Terrace Morning Look",
+        "useCase": "Traditional Maharashtra / Gujarat Makar Sankranti post",
+        "aspectRatio": "3:4",
+        "prompt": "Use the uploaded photo as strict identity reference and preserve 100% of her real face, eyes, and warm smile. Natural morning rooftop photograph of a young Indian woman wearing a classic black handloom cotton saree with subtle golden border and small bindi, holding a bright yellow paper kite against a crisp blue winter sky dotted with tiny distant kites, loose hair catching gentle morning breeze, authentic 50mm daylight camera texture."
+      },
+      {
+        "label": "2. Couple Uttarayan Terrace Kite Flying Candid Shot",
+        "useCase": "Festival couple story & Instagram carousel",
+        "aspectRatio": "4:5",
+        "prompt": "Candid daylight rooftop photograph of the couple from the uploaded side-by-side collage smiling together on an Indian terrace during Uttarayan, man holding the wooden kite spool while woman aims a bright red paper kite toward the sunny winter sky, casual pastel cotton kurtas, authentic rooftop background with tiny flying kites, natural unedited smartphone photography."
+      }
+    ],
+    "expertTips": [
+      "Avoid words like \"giant neon kite\" — write \"authentic thin diamond-shaped Indian paper patang kite and wooden manja spool\" for real terrace authenticity.",
+      "In Maharashtra, Makar Sankranti traditionally pairs black attire with bright sun; use Variation 1 for the classic black saree look."
+    ],
+    "faqs": [
+      {
+        "question": "Why does AI sometimes generate a giant boxy European kite instead of a patang?",
+        "answer": "Include \"traditional Indian diamond-shaped colorful tissue paper patang kite with bamboo stick spine\" to lock the authentic festival shape."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Maharashtrian Couple Look Hub",
+        "href": "/maharashtrian-couple-look-prompt"
+      },
+      {
+        "label": "Face-Lock Consistency Guide",
+        "href": "/ai-face-consistency-guide"
+      },
+      {
+        "label": "Free Gemini Watermark Remover",
+        "href": "/free-gemini-watermark-remover-online"
+      }
+    ]
+  },
+  {
+    "id": "prompt-1797752000004",
+    "title": "Haldi Ceremony Yellow Couple Portrait Prompt",
+    "slug": "haldi-ceremony-yellow-couple-portrait-prompt",
+    "category": "Photorealistic & Portraits",
+    "promptText": "Use the uploaded two-person side-by-side reference photo strictly: keep the exact face, eyes, and smile of the woman on the right for the bride, and the exact face, beard, and hairline of the man on the left for the groom with zero face alteration. Real-life candid Indian wedding Haldi ceremony photograph seated together outdoors in a sunlit home courtyard decorated with fresh orange and yellow marigold garlands. Subtle natural dabs of yellow turmeric haldi paste on both cheeks, natural skin pores, bride in a sunny yellow floral cotton-silk saree with white jasmine floral jewelry, groom in a mustard cotton kurta. Warm afternoon daylight through courtyard trees, authentic wedding photographer 50mm DSLR shot.",
+    "imageUrl": "/images/prompts/haldi-ceremony-yellow-couple-portrait-prompt.jpg",
+    "imageAlt": "Happy Indian couple in yellow Haldi outfits with marigold garlands and turmeric paste candid courtyard portrait AI prompt",
+    "imageFileName": "haldi-ceremony-yellow-couple-portrait-prompt.jpg",
+    "imageWidth": 896,
+    "imageHeight": 1200,
+    "tags": [
+      "Haldi Ceremony",
+      "Indian Wedding",
+      "Couple Portrait",
+      "Yellow Saree",
+      "Realistic Photo",
+      "Gemini Prompt"
+    ],
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredAi": "ChatGPT",
+    "preferredGender": [
+      "male",
+      "female"
+    ],
+    "parameters": {
+      "aspectRatio": "3:4",
+      "lighting": "Afternoon Courtyard Sunlight",
+      "camera": "50mm Candid Wedding DSLR",
+      "style": "Authentic Real-Life Wedding"
+    },
+    "seoTitle": "Haldi Ceremony Couple AI Photo Prompt — Realistic Yellow Saree & Kurta Edits",
+    "seoDescription": "Copy-paste realistic Indian Haldi ceremony AI prompts for couples & solo bride/groom. Natural turmeric on cheeks, marigold garlands & sunlit home courtyard.",
+    "publishedAt": "2026-12-20T07:25:26.474Z",
+    "createdAt": "2026-12-20T07:25:26.474Z",
+    "updatedAt": "2026-12-20T07:25:26.474Z",
+    "howToSteps": [
+      "Merge both partner selfies side-by-side into one clear image first so neither face swaps or morphs.",
+      "Paste the Haldi courtyard prompt into ChatGPT or Gemini keeping \"left = groom, right = bride\" intact.",
+      "Want a solo bride or solo groom Haldi portrait? Copy the solo variations listed right below."
+    ],
+    "promptVariations": [
+      {
+        "label": "1. Solo Bride Floral Chadar & Jasmine Jewelry Haldi Portrait",
+        "useCase": "Authentic bridal Haldi reel cover & DP",
+        "aspectRatio": "4:5",
+        "prompt": "Use the uploaded photo as strict identity reference and preserve 100% of her real face, natural skin texture, and authentic joyful laugh. Candid real-world Indian Haldi photograph of the bride seated on a wooden courtyard charpai decorated with marigold flowers, wearing a breezy yellow organza saree with handmade white mogra floral earrings and bracelets, light realistic dabs of turmeric haldi on cheeks, natural sunlit home veranda background, 50mm wedding photography."
+      },
+      {
+        "label": "2. Brass Urli Flower Petal Shower Candid Couple Shot",
+        "useCase": "Playful pre-wedding Haldi moment",
+        "aspectRatio": "9:16",
+        "prompt": "Vertical 9:16 candid outdoor wedding snapshot of the couple from the uploaded collage sitting on cushions inside a large brass urli surrounded by yellow marigold petals raining gently down around them, laughing naturally while wearing matching pastel lemon cotton outfits with real haldi smears on cheeks. Bright natural outdoor shade, crisp candid photography."
+      },
+      {
+        "label": "3. Solo Groom Mustard Kurta & Rayban Haldi Courtyard Photo",
+        "useCase": "Candid groom Haldi morning portrait",
+        "aspectRatio": "3:4",
+        "prompt": "Natural candid daylight photograph of the young man from the uploaded reference photo (preserve exact face, stubble, and smile) seated on a marigold-decorated wooden stool in a sunlit Indian home courtyard, wearing a crisp mustard cotton kurta with rolled sleeves and subtle turmeric smear on both cheeks, warm sunlight bokeh, authentic DSLR look."
+      }
+    ],
+    "expertTips": [
+      "Write \"subtle natural dab of yellow turmeric paste on cheeks\" so the model keeps your real skin visible instead of painting bright yellow masks.",
+      "Upload a 2-photo side-by-side collage for couple Haldi shots so left/right identity stays 100% locked."
+    ],
+    "faqs": [
+      {
+        "question": "How do I stop AI from covering the whole face in yellow haldi paste?",
+        "answer": "Specify \"light brushstroke of matte turmeric paste strictly on cheekbones while keeping eyes, nose, and lips clean\" for natural wedding realism."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Maharashtrian Wedding Couple Hub",
+        "href": "/maharashtrian-wedding-look-couple-prompt-free"
+      },
+      {
+        "label": "Indian Husband & Wife Prompts",
+        "href": "/indian-husband-and-wife-prompt-chatgpt"
+      },
+      {
+        "label": "Face-Lock Consistency Guide",
+        "href": "/ai-face-consistency-guide"
+      }
+    ]
+  },
+  {
+    "id": "prompt-1797752000005",
+    "title": "Republic Day 26 January Realistic Portrait Prompt",
+    "slug": "republic-day-26-january-portrait-prompt",
+    "category": "Photorealistic & Portraits",
+    "promptText": "Use the uploaded photo as the strict identity reference and keep 100% of the subject's exact face, natural skin pores, hairline, and gentle proud smile unchanged. Everyday candid winter morning DSLR photograph standing outdoors near historic sandstone heritage arches in warm early sun. Wearing a crisp white handloom cotton kurta draped neatly with a lightweight saffron, white, and green khadi tricolor stole over one shoulder. Soft clear blue morning sky and green lawn naturally blurred behind. Shot on 50mm f/2.0 lens, realistic natural daylight colors, zero studio polish.",
+    "imageUrl": "/images/prompts/republic-day-26-january-portrait-prompt.jpg",
+    "imageAlt": "Young Indian person in white cotton kurta and khadi tricolor stole standing near sandstone arches morning daylight realistic AI prompt",
+    "imageFileName": "republic-day-26-january-portrait-prompt.jpg",
+    "imageWidth": 896,
+    "imageHeight": 1200,
+    "tags": [
+      "Republic Day",
+      "26 January",
+      "Tricolor",
+      "White Kurta",
+      "Realistic Portrait",
+      "Gemini Prompt",
+      "ChatGPT"
+    ],
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredAi": "Gemini",
+    "preferredGender": [
+      "male",
+      "female"
+    ],
+    "parameters": {
+      "aspectRatio": "3:4",
+      "lighting": "Crisp Winter Morning Sun",
+      "camera": "50mm f/2.0 Natural Daylight",
+      "style": "Authentic Candid Portrait"
+    },
+    "seoTitle": "26 January Republic Day AI Photo Prompt — Realistic Kurta & Tricolor Edits",
+    "seoDescription": "Copy-paste realistic 26 January Republic Day photo prompts for Gemini & ChatGPT. White khadi kurta, tricolor dupatta & morning heritage courtyard portraits.",
+    "publishedAt": "2026-12-20T07:25:26.474Z",
+    "createdAt": "2026-12-20T07:25:26.474Z",
+    "updatedAt": "2026-12-20T07:25:26.474Z",
+    "howToSteps": [
+      "Open Gemini or ChatGPT and upload a clear front-facing daylight selfie with zero heavy filters.",
+      "Copy and paste the realistic kurta and tricolor stole prompt below without altering the face-lock opening line.",
+      "Download the photo and clean any corner Gemini mark locally inside our Free Watermark Remover before posting."
+    ],
+    "promptVariations": [
+      {
+        "label": "1. Girl White Chikankari Kurti & Tricolor Dupatta Courtyard Look",
+        "useCase": "Realistic Republic Day female WhatsApp & Insta DP",
+        "aspectRatio": "3:4",
+        "prompt": "Use the uploaded photo as the strict identity reference and preserve 100% of her exact face, natural skin texture, eyebrows, and warm smile. Candid morning sunlight portrait standing in an open stone garden courtyard, wearing an ivory lucknowi chikankari cotton kurti paired with a breezy saffron-white-green chiffon tricolor dupatta draped gracefully over one shoulder, small silver jhumkas, and soft natural hair. 50mm everyday daylight photography, crisp fabric detail."
+      },
+      {
+        "label": "2. Boy White Nehru Jacket & Tricolor Pocket Square Portrait",
+        "useCase": "Clean 1:1 Republic Day profile DP",
+        "aspectRatio": "1:1",
+        "prompt": "Authentic 1:1 daylight portrait of the man from the uploaded reference photo (keep exact jawline, beard, and skin pores unchanged). Wearing a tailored white cotton kurta with a charcoal Nehru vest featuring a neat subtle saffron-white-green tricolor pocket square, standing outdoors against sunlit colonial white pillars and green trees. Natural winter morning light, realistic smartphone depth."
+      },
+      {
+        "label": "3. Campus Flag Hoisting Morning Group-Vibe Candid Shot",
+        "useCase": "Natural morning story & 26 Jan status post",
+        "aspectRatio": "9:16",
+        "prompt": "Vertical 9:16 unretouched smartphone photograph of the person from the uploaded photo standing smiling on a sunny school or college lawn during morning Republic Day celebrations, wearing crisp white khadi attire with a small tricolor ribbon badge pinned neatly on the chest, soft blurred festive crowd and sunlit trees behind. Genuine everyday camera realism."
+      }
+    ],
+    "expertTips": [
+      "Always ask for \"khadi or cotton tricolor stole\" so AI renders authentic woven fabric instead of shiny synthetic flags.",
+      "Keep your uploaded photo bright and uncropped around the shoulders for clean dupatta or stole placement."
+    ],
+    "faqs": [
+      {
+        "question": "How do I switch between boy kurta and girl chikankari kurti for 26 January?",
+        "answer": "Use the main prompt for boys or copy Variation 1 above specifically tailored for girls with chikankari kurti and chiffon tricolor dupatta."
+      },
+      {
+        "question": "Why does AI sometimes paint tricolor stripes directly onto skin?",
+        "answer": "Specify \"tricolor woven cotton stole draped over left shoulder\" instead of vague \"tricolor theme\" so colors stay strictly on the fabric."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Face-Lock Consistency Guide",
+        "href": "/ai-face-consistency-guide"
+      },
+      {
+        "label": "AI Prompt Editor",
+        "href": "/prompt-editor"
+      },
+      {
+        "label": "Free Gemini Watermark Remover",
+        "href": "/free-gemini-watermark-remover-online"
+      }
+    ]
+  },
+  {
     "id": "prompt-1797476124460",
     "title": "Bengali Couple Traditional Wedding Gemini Prompt",
     "slug": "bengali-couple-traditional-wedding-gemini-prompt",
