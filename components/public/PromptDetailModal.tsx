@@ -38,6 +38,7 @@ import {
   Play,
 } from 'lucide-react';
 import { MaleIcon, FemaleIcon } from '@/components/ui/GenderIcons';
+import { AuthorityPromptHubSection } from '@/components/public/AuthorityPromptHubSection';
 import Image from 'next/image';
 import Link from 'next/link';
 import { startRouteNavigation, pushPromptHistoryState } from '@/lib/navigation';
@@ -2296,6 +2297,14 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
                           <li key={idx}>{step}</li>
                         ))}
                       </ol>
+                      <AuthorityPromptHubSection
+                        postTitle={selectedPost.title}
+                        activeAi={activeAi}
+                        promptVariations={selectedPost.promptVariations}
+                        expertTips={selectedPost.expertTips}
+                        faqs={selectedPost.faqs}
+                        relatedLinks={selectedPost.relatedLinks}
+                      />
                     </div>
                   );
                 })()}

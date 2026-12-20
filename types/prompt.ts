@@ -61,6 +61,23 @@ export interface SEOMeta {
 export type PreferredGender = 'male' | 'female';
 export type PromptMediaType = 'image' | 'video';
 
+export interface PromptVariation {
+  label: string;
+  useCase?: string;
+  aspectRatio?: string;
+  prompt: string;
+}
+
+export interface PromptFaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface PromptRelatedLink {
+  label: string;
+  href: string;
+}
+
 export interface PromptPost {
   id: string;
   title: string;
@@ -84,6 +101,10 @@ export interface PromptPost {
   variables?: PromptVariable[];
   articleContent: string; // Rich markdown or HTML guide
   howToSteps?: string[]; // Unique per-prompt How-To-Use steps
+  promptVariations?: PromptVariation[]; // Curated copy-paste variations for multi-intent hubs
+  expertTips?: string[]; // Original troubleshooting & face-lock engineering tips
+  faqs?: PromptFaqItem[]; // Real People-Also-Ask Q&As (also emitted as FAQPage JSON-LD)
+  relatedLinks?: PromptRelatedLink[]; // Contextual internal links within the topic cluster
   tags: string[];
   status: 'published' | 'draft' | 'scheduled' | 'trash';
   deletedAt?: string;

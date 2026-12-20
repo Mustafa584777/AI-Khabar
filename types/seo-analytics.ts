@@ -80,6 +80,49 @@ export interface CrawlAuditSummary {
   items: CrawlAuditItem[];
 }
 
+export interface GscCombinedRow {
+  key: string;
+  webClicks: number;
+  imageClicks: number;
+  webImpressions: number;
+  imageImpressions: number;
+  webCtr: number;
+  imageCtr: number;
+  webPosition: number;
+  imagePosition: number;
+}
+
+export interface GscRecentSnapshot {
+  label: string;
+  dateRange: {
+    startDate: string;
+    endDate: string;
+  };
+  searchTypeFilter: string;
+  webTotals: {
+    clicks: number;
+    impressions: number;
+    ctr: number;
+    avgPosition: number;
+  };
+  imageTotals: {
+    clicks: number;
+    impressions: number;
+    ctr: number;
+    avgPosition: number;
+  };
+  combinedTotals: {
+    clicks: number;
+    impressions: number;
+  };
+  queries: GscCombinedRow[];
+  pages: GscCombinedRow[];
+  countries: GscCombinedRow[];
+  devices: GscCombinedRow[];
+  source: 'csv_manual_merge';
+  mergedAt: string;
+}
+
 export interface GscSyncData {
   siteUrl: string;
   rangePreset: SeoRangePreset;
@@ -99,6 +142,8 @@ export interface GscSyncData {
   searchAppearance: GscDimensionRow[];
   sitemaps: GscSitemapEntry[];
   crawlAudit: CrawlAuditSummary | null;
+  recent7d?: GscRecentSnapshot;
+  snapshots?: GscRecentSnapshot[];
   syncedAt: string;
 }
 

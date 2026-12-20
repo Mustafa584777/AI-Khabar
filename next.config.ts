@@ -254,6 +254,21 @@ const nextConfig: NextConfig = {
         destination: '/',
         permanent: true,
       },
+      {
+        source: '/maharashtrian-couple-look-prompt-online',
+        destination: '/maharashtrian-couple-look-prompt',
+        permanent: true,
+      },
+      {
+        source: '/king-of-curses-sukuna-dark-fantasy-anime-cosplay-portrait',
+        destination: '/sukuna-prompt-for-chatgpt',
+        permanent: true,
+      },
+      {
+        source: '/gemini-pahadi-look-prompt-for-girl',
+        destination: '/prompt-for-pahadi-look-for-girl',
+        permanent: true,
+      },
     ];
   },
   webpack: (config, {dev}) => {

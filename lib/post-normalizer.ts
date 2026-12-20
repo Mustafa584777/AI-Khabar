@@ -136,6 +136,18 @@ export function hydrateCompactPost(raw: any): PromptPost {
           ),
         }
       : {}),
+    ...(Array.isArray(source.promptVariations) && source.promptVariations.length > 0
+      ? { promptVariations: source.promptVariations }
+      : {}),
+    ...(Array.isArray(source.expertTips) && source.expertTips.length > 0
+      ? { expertTips: source.expertTips }
+      : {}),
+    ...(Array.isArray(source.faqs) && source.faqs.length > 0
+      ? { faqs: source.faqs }
+      : {}),
+    ...(Array.isArray(source.relatedLinks) && source.relatedLinks.length > 0
+      ? { relatedLinks: source.relatedLinks }
+      : {}),
     viewsCount: engagement.viewsCount,
     copiesCount: engagement.copiesCount,
     likesCount: engagement.likesCount,

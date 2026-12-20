@@ -208,6 +208,22 @@ export default async function SinglePromptDetailPage({ params }: PageProps) {
       }
     : null;
 
+  const faqSchema =
+    Array.isArray(post.faqs) && post.faqs.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: post.faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
+            },
+          })),
+        }
+      : null;
+
   return (
     <>
       {jsonLd && (
@@ -226,6 +242,12 @@ export default async function SinglePromptDetailPage({ params }: PageProps) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(videoSchema) }}
+        />
+      )}
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
       )}
       <DirectPromptLoader id={id} initialPost={post} />
