@@ -375,6 +375,20 @@ export const WatermarkRemoverSEO: React.FC = () => {
         </div>
         <div className="flex flex-wrap items-center gap-3 shrink-0">
           <Link
+            href="/ai-face-consistency-guide"
+            prefetch={false}
+            className="px-4 py-2.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-xs font-bold text-black dark:text-white transition-colors whitespace-nowrap"
+          >
+            Face-Lock Prompt Guide
+          </Link>
+          <Link
+            href="/prompt-editor"
+            prefetch={false}
+            className="px-4 py-2.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-xs font-bold text-black dark:text-white transition-colors whitespace-nowrap"
+          >
+            AI Prompt Editor
+          </Link>
+          <Link
             href="/"
             prefetch={false}
             className="px-4 py-2.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-xs font-bold text-black dark:text-white transition-colors whitespace-nowrap"

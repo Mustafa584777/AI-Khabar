@@ -121,6 +121,16 @@ export const Footer = () => {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/prompt-editor" prefetch={false} className="hover:text-[#E60023] dark:hover:text-white transition-colors text-xs font-medium">
+                    AI Prompt Editor
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/ai-face-consistency-guide" prefetch={false} className="hover:text-[#E60023] dark:hover:text-white transition-colors text-xs font-medium">
+                    Face-Lock &amp; Prompt Guide
+                  </Link>
+                </li>
+                <li>
                   <Link href="/free-gemini-watermark-remover-online" className="hover:text-[#E60023] dark:hover:text-white transition-colors text-xs font-medium">
                     Free Gemini Watermark Remover Online
                   </Link>

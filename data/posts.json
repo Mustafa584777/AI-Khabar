@@ -198,7 +198,7 @@
     "category": "Photorealistic & Portraits",
     "promptText": "A professional high-end medium close-up portrait of user with olive skin tone, and thick, dark, meticulously styled hair. He is wearing classic round-frame metal sunglasses with tinted lenses. The subject is captured from the shoulders up, head tilted and turned slightly away, gazing downward in a contemplative, stoic manner. The image features dramatic golden hour natural lighting filtered through foliage, creating dappled, organic shadows that dance across his cheek, jaw, and neck. His clothing consists of a simple, crisp black collared shirt with subtle fabric texture. The background is a deep, dark, out-of-focus bokeh of lush green leaves, providing heavy separation and emphasizing the subject. The shot is executed with an 85mm f/1.4 lens, resulting in a buttery soft background blur and razor-sharp clarity on facial skin micro-texture, pores, and subtle stubble. The color palette is dominated by deep, crushed blacks, vibrant golden-amber highlights, and warm, sun-kissed skin tones. Cinematic, editorial, hyper-realistic photography, high contrast, film aesthetic, rich atmosphere, aspect ratio 3:4",
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@314308f55c15fab748627d7b72b06a92b95a386a/prompts/1000131349.webp",
-    "imageAlt": "Stylish Portrait Prompt For Boys",
+    "imageAlt": "Medium close-up stylish boy portrait with tinted round metal sunglasses and styled dark hair AI photo prompt",
     "imageFileName": "stylish-portrait-prompt-for-boys.webp",
     "additionalImages": [],
     "variables": [],
@@ -221,11 +221,57 @@
     "parameters": {
       "isPremium": false
     },
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T06:03:18.451Z",
     "howToSteps": [
       "Open Gemini and upload your clear personal portrait photo to retain your natural skin tone and meticulously styled dark hair configuration.",
       "Paste the provided prompt featuring the high-end medium close-up angle, classic round-frame metal sunglasses, black shirt, and dramatic warm side lighting.",
       "Modify the contrast or shadow depth parameters in your prompt instructions if you want a more pronounced dramatic editorial contrast effect."
+    ],
+    "seoTitle": "Stylish Portrait Prompt for Boys — Copy & Paste Sunglasses & Streetwear Edits",
+    "seoDescription": "Copy-paste stylish portrait prompts for boys in Gemini & ChatGPT. Round metal sunglasses, close-up jawline framing, streetwear & golden-hour editorial shots.",
+    "promptVariations": [
+      {
+        "label": "1. Tinted Round Sunglasses High-End Close-Up",
+        "useCase": "Clean editorial boy Instagram portrait",
+        "aspectRatio": "3:4",
+        "prompt": "High-end medium close-up portrait of the young man from the uploaded reference photo (preserve exact face proportions, beard, skin texture, and styled thick dark hair). Head slightly angled toward camera while wearing classic slim round metal sunglasses with subtle amber-tinted lenses through which his eyes remain faintly visible. Wearing a clean structured charcoal jacket over black tee, soft natural window lighting, 85mm f/1.8 lens."
+      },
+      {
+        "label": "2. Rooftop Golden Hour Streetwear Boy Edit",
+        "useCase": "Warm sunset attitude portrait",
+        "aspectRatio": "4:5",
+        "prompt": "Candid rooftop golden-hour portrait of the man from the uploaded photo leaning casually against a concrete ledge overlooking warm blurred city rooftops. Wearing a cream boxy overshirt layered over a dark tee and subtle silver ring, sunbeams catching hair edges, authentic 35mm film grain."
+      },
+      {
+        "label": "3. Rain-Washed Midnight Alley Jacket Look",
+        "useCase": "Moody cinematic boy portrait",
+        "aspectRatio": "9:16",
+        "prompt": "Vertical 9:16 cinematic night portrait of the man from the uploaded photo standing under warm sodium streetlight glow on an empty rain-damp street, wearing a matte black bomber jacket with collar up. Crisp raindrops on fabric, sharp focus on natural eyes and jawline."
+      }
+    ],
+    "expertTips": [
+      "When using sunglasses in AI portraits, add \"semi-transparent tinted lenses so eyes remain subtly visible\" so your identity still reads clearly.",
+      "For natural beard and hair texture, keep \"sharp micro-skin detail, visible stubble pores\" in the prompt."
+    ],
+    "faqs": [
+      {
+        "question": "Why do opaque dark sunglasses sometimes change my face shape in Gemini?",
+        "answer": "AI relies heavily on eye spacing for identity lock. Using slightly translucent amber/smoke lenses—or removing glasses altogether—keeps face recognition noticeably tighter."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Minimalist DP Prompt for Boys",
+        "href": "/trending-minimal-dp-prompt-for-boys-chatgpt"
+      },
+      {
+        "label": "Royal Enfield Bullet Bike Boy Hub",
+        "href": "/royal-enfield-bullet-bike-boy-attitude-prompt"
+      },
+      {
+        "label": "Free Gemini Watermark Remover",
+        "href": "/free-gemini-watermark-remover-online"
+      }
     ]
   },
   {
@@ -554,7 +600,7 @@
     "category": "Photorealistic & Portraits",
     "promptText": "SUBJECT: A striking, athletic young South Asian male with chiseled facial features, olive-toned skin with realistic pores and subtle natural texture. EXPRESSION & GAUGE: A stoic, contemplative expression with a direct, slightly detached gaze looking off-camera to the left, conveying a mood of cool confidence. POSE & BODY LANGUAGE: The subject is standing with his torso slightly angled, hands gently clasped together at chest level in a relaxed posture, shoulders relaxed. COMPOSITION & FRAMING: Medium chest-up portrait shot, centered within a circular crop frame, with the subject occupying the majority of the negative space. CAMERA & OPTICS: Shot with an 85mm portrait lens, f/2.8 aperture, creating a sharp focus on the subject's face while maintaining high clarity throughout the image. CLOTHING & ACCESSORIES: Wearing a light-wash, long-sleeved denim button-up shirt with the sleeves slightly rolled up; the shirt is unbuttoned at the collar. A black tactical chronograph wristwatch with a rubber strap is visible on his left wrist. HAIR: Thick, voluminous, jet-black hair styled with a textured quiff, with well-groomed sides and a natural, slightly tousled finish on top. LIGHTING & SHADOWS: Bright, natural outdoor sunlight creating complex, dappled tree leaf shadows ('gobo' effect) across the blue background and the subject's body, adding depth and dynamic visual interest. BACKGROUND & ENVIRONMENT: A flat, solid, vibrant cobalt blue wall acting as a stark canvas, heavily textured by the irregular shadows of tree foliage cast upon it. COLOR PALETTE & COLOR GRADING: Dominated by vibrant cobalt and denim blues, contrasted with the warm, golden undertones of the subject's skin; color graded for high-contrast, clean, commercial photography aesthetics. IMAGE TEXTURE & PHOTOGRAPHIC CHARACTER: High-resolution digital photograph, crisp detail, sharp edges, natural skin texture, clean and modern commercial lighting style, aspect ratio 1:1",
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a3a1c53e6e1cd91f3d1d492646a740b649bebe09/prompts/1000131549.webp",
-    "imageAlt": "Trending Minimal DP Prompt for Boys ChatGPT",
+    "imageAlt": "Minimalist 1:1 boy DP portrait against cobalt blue wall with sunlit tree leaf gobo shadows AI photo prompt",
     "imageFileName": "trending-minimal-dp-prompt-for-boys-chatgpt.webp",
     "additionalImages": [],
     "variables": [],
@@ -578,11 +624,57 @@
     "parameters": {
       "isPremium": false
     },
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T06:03:18.451Z",
     "howToSteps": [
       "Open ChatGPT and upload a sharp, well-lit reference selfie of yourself to guide the facial reconstruction process accurately.",
       "Copy and paste the complete prompt featuring the athletic South Asian male, denim shirt, and blue background into the generator.",
       "Hit generate and refine the final output by asking the AI to enhance the shadow contrast or sharpness if required."
+    ],
+    "seoTitle": "Trending Minimal DP Prompt for Boys ChatGPT — Cobalt Wall & Studio Edits",
+    "seoDescription": "Copy-paste trending minimalist DP photo prompts for boys in ChatGPT & Gemini. Vibrant cobalt blue leaf-shadow wall, clean streetwear & sharp 1:1 profile shots.",
+    "promptVariations": [
+      {
+        "label": "1. Cobalt Blue Wall & Sunlit Leaf Gobo Shadows DP",
+        "useCase": "High-contrast 1:1 WhatsApp & Instagram DP",
+        "aspectRatio": "1:1",
+        "prompt": "Ultra-realistic 1:1 outdoor commercial portrait of the young man from the uploaded reference photo (preserve 100% exact jawline, beard, hairstyle, and realistic skin pores). Wearing a crisp unbuttoned denim-blue cotton overshirt over a clean white crewneck tee and black tactical wristwatch, standing casually against a vivid cobalt-blue painted wall textured with crisp natural sunlight and organic tree-leaf shadows. Sharp 85mm focus, rich blue-and-warm-skin contrast."
+      },
+      {
+        "label": "2. Minimalist Warm Beige Sunlit Wall Profile Shot",
+        "useCase": "Clean understated boy DP aesthetic",
+        "aspectRatio": "1:1",
+        "prompt": "Clean 1:1 natural daylight portrait of the young man from the uploaded photo looking slightly off-camera with calm confidence, wearing an olive-green textured linen shirt and minimal silver chain against a smooth sunlit sandstone wall. Soft afternoon shadow diagonal across backdrop, zero artificial smoothing."
+      },
+      {
+        "label": "3. Monochrome Minimalist Dark Charcoal Studio DP",
+        "useCase": "Sharp black & white boy profile look",
+        "aspectRatio": "3:4",
+        "prompt": "High-contrast black and white portrait of the man from the uploaded photo against a clean dark matte slate backdrop, dressed in a fitted black ribbed mock-neck sweater. Crisp directional side key light sculpting jawline and realistic skin grain, Leica 50mm monochrome film look."
+      }
+    ],
+    "expertTips": [
+      "Always use 1:1 aspect ratio for WhatsApp/Instagram profile DPs so circular cropping never cuts off hair or chin.",
+      "Mention \"realistic skin pores and subtle sun shadow across shirt\" to avoid overly airbrushed studio mannequins."
+    ],
+    "faqs": [
+      {
+        "question": "How do I get that crisp tree-leaf shadow effect behind my boy DP?",
+        "answer": "Include the photography term \"dappled natural tree foliage gobo shadows cast across a solid matte painted wall\" — both ChatGPT and Gemini render sharp sunlight patterns with that phrase."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Minimalist Grey Studio Boy DP",
+        "href": "/minimalist-dp-prompt-for-boy-chatgpt"
+      },
+      {
+        "label": "Stylish Portrait Prompt Boys",
+        "href": "/stylish-portrait-prompt-for-boys"
+      },
+      {
+        "label": "Face-Lock Consistency Guide",
+        "href": "/ai-face-consistency-guide"
+      }
     ]
   },
   {
@@ -592,7 +684,7 @@
     "category": "Vehicles & Automotive",
     "promptText": "Full body portrait of a handsome young South Asian man with sharp jawline and styled dark hair wearing black sunglasses, sitting confidently on a vintage maroon Royal Enfield motorcycle. The man is wearing a premium distressed brown leather bomber jacket over a simple black t-shirt, paired with dark tailored straight-leg trousers and black leather Chelsea boots. Several intricate silver rings adorn his fingers. The background is an urban setting featuring a weathered concrete wall, a green metal mesh utility enclosure, and out-of-focus lush green trees filtering warm, dappled sunlight. Shot on 50mm lens, aperture f/2.8, shallow depth of field, sharp focus on the man's face and jacket leather texture. Lighting is natural, soft sunlight with gentle rim light on the jacket shoulders. The overall mood is cool, masculine, and sophisticated. Highly detailed metallic texture on the chrome parts of the motorcycle engine and handlebars. The motorcycle tank features the Royal Enfield logo, front license plate reads UP 32 K 7307. Photorealistic, 8k resolution, cinematic color grading, warm earthy tones with deep blacks, sharp details, aspect ratio 3:4",
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@c311856062b195624abb8120f794bb2c1631e021/prompts/1000131554.webp",
-    "imageAlt": "Trending Bullet Bike Prompt For ChatGPT",
+    "imageAlt": "Boy sitting on vintage maroon Royal Enfield Bullet bike wearing brown leather jacket AI photo prompt for ChatGPT",
     "imageFileName": "trending-bullet-bike-prompt-for-chatgpt.webp",
     "additionalImages": [],
     "variables": [],
@@ -616,11 +708,61 @@
     "parameters": {
       "isPremium": false
     },
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T06:03:18.451Z",
     "howToSteps": [
       "Open ChatGPT and upload a clear portrait of your face so the system can integrate your features onto the seated biker.",
       "Copy and paste the detailed prompt specifying the leather bomber jacket, sunglasses, and vintage Royal Enfield motorcycle.",
       "Run the generation and ask the AI to adjust the bike details or jacket lighting if the composition requires minor polishing."
+    ],
+    "seoTitle": "Trending Bullet Bike Prompt ChatGPT — Copy & Paste Boy Photo Edits (2027)",
+    "seoDescription": "Copy-paste trending Bullet bike photo prompts for ChatGPT & Gemini. Vintage maroon Royal Enfield leather jacket look, night neon ride & highway attitude edits.",
+    "promptVariations": [
+      {
+        "label": "1. Sunset Highway Rolling Ride Shot",
+        "useCase": "Dynamic motion blur Reel cover",
+        "aspectRatio": "9:16",
+        "prompt": "Ultra-realistic candid tracking shot of the young man from the uploaded reference photo (preserve 100% exact face, beard, skin texture, and hairstyle) riding a vintage maroon Royal Enfield Bullet 350 down a golden-hour coastal highway. Wearing a distressed brown leather bomber jacket over a black tee, aviator sunglasses, and rugged denim. Subtle motion blur on the asphalt and spoked wheels while keeping his face and chrome fuel tank tack-sharp, 35mm photography."
+      },
+      {
+        "label": "2. Desi Cafe Parked Bullet Attitude DP",
+        "useCase": "Casual WhatsApp DP & Instagram Post",
+        "aspectRatio": "4:5",
+        "prompt": "Natural daylight smartphone-style portrait of the young man from the uploaded photo sitting relaxed on a classic chrome Royal Enfield Bullet parked outside an aesthetic brick street cafe. Wearing a rolled-sleeve black linen shirt, silver wristwatch, and slim dark trousers. Authentic candid skin pores, soft afternoon shadows, warm film tones, zero plastic AI glow."
+      },
+      {
+        "label": "3. Rainy Night Neon Street Bullet Edit",
+        "useCase": "High-contrast moody night look",
+        "aspectRatio": "3:4",
+        "prompt": "Cinematic night portrait of the man from the uploaded reference photo (exact facial likeness locked) leaning against a matte black Royal Enfield Classic 350 on a wet city street. Warm amber streetlights and subtle neon signage reflecting on the damp road and chrome exhaust. Wearing a dark tactical overshirt and boots. Crisp 50mm f/1.8 shallow depth of field."
+      }
+    ],
+    "expertTips": [
+      "Specify \"vintage round halogen headlight, teardrop fuel tank, chrome twin-shock rear\" so ChatGPT renders an authentic Bullet instead of a modern cruiser.",
+      "Upload a clear front-lit selfie without heavy filters; remove \"sunglasses\" from the prompt if you want 95%+ eye-and-brow identity match."
+    ],
+    "faqs": [
+      {
+        "question": "Which works better for Royal Enfield Bullet prompts — ChatGPT or Gemini?",
+        "answer": "ChatGPT handles complex motorcycle chrome geometry and leather jacket textures accurately, while Gemini preserves natural Indian outdoor lighting very well. Always include \"preserve 100% exact face from reference photo\" at the top."
+      },
+      {
+        "question": "How do I remove the corner watermark if I generate this image in Gemini?",
+        "answer": "Once you download your Gemini Bullet photo, run it through our Free Gemini Watermark Remover Online tool to erase the corner sparkle cleanly in your browser without blur."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Royal Enfield Boy Attitude Hub",
+        "href": "/royal-enfield-bullet-bike-boy-attitude-prompt"
+      },
+      {
+        "label": "Face-Lock Consistency Guide",
+        "href": "/ai-face-consistency-guide"
+      },
+      {
+        "label": "Free Gemini Watermark Remover",
+        "href": "/free-gemini-watermark-remover-online"
+      }
     ]
   },
   {
@@ -1429,7 +1571,7 @@
       "isPremium": false
     },
     "category": "Digital Art & Creative Portraiture",
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T06:03:18.451Z",
     "affiliateProducts": [],
     "id": "prompt-1795330024224",
     "variables": [],
@@ -1437,7 +1579,7 @@
     "imageFileName": "viral-gta-6-trending-photo-prompt.webp",
     "isPremium": false,
     "preferredAi": "Gemini",
-    "imageAlt": "Viral GTA 6 Trending Photo Prompt",
+    "imageAlt": "GTA 6 Vice City promotional poster AI photo prompt beside muscle car at pink orange neon sunset",
     "isNoIndex": false,
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/viral-gta-6-trending-photo-prompt.jpg",
     "tags": [
@@ -1463,6 +1605,52 @@
       "Open Gemini and upload your high-quality reference photo so the AI can realistically embed your face into the promotional poster art.",
       "Paste the GTA 6 style prompt featuring the vintage muscle car, dark green suit, and vibrant neon-lit Miami Vice sunset backdrop.",
       "Refine the output details to ensure the iconic logo typography and surrounding crowd elements blend seamlessly with your character's pose."
+    ],
+    "seoTitle": "Viral GTA 6 Trending Photo Prompt — Copy & Paste Vice City Muscle Car Posters",
+    "seoDescription": "Copy-paste GTA 6 Vice City AI photo prompts for Gemini & ChatGPT. Neon Miami sunset palm trees, classic muscle car hood pose & authentic promotional poster aesthetic.",
+    "promptVariations": [
+      {
+        "label": "1. Vice City Muscle Car Pink Sunset Poster",
+        "useCase": "Viral GTA VI poster Reel & DP",
+        "aspectRatio": "3:4",
+        "prompt": "Ultra-realistic cinematic Grand Theft Auto VI (GTA 6) inspired promotional poster featuring the real human person from the uploaded reference photo (preserve 100% exact face, beard, hairstyle, and skin tone — zero cartoonish distortion). Standing naturally with folded arms beside the glossy hood of a retro teal-and-chrome Miami muscle car at dusk. Towering Vice City palm trees, neon-lit beachfront strip, pastel pink-purple-orange sunset sky, crisp 35mm movie-poster depth, subtle clean \"VI\" Vice aesthetic atmosphere."
+      },
+      {
+        "label": "2. Ocean Drive Convertible Night Neon Cruiser",
+        "useCase": "Retro neon Miami night drive edit",
+        "aspectRatio": "9:16",
+        "prompt": "Vertical 9:16 realistic cinematic shot of the person from the uploaded photo seated in the driver seat of an open-top vintage red convertible parked along neon-lit Ocean Drive Miami at night, Art Deco hotel signs glowing magenta and cyan behind palm silhouettes, crisp face detail and warm dashboard glow."
+      },
+      {
+        "label": "3. GTA Loading Screen Semi-Illustrated Hybrid",
+        "useCase": "Classic Rockstar painted-realism poster vibe",
+        "aspectRatio": "4:5",
+        "prompt": "Stylized high-detail GTA promotional key-art illustration faithfully keeping the exact facial identity and outfit of the person in the uploaded photo leaning near a Miami marina yacht at golden sunset. Clean crisp ink-and-painterly Rockstar poster shading, vibrant coral and turquoise sky, razor-sharp face fidelity."
+      }
+    ],
+    "expertTips": [
+      "Specify \"real-life human photographed on location, not cartoon or 3D game character\" when using Prompt 1 or 2 so your real face stays photorealistic.",
+      "Upload a full-body or waist-up photo with natural standing posture to avoid distorted arms leaning on the car hood."
+    ],
+    "faqs": [
+      {
+        "question": "Can I remove the GTA VI text logo so the photo looks like a clean real portrait?",
+        "answer": "Yes — open the prompt in our Prompt Editor and replace the logo line with \"clean text-free poster with zero watermarks or typography\"."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "PUBG / BGMI Gaming Poster Hub",
+        "href": "/pubg-gemini-prompt"
+      },
+      {
+        "label": "Royal Enfield Bullet Boy Hub",
+        "href": "/royal-enfield-bullet-bike-boy-attitude-prompt"
+      },
+      {
+        "label": "AI Prompt Editor",
+        "href": "/prompt-editor"
+      }
     ]
   },
   {
@@ -1774,7 +1962,7 @@
     "category": "Photorealistic & Portraits",
     "promptText": "A natural photo of user gazing softly while looking at camera. She is seated on a smooth stone wall, her posture relaxed. Her expression is serene and thoughtful. The background is a dense, lush, and overwhelming wall of brilliant magenta bougainvillea flowers in full bloom. The lighting is soft, diffuse daylight. High-detail skin texture, authentic portrait photography, no focus, blur or Bokeh effect, natural color palette. aspect ratio 3:4",
     "imageFileName": "trending-girl-prompt-for-instagram.webp",
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T06:03:18.451Z",
     "preferredAi": "ChatGPT",
     "variables": [],
     "isPremium": false,
@@ -1788,7 +1976,7 @@
     "title": "Trending Girl Prompt for Instagram",
     "isNoIndex": false,
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@5c71b5c0aae71b9408f8262c0d50cecf7c6c6857/prompts/trending-girl-prompt-for-instagram.jpg",
-    "imageAlt": "Trending Girl Prompt for Instagram",
+    "imageAlt": "Natural portrait of girl seated on stone wall with lush pink bougainvillea flowers Instagram trend AI prompt",
     "id": "prompt-1795175854262",
     "additionalImages": [],
     "slug": "trending-girl-prompt-for-instagram",
@@ -1802,6 +1990,52 @@
       "Launch ChatGPT and upload a clear, front-facing photograph of yourself to ensure your facial features are accurately preserved in the final portrait.",
       "Copy the exact prompt provided above, which details the green traditional outfit and the vibrant magenta bougainvillea backdrop, and paste it into the chat.",
       "Review the generated image and ask the AI to soften the daylight or adjust the flower density if you prefer a different balance in the background scenery."
+    ],
+    "seoTitle": "Trending Girl Prompt for Instagram — Bougainvillea, Aesthetic & Reel Cover Edits",
+    "seoDescription": "Copy-paste trending girl photo prompts for Instagram in ChatGPT & Gemini. Lush pink bougainvillea wall, soft golden hour candid look & pastel aesthetic DPs.",
+    "promptVariations": [
+      {
+        "label": "1. Pink Bougainvillea Stone Wall Candid Girl Edit",
+        "useCase": "Viral aesthetic Instagram garden DP",
+        "aspectRatio": "3:4",
+        "prompt": "Natural candid daylight photograph of the young woman from the uploaded reference photo (preserve 100% exact face, smile, eyebrows, and authentic skin texture). Seated relaxed on a rustic cream stone wall in front of an abundant cascading wall of vibrant magenta-pink bougainvillea blossoms. Wearing a breezy pastel cotton kurti or linen sundress, minimal gold hoop earrings, soft late-afternoon sunlight filtering gently across her hair, authentic 50mm smartphone look."
+      },
+      {
+        "label": "2. Aesthetic Rooftop Coffee & Fairy Lights Evening",
+        "useCase": "Cozy evening Instagram carousel look",
+        "aspectRatio": "4:5",
+        "prompt": "Warm twilight candid photo of the woman from the uploaded photo sitting at an outdoor cafe table holding an iced latte with soft blurred warm fairy lights behind her, wearing a cozy ribbed cream cardigan, minimal jewelry, authentic warm film tones, natural eyes and smile."
+      },
+      {
+        "label": "3. Sunlit Window Sheer Curtain Minimalist DP",
+        "useCase": "Soft morning clean-girl aesthetic DP",
+        "aspectRatio": "1:1",
+        "prompt": "Clean 1:1 close-up portrait of the woman from the uploaded photo framed beside soft sunlit sheer white curtains, gentle golden morning sunbeam across cheek, minimal dewy skin with natural pores, loose tucked hair strands, peaceful natural smile."
+      }
+    ],
+    "expertTips": [
+      "Specify \"candid everyday smartphone photography with natural skin pores\" instead of \"8k studio glam\" so Instagram portraits look genuinely shot on location.",
+      "Generated with Gemini? Remove the bottom-right sparkle cleanly in seconds using our browser Watermark Remover before posting on Instagram."
+    ],
+    "faqs": [
+      {
+        "question": "Which aspect ratio gets the highest reach for Instagram girl portrait posts?",
+        "answer": "Use 4:5 for standard Instagram Feed posts (maximum vertical screen space) and 9:16 for Reels covers or Stories."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Indian Girl in Saree Hub",
+        "href": "/indian-girl-in-saree-chatgpt-prompt"
+      },
+      {
+        "label": "Punjabi Look Prompt for Girl",
+        "href": "/punjabi-look-prompt-for-girl"
+      },
+      {
+        "label": "Free Gemini Watermark Remover",
+        "href": "/free-gemini-watermark-remover-online"
+      }
     ]
   },
   {
@@ -2626,10 +2860,10 @@
     },
     "slug": "neon-wave-mirror-selfie-portrait",
     "preferredAi": "ChatGPT",
-    "imageAlt": "Neon wave mirror selfie portrait",
+    "imageAlt": "Stylish young man taking full-body selfie in front of glowing neon backlit wavy mirror AI photo prompt",
     "promptText": "A highly realistic full-body mirror selfie photograph of a stylish young South Asian man standing casually in front of a large, uniquely designed full-length wavy mirror.\n\nMirror Shape & Exact Neon Backlighting: The mirror has a clean, frameless, tall vertical rectangular structure with exactly THREE smooth, clearly defined inward and outward waves on the LEFT SIDE and exactly THREE matching waves on the RIGHT SIDE. Both sides must have precisely three gentle curves, creating a symmetrical, elegant wavy silhouette. Do not create extra curves, multiple ripples, irregular edges, or an hourglass-shaped mirror with too many waves. The top and bottom edges remain clean and simple.\n\nExact Hidden Neon Lighting Effect: Cyan-blue LED lighting is completely concealed behind the mirror, installed along its backside perimeter. Absolutely NO visible LED strips, neon tubes, bulbs, or lighting fixtures on the front surface or above the mirror. Intense turquoise-cyan light emits from behind the mirror around its entire outer perimeter, including the top, bottom, left and right sides. The hidden backlighting creates a continuous, beautiful cyan-blue halo on the surrounding walls, precisely following all three waves on both sides. The glow is bright and vibrant near the mirror edges, gradually diffusing outward into the blue walls. Create a realistic floating mirror effect with strong but soft neon light bloom and beautiful cyan reflections on the glossy grey tiled floor.\n\nSubject & Outfit: A stylish young South Asian man wearing an oversized light sky-blue linen shirt with a mandarin collar, slightly unbuttoned at the top, sleeves casually rolled up to the elbows, paired with loose-fitting white wide-leg linen trousers and clean white sneakers. A stylish wristwatch on his left wrist and a subtle silver chain around his neck complete the outfit.\n\nHe has thick, voluminous, naturally textured black hair styled in a modern fluffy hairstyle. His face is completely hidden behind a silver smartphone held in his right hand while taking the mirror selfie. His left hand is casually tucked into his trouser pocket. Relaxed, confident, effortlessly aesthetic pose, with one foot slightly forward.\n\nBackground & Plant Placement: A modern luxurious indoor room with vibrant turquoise-blue walls and a dark navy vertical wooden panel directly behind the subject. A warm vertical wall light is positioned above the subject on the dark panel.\n\nA decorative hanging green ivy vine with natural green leaves is positioned specifically in the UPPER LEFT CORNER of the photograph. The vine hangs naturally from the ceiling or upper wall, extending slightly above the upper-left portion of the mirror. A few leaves can hang over the area just above the mirror, but must not cover its neon glow or obstruct the mirror's shape.\n\nOn the right side, a small indoor green plant in a white pot is placed on a dark modern side table.\n\nFloor & Reflections: Glossy grey tiled flooring with realistic reflections of the mirror, cyan-blue hidden backlighting, and ambient room illumination. Beautiful blue light reflections should be visible on the floor near the mirror.\n\nPhotography Style: Authentic smartphone mirror selfie, realistic mobile camera photography, full-body vertical portrait, eye-level perspective, natural body proportions, realistic fabric texture, accurate skin details, crisp focus, balanced exposure, vibrant cyan-blue ambient lighting, realistic neon bloom, subtle reflections, contemporary Instagram fashion photography aesthetic.\n\nComposition: Subject positioned centrally inside the mirror, entire body visible from head to shoes, full-length vertical mirror clearly visible, exactly three waves on each side, symmetrical wavy mirror silhouette, hidden cyan-blue neon backlighting around the complete perimeter, green ivy hanging from the upper-left corner slightly above the mirror. Vertical 9:16 aspect ratio, photorealistic, high detail, natural candid appearance, no artificial CGI look.\n\nStrict Negative Instructions: No visible LED strips, no neon tubes on the mirror surface, no LED strip mounted above the mirror, no extra waves, no more than three waves on either side, no irregular mirror shape, no leaves covering the mirror, no cropped feet, no distorted body proportions, no cartoon or CGI appearance.",
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@f4c38cf21e867742f324455a3e9e61d570fdca15/prompts/neon-wave-mirror-selfie-portrait.webp",
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T06:03:18.451Z",
     "variables": [],
     "imageWidth": 1024,
     "isPremium": false,
@@ -2640,6 +2874,52 @@
       "Open ChatGPT and upload a clear full-body reference photo of yourself along with a facial selfie to match the mirror selfie pose accurately.",
       "Copy and paste this exact prompt into ChatGPT to generate the stylish blue linen outfit, white trousers, and the distinctive wavy neon-lit mirror.",
       "Customize the prompt to change the neon backlight color or the interior wall decor to match your personal aesthetic preferences."
+    ],
+    "seoTitle": "Neon Wave Mirror Selfie Prompt — Copy & Paste Aesthetic Boy & Girl Edits",
+    "seoDescription": "Copy-paste viral neon wave mirror selfie AI photo prompts for ChatGPT & Instagram. Organic LED backlit wavy mirror, clean hallway & aesthetic streetwear.",
+    "promptVariations": [
+      {
+        "label": "1. Electric Cyan Neon Wavy Mirror Full-Body Selfie",
+        "useCase": "Viral Instagram aesthetic mirror selfie",
+        "aspectRatio": "3:4",
+        "prompt": "Ultra-realistic smartphone mirror selfie of the person from the uploaded reference photo (preserve 100% exact face, hair, skin tone, and build) standing relaxed in a sleek modern minimalist hallway holding a matte smartphone at chest height. Directly behind them stands a tall frameless organic wavy full-length mirror outlined with a soft glowing electric-cyan LED neon halo against pale slate walls and subtle marble tiles. Wearing an oversized charcoal boxy tee, relaxed cargos, and chunky sneakers. Authentic phone camera reflections, sharp natural detail."
+      },
+      {
+        "label": "2. Warm Sunset Amber Wave Mirror Room Selfie",
+        "useCase": "Warm bedroom aesthetic look for girls & boys",
+        "aspectRatio": "4:5",
+        "prompt": "Candid indoor mirror selfie of the user from the uploaded photo reflected in a sculptural wavy floor mirror framed by warm amber-gold LED backlighting inside a cozy modern room with trailing pothos plants and cream travertine floor. Wearing crisp neutral beige streetwear, soft warm glow along clothing edges, realistic smartphone photography."
+      },
+      {
+        "label": "3. Dual-Tone Violet & Blue Studio Mirror Edit",
+        "useCase": "Moody night aesthetic Reels cover",
+        "aspectRatio": "9:16",
+        "prompt": "Vertical 9:16 night mirror selfie inside a dark minimalist dressing studio featuring a large undulating wavy mirror lit by cool violet-blue edge neon. Subject wearing an open black varsity jacket over white ribbed tank top and relaxed denim, crisp smartphone screen glow, realistic hand and phone grip."
+      }
+    ],
+    "expertTips": [
+      "Mirror selfies often warp smartphones or hands — write \"holding a minimalist matte black smartphone naturally in right hand at chest level, clean five fingers\" for cleaner output.",
+      "Keep your uploaded selfie well-lit around the eyes so the neon reflection stays on your jacket instead of washing out facial features."
+    ],
+    "faqs": [
+      {
+        "question": "Why do AI mirror selfies sometimes distort the phone camera lenses?",
+        "answer": "Add \"holding a simple single-color smartphone cleanly with fingers wrapped normally on the side\" and crop slightly wider (3:4 or 9:16) so fingers are not squeezed near the frame edge."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Trending Mirror Selfie Instagram",
+        "href": "/trending-mirror-selfie-prompt-instagram"
+      },
+      {
+        "label": "Minimalist DP Prompt for Boys",
+        "href": "/trending-minimal-dp-prompt-for-boys-chatgpt"
+      },
+      {
+        "label": "Free Gemini Watermark Remover",
+        "href": "/free-gemini-watermark-remover-online"
+      }
     ]
   },
   {
@@ -3154,11 +3434,11 @@
     "affiliateProducts": [],
     "preferredAi": "Gemini",
     "additionalImages": [],
-    "imageAlt": "Indian girl in Saree ChatGPT Prompt",
+    "imageAlt": "Indian woman in traditional beige zari embroidered saree blouse and burgundy bangles editorial portrait AI prompt",
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@46159a944fa275ad54e14623cd7a4824a7b70f62/prompts/indian-girl-in-saree-chatgpt-prompt.jpg",
     "imageFileName": "indian-girl-in-saree-chatgpt-prompt.webp",
     "id": "prompt-1794100545552",
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T06:03:18.451Z",
     "preferredGender": [
       "female"
     ],
@@ -3166,6 +3446,52 @@
       "Open Gemini and upload a clear reference photograph of your face to maintain accurate facial identity and skin tone.",
       "Copy and paste this prompt detailing the light beige embroidered blouse, burgundy bangles, and the serene pose resting the chin on the hand.",
       "Refine the editorial portrait by asking the AI to adjust the depth of field or the warm tones of the surrounding yellow floral pillars."
+    ],
+    "seoTitle": "Indian Girl in Saree ChatGPT Prompt — Copy & Paste Zari, Silk & Aesthetic Edits",
+    "seoDescription": "Copy-paste Indian girl in saree AI photo prompts for ChatGPT & Gemini. Beige embroidered blouse, silk pleats, festive bangles & editorial daylight portraits.",
+    "promptVariations": [
+      {
+        "label": "1. Beige Zari Embroidered Blouse & Heritage Portrait",
+        "useCase": "High-fashion Indian editorial saree look",
+        "aspectRatio": "3:4",
+        "prompt": "Editorial portrait photograph of the Indian woman from the uploaded reference photo (keep 100% exact face, gentle gaze, skin pores, and natural hair texture). Wearing an ivory-and-beige silk saree paired with a finely hand-embroidered gold zari blouse, deep burgundy glass bangles, and delicate antique pearl jhumkas. Seated gracefully beside soft sheer curtains in warm diffused window daylight, shot on 85mm f/1.8 lens."
+      },
+      {
+        "label": "2. Classic Black Chiffon Saree Golden Hour Balcony",
+        "useCase": "Trending Instagram saree transition & DP",
+        "aspectRatio": "4:5",
+        "prompt": "Ultra-realistic golden hour portrait of the woman from the uploaded photo standing on an airy rooftop terrace overlooking soft city lights, wearing a sheer black georgette saree with delicate sequin border and sleeveless black blouse, soft wind catching loose wavy hair strands. Warm sunset rim lighting, realistic smartphone camera aesthetic."
+      },
+      {
+        "label": "3. Pastel Organza Floral Saree Garden Daylight",
+        "useCase": "Daytime wedding guest & soft aesthetic edit",
+        "aspectRatio": "9:16",
+        "prompt": "Vertical 9:16 natural outdoor portrait of the woman from the uploaded photo smiling candidly amidst sunlit bougainvillea flowers, wearing a soft blush-pink handpainted floral organza saree with pearl choker and tiny bindi. Natural bokeh, crisp silk drape folds, authentic skin detail."
+      }
+    ],
+    "expertTips": [
+      "Define the blouse neckline, sleeve length, and fabric (\"sheer chiffon\", \"Banarasi brocade\", or \"organza floral\") separately from the saree color for cleaner Indian fashion realism.",
+      "Generated your saree photo in Gemini? Clean the bottom-right sparkle cleanly in seconds with our browser Watermark Remover."
+    ],
+    "faqs": [
+      {
+        "question": "Why does AI sometimes mess up saree pallu pleats?",
+        "answer": "Include \"neatly pinned traditional saree pallu draped cleanly across left shoulder\" so the model structures the pleats predictably instead of tangling fabric."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Punjabi Look Prompt for Girl",
+        "href": "/punjabi-look-prompt-for-girl"
+      },
+      {
+        "label": "Trending Girl Instagram Prompt",
+        "href": "/trending-girl-prompt-for-instagram"
+      },
+      {
+        "label": "Free Gemini Watermark Remover",
+        "href": "/free-gemini-watermark-remover-online"
+      }
     ]
   },
   {
@@ -3300,9 +3626,9 @@
       "Pahadi Look Prompt Generator"
     ],
     "promptText": "A half body phone photograph of user, capturing her serene gaze and gentle, authentic smile. Her skin has realistic micro-texture, pores, and subtle highlights. She wears an elaborate gold nose ring (nath) with intricate craftsmanship, matching gold dangling jhumka earrings, and a detailed antique-finish gold choker necklace. She is draped in a heavy, textured, rust-red and charcoal-teal embroidered shawl that covers her head like a veil. On her forehead, a small, vibrant red bindi sits perfectly between her brows. Her hair is dark, sleek, and parted in the center, with soft strands framing her face. The background is a breathtaking, slightly out-of-focus Himalayan landscape featuring jagged mountain peaks under a clear sky and rustic stone-walled structures, suggesting a high-altitude village setting. The lighting is soft, natural daylight that emphasizes the intricate textures of the fabric and the gold jewelry. The overall mood is culturally rich, calm, and majestic. This is an exact phone photograph, aspect ratio 3:4",
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T06:03:18.451Z",
     "variables": [],
-    "imageAlt": "Pahadi Look Prompt Generator",
+    "imageAlt": "Traditional Pahadi girl portrait wearing gold Uttarakhand nath nose ring and jhumka AI photo prompt",
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@47e0e93b8e0e7033b6438a06b307b71696eb7b43/prompts/pahadi-look-prompt-generator.webp",
     "imageWidth": 1024,
     "isPremium": false,
@@ -3324,6 +3650,56 @@
       "Open ChatGPT and upload a clear close-up portrait of your face to guarantee accurate facial structure and skin texture preservation.",
       "Copy and paste this prompt focusing on the elaborate gold nose ring, antique gold choker, and the rustic mountain village backdrop.",
       "Refine the traditional look by requesting subtle adjustments to the shawl embroidery colors or the warm golden hour facial highlights."
+    ],
+    "seoTitle": "Pahadi Look Prompt Generator — Copy & Paste Girl Nath & Attire Prompts",
+    "seoDescription": "Generate authentic Pahadi look AI portraits with traditional Uttarakhand gold Nath, Pichora drape & mountain backdrops. Ready ChatGPT & Gemini prompts.",
+    "promptVariations": [
+      {
+        "label": "1. Uttarakhand Kumaoni Pichora & Gold Nath Close-Up",
+        "useCase": "Authentic Kumaoni / Garhwali cultural portrait",
+        "aspectRatio": "3:4",
+        "prompt": "Ultra-realistic half-body portrait of the woman from the uploaded reference photo (keep 100% exact facial structure, eyes, smile, and natural skin pores). Dressed in a traditional bright saffron-yellow and crimson-bordered Kumaoni Pichora draped gracefully over a green velvet blouse, wearing an ornate handcrafted gold Pahadi Nath nose ring, guloband choker, and jhumkas. Soft misty mountain terrace behind her at morning golden hour, 85mm natural lens look."
+      },
+      {
+        "label": "2. Himachali Kullu Cap & Maroon Shawl Look",
+        "useCase": "Winter Himachal / Manali mountain aesthetic",
+        "aspectRatio": "4:5",
+        "prompt": "Candid outdoor daylight portrait of the woman from the uploaded photo (preserve exact identity) wearing an authentic embroidered Himachali Kullu topi cap over loose chestnut waves, wrapped in a woven maroon woolen Kinnauri pattu shawl with traditional silver chandrika earrings. Pine forest valley and snow-dusted Himalayan ridge softly blurred behind her, realistic smartphone camera texture."
+      },
+      {
+        "label": "3. Misty Deodar Forest Golden Hour Portrait",
+        "useCase": "Reels cover & serene mountain aesthetic",
+        "aspectRatio": "9:16",
+        "prompt": "Vertical 9:16 natural portrait of the woman from the uploaded reference image standing near a weathered wooden mountain railing surrounded by sunlit deodar trees and drifting valley mist. Wearing subtle gold Pahadi jewelry, delicate silver nose ring, and an earthy rust wool kurti with handwoven stole. Soft natural sunbeam catching her hair, authentic photo grain."
+      }
+    ],
+    "expertTips": [
+      "Mention specific regional pieces like \"gold Kumaoni Nath with tiny pearl chain\", \"guloband choker\", or \"embroidered Himachali Kullu cap\" instead of just \"Pahadi outfit\".",
+      "Upload a clean, straight-on selfie with minimal makeup so the gold Nath sits naturally along the cheek curve without distorting the nose."
+    ],
+    "faqs": [
+      {
+        "question": "How do I customize these Pahadi prompts for Garhwali vs Himachali styles?",
+        "answer": "For Uttarakhand Garhwali/Kumaoni looks, keep \"yellow Pichora, guloband gold choker, and large floral gold Nath\". For Himachal looks, swap in \"traditional woven Kullu cap, silver jhumkas, and handloom woolen pattu\"."
+      },
+      {
+        "question": "Can I tweak the outfit color before generating?",
+        "answer": "Yes — open any prompt inside our AI Prompt Editor to swap saree, shawl, or jewelry colors in one click before pasting into ChatGPT or Gemini."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Pahadi Look Prompt for Girl",
+        "href": "/prompt-for-pahadi-look-for-girl"
+      },
+      {
+        "label": "Copy & Paste Pahadi Hub",
+        "href": "/pahadi-look-prompt-chatgpt-copy-and-paste"
+      },
+      {
+        "label": "Face-Lock Consistency Guide",
+        "href": "/ai-face-consistency-guide"
+      }
     ]
   },
   {
@@ -3554,7 +3930,7 @@
     "affiliateProducts": [],
     "additionalImages": [],
     "imageFileName": "sukuna-prompt-for-chatgpt.webp",
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T06:03:18.452Z",
     "preferredAi": "ChatGPT",
     "id": "prompt-1793960295258",
     "title": "Sukuna Prompt For ChatGPT",
@@ -3562,7 +3938,7 @@
     "isPremium": false,
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@e6696114667a9e8813f0349ec7205c42f3f73f52/prompts/sukuna-prompt-for-chatgpt.jpg",
     "slug": "sukuna-prompt-for-chatgpt",
-    "imageAlt": "Sukuna Prompt For ChatGPT",
+    "imageAlt": "Shirtless Sukuna style warrior with black curse tattoos and dark shrine shadow behind AI prompt",
     "promptText": "A hyper-realistic cinematic portrait of a powerful, shirtless male warrior with short messy crimson hair and distinct intricate black tribal tattoos covering his arms, chest, and face. He stands with a menacing, stoic expression. Looming behind him is a massive, terrifying ancient dragon with obsidian-textured scales and glowing orange eyes, its jaw slightly agape in a snarl. The scene is set in the ruins of a desolate stone castle under a turbulent, overcast grey sky. Shot on 35mm lens, f/1.8 aperture for shallow depth of field, dramatic chiaroscuro lighting, sharp focus on the character's facial features and musculature, photorealistic textures, 8k resolution, cinematic color grading with cool tones and high contrast, dark fantasy aesthetic, intricate detail.",
     "variables": [],
     "preferredGender": [
@@ -3572,6 +3948,52 @@
       "Open ChatGPT and upload a clear selfie of yourself alongside the warrior prompt to map your facial features onto the character.",
       "Paste the hyper-realistic anime warrior prompt, specifying the intricate black tribal tattoos and the massive obsidian dragon background.",
       "Ask the AI to fine-tune the lighting on the dragon scales and sharpen the menacing facial expression for maximum cinematic impact."
+    ],
+    "seoTitle": "Sukuna Prompt for ChatGPT — Viral Warrior & Shrine Aura Copy-Paste Edits",
+    "seoDescription": "Copy-paste Sukuna AI photo prompts for ChatGPT & Gemini. Fierce warrior stance, intricate black curse tattoos, glowing crimson domain & shadow lighting.",
+    "promptVariations": [
+      {
+        "label": "1. Cursed Shadow Stand Behind Warrior Look",
+        "useCase": "Dramatic viral dark anime edit",
+        "aspectRatio": "3:4",
+        "prompt": "Ultra-detailed cinematic portrait of the man from the uploaded reference photo (preserve exact facial features and intense expression) with messy crimson-tinted hair and sharp symmetrical black curse markings across face, neck, and shoulders. Standing in dark atmospheric fog with a towering shadowy spectral demon silhouette glowing faintly crimson behind him. Dramatic chiaroscuro lighting, photorealistic skin texture, zero cartoon rendering."
+      },
+      {
+        "label": "2. Shibuya Midnight Crimson Glow Portrait",
+        "useCase": "High-contrast anime cosplay realism",
+        "aspectRatio": "4:5",
+        "prompt": "Realistic night photograph of the man from the uploaded photo wearing a black high-collar traditional robe with red sash and symmetrical dark face markings, standing amidst blurred glowing Shibuya neon rain reflections. Subtle crimson cursed energy embers floating in the foreground, sharp 50mm f/1.4 focus on eyes."
+      },
+      {
+        "label": "3. Minimalist Red-Light Studio Sukuna DP",
+        "useCase": "Clean profile picture & avatar edit",
+        "aspectRatio": "1:1",
+        "prompt": "Close-up 1:1 dark studio portrait of the man from the uploaded reference photo with authentic black cheek and forehead markings, sharp side rim lighting in deep crimson against a pitch-black backdrop. Crisp natural skin pores, confident smirk, Leica monochrome-meets-red editorial grading."
+      }
+    ],
+    "expertTips": [
+      "Avoid using words like \"anime\" or \"illustration\" if you want your real face preserved; stick to \"live-action cinema still\" and \"realistic human skin texture\".",
+      "For shirtless gym/warrior variants, upload a well-lit upper-body photo so shoulder proportions stay natural."
+    ],
+    "faqs": [
+      {
+        "question": "How do I get sharp black Sukuna tattoos without smudging my face?",
+        "answer": "Use \"crisp matte black ink markings painted cleanly onto textured human skin\" and avoid dark smoky overlays directly across the cheeks."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Ryomen Sukuna Live-Action Hub",
+        "href": "/ryomen-sukuna-prompt-for-chatgpt-and-gemini"
+      },
+      {
+        "label": "Kakashi Hatake Naruto Prompt",
+        "href": "/kakashi-hatake-prompt-naruto"
+      },
+      {
+        "label": "Free Gemini Watermark Remover",
+        "href": "/free-gemini-watermark-remover-online"
+      }
     ]
   },
   {
@@ -3592,9 +4014,9 @@
       "Battle-royale",
       "Portrait"
     ],
-    "imageAlt": "PUBG Gemini Prompt",
+    "imageAlt": "Viral BGMI and PUBG gaming poster AI photo prompt with player photo sitting on dark industrial stairs",
     "preferredAi": "Gemini",
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T06:03:18.452Z",
     "category": "Photorealistic & Portraits",
     "imageWidth": 1024,
     "slug": "pubg-gemini-prompt",
@@ -3612,6 +4034,52 @@
       "Open Gemini and upload both your personal portrait and a clear screenshot of your BGMI stats screen for the gaming poster.",
       "Copy and paste the complete gaming poster prompt into the chat box, ensuring your stats and rifle details are included.",
       "Ask the artificial intelligence to brighten the industrial staircase lighting and make the weapon glow more intensely if necessary."
+    ],
+    "seoTitle": "PUBG Gemini & ChatGPT Prompt — BGMI Stats Poster & Warrior Lobby Edits",
+    "seoDescription": "Copy-paste viral PUBG / BGMI AI gaming poster prompts for ChatGPT & Gemini. Upload your photo + stats screenshot for Level 3 helmet, AWM & Conqueror edits.",
+    "promptVariations": [
+      {
+        "label": "1. BGMI Profile Stats Screen + Dark Stairs Gaming Poster",
+        "useCase": "Viral Instagram / YouTube BGMI rank flex poster",
+        "aspectRatio": "9:16",
+        "prompt": "Transform the person from the uploaded selfie (preserve 100% exact face, beard, and hair) into a dramatic BGMI / PUBG cinematic esports poster sitting powerfully on dark steel industrial stairs holding a detailed matte-black AWM sniper rifle at rest. Wearing sleek tactical black-and-gold combat vest, fingerless gloves, and cargo gear, with a weathered Level 3 Spetsnaz helmet resting beside him. Integrate the uploaded BGMI stats card cleanly as a crisp subtle glowing HUD glass panel in the dark background atmosphere with floating orange embers and spotlight smoke."
+      },
+      {
+        "label": "2. Erangel Pochinki Rainy Battleground Squat Pose",
+        "useCase": "Squad clan DP & gaming thumbnail",
+        "aspectRatio": "4:5",
+        "prompt": "Ultra-realistic cinematic action portrait of the player from the uploaded photo standing beside a smoking jeep in misty Erangel ruins wearing iconic white dress shirt, black tie, tactical harness, and open Level 3 helmet held under one arm. Dramatic orange sunset flare through smoke, photorealistic skin pores and fabric mud."
+      },
+      {
+        "label": "3. Minimalist Conqueror Crown Neon Gaming Avatar",
+        "useCase": "Clean 1:1 esports profile picture",
+        "aspectRatio": "1:1",
+        "prompt": "Close-up 1:1 esports studio portrait of the gamer from the uploaded photo wearing a sleek dark hoodie with tactical headset around neck, dramatic amber-and-cyan dual rim lighting against dark matte smoke with a subtle metallic Conqueror badge emblem behind shoulder."
+      }
+    ],
+    "expertTips": [
+      "When combining your selfie + BGMI stats screenshot, upload BOTH images together in ChatGPT and label Image 1 as \"player face\" and Image 2 as \"background stats overlay\".",
+      "Keep your face unobstructed (hold the Level 3 helmet under your arm instead of wearing it) so your real identity shines through."
+    ],
+    "faqs": [
+      {
+        "question": "Why does AI sometimes scramble the numbers on my BGMI stats screenshot?",
+        "answer": "ChatGPT image generation handles clean uploaded HUD panels best when you specify \"display Image 2 stats panel cleanly in bottom-left frosted glass card without altering numbers\"."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Viral GTA 6 Poster Prompt",
+        "href": "/viral-gta-6-trending-photo-prompt"
+      },
+      {
+        "label": "Face-Lock Consistency Guide",
+        "href": "/ai-face-consistency-guide"
+      },
+      {
+        "label": "Free Gemini Watermark Remover",
+        "href": "/free-gemini-watermark-remover-online"
+      }
     ]
   },
   {
@@ -3973,7 +4441,7 @@
     "imageWidth": 1024,
     "imageFileName": "south-indian-husband-and-wife-prompt-in-english.webp",
     "isPremium": false,
-    "imageAlt": "South Indian husband and wife prompt in English",
+    "imageAlt": "South Indian husband and wife portrait in red Kanjeevaram silk saree, jasmine flowers and white silk dhoti AI prompt",
     "promptText": "Professional studio portrait of a young South Indian couple, woman wearing a rich red silk Kanjeevaram saree with gold embroidery and jasmine flowers in her hair, man wearing a crisp white linen shirt and traditional white silk dhoti with gold border, man wearing stylish dark sunglasses, woman standing gracefully beside the man sitting in a vintage wooden armchair, deep warm brown studio backdrop, soft cinematic rim lighting, 8k resolution, photorealistic skin textures, shot on 85mm lens, f/1.8, elegant cultural fashion photography, sharp focus, high fashion editorial style.",
     "tags": [
       "Southindianculture",
@@ -3985,7 +4453,7 @@
       "Ethnicelegance",
       "Husband And Wife Prompt Generator"
     ],
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T06:03:18.452Z",
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@706321928f5b10caf12272fc8ea4acfafbe60577/prompts/south-indian-husband-and-wife-prompt-in-english.jpg",
     "preferredGender": [
       "male",
@@ -3995,6 +4463,56 @@
       "Open ChatGPT, access the image creation module, and upload two clear reference photos representing the male and female subjects.",
       "Copy and paste this prompt to generate the professional studio portrait featuring the red Kanjeevaram saree and white dhoti.",
       "Request adjustments to the studio backdrop color or lighting intensity if you want a warmer or more dramatic mood."
+    ],
+    "seoTitle": "South Indian Husband and Wife Prompt in English — Kanjeevaram & Veshti Edits",
+    "seoDescription": "Copy-paste South Indian husband and wife AI photo prompts in English for ChatGPT & Gemini. Red Kanjeevaram silk saree, jasmine gajra, gold temple jewelry & veshti.",
+    "promptVariations": [
+      {
+        "label": "1. Classic Kanjeevaram Silk & White Veshti Studio Portrait",
+        "useCase": "Clean anniversary & wedding keepsake photo",
+        "aspectRatio": "4:5",
+        "prompt": "Ultra-realistic studio portrait of the Indian couple from the uploaded reference photos (preserve 100% exact faces, smiles, skin tones, and expressions of both partners). The wife wears a rich crimson-and-gold Kanjeevaram pure silk saree with antique Kemp temple jewelry necklace, jhumkas, and fresh white jasmine flowers (malli poo) woven into her hair. The husband wears a crisp ivory silk shirt with traditional gold-bordered white veshti (dhoti) and angavastram drape. Warm neutral cream studio backdrop, soft 85mm editorial lighting."
+      },
+      {
+        "label": "2. Heritage Stone Temple Mandapam Daylight Couple Shot",
+        "useCase": "Authentic Kerala / Tamil Nadu / Telugu traditional vibe",
+        "aspectRatio": "3:4",
+        "prompt": "Natural daylight portrait of the South Indian couple from the uploaded photos standing together beside carved granite temple pillars lit by warm morning sunbeams. Wife wearing a golden Kasavu / mustard Kanjeevaram silk saree with jasmine garlands; husband in traditional cream silk kurta and gold-bordered kasavu mundu, standing side-by-side holding hands naturally. Crisp DSLR depth, authentic skin texture."
+      },
+      {
+        "label": "3. Evening Brass Diya Courtyard Couple Portrait",
+        "useCase": "Festive Onam / Pongal / Diwali couple post",
+        "aspectRatio": "9:16",
+        "prompt": "Warm evening outdoor vertical portrait of the couple from the uploaded photos on a traditional Chettinad house veranda decorated with glowing brass oil lamps (nilavilakku) and fresh marigold garlands. Traditional silk saree and crisp white veshti, soft warm candlelight reflections, genuine joyful smiles."
+      }
+    ],
+    "expertTips": [
+      "Always combine BOTH partners into one clear side-by-side photo or label left/right in ChatGPT so neither spouse face morphs.",
+      "Mention \"antique gold Kasu Mala / temple choker and fresh jasmine malli poo\" to ensure authentic South Indian bridal jewelry instead of generic North Indian sets."
+    ],
+    "faqs": [
+      {
+        "question": "How do I keep both the husband and wife faces accurate in one AI photo?",
+        "answer": "Create a quick side-by-side collage of both clear front selfies first, upload that single collage, and instruct \"preserve exact face of man on left and woman on right\"."
+      },
+      {
+        "question": "Can I customize this for a Kerala Kasavu mundu or Telugu Pattu saree?",
+        "answer": "Yes — replace \"crimson Kanjeevaram saree\" with \"ivory and gold Kerala Kasavu set saree\" or \"peacock-blue Dharmavaram pattu saree\" using our AI Prompt Editor."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Indian Husband & Wife Hub",
+        "href": "/indian-husband-and-wife-prompt-chatgpt"
+      },
+      {
+        "label": "Maharashtrian Couple Hub",
+        "href": "/maharashtrian-couple-look-prompt"
+      },
+      {
+        "label": "Face-Lock Consistency Guide",
+        "href": "/ai-face-consistency-guide"
+      }
     ]
   },
   {
@@ -4230,14 +4748,14 @@
     "variables": [],
     "category": "Photorealistic & Portraits",
     "imageHeight": 1536,
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T06:03:18.452Z",
     "promptText": "A real photograph of a user walking outdoor on a footpath beside road with black round sunglasses. The subject is wearing a vibrant, traditional red punjabi salwar suit with intricate gold embroidery and a contrasting mustard yellow dupatta with floral patterns. She has elegant gold jhumka earrings, and her dark hair is styled in a neat side-braid. She is smiling softly at the camera. The lighting is realistic, natural. The image captures authentic skin micro-textures, the rich fabric details of the silk garment, and the delicate craftsmanship of the jewelry candid photograph quality, aspect ratio 3:4. No background blur. No traffic, only road and footpath visible. No extra accessories like phone or bag. Clean roads.",
     "additionalImages": [],
     "slug": "punjabi-look-prompt-for-girl",
     "parameters": {
       "isPremium": false
     },
-    "imageAlt": "Punjabi girl prompt copy and paste",
+    "imageAlt": "Girl walking outdoors in red Punjabi salwar suit with mustard yellow floral dupatta and sunglasses AI prompt",
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@46159a944fa275ad54e14623cd7a4824a7b70f62/prompts/punjabi-look-prompt-for-girl.webp",
     "title": "Punjabi look prompt for girl",
     "affiliateProducts": [],
@@ -4250,6 +4768,52 @@
       "Open ChatGPT, open the image generator, and upload a clear, high-resolution portrait photograph of your face.",
       "Copy and paste this prompt to generate the outdoor Punjabi salwar suit scene with the contrasting mustard yellow dupatta.",
       "Ask ChatGPT to modify the footpath setting or adjust the color vibrancy of the embroidery if you want a different look."
+    ],
+    "seoTitle": "Punjabi Look Prompt for Girl — Copy & Paste Salwar Suit & Paranda Edits",
+    "seoDescription": "Copy-paste Punjabi look prompts for girls in ChatGPT & Gemini. Traditional red Punjabi salwar suit, yellow floral dupatta, paranda braid & street daylight look.",
+    "promptVariations": [
+      {
+        "label": "1. Red Patiala Suit & Yellow Floral Dupatta Street Walk",
+        "useCase": "Viral outdoor candid Punjabi look",
+        "aspectRatio": "3:4",
+        "prompt": "Candid outdoor daylight photograph of the young woman from the uploaded reference photo (preserve exact face, smile, hair, and skin tone) walking naturally along a sunlit avenue beside leafy trees. Wearing a vibrant crimson Patiala salwar suit with intricate gold gota-patti border, a breezy mustard-yellow phulkari floral dupatta, classic black round sunglasses, and mojari juttis. Natural smartphone depth of field, authentic sunlight highlights."
+      },
+      {
+        "label": "2. Traditional Phulkari Dupatta & Braided Paranda",
+        "useCase": "Lohri / Baisakhi / Desi Punjabi DP",
+        "aspectRatio": "4:5",
+        "prompt": "Warm golden-hour portrait of the woman from the uploaded photo sitting near a rustic sunlit brick courtyard, long dark hair braided with a colorful silk Punjabi paranda tassel, wearing an emerald green embroidered Punjabi suit draped with a hand-embroidered colorful Phulkari dupatta, delicate gold jhumkas, and soft kohl eyes. Authentic DSLR natural grain."
+      },
+      {
+        "label": "3. Mustard Sarson Field Golden Hour Look",
+        "useCase": "Cinematic Punjab countryside portrait",
+        "aspectRatio": "9:16",
+        "prompt": "Vertical 9:16 golden sunset photograph of the woman from the uploaded photo standing amidst blooming yellow mustard (sarson) fields in Punjab, wearing a crisp off-white chikankari kurta with flowing red chiffon dupatta catching the gentle evening breeze. Warm backlit hair glow, crisp natural skin detail."
+      }
+    ],
+    "expertTips": [
+      "Specify \"Punjabi Patiala salwar pleats, embroidered Phulkari dupatta, and leather jutti\" so AI renders true Punjabi tailoring instead of generic Anarkali gowns.",
+      "For natural street selfies, remove \"sunglasses\" from Prompt 1 if you want full eye visibility and stronger face-match."
+    ],
+    "faqs": [
+      {
+        "question": "How do I add a traditional Punjabi Paranda braid in Gemini or ChatGPT?",
+        "answer": "Write \"long single thick dark braid adorned at the end with colorful silk tassels and golden Punjabi paranda hanging over one shoulder\" for realistic placement."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Punjabi Suit Gemini Girl Hub",
+        "href": "/punjabi-suit-prompt-for-gemini-girl"
+      },
+      {
+        "label": "Pahadi Look Prompt Generator",
+        "href": "/pahadi-look-prompt-generator"
+      },
+      {
+        "label": "Face-Lock Consistency Guide",
+        "href": "/ai-face-consistency-guide"
+      }
     ]
   },
   {
@@ -4430,13 +4994,13 @@
     },
     "slug": "prompt-for-pahadi-look-for-girl",
     "isNoIndex": false,
-    "imageAlt": "Prompt for Pahadi look for girl",
+    "imageAlt": "Woman in orange traditional Pahadi dupatta and gold nose ring mountain portrait AI prompt",
     "isPremium": false,
     "imageFileName": "prompt-for-pahadi-look-for-girl.webp",
     "promptText": "Hyper-realistic portrait of a beautiful woman wearing traditional Pahadi-inspired attire. The subject has long, sleek, chestnut-brown hair cascading over her shoulders. She wears a vibrant orange textured dupatta draped over her head, accented by a subtle green patterned border, and a rich, deep purple long-sleeved velvet blouse. The jewelry is intricate and cultural, featuring a large golden nath (nose ring) connected to an ornate golden earring, a layered red and gold beaded necklace, and a golden maang tikka on her forehead. The woman has glowing skin with subtle, natural makeup, soft eyeliner, and a gentle, inviting expression. The lighting is soft and flattering, typical of interior home photography, casting gentle highlights on the velvet texture and metallic jewelry. The background shows a simple, clean, neutral-toned interior with a glimpse of a ceiling fan, maintaining a realistic, candid aesthetic. Shot on a high-end smartphone camera with natural detail, 8k resolution, cinematic lighting, sharp focus on eyes, soft background blur, aspect ratio 3:4",
     "variables": [],
     "id": "prompt-1793521463243",
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T06:03:18.452Z",
     "category": "Photorealistic & Portraits",
     "preferredAi": "ChatGPT",
     "imageWidth": 1024,
@@ -4453,6 +5017,52 @@
       "Access the ChatGPT platform and upload a high-resolution reference photo of your face to guarantee precise facial identity and skin texture retention.",
       "Paste the styling prompt that describes the traditional Pahadi attire, vibrant orange textured dupatta, rich purple velvet blouse, and intricate gold jewelry.",
       "Execute the generation and adjust color saturation commands if the deep velvet tones or traditional nose ring details require more visual sharpness."
+    ],
+    "seoTitle": "Prompt for Pahadi Look for Girl — Copy & Paste Saree, Nath & Dupatta Edits",
+    "seoDescription": "Copy-paste Pahadi look prompts for girls in ChatGPT & Gemini. Traditional orange dupatta, gold Nath nose ring, green Pahadi bindi & natural mountain light.",
+    "promptVariations": [
+      {
+        "label": "1. Traditional Orange Dupatta & Mountain Terrace",
+        "useCase": "Classic viral Pahadi look photo edit",
+        "aspectRatio": "3:4",
+        "prompt": "Hyper-realistic daylight portrait of the woman from the uploaded photo (preserve exact face, skin texture, eyebrows, and genuine gentle expression). Long wavy dark brown hair flowing naturally under a vibrant burnt-orange textured Pahadi dupatta draped softly over her head, accented by a traditional emerald green velvet blouse and delicate gold Nath nose ring. Soft mountain ridge background, candid DSLR 50mm f/2."
+      },
+      {
+        "label": "2. Pahadi Bridal Nath & Temple Courtyard Look",
+        "useCase": "Festive / wedding Pahadi girl aesthetic",
+        "aspectRatio": "4:5",
+        "prompt": "Editorial natural portrait of the woman from the uploaded reference photo dressed in rich crimson silk Pahadi bridal attire with gold zari border, traditional Tehri gold Nath, red glass bangles, and subtle bindi. Standing beside an ancient carved stone mountain temple courtyard in soft morning light, natural pores and crisp fabric detail."
+      },
+      {
+        "label": "3. Apple Orchard Sunlit Pahadi Portrait",
+        "useCase": "Soft natural lifestyle feed post",
+        "aspectRatio": "9:16",
+        "prompt": "Candid vertical 9:16 portrait of the woman from the uploaded photo smiling gently beside blooming mountain orchard trees, wearing a forest-green wool kurti, handwoven striped stole, small gold jhumkas, and dainty nose pin. Soft afternoon sun filtering through leaves, natural film tones, zero over-smoothing."
+      }
+    ],
+    "expertTips": [
+      "Add \"natural skin pores, unretouched everyday smartphone lighting\" to prevent ChatGPT from turning Pahadi portraits into overly glossy studio paintings.",
+      "For best hair-and-dupatta realism, match your uploaded selfie hair parting to the side you want the dupatta draped."
+    ],
+    "faqs": [
+      {
+        "question": "Why does AI sometimes make the Pahadi Nath look too big or crooked?",
+        "answer": "Write \"delicate traditional gold Pahadi Nath resting naturally on left nostril with thin pearl chain tucked into hair\" so the AI anchors the nose ring scale accurately."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Pahadi Look Prompt Generator",
+        "href": "/pahadi-look-prompt-generator"
+      },
+      {
+        "label": "Face-Lock Consistency Guide",
+        "href": "/ai-face-consistency-guide"
+      },
+      {
+        "label": "AI Prompt Editor",
+        "href": "/prompt-editor"
+      }
     ]
   },
   {
@@ -4782,14 +5392,14 @@
   {
     "additionalImages": [],
     "imageHeight": 1536,
-    "imageAlt": "Gojo Image Prompt",
+    "imageAlt": "Hyper-realistic live-action Satoru Gojo portrait with silver hair, glowing blue Six Eyes and black high-collar jacket AI prompt",
     "parameters": {
       "isPremium": false
     },
     "preferredAi": "Gemini",
     "imageWidth": 1024,
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@4f58366a1e7f2ebb2bd2354c22155aade7aa0f61/prompts/gojo-image-prompt.webp",
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T06:03:18.452Z",
     "affiliateProducts": [],
     "slug": "gojo-image-prompt",
     "isNoIndex": false,
@@ -4821,6 +5431,52 @@
       "Open Gemini and upload your clear facial reference photograph to accurately map your exact facial structure onto the hyper-realistic cinematic portrait style.",
       "Copy and paste this exact prompt to render the tactical jacket, soft black fabric blindfold, and intricate hand sign details against the moody backdrop.",
       "Enhance the atmospheric depth or adjust shadow contrast in your follow-up instructions if you want a more dramatic lighting effect on the white spiky hair."
+    ],
+    "seoTitle": "Gojo Image Prompt for Gemini & ChatGPT — Copy & Paste Satoru Gojo Edits",
+    "seoDescription": "Copy-paste realistic Satoru Gojo AI photo prompts for Gemini & ChatGPT. Live-action silver hair, Six Eyes glowing blue glow, black tactical collar & dark domain.",
+    "promptVariations": [
+      {
+        "label": "1. Live-Action Six Eyes & Black High-Collar Jacket",
+        "useCase": "Realistic Gojo portrait for DP & Reels",
+        "aspectRatio": "3:4",
+        "prompt": "Hyper-realistic live-action portrait of the man from the uploaded reference photo (preserve exact bone structure, nose, lips, and skin pores) styled as Satoru Gojo. Messy textured silver-white hair parted softly across forehead, glowing crystal ice-blue Six Eyes catching cool twilight reflections, wearing a tailored high-collar matte black jujutsu jacket with subtle silver button clasp. Dark moody Tokyo night backdrop with faint bokeh streetlights, 85mm f/1.4 photography."
+      },
+      {
+        "label": "2. Blindfold Pulled Down Glowing Blue Eye Reveal",
+        "useCase": "Viral anime live-action transition shot",
+        "aspectRatio": "9:16",
+        "prompt": "Dramatic vertical 9:16 close-up of the man from the uploaded photo holding a dark black cloth blindfold pulled partially down from one eye, revealing an intensely luminous azure Six Eyes iris reflecting faint cosmic purple-blue Hollow Purple energy wisps in the dark air. Realistic human skin texture, windswept silver hair, cinematic dark studio grade."
+      },
+      {
+        "label": "3. Gojo Round Black Sunglasses Shibuya Street Look",
+        "useCase": "Cool casual anime cosplay DP",
+        "aspectRatio": "4:5",
+        "prompt": "Candid Tokyo night street photograph of the user from the uploaded photo with tousled silver hair wearing small dark round sunglasses, crisp black turtleneck, and modern trench coat walking past glowing blurred Shibuya signs, subtle confident smirk, realistic DSLR night grain."
+      }
+    ],
+    "expertTips": [
+      "Specify \"human skin texture with natural pores and realistic shadows\" so silver hair and glowing blue eyes blend seamlessly onto your real face instead of looking CGI.",
+      "Pair this with the Gojo Mirror Selfie prompt below if you want a casual smartphone mirror edit instead of a movie-poster style."
+    ],
+    "faqs": [
+      {
+        "question": "How do I keep my own facial identity recognizable under Gojo silver hair?",
+        "answer": "Use a clean front-facing selfie and add \"keep exact eyebrow thickness, nose bridge, and jawline from uploaded photo; only transform hair color to tousled silver-white and eyes to luminous ice-blue\"."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Gojo Mirror Selfie Prompt",
+        "href": "/gojo-mirror-selfie-prompt"
+      },
+      {
+        "label": "Kakashi Hatake Naruto Prompt",
+        "href": "/kakashi-hatake-prompt-naruto"
+      },
+      {
+        "label": "Sukuna Live-Action Prompt",
+        "href": "/ryomen-sukuna-prompt-for-chatgpt-and-gemini"
+      }
     ]
   },
   {
@@ -5111,7 +5767,7 @@
     "title": "Ryomen Sukuna Prompt For ChatGPT and Gemini",
     "imageHeight": 1536,
     "promptText": "Hyper-realistic cinematic live-action portrait of Sukuna from Jujutsu Kaisen, professional photography. SUBJECT: A man with striking pale, realistic micro-textured skin covered in precise, jet-black ritualistic curse tattoos across his forehead, nose, and chin. His eyes are intense, glowing crimson, locked in a predatory, arrogant gaze. HAIR: Short, spiky, light-pink hair, styled with natural volume and individual strand detail. POSE: A tight close-up, his right hand is raised with fingers delicately touching his forehead, sweeping hair back, creating a dynamic framing element. COMPOSITION: Tight head-and-shoulder crop, camera level, shallow depth of field. CAMERA & OPTICS: Captured with an 85mm f/1.4 lens, razor-sharp focus on the iris and facial textures, soft bokeh background. LIGHTING & SHADOWS: Dramatic chiaroscuro studio lighting, strong directional key light creating deep, sculpted shadows under the brow and jawline, accentuating the curse markings. CLOTHING: Deep crimson high-collared garment with realistic fabric weave, thick texture, and visible stitching. ENVIRONMENT: Dark, moody, indistinct studio background. COLOR PALETTE: High-contrast, deep red accents, desaturated skin tones, cinematic color grading, raw photographic finish, organic skin pores and subtle imperfection, cinematic masterpiece, 8k resolution, aspect ratio 3:4",
-    "imageAlt": "Ryomen Sukuna Prompt For ChatGPT and Gemini",
+    "imageAlt": "Hyper-realistic live-action Ryomen Sukuna portrait with black Jujutsu Kaisen curse tattoos AI prompt",
     "tags": [
       "Jujutsu Kaisen",
       "Ryomen Sukuna",
@@ -5138,7 +5794,7 @@
     "preferredAi": "Gemini",
     "slug": "ryomen-sukuna-prompt-for-chatgpt-and-gemini",
     "id": "prompt-1793426064815",
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T06:03:18.452Z",
     "additionalImages": [],
     "affiliateProducts": [],
     "preferredGender": [
@@ -5148,12 +5804,62 @@
       "Open the Gemini app on your device, start a new chat, and upload a clear, high-resolution portrait selfie of your face.",
       "Copy and paste the exact Ryomen Sukuna prompt provided above, ensuring you mention the micro-textured pale skin, crimson glowing eyes, and ritualistic black forehead tattoos.",
       "If the facial features or red eye glow need enhancement, reply to the AI with a request to increase the photographic realism and skin texture detail."
+    ],
+    "seoTitle": "Ryomen Sukuna Prompt for ChatGPT & Gemini — Realistic JJK Curse Tattoos",
+    "seoDescription": "Copy-paste Ryomen Sukuna live-action AI photo prompts for ChatGPT & Gemini. Exact black curse markings, four eyes aesthetic & Malevolent Shrine lighting.",
+    "promptVariations": [
+      {
+        "label": "1. Live-Action Black Curse Tattoos Portrait",
+        "useCase": "Realistic JJK Sukuna transformation DP",
+        "aspectRatio": "3:4",
+        "prompt": "Hyper-realistic live-action cinema still of the person from the uploaded reference photo (preserve exact bone structure, nose, jawline, and gaze) transformed into Ryomen Sukuna from Jujutsu Kaisen. Pale textured skin marked with razor-sharp symmetrical jet-black ritualistic curse lines across forehead, nose bridge, cheeks, and wrists. Styled swept-back pink-tinted dark hair, dark crimson glowing eyes, wearing a loose white-and-black traditional jujutsu kimono draped off one shoulder. Moody temple ember lighting, 85mm f/1.4 lens."
+      },
+      {
+        "label": "2. Malevolent Shrine Crimson Aura Full Edit",
+        "useCase": "Viral anime poster & Reel cover",
+        "aspectRatio": "9:16",
+        "prompt": "Dramatic vertical 9:16 live-action fantasy poster featuring the user from the uploaded photo as the King of Curses sitting atop an ominous dark bone-and-timber shrine throne. Sharp black curse markings across face and forearms, subtle crimson cursed energy sparks swirling through midnight mist, tattered traditional hakama robes. Photorealistic skin pores, dramatic rim lighting, IMAX dark fantasy grade."
+      },
+      {
+        "label": "3. Modern Streetwear Sukuna Mirror Edit",
+        "useCase": "Aesthetic dark anime streetwear vibe",
+        "aspectRatio": "4:5",
+        "prompt": "Realistic dark editorial street portrait of the man from the uploaded photo with subtle authentic black Sukuna facial tattoos on cheeks and forehead, wearing an oversized black technical kimono jacket over silver chains under dim crimson neon alley lighting. Sharp DSLR realism, natural facial likeness preserved."
+      }
+    ],
+    "expertTips": [
+      "Describe the tattoo placement explicitly (\"two curved black bands on each cheek, double bands on wrists, forehead lines\") — otherwise AI draws random tribal scribbles.",
+      "If ChatGPT triggers a copyright block for the anime name, swap \"Sukuna from Jujutsu Kaisen\" with \"cursed king anime sorcerer with symmetrical black cheek markings\"."
+    ],
+    "faqs": [
+      {
+        "question": "What if ChatGPT refuses to generate Ryomen Sukuna due to copyright policy?",
+        "answer": "Keep all visual descriptions (symmetrical black cheek markings, white kimono with black collar, crimson eyes, swept-back hair) and simply remove the trademarked character name — the exact same aesthetic renders without policy blocks."
+      },
+      {
+        "question": "How do I keep my real face visible beneath the Sukuna tattoos?",
+        "answer": "Keep \"preserve 100% original eye shape, nose bridge, and jawline from uploaded reference photo\" near the front of the prompt and check our Face-Lock Guide for lighting tips."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Sukuna Warrior Prompt Hub",
+        "href": "/sukuna-prompt-for-chatgpt"
+      },
+      {
+        "label": "Gojo Live-Action Prompt",
+        "href": "/gojo-image-prompt"
+      },
+      {
+        "label": "Face-Lock Consistency Guide",
+        "href": "/ai-face-consistency-guide"
+      }
     ]
   },
   {
     "variables": [],
     "isPremium": false,
-    "imageAlt": "Kakashi Hatake Prompt Naruto",
+    "imageAlt": "Hyper-realistic Kakashi Hatake ninja portrait with red Sharingan eye and dark mask AI prompt",
     "imageFileName": "kakashi-hatake-prompt-naruto.webp",
     "tags": [
       "Naruto",
@@ -5171,7 +5877,7 @@
     "slug": "kakashi-hatake-prompt-naruto",
     "promptText": "A hyper-realistic, cinematic portrait of user as a Kakashi Hatake ninja, deep, piercing gaze, one eye is a glowing, vibrant red Sharingan with distinct black tomoe patterns, the other eye is natural and dark, realistic skin texture with visible pores, messy black hair framing his face, wearing a worn metal forehead protector headband with a spiral engraving on his forehead, draped in a high-collared dark tactical garment, hand reaching up to touch the headband, dramatic low-key studio lighting with heavy shadows and sharp highlights, moody atmospheric background with faint hints of rain and soft cinematic motion blur, 85mm portrait lens, f/1.4, incredible detail, sharp focus on the eyes, dark moody aesthetic, desaturated color palette with intense vibrant red contrast in the eye, cinematic color grading, raw photographic quality, film grain, photorealistic, 8k resolution, aspect ratio 3:4",
     "title": "Kakashi Hatake Prompt Naruto",
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T06:03:18.452Z",
     "preferredAi": "Gemini",
     "parameters": {
       "isPremium": false
@@ -5189,6 +5895,52 @@
       "Launch Gemini, tap the attachment icon to upload your favorite personal reference selfie, and ensure your face is well-lit and clearly visible.",
       "Paste the provided Kakashi Hatake prompt into the chat box, specifying the vibrant red Sharingan eye, the dark headband, and the detailed tactical ninja vest.",
       "Refine the final anime-realism crossover effect by asking the generator to intensify the moody rainy backdrop and sharpen the combat-worn headband details."
+    ],
+    "seoTitle": "Kakashi Hatake Prompt Naruto — Copy & Paste Sharingan & Ninja AI Edits",
+    "seoDescription": "Copy-paste realistic Kakashi Hatake photo prompts for Gemini & ChatGPT. Glowing red Sharingan eye, Konoha headband, dark ninja mask & shinobi lighting.",
+    "promptVariations": [
+      {
+        "label": "1. Live-Action Sharingan & Half-Mask Portrait",
+        "useCase": "Iconic realistic Kakashi DP & Reel edit",
+        "aspectRatio": "3:4",
+        "prompt": "Hyper-realistic cinematic close-up of the person from the uploaded reference photo (preserve exact upper-face shape, eyebrow angle, and skin texture) reimagined as a live-action silver-haired shinobi ninja inspired by Kakashi Hatake. Wearing a navy textured tactical vest, worn metallic forehead headband tilted casually over one eye, and sleek charcoal face mask covering the nose and mouth. The exposed left eye features a detailed glowing crimson Sharingan iris with three black tomoe and a subtle vertical scar. Misty forest rain backdrop, 85mm f/1.4 film look."
+      },
+      {
+        "label": "2. Lightning Blade Blue Chidori Action Shot",
+        "useCase": "High-energy anime poster edit",
+        "aspectRatio": "9:16",
+        "prompt": "Dynamic vertical 9:16 live-action fantasy shot of the user from the uploaded photo in dark shinobi tactical gear crouching amidst cracked stone debris at night, crackling electric-blue lightning arc illuminating his fingers, silver hair, and metallic ninja headband. Piercing focus on the exposed glowing red Sharingan eye, cinematic dark storm atmosphere, photorealistic lighting."
+      },
+      {
+        "label": "3. Anbu Black Ops Night Rooftop Look",
+        "useCase": "Stealth mood portrait",
+        "aspectRatio": "4:5",
+        "prompt": "Moody rain-soaked night portrait of the man from the uploaded photo dressed in sleek black Anbu tactical armor with forearm guards, dark hood down, holding a carved white porcelain shinobi mask at his side. Sharp blue-grey moonlight highlighting realistic face structure and intense eyes."
+      }
+    ],
+    "expertTips": [
+      "Because Kakashi wears a lower face mask, upload a reference photo with sharp, clear eyes and eyebrows so your identity stays unmistakable.",
+      "Write \"tilted silver metal headband with dark navy cloth\" and \"vertical scar over left eye\" to get authentic cosplay-level detail."
+    ],
+    "faqs": [
+      {
+        "question": "Can I remove the lower mask so my full face is visible in the Kakashi edit?",
+        "answer": "Yes — replace \"charcoal face mask covering nose and mouth\" with \"mask pulled down casually around the neck\" inside the prompt so your full jawline and beard stay visible."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Gojo Live-Action Prompt",
+        "href": "/gojo-image-prompt"
+      },
+      {
+        "label": "Sukuna Warrior Prompt",
+        "href": "/sukuna-prompt-for-chatgpt"
+      },
+      {
+        "label": "AI Prompt Editor",
+        "href": "/prompt-editor"
+      }
     ]
   },
   {
