@@ -24,6 +24,7 @@ interface AuthorityPromptHubSectionProps {
   expertTips?: string[];
   faqs?: PromptFaqItem[];
   relatedLinks?: PromptRelatedLink[];
+  onNavigate?: () => void;
 }
 
 export function AuthorityPromptHubSection({
@@ -33,6 +34,7 @@ export function AuthorityPromptHubSection({
   expertTips,
   faqs,
   relatedLinks,
+  onNavigate,
 }: AuthorityPromptHubSectionProps) {
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
 
@@ -158,6 +160,7 @@ export function AuthorityPromptHubSection({
               <Link
                 key={`${link.href}-${idx}`}
                 href={link.href}
+                onClick={() => onNavigate?.()}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 hover:border-blue-500/60 text-xs font-semibold text-neutral-800 dark:text-neutral-200 transition-colors"
               >
                 <span>{link.label}</span>

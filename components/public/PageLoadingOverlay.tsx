@@ -4,6 +4,7 @@ import React, { useState, useEffect, Suspense, useRef, useCallback } from 'react
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
   NAV_START_EVENT,
+  SHALLOW_POPSTATE_EVENT,
   NavigationStartDetail,
   normalizeInternalUrl,
   markRouteCached,
@@ -249,11 +250,13 @@ const LoadingOverlayInner = () => {
     window.addEventListener('click', handleClickCapture, true);
     window.addEventListener(NAV_START_EVENT, handleCustomNavStart);
     window.addEventListener('popstate', handlePopState);
+    window.addEventListener(SHALLOW_POPSTATE_EVENT, handlePopState);
 
     return () => {
       window.removeEventListener('click', handleClickCapture, true);
       window.removeEventListener(NAV_START_EVENT, handleCustomNavStart);
       window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener(SHALLOW_POPSTATE_EVENT, handlePopState);
       clearAllTimers();
     };
   }, [beginNavigation, dismissAfterPaint, clearAllTimers]);

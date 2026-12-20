@@ -1,10 +1,88 @@
 'use client';
 
 export const NAV_START_EVENT = 'zeena:navigation-start';
+export const SHALLOW_POPSTATE_EVENT = 'zeena:shallow-popstate';
 
 export interface NavigationStartDetail {
   targetUrl: string;
   label?: string;
+}
+
+export const NON_PROMPT_ROUTES = new Set([
+  '',
+  '/',
+  '/about',
+  '/admin',
+  '/affiliate-disclosure',
+  '/ai-face-consistency-guide',
+  '/ai-policy',
+  '/auth',
+  '/cancellation-refund',
+  '/checkout',
+  '/cms-login',
+  '/contact',
+  '/create',
+  '/dashboard',
+  '/disclaimer',
+  '/free-gemini-watermark-remover-online',
+  '/go',
+  '/notifications',
+  '/pricing',
+  '/privacy-policy',
+  '/prompt-editor',
+  '/removedor-de-marca-dagua-gemini-online',
+  '/terms',
+]);
+
+export function normalizeRoutePath(rawPath: string | null | undefined): string {
+  if (!rawPath) return '/';
+  const withoutHashQuery = rawPath.split('?')[0].split('#')[0].trim();
+  if (!withoutHashQuery || withoutHashQuery === '/') return '/';
+  const withLeadingSlash = withoutHashQuery.startsWith('/') ? withoutHashQuery : `/${withoutHashQuery}`;
+  return withLeadingSlash.replace(/\/+$/, '') || '/';
+}
+
+export function isNonPromptRoute(rawPath: string | null | undefined): boolean {
+  const clean = normalizeRoutePath(rawPath);
+  if (NON_PROMPT_ROUTES.has(clean)) return true;
+  if (
+    clean.startsWith('/admin/') ||
+    clean.startsWith('/cms-login/') ||
+    clean.startsWith('/auth/') ||
+    clean.startsWith('/go/') ||
+    clean.startsWith('/api/')
+  ) {
+    return true;
+  }
+  return false;
+}
+
+let activeShallowOrigin: string | null = null;
+let shallowPushDepth = 0;
+
+export function getShallowModalSession(): { origin: string | null; depth: number } {
+  return { origin: activeShallowOrigin, depth: shallowPushDepth };
+}
+
+export function setShallowModalOrigin(origin: string | null, resetDepth = false): void {
+  activeShallowOrigin = origin ? normalizeRoutePath(origin) : null;
+  if (resetDepth || !activeShallowOrigin) {
+    shallowPushDepth = 0;
+  }
+}
+
+export function syncShallowModalState(state: unknown): void {
+  if (state && typeof state === 'object') {
+    const s = state as Record<string, unknown>;
+    if (s.isShallowModal && typeof s.shallowOriginPath === 'string') {
+      activeShallowOrigin = normalizeRoutePath(s.shallowOriginPath);
+      shallowPushDepth =
+        typeof s.shallowDepth === 'number' && s.shallowDepth >= 0 ? s.shallowDepth : 1;
+      return;
+    }
+  }
+  activeShallowOrigin = null;
+  shallowPushDepth = 0;
 }
 
 const CACHED_ROUTES_STORAGE_KEY = 'zeena_cached_routes_v1';
@@ -148,22 +226,45 @@ export function startRouteNavigation(targetUrl: string, label?: string) {
 
 /**
  * Updates browser URL to a prompt slug while preserving Next.js App Router
- * internal history state so browser/mobile Back steps backward through each
- * explored prompt instantaneously in memory before returning to the homepage.
+ * internal history state and tracking shallow modal depth/origin so browser Back
+ * stays cleanly in memory without triggering Next.js Flight traversals.
  */
-export function pushPromptHistoryState(postId: string, slug: string) {
+export function pushPromptHistoryState(postId: string, slug: string, originPathOverride?: string) {
   if (typeof window === 'undefined' || !postId || !slug) return;
   try {
     const currentState =
       window.history.state && typeof window.history.state === 'object'
-        ? window.history.state
+        ? (window.history.state as Record<string, unknown>)
         : {};
+
+    const existingOrigin =
+      currentState.isShallowModal && typeof currentState.shallowOriginPath === 'string'
+        ? normalizeRoutePath(currentState.shallowOriginPath)
+        : activeShallowOrigin;
+
+    const resolvedOrigin =
+      existingOrigin || normalizeRoutePath(originPathOverride || window.location.pathname || '/');
+
+    const prevDepth =
+      currentState.isShallowModal && typeof currentState.shallowDepth === 'number'
+        ? currentState.shallowDepth
+        : existingOrigin
+          ? shallowPushDepth
+          : 0;
+
+    const nextDepth = prevDepth + 1;
+    activeShallowOrigin = resolvedOrigin;
+    shallowPushDepth = nextDepth;
+
     window.history.pushState(
       {
         ...currentState,
         postId,
         selectedPostId: postId,
         isPromptDetail: true,
+        isShallowModal: true,
+        shallowOriginPath: resolvedOrigin,
+        shallowDepth: nextDepth,
       },
       '',
       `/${slug}`

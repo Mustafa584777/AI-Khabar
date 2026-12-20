@@ -70,7 +70,7 @@ export const HeroSection = () => {
     return categories
       .map((cat) => {
         const catPosts = published.filter(
-          (p) => p.category.toLowerCase() === cat.name.toLowerCase()
+          (p) => (p.category || '').toLowerCase() === (cat.name || '').toLowerCase()
         );
         return {
           ...cat,

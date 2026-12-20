@@ -21,13 +21,21 @@ const AdminLayout = dynamic(() => import('@/components/admin/AdminLayout').then(
 const PROMPT_DETAIL_CACHE_KEY = 'auraprompt_prompt_detail_cache_v1';
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 
+function safeDecodeSlug(raw: string): string {
+  try {
+    return decodeURIComponent(raw).toLowerCase().trim();
+  } catch {
+    return String(raw || '').toLowerCase().trim();
+  }
+}
+
 function readCachedPrompt(idOrSlug: string): PromptPost | null {
   if (typeof window === 'undefined') return null;
   try {
     const raw = localStorage.getItem(PROMPT_DETAIL_CACHE_KEY);
     if (!raw) return null;
     const map = JSON.parse(raw) as Record<string, { post: PromptPost; savedAt: number }>;
-    const key = decodeURIComponent(idOrSlug).toLowerCase().trim();
+    const key = safeDecodeSlug(idOrSlug);
     const entry = map[key];
     if (!entry || !entry.post) return null;
     if (Date.now() - entry.savedAt > SEVEN_DAYS_MS) return null;
@@ -42,7 +50,7 @@ function writeCachedPrompt(idOrSlug: string, post: PromptPost) {
   try {
     const raw = localStorage.getItem(PROMPT_DETAIL_CACHE_KEY);
     const map: Record<string, { post: PromptPost; savedAt: number }> = raw ? JSON.parse(raw) : {};
-    const key = decodeURIComponent(idOrSlug).toLowerCase().trim();
+    const key = safeDecodeSlug(idOrSlug);
     map[key] = { post, savedAt: Date.now() };
     const entries = Object.entries(map);
     if (entries.length > 100) {
@@ -74,21 +82,36 @@ export function DirectPromptLoader({
   }, [setIsDirectRouteHost]);
 
   useEffect(() => {
-    // Only initialize ONCE per route id so closing or selecting recommended cards never snaps back to initialPost
-    if (initializedIdRef.current === id) return;
+    if (typeof window === 'undefined') return;
+
+    const rawBrowserPath = window.location.pathname || '/';
+    const browserSlug = rawBrowserPath.replace(/^\/+/, '').split('/')[0] || '';
+    const activeSlug = browserSlug || id;
+
+    // Never clobber an active shallow recommended prompt exploration when catalog updates
+    if (window.history.state?.isShallowModal && initializedIdRef.current) {
+      return;
+    }
+
+    // Only initialize ONCE per target slug so closing or selecting recommended cards never snaps back to initialPost
+    if (initializedIdRef.current === activeSlug) return;
 
     const pushDirectPromptHistory = (post: PromptPost) => {
       if (typeof window !== 'undefined' && post) {
         const currentState =
           window.history.state && typeof window.history.state === 'object'
-            ? window.history.state
+            ? (window.history.state as Record<string, unknown>)
             : {};
+        const isCurrentShallow = Boolean(currentState.isShallowModal);
         window.history.replaceState(
           {
             ...currentState,
             postId: post.id,
             selectedPostId: post.id,
             isPromptDetail: true,
+            isShallowModal: isCurrentShallow,
+            shallowOriginPath: isCurrentShallow ? currentState.shallowOriginPath : undefined,
+            shallowDepth: isCurrentShallow ? currentState.shallowDepth : 0,
           },
           '',
           window.location.href
@@ -96,30 +119,34 @@ export function DirectPromptLoader({
       }
     };
 
-    if (initialPost) {
-      initializedIdRef.current = id;
+    const matchesRouteInitial =
+      Boolean(initialPost) &&
+      (!browserSlug || safeDecodeSlug(browserSlug) === safeDecodeSlug(id));
+
+    if (matchesRouteInitial && initialPost) {
+      initializedIdRef.current = activeSlug;
       setSelectedPost(initialPost);
-      writeCachedPrompt(id, initialPost);
+      writeCachedPrompt(activeSlug, initialPost);
       pushDirectPromptHistory(initialPost);
       return;
     }
 
-    if (!id) return;
+    if (!activeSlug) return;
 
-    const findMatch = (list: PromptPost[]) => findPostBySlugOrId(list, id);
+    const findMatch = (list: PromptPost[]) => findPostBySlugOrId(list, activeSlug);
 
     const matched = findMatch(posts);
     if (matched) {
-      initializedIdRef.current = id;
+      initializedIdRef.current = activeSlug;
       setSelectedPost(matched);
-      writeCachedPrompt(id, matched);
+      writeCachedPrompt(activeSlug, matched);
       pushDirectPromptHistory(matched);
       return;
     }
 
-    const cached = readCachedPrompt(id);
+    const cached = readCachedPrompt(activeSlug);
     if (cached) {
-      initializedIdRef.current = id;
+      initializedIdRef.current = activeSlug;
       setSelectedPost(cached);
       pushDirectPromptHistory(cached);
       return;
@@ -127,23 +154,23 @@ export function DirectPromptLoader({
 
     let cancelled = false;
     ensureFullCatalogLoaded().then((allPosts) => {
-      if (cancelled || initializedIdRef.current === id) return;
+      if (cancelled || initializedIdRef.current === activeSlug) return;
       const deepMatch = findMatch(allPosts);
       if (deepMatch) {
-        initializedIdRef.current = id;
+        initializedIdRef.current = activeSlug;
         setSelectedPost(deepMatch);
-        writeCachedPrompt(id, deepMatch);
+        writeCachedPrompt(activeSlug, deepMatch);
         pushDirectPromptHistory(deepMatch);
         return;
       }
 
-      fetch(`/api/posts/${encodeURIComponent(id)}`)
+      fetch(`/api/posts/${encodeURIComponent(activeSlug)}`)
         .then((res) => (res.ok ? res.json() : Promise.reject(res)))
         .then((data) => {
-          if (!cancelled && data && data.post && initializedIdRef.current !== id) {
-            initializedIdRef.current = id;
+          if (!cancelled && data && data.post && initializedIdRef.current !== activeSlug) {
+            initializedIdRef.current = activeSlug;
             setSelectedPost(data.post);
-            writeCachedPrompt(id, data.post);
+            writeCachedPrompt(activeSlug, data.post);
             pushDirectPromptHistory(data.post);
           }
         })

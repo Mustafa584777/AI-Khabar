@@ -124,7 +124,7 @@ export const PromptGrid = () => {
       list = list.filter((p) => isVideoPrompt(p));
     } else if (selectedCategory && selectedCategory !== 'all' && selectedCategory !== 'latest') {
       list = list.filter(
-        (p) => p.category.toLowerCase() === selectedCategory.toLowerCase()
+        (p) => (p.category || '').toLowerCase() === selectedCategory.toLowerCase()
       );
     }
 

@@ -1,5 +1,5 @@
-// Service Worker: Fresh-First Page/API + Stale-While-Revalidate Cached Revisits + Static Asset Caching
-const CACHE_VERSION = 'v3';
+// Service Worker: Fresh-First Page/API + Offline Fallback + Static Asset Caching
+const CACHE_VERSION = 'v4';
 const PAGES_CACHE = `zeena-pages-${CACHE_VERSION}`;
 const ASSETS_CACHE = `zeena-assets-${CACHE_VERSION}`;
 const API_CACHE = `zeena-api-${CACHE_VERSION}`;
@@ -194,46 +194,27 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 3. Public Pages & Prompt Pages (Stale-While-Revalidate so previously loaded pages reopen at 0ms)
+  // 3. Never intercept/cache Next.js RSC Flight payloads (Next-Router-State-Tree / prefetch vs full payload mismatch corrupts client router on Back)
   const isRsc =
     request.headers.get('RSC') === '1' ||
     request.headers.get('Next-Router-Prefetch') === '1' ||
     url.searchParams.has('_rsc');
+  if (isRsc) return;
+
+  // 4. HTML Document Navigations (Network-First so deployed JS chunks always match HTML; cached fallback offline only)
   const isNavigation = request.mode === 'navigate' || (request.headers.get('accept') || '').includes('text/html');
-
-  if (!isRsc && !isNavigation) return;
-
-  if (isRsc) {
-    const cleanParams = new URLSearchParams(url.search);
-    cleanParams.delete('_rsc');
-    const qs = cleanParams.toString();
-    const rscCacheKey = `${url.origin}${url.pathname}${qs ? `?${qs}&__sw=rsc` : '?__sw=rsc'}`;
-    event.respondWith(
-      staleWhileRevalidate(
-        PAGES_CACHE,
-        rscCacheKey,
-        request,
-        (res) => {
-          const ct = (res.headers.get('content-type') || '').toLowerCase();
-          return !ct.includes('text/html');
-        },
-        event
-      )
-    );
-    return;
-  }
+  if (!isNavigation) return;
 
   const htmlCacheKey = `${url.origin}${url.pathname}${url.search ? '&q=' + encodeURIComponent(url.search) : ''}?__sw=html`;
   event.respondWith(
-    staleWhileRevalidate(
+    networkFirstWithFallback(
       PAGES_CACHE,
       htmlCacheKey,
       request,
       (res) => {
         const ct = (res.headers.get('content-type') || '').toLowerCase();
         return ct.includes('text/html');
-      },
-      event
+      }
     )
   );
 });

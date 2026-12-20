@@ -41,7 +41,12 @@ import { MaleIcon, FemaleIcon } from '@/components/ui/GenderIcons';
 import { AuthorityPromptHubSection } from '@/components/public/AuthorityPromptHubSection';
 import Image from 'next/image';
 import Link from 'next/link';
-import { startRouteNavigation, pushPromptHistoryState } from '@/lib/navigation';
+import {
+  startRouteNavigation,
+  pushPromptHistoryState,
+  isNonPromptRoute,
+  SHALLOW_POPSTATE_EVENT,
+} from '@/lib/navigation';
 import { PersonalizationEngine } from '@/lib/personalization';
 import { getPromptSlug, slugify, findPostBySlugOrId, getOptimizedImageUrl, getImageFallbackCandidates, getOptimizedVideoUrl, getVideoFallbackCandidates, detectPostAspectRatio, getPromptMetaDescription, formatPromptForClipboard } from '@/lib/utils';
 import { isPromptVisibleOnFrontend, isVideoPrompt } from '@/lib/post-visibility';
@@ -733,6 +738,13 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
       e.preventDefault();
       e.stopPropagation();
     }
+    const rawState = typeof window !== 'undefined' ? (window.history.state as Record<string, unknown> | null) : null;
+    const shallowDepth =
+      typeof rawState?.shallowDepth === 'number' && rawState.shallowDepth > 0
+        ? rawState.shallowDepth
+        : historyStackRef.current.length;
+    const hasShallowHistory = Boolean(rawState?.isShallowModal || rawState?.postId);
+
     setIsDirectClosed(true);
     setSelectedPost(null);
     setHistoryStack([]);
@@ -741,28 +753,16 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
     }
     if (typeof window !== 'undefined') {
       const path = window.location.pathname;
-      const knownNonSlugRoutes = [
-        '/',
-        '/dashboard',
-        '/create',
-        '/prompt-editor',
-        '/notifications',
-        '/pricing',
-        '/checkout',
-        '/about',
-        '/contact',
-        '/privacy-policy',
-        '/terms',
-        '/disclaimer',
-        '/cancellation-refund',
-        '/affiliate-disclosure',
-        '/ai-policy',
-      ];
-      if (!isDirectRoute && (knownNonSlugRoutes.includes(path) || path.startsWith('/admin'))) {
+      if (!isDirectRoute && isNonPromptRoute(path) && !rawState?.isShallowModal) {
         return;
       }
-      if (!isDirectRoute && window.history.state?.postId) {
-        window.history.back();
+      if (!isDirectRoute && hasShallowHistory && window.history.length > 1) {
+        const stepsBack = Math.min(Math.max(shallowDepth, 1), window.history.length - 1);
+        if (stepsBack <= 1) {
+          window.history.back();
+        } else {
+          window.history.go(-stepsBack);
+        }
       } else {
         startRouteNavigation('/', 'Loading Prompts...');
         router.push('/');
@@ -772,7 +772,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
 
   const handleGoBack = useCallback(() => {
     if (historyStack.length > 1) {
-      if (typeof window !== 'undefined' && window.history.state?.isPromptDetail) {
+      if (typeof window !== 'undefined' && (window.history.state?.isShallowModal || window.history.state?.isPromptDetail)) {
         window.history.back();
         return;
       }
@@ -800,29 +800,10 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
 
   // Handle browser / mobile back navigation instantaneously from memory stack without listener churn
   useEffect(() => {
-    const handlePopState = (event: PopStateEvent) => {
+    const syncFromHistory = (eventState: Record<string, unknown> | null) => {
       if (typeof window === 'undefined') return;
       const path = window.location.pathname;
-      const nonPromptPaths = new Set([
-        '/',
-        '',
-        '/dashboard',
-        '/create',
-        '/prompt-editor',
-        '/notifications',
-        '/pricing',
-        '/checkout',
-        '/about',
-        '/contact',
-        '/privacy-policy',
-        '/terms',
-        '/disclaimer',
-        '/cancellation-refund',
-        '/affiliate-disclosure',
-        '/ai-policy',
-        '/free-gemini-watermark-remover-online',
-      ]);
-      if (nonPromptPaths.has(path) || path.startsWith('/admin') || path.startsWith('/cms-login')) {
+      if (isNonPromptRoute(path)) {
         setIsDirectClosed(true);
         setSelectedPost(null);
         setHistoryStack([]);
@@ -832,7 +813,12 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
         const currentPosts = postsRef.current;
         const currentStack = historyStackRef.current;
         const currentInline = inlinePostRef.current;
-        const statePostId = event.state?.postId || event.state?.selectedPostId;
+        const statePostId =
+          typeof eventState?.postId === 'string'
+            ? eventState.postId
+            : typeof eventState?.selectedPostId === 'string'
+              ? eventState.selectedPostId
+              : '';
         let matched: PromptPost | undefined;
 
         if (statePostId) {
@@ -889,8 +875,22 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
       }
     };
 
+    const handlePopState = (event: PopStateEvent) => {
+      const s = event.state && typeof event.state === 'object' ? (event.state as Record<string, unknown>) : null;
+      syncFromHistory(s);
+    };
+
+    const handleShallowPopState = (event: Event) => {
+      const detail = (event as CustomEvent<{ state?: Record<string, unknown> | null }>).detail;
+      syncFromHistory(detail?.state ?? null);
+    };
+
     window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    window.addEventListener(SHALLOW_POPSTATE_EVENT, handleShallowPopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener(SHALLOW_POPSTATE_EVENT, handleShallowPopState);
+    };
   }, [setSelectedPost, ensureFullCatalogLoaded]);
 
   // Escape key closes lightbox or goes back
@@ -2216,7 +2216,10 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
 
                   <Link
                     href="/free-gemini-watermark-remover-online"
-                    onClick={() => setSelectedPost(null)}
+                    onClick={() => {
+                      setIsDirectClosed(true);
+                      setSelectedPost(null);
+                    }}
                     className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-pink-500 via-fuchsia-500 to-violet-600 hover:from-pink-600 hover:via-fuchsia-600 hover:to-violet-700 text-white font-bold text-xs sm:text-sm text-center flex items-center justify-center gap-2 shadow-md transition-transform active:scale-[0.99]"
                   >
                     <Wand2 className="w-4 h-4 shrink-0" />
@@ -2304,6 +2307,10 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
                         expertTips={selectedPost.expertTips}
                         faqs={selectedPost.faqs}
                         relatedLinks={selectedPost.relatedLinks}
+                        onNavigate={() => {
+                          setIsDirectClosed(true);
+                          setSelectedPost(null);
+                        }}
                       />
                     </div>
                   );

@@ -12,7 +12,54 @@ export default function ErrorPage({
 }) {
   useEffect(() => {
     console.error('App runtime error:', error);
+    try {
+      const msg = String(error?.message || error?.name || '').toLowerCase();
+      const isStaleRouterOrChunkError =
+        msg.includes('chunkloaderror') ||
+        msg.includes('loading chunk') ||
+        msg.includes('failed to fetch dynamically imported module') ||
+        msg.includes('unexpected token') ||
+        msg.includes('cannot read properties of undefined') ||
+        msg.includes('minified react error');
+
+      const retryKey = 'zeena_error_auto_recovered_at';
+      const lastRetry = Number(sessionStorage.getItem(retryKey) || 0);
+      if (isStaleRouterOrChunkError && Date.now() - lastRetry > 15000) {
+        sessionStorage.setItem(retryKey, String(Date.now()));
+        const cacheStorage = typeof window !== 'undefined' ? window.caches : undefined;
+        if (cacheStorage) {
+          void cacheStorage
+            .keys()
+            .then((keys) => Promise.all(keys.map((k) => cacheStorage.delete(k))))
+            .finally(() => window.location.reload());
+          return;
+        }
+        window.location.reload();
+      }
+    } catch {}
   }, [error]);
+
+  const handleHardRetry = () => {
+    try {
+      if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && navigator.serviceWorker.controller) {
+        navigator.serviceWorker.controller.postMessage({ type: 'PURGE_ALL_CACHES' });
+      }
+      const cacheStorage = typeof window !== 'undefined' ? window.caches : undefined;
+      if (cacheStorage) {
+        void cacheStorage
+          .keys()
+          .then((keys) => Promise.all(keys.map((k) => cacheStorage.delete(k))))
+          .finally(() => window.location.reload());
+        return;
+      }
+      reset();
+    } catch (e) {
+      console.error(e);
+    }
+    if (typeof window !== 'undefined') {
+      window.location.reload();
+    }
+  };
 
   return (
     <div className="min-h-screen bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 flex flex-col items-center justify-center p-6 text-center">
@@ -26,14 +73,7 @@ export default function ErrorPage({
         <div className="flex flex-col items-center justify-center gap-3 pt-2 w-full max-w-xs mx-auto">
           <button
             type="button"
-            onClick={() => {
-              try {
-                reset();
-              } catch (e) {
-                console.error(e);
-              }
-              window.location.reload();
-            }}
+            onClick={handleHardRetry}
             className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#E60023] hover:bg-[#ad001a] text-white font-bold text-sm shadow-md transition-all cursor-pointer"
           >
             <RefreshCw className="w-4 h-4" />

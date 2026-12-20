@@ -38,6 +38,14 @@ import {
 import { isPromptVisibleOnFrontend } from '@/lib/post-visibility';
 import { fetchPublicCatalogFromCdn, fetchPublicSiteMetaFromCdn } from '@/lib/cdn-catalog';
 import { hydrateCompactPosts } from '@/lib/post-normalizer';
+import {
+  SHALLOW_POPSTATE_EVENT,
+  getShallowModalSession,
+  isNonPromptRoute,
+  normalizeRoutePath,
+  setShallowModalOrigin,
+  syncShallowModalState,
+} from '@/lib/navigation';
 
 interface AppContextType {
   // Navigation & Views
@@ -248,9 +256,21 @@ export const AppProvider = ({
     return 'public';
   });
 
+  const currentNextPathnameRef = useRef<string>(normalizeRoutePath(pathname));
+  const ensureFullCatalogLoadedRef = useRef<() => Promise<PromptPost[]>>(async () => []);
+
   useEffect(() => {
+    const normalizedPath = normalizeRoutePath(pathname);
+    const prevPath = currentNextPathnameRef.current;
+    currentNextPathnameRef.current = normalizedPath;
     if (pathname) {
       setCurrentViewState(resolveViewFromPathname(pathname));
+    }
+    if (prevPath !== normalizedPath) {
+      setShallowModalOrigin(null, true);
+      if (isNonPromptRoute(normalizedPath)) {
+        setSelectedPostState(null);
+      }
     }
   }, [pathname]);
 
@@ -309,40 +329,49 @@ export const AppProvider = ({
     setSelectedPostState(post);
   }, [cacheVisitedPrompt]);
 
-  // Listen to popstate (Browser / Mobile Back & Forward buttons)
+  // Listen to popstate in CAPTURE phase so shallow modal Back/Forward never triggers Next.js Flight traversals
   useEffect(() => {
-    const knownNonSlugRoutes = new Set([
-      '',
-      '/',
-      '/dashboard',
-      '/create',
-      '/prompt-editor',
-      '/notifications',
-      '/pricing',
-      '/checkout',
-      '/about',
-      '/contact',
-      '/privacy-policy',
-      '/terms',
-      '/disclaimer',
-      '/cancellation-refund',
-      '/affiliate-disclosure',
-      '/ai-policy',
-      '/free-gemini-watermark-remover-online',
-    ]);
-
-    const handlePopState = (event: PopStateEvent) => {
+    const handlePopStateCapture = (event: PopStateEvent) => {
       if (typeof window === 'undefined') return;
       const path = window.location.pathname || '/';
+      const destPath = normalizeRoutePath(path);
+      const activeNextPath = currentNextPathnameRef.current;
       const hash = window.location.hash;
-      const state = event.state;
+      const state = (event.state && typeof event.state === 'object' ? event.state : null) as Record<string, unknown> | null;
+      const shallowSession = getShallowModalSession();
+
+      const isReturningInsideShallowModal = Boolean(
+        state?.isShallowModal &&
+          typeof state.shallowOriginPath === 'string' &&
+          normalizeRoutePath(state.shallowOriginPath) === activeNextPath
+      );
+      const isReturningToShallowOrigin = Boolean(
+        !state?.isShallowModal &&
+          shallowSession.origin !== null &&
+          shallowSession.origin === activeNextPath &&
+          destPath === activeNextPath
+      );
+      const isStayingOnActiveRouteViaShallow = isReturningInsideShallowModal || isReturningToShallowOrigin;
+
+      if (isStayingOnActiveRouteViaShallow) {
+        event.stopImmediatePropagation();
+      }
+
+      syncShallowModalState(state);
 
       // Sync active view with popped pathname (strict segment matching so prompt slugs are never hijacked)
-      setCurrentViewState(resolveViewFromPathname(path));
+      setCurrentViewState(resolveViewFromPathname(destPath));
+
+      const emitShallowIfStopped = () => {
+        if (isStayingOnActiveRouteViaShallow) {
+          window.dispatchEvent(new CustomEvent(SHALLOW_POPSTATE_EVENT, { detail: { state } }));
+        }
+      };
 
       // Popped back to homepage or any non-prompt route -> close active prompt modal cleanly
-      if (knownNonSlugRoutes.has(path) || path.startsWith('/admin') || path.startsWith('/cms-login')) {
+      if (isNonPromptRoute(destPath)) {
         setSelectedPostState(null);
+        emitShallowIfStopped();
         return;
       }
 
@@ -357,10 +386,11 @@ export const AppProvider = ({
         } else {
           setSelectedPostState(null);
         }
+        emitShallowIfStopped();
         return;
       }
 
-      const statePostId = state?.postId || state?.selectedPostId;
+      const statePostId = typeof state?.postId === 'string' ? state.postId : typeof state?.selectedPostId === 'string' ? state.selectedPostId : '';
       if (statePostId) {
         const found =
           visitedPromptCacheRef.current.get(statePostId) ||
@@ -368,12 +398,13 @@ export const AppProvider = ({
         if (found) {
           cacheVisitedPrompt(found);
           setSelectedPostState(found);
+          emitShallowIfStopped();
           return;
         }
       }
 
-      if (path.length > 1) {
-        let targetSlug = path.replace(/^\/+/, '').split('/')[0].toLowerCase().trim();
+      if (destPath.length > 1) {
+        let targetSlug = destPath.replace(/^\/+/, '').split('/')[0].toLowerCase().trim();
         try {
           targetSlug = decodeURIComponent(targetSlug).toLowerCase().trim();
         } catch {}
@@ -385,13 +416,38 @@ export const AppProvider = ({
         if (matched) {
           cacheVisitedPrompt(matched);
           setSelectedPostState(matched);
+          emitShallowIfStopped();
           return;
         }
+
+        // Fallback resolve from full catalog or single-post endpoint when modal isn't mounted yet (e.g. Forward button)
+        void ensureFullCatalogLoadedRef
+          .current()
+          .then((catalog) => {
+            if (normalizeRoutePath(window.location.pathname) !== destPath) return;
+            const catalogMatch = findPostBySlugOrId(catalog, targetSlug);
+            if (catalogMatch) {
+              cacheVisitedPrompt(catalogMatch);
+              setSelectedPostState(catalogMatch);
+              return;
+            }
+            return fetch(`/api/posts/${encodeURIComponent(targetSlug)}`)
+              .then((res) => (res.ok ? res.json() : Promise.reject(res)))
+              .then((data) => {
+                if (data?.success && data?.post && normalizeRoutePath(window.location.pathname) === destPath) {
+                  cacheVisitedPrompt(data.post);
+                  setSelectedPostState(data.post);
+                }
+              });
+          })
+          .catch(() => {});
       }
+
+      emitShallowIfStopped();
     };
 
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    window.addEventListener('popstate', handlePopStateCapture, true);
+    return () => window.removeEventListener('popstate', handlePopStateCapture, true);
   }, [cacheVisitedPrompt]);
 
   // Auth State
@@ -1419,6 +1475,8 @@ export const AppProvider = ({
     return fullCatalogPromiseRef.current;
   }, [isFullCatalogLoaded]);
 
+  ensureFullCatalogLoadedRef.current = ensureFullCatalogLoaded;
+
   // Background catalog hydration shortly after first paint so infinite scroll never stalls on slow connections
   useEffect(() => {
     if (typeof window === 'undefined' || isFullCatalogLoaded) return;
@@ -1980,7 +2038,10 @@ export const AppProvider = ({
         const params = new URLSearchParams(window.location.search);
         const catParam = params.get('category');
         if (catParam) {
-          const decoded = decodeURIComponent(catParam);
+          let decoded = catParam;
+          try {
+            decoded = decodeURIComponent(catParam);
+          } catch {}
           setSelectedCategoryState(decoded);
           localStorage.setItem('auraprompt_selected_category', decoded);
           void ensureFullCatalogLoaded();
@@ -2001,7 +2062,11 @@ export const AppProvider = ({
 
       syncCategoryFromUrl();
       window.addEventListener('popstate', syncCategoryFromUrl);
-      return () => window.removeEventListener('popstate', syncCategoryFromUrl);
+      window.addEventListener(SHALLOW_POPSTATE_EVENT, syncCategoryFromUrl);
+      return () => {
+        window.removeEventListener('popstate', syncCategoryFromUrl);
+        window.removeEventListener(SHALLOW_POPSTATE_EVENT, syncCategoryFromUrl);
+      };
     }
   }, [pathname, ensureFullCatalogLoaded]);
   const [selectedTool, setSelectedTool] = useState<string>('all');
