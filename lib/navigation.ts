@@ -25,6 +25,7 @@ export const NON_PROMPT_ROUTES = new Set([
   '/dashboard',
   '/disclaimer',
   '/free-gemini-watermark-remover-online',
+  '/gemini-vs-chatgpt-photo-prompts',
   '/go',
   '/notifications',
   '/pricing',

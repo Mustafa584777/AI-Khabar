@@ -156,6 +156,13 @@ export const FaceLockGuideClient: React.FC<{ faqs: GuideFaqItem[] }> = ({ faqs }
             <ArrowRight className="w-4 h-4" />
           </Link>
           <Link
+            href="/gemini-vs-chatgpt-photo-prompts"
+            prefetch={false}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600 text-neutral-900 dark:text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
+          >
+            <span>Gemini vs ChatGPT Test</span>
+          </Link>
+          <Link
             href="/free-gemini-watermark-remover-online"
             prefetch={false}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600 text-neutral-900 dark:text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"

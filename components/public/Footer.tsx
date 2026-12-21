@@ -131,6 +131,11 @@ export const Footer = () => {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/gemini-vs-chatgpt-photo-prompts" prefetch={false} className="hover:text-[#E60023] dark:hover:text-white transition-colors text-xs font-medium">
+                    Gemini vs ChatGPT Test
+                  </Link>
+                </li>
+                <li>
                   <Link href="/free-gemini-watermark-remover-online" className="hover:text-[#E60023] dark:hover:text-white transition-colors text-xs font-medium">
                     Free Gemini Watermark Remover Online
                   </Link>

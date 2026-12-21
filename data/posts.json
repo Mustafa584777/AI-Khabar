@@ -1,5 +1,327 @@
 [
   {
+    "id": "prompt-1797829400001",
+    "title": "Instagram DP Stylish Boy Cafe Street Portrait Prompt",
+    "slug": "instagram-dp-stylish-boy-cafe-street-portrait-prompt",
+    "category": "Photorealistic & Portraits",
+    "promptText": "Use the uploaded photo as the strict identity reference and keep 100% of the boy’s exact facial structure, trimmed beard, eyebrows, hairline, and natural skin pores unchanged. Everyday candid 35mm outdoor portrait leaning casually beside a warm sandstone cafe wall in soft late-afternoon street shade. Wearing an unbuttoned off-white linen overshirt over a fitted charcoal cotton crew-neck t-shirt, minimal silver wristwatch, genuine calm confident smile. Quiet tree-lined city lane softly out of focus behind, natural daylight tones, zero artificial studio polish.",
+    "imageUrl": "/images/prompts/instagram-dp-stylish-boy-cafe-street-portrait-prompt.jpg",
+    "imageAlt": "Stylish young Indian man in off-white linen overshirt leaning near sandstone cafe wall realistic Instagram DP prompt",
+    "imageFileName": "instagram-dp-stylish-boy-cafe-street-portrait-prompt.jpg",
+    "imageWidth": 896,
+    "imageHeight": 1200,
+    "tags": [
+      "Instagram DP Boy",
+      "Minimalist Boy DP",
+      "Street Portrait",
+      "Linen Shirt",
+      "Realistic Photo",
+      "Gemini Prompt",
+      "ChatGPT"
+    ],
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredAi": "Gemini",
+    "preferredGender": [
+      "male"
+    ],
+    "parameters": {
+      "aspectRatio": "3:4",
+      "lighting": "Soft Afternoon Street Shade",
+      "camera": "35mm Everyday Smartphone/DSLR",
+      "style": "Authentic Street Candid"
+    },
+    "seoTitle": "Instagram DP Stylish Boy Prompt — Realistic Cafe Street & 1:1 Profile Edits",
+    "seoDescription": "Copy-paste realistic boy Instagram DP prompts for Gemini & ChatGPT. Sandstone cafe street linen overshirt, 1:1 profile crop & natural daylight skin.",
+    "publishedAt": "2026-12-20T21:05:00.000Z",
+    "createdAt": "2026-12-20T21:05:00.000Z",
+    "updatedAt": "2026-12-20T21:05:00.000Z",
+    "howToSteps": [
+      "Upload a clean front selfie taken in normal daylight with zero sunglasses so your eye spacing and jawline match identically.",
+      "Paste the street cafe prompt above for 3:4 feed posts, or copy the 1:1 square Instagram/WhatsApp DP variation below.",
+      "If generated on Gemini, remove the corner badge privately inside our Free Watermark Remover."
+    ],
+    "promptVariations": [
+      {
+        "label": "1. Clean 1:1 Square Cropped Boy Street DP",
+        "useCase": "Direct Instagram & WhatsApp round avatar crop",
+        "aspectRatio": "1:1",
+        "prompt": "Use the uploaded photo as strict identity reference (preserve exact face, beard pattern, and hair unchanged). Centered 1:1 square outdoor portrait leaning slightly beside a sunlit textured cafe wall in soft shade with generous headroom above hair, wearing an open beige linen overshirt over black tee, relaxed natural smile, visible skin pores, authentic camera photo."
+      },
+      {
+        "label": "2. Casual Evening Cafe Terrace Black Polo Look",
+        "useCase": "Warm evening smart-casual boy portrait",
+        "aspectRatio": "4:5",
+        "prompt": "Natural candid evening photograph of the young man from the uploaded selfie seated casually at a wooden outdoor cafe table wearing a fitted textured black knit polo shirt, warm soft cafe string lights gently blurred behind, realistic smartphone low-light grain, zero skin smoothing."
+      }
+    ],
+    "expertTips": [
+      "Always keep \"soft afternoon street shade\" rather than harsh noon sunlight so shadows stay flattering and natural across your cheeks.",
+      "For round WhatsApp or Instagram DPs, switch aspect ratio to 1:1 in Variation 1."
+    ],
+    "faqs": [
+      {
+        "question": "Should I run this boy DP prompt in Gemini or ChatGPT?",
+        "answer": "Gemini handles outdoor street foliage and natural afternoon skin undertones especially smoothly, while ChatGPT captures layered overshirt collars cleanly — try both with our Face-Lock prefix."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Minimalist DP Prompt for Boys",
+        "href": "/minimalist-dp-prompt-for-boy-chatgpt"
+      },
+      {
+        "label": "Gemini vs ChatGPT Photo Test",
+        "href": "/gemini-vs-chatgpt-photo-prompts"
+      },
+      {
+        "label": "Free Gemini Watermark Remover",
+        "href": "/free-gemini-watermark-remover-online"
+      }
+    ]
+  },
+  {
+    "id": "prompt-1797829400002",
+    "title": "Instagram Girl Golden Hour Cafe Window Portrait Prompt",
+    "slug": "instagram-girl-golden-hour-cafe-window-portrait-prompt",
+    "category": "Instagram Trend",
+    "promptText": "Use the uploaded photo as the strict identity reference and preserve 100% of her exact facial geometry, eyebrows, eyes, natural skin pores, and genuine gentle smile unchanged. Everyday candid window-lit smartphone portrait of a young woman seated at a sunny wooden cafe window table with a ceramic coffee mug. Wearing a cozy sage-green knit cardigan over a simple cream cotton tee and delicate small gold hoop earrings, natural loose dark wavy hair catching warm afternoon window sunlight. Warm brick interior and blurred sunlit trees visible through the glass, zero studio polish or beauty filters.",
+    "imageUrl": "/images/prompts/instagram-girl-golden-hour-cafe-window-portrait-prompt.jpg",
+    "imageAlt": "Young Indian woman smiling at sunlit wooden cafe window table in sage cardigan realistic Instagram AI prompt",
+    "imageFileName": "instagram-girl-golden-hour-cafe-window-portrait-prompt.jpg",
+    "imageWidth": 896,
+    "imageHeight": 1200,
+    "tags": [
+      "Instagram Girl",
+      "Cafe Portrait",
+      "Golden Hour",
+      "Window Light",
+      "Realistic Selfie",
+      "Gemini Prompt"
+    ],
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredAi": "Gemini",
+    "preferredGender": [
+      "female"
+    ],
+    "parameters": {
+      "aspectRatio": "3:4",
+      "lighting": "Natural Window Afternoon Sun",
+      "camera": "Everyday Smartphone Portrait",
+      "style": "Authentic Cozy Lifestyle"
+    },
+    "seoTitle": "Instagram Girl Cafe Window Prompt — Realistic Golden Hour AI Portrait",
+    "seoDescription": "Copy-paste realistic girl Instagram portrait prompts for Gemini & ChatGPT. Sunny cafe window light, cozy sage cardigan & zero plastic skin.",
+    "publishedAt": "2026-12-20T21:05:00.000Z",
+    "createdAt": "2026-12-20T21:05:00.000Z",
+    "updatedAt": "2026-12-20T21:05:00.000Z",
+    "howToSteps": [
+      "Start from an unedited front-facing selfie taken near a window so the soft directional light aligns naturally.",
+      "Paste the prompt above into Gemini or ChatGPT, or pick the 1:1 DP / Floral Kurti variations below.",
+      "Erase any bottom-right Gemini mark cleanly offline with our Watermark Remover."
+    ],
+    "promptVariations": [
+      {
+        "label": "1. Clean 1:1 Square Window-Light Girl DP Crop",
+        "useCase": "Warm natural female Instagram & WhatsApp DP",
+        "aspectRatio": "1:1",
+        "prompt": "Use the uploaded photo as strict identity reference (preserve exact face, smile, and natural skin texture unchanged). Centered 1:1 square candid portrait seated beside a warm sunlit cafe wooden window wearing an ivory linen shirt and small gold hoops, soft afternoon glow touching hair waves, real unedited camera grain."
+      },
+      {
+        "label": "2. Pastel Kurti Garden Balcony Tea Time Snapshot",
+        "useCase": "Simple Desi aesthetic Instagram feed photo",
+        "aspectRatio": "4:5",
+        "prompt": "Candid daylight smartphone portrait of the woman from the uploaded reference photo sitting on a sunny apartment balcony chair with potted terracotta plants behind, wearing a breezy lavender cotton chikankari kurti and tiny silver studs, genuine warm smile, zero retouching."
+      }
+    ],
+    "expertTips": [
+      "Phrases like \"unretouched window sunlight, visible tiny hair strands\" stop Gemini from turning cafe lighting into fake studio glow.",
+      "Avoid mentioning heavy eyeshadow or matte foundation if you want your natural complexion preserved."
+    ],
+    "faqs": [
+      {
+        "question": "Why do window-lit prompts produce better face likeness than outdoor flash?",
+        "answer": "Window light provides soft wrap-around shadows across cheekbones and eyes very similar to indoor selfies, helping the AI lock onto your exact bone structure."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Gemini Copy Paste Girl Hub",
+        "href": "/gemini-ai-photo-prompt-copy-paste-for-girl"
+      },
+      {
+        "label": "Face-Lock Consistency Guide",
+        "href": "/ai-face-consistency-guide"
+      },
+      {
+        "label": "Free Gemini Watermark Remover",
+        "href": "/free-gemini-watermark-remover-online"
+      }
+    ]
+  },
+  {
+    "id": "prompt-1797829400003",
+    "title": "Indian Pre-Wedding Candid Sunset Couple Portrait Prompt",
+    "slug": "indian-pre-wedding-candid-sunset-couple-portrait-prompt",
+    "category": "Lifestyle & Portrait Photography",
+    "promptText": "Use the uploaded two-person side-by-side reference collage strictly: preserve 100% of the exact face, beard, and genuine laugh of the man on the left, and the exact face, eyes, and smile of the woman on the right with zero blending. Natural candid 50mm DSLR pre-wedding photograph walking hand-in-hand across an open sunlit grass field during warm golden hour sunset. Man wearing a crisp rolled-sleeve white linen shirt and beige chinos; woman wearing a breezy pastel blush-pink chiffon saree catching the soft evening wind. Warm sunset light rim-lighting their hair, authentic candid joy, natural unretouched skin.",
+    "imageUrl": "/images/prompts/indian-pre-wedding-candid-sunset-couple-portrait-prompt.jpg",
+    "imageAlt": "Happy Indian couple laughing walking across sunset grass field in white linen shirt and pastel saree candid pre-wedding prompt",
+    "imageFileName": "indian-pre-wedding-candid-sunset-couple-portrait-prompt.jpg",
+    "imageWidth": 896,
+    "imageHeight": 1200,
+    "tags": [
+      "Pre-Wedding Couple",
+      "Sunset Meadow",
+      "Indian Couple",
+      "Chiffon Saree",
+      "Candid Wedding",
+      "ChatGPT"
+    ],
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredAi": "ChatGPT",
+    "preferredGender": [
+      "male",
+      "female"
+    ],
+    "parameters": {
+      "aspectRatio": "3:4",
+      "lighting": "Golden Hour Sunset Meadow",
+      "camera": "50mm Candid Wedding DSLR",
+      "style": "Authentic Pre-Wedding Candid"
+    },
+    "seoTitle": "Indian Pre-Wedding Sunset Couple AI Prompt — Realistic Chiffon Saree & Linen Walk",
+    "seoDescription": "Copy-paste realistic Indian pre-wedding couple prompts for ChatGPT & Gemini. Golden hour meadow walks, wind-swept chiffon saree & real face collage match.",
+    "publishedAt": "2026-12-20T21:05:00.000Z",
+    "createdAt": "2026-12-20T21:05:00.000Z",
+    "updatedAt": "2026-12-20T21:05:00.000Z",
+    "howToSteps": [
+      "Combine both clear partner selfies side-by-side into one single collage before uploading.",
+      "Paste the prompt keeping left = groom and right = bride clearly labeled so neither identity blends.",
+      "Want lakeside boat or heritage steps instead? Pick the variations below."
+    ],
+    "promptVariations": [
+      {
+        "label": "1. Misty Morning Wooden Pier Quiet Couple Embrace",
+        "useCase": "Serene calm lake pre-wedding portrait",
+        "aspectRatio": "4:5",
+        "prompt": "Reference the uploaded side-by-side two-person collage strictly (man on left, woman on right, exact faces unchanged). Natural candid morning photograph standing close together on a weathered wooden lake pier surrounded by soft morning mist, wearing matching beige knitwear and subtle pastel shawl, genuine soft smiles, realistic 50mm daylight camera."
+      },
+      {
+        "label": "2. Sunlit Heritage Stone Staircase Seated Laugh",
+        "useCase": "Classic Jaipur / Udaipur pre-wedding album shot",
+        "aspectRatio": "3:4",
+        "prompt": "Authentic candid daylight photograph of the couple from the uploaded collage seated casually side-by-side on warm carved sandstone steps looking at each other mid-laugh, man in pastel sky cotton kurta, woman in ivory floral organza saree, soft sunlit arches blurred behind, real skin texture."
+      }
+    ],
+    "expertTips": [
+      "Ask for \"wind catching loose chiffon saree pallu gently\" for dynamic natural motion without messy AI hands.",
+      "ChatGPT retains distinct facial expressions for both partners reliably when left/right placement is stated explicitly."
+    ],
+    "faqs": [
+      {
+        "question": "Can both partners face slightly toward each other without losing face match?",
+        "answer": "Yes, three-quarter joyful glances preserve likeness cleanly as long as your uploaded collage shows clear eye and nose structure."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Indian Husband & Wife Prompts",
+        "href": "/indian-husband-and-wife-prompt-chatgpt"
+      },
+      {
+        "label": "Free Wedding Prompt Generator",
+        "href": "/gemini-wedding-photo-prompt-generator-free"
+      },
+      {
+        "label": "Face-Lock Consistency Guide",
+        "href": "/ai-face-consistency-guide"
+      }
+    ]
+  },
+  {
+    "id": "prompt-1797829400004",
+    "title": "Indian Girl Bandhani Saree Terrace Golden Hour Prompt",
+    "slug": "indian-girl-bandhani-saree-terrace-golden-hour-prompt",
+    "category": "Photorealistic & Portraits",
+    "promptText": "Use the uploaded photo as the strict identity reference and preserve 100% of her exact face, eyes, warm smile, hairline, and natural skin texture unchanged. Authentic candid late-afternoon rooftop terrace photograph standing beside terracotta flower pots and an aged parapet wall overlooking warm sunlit city rooftops. Wearing a traditional deep crimson-red Bandhani silk saree with delicate golden zari border, tiny black bindi, oxidized silver jhumka earrings, and loose dark wavy hair gently lifted by evening breeze. Soft warm sunlight, 50mm realistic daylight camera look, zero studio glow.",
+    "imageUrl": "/images/prompts/indian-girl-bandhani-saree-terrace-golden-hour-prompt.jpg",
+    "imageAlt": "Young Indian woman in crimson red Bandhani saree smiling on sunlit rooftop terrace realistic AI photo prompt",
+    "imageFileName": "indian-girl-bandhani-saree-terrace-golden-hour-prompt.jpg",
+    "imageWidth": 896,
+    "imageHeight": 1200,
+    "tags": [
+      "Bandhani Saree",
+      "Terrace Portrait",
+      "Indian Girl Saree",
+      "Golden Hour",
+      "Realistic Photo",
+      "Gemini Prompt"
+    ],
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredAi": "Gemini",
+    "preferredGender": [
+      "female"
+    ],
+    "parameters": {
+      "aspectRatio": "3:4",
+      "lighting": "Late Afternoon Rooftop Sun",
+      "camera": "50mm Natural Daylight",
+      "style": "Authentic Desi Terrace Candid"
+    },
+    "seoTitle": "Bandhani Saree Terrace AI Photo Prompt — Realistic Indian Girl Golden Hour Edits",
+    "seoDescription": "Copy-paste realistic Indian saree prompts for Gemini & ChatGPT. Crimson Bandhani terrace portrait, marigold balcony & black handloom cotton saree edits.",
+    "publishedAt": "2026-12-20T21:05:00.000Z",
+    "createdAt": "2026-12-20T21:05:00.000Z",
+    "updatedAt": "2026-12-20T21:05:00.000Z",
+    "howToSteps": [
+      "Upload a clean, unedited front-facing selfie taken in soft outdoor or window light.",
+      "Copy the crimson Bandhani terrace prompt above, or switch to the Floral Organza / Monsoon Balcony saree variations below.",
+      "Run our Watermark Remover in-browser if generated with Gemini so the final photo stays spotless."
+    ],
+    "promptVariations": [
+      {
+        "label": "1. Pastel Lavender Floral Organza Saree Sunlit Veranda",
+        "useCase": "Soft daytime festive & family function DP",
+        "aspectRatio": "4:5",
+        "prompt": "Use the uploaded photo as strict identity reference (preserve exact face, skin pores, and soft smile unchanged). Natural morning veranda photograph wearing a sheer pastel lavender floral hand-painted organza saree with delicate pearl studs, open soft dark wavy hair, warm sunlit stone pillar and indoor potted plants behind, real everyday camera colors."
+      },
+      {
+        "label": "2. Classic Black Handloom Cotton Saree & Silver Bangles Look",
+        "useCase": "Effortless college farewell & Instagram saree reel",
+        "aspectRatio": "3:4",
+        "prompt": "Authentic candid daylight photograph of the young woman from the uploaded photo standing on an outdoor heritage brick walkway wearing a crisp black handloom cotton saree with thin woven border, oxidized silver jhumkas, stacked silver bangles, and small black bindi, wind lifting hair lightly, real 35mm smartphone photography."
+      }
+    ],
+    "expertTips": [
+      "Specifying \"bandhani tie-dye dots and delicate woven zari border\" gives authentic Indian textile texture instead of flat red silk.",
+      "Ask for \"aged sunlit terrace parapet and potted bougainvillea\" so the background feels genuinely local and lived-in."
+    ],
+    "faqs": [
+      {
+        "question": "Which works better for Bandhani and handloom sarees — Gemini or ChatGPT?",
+        "answer": "ChatGPT captures intricate tie-dye dots and zari pleat geometry very cleanly, while Gemini excels at warm golden-hour rooftop skin tones — check our side-by-side comparison guide to see when to use each."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Indian Girl in Saree Prompt",
+        "href": "/indian-girl-in-saree-chatgpt-prompt"
+      },
+      {
+        "label": "Gemini vs ChatGPT Photo Test",
+        "href": "/gemini-vs-chatgpt-photo-prompts"
+      },
+      {
+        "label": "Free Gemini Watermark Remover",
+        "href": "/free-gemini-watermark-remover-online"
+      }
+    ]
+  },
+  {
     "id": "prompt-1797752000001",
     "title": "Kashmir Snow Pheran Realistic Portrait Prompt",
     "slug": "kashmir-snow-pheran-realistic-portrait-prompt",
@@ -495,11 +817,51 @@
       "camera": "85mm f/1.6",
       "style": "Royal Editorial"
     },
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T21:05:00.000Z",
     "howToSteps": [
-      "Open the Gemini app and upload your reference selfies for both the man and woman to guarantee 100 percent identical facial preservation in the palace portrait.",
-      "Paste the full prompt detailing the royal blue velvet Bandhgala sherwani, the dusty-pink lehenga, and the majestic palatial archway with glowing candlelights.",
-      "Adjust the prompt slightly if you need specific adjustments to the jewelry details or lighting intensity to fit your preferred royal aesthetic."
+      "Combine clear front selfies of both partners side-by-side into one single collage before uploading.",
+      "Keep left = groom, right = bride explicitly stated in the prompt below so faces never mix.",
+      "Pick between Sandstone Jharokha Palace, Golden Courtyard Walk, or Jaipur Stepwell variations."
+    ],
+    "seoTitle": "Rajasthani Royal Couple Palace Portrait Prompt — Udaipur & Jaipur Edits",
+    "seoDescription": "Copy-paste realistic Rajasthani royal couple prompts for Gemini & ChatGPT. Bandhgala sherwani, Rajputi poshak, Udaipur sandstone jharokha & sunset courtyard.",
+    "promptVariations": [
+      {
+        "label": "1. Sandstone Jharokha Window Sunset Couple Portrait",
+        "useCase": "Authentic Udaipur heritage palace look",
+        "aspectRatio": "3:4",
+        "prompt": "Reference the uploaded side-by-side couple collage strictly: keep exact face of man on left and woman on right unchanged. Realistic 50mm wedding editorial photograph standing beside a carved yellow-sandstone Rajasthani palace jharokha balcony overlooking calm lake waters at golden hour. Groom wears an ivory embroidered Bandhgala with classic maroon safa; bride wears a traditional crimson-and-gold Rajputi poshak with borla maang tikka and delicate sheer odhani, natural daylight skin pores."
+      },
+      {
+        "label": "2. Amber Courtyard Steps Evening Diya Walk",
+        "useCase": "Warm dusk heritage palace couple shot",
+        "aspectRatio": "9:16",
+        "prompt": "Vertical 9:16 candid evening photograph of the couple from the uploaded collage walking down carved stone courtyard steps lined with warm brass terracotta diyas at dusk, wearing deep royal-emerald velvet sherwani and pastel coral gota-patti lehenga, warm ambient palace lantern light, crisp realistic photography."
+      }
+    ],
+    "expertTips": [
+      "Specify \"traditional Rajasthani borla maang tikka and sheer gota-patti odhani\" for authentic Rajputi attire rather than generic lehengas.",
+      "Keep background lighting \"warm afternoon sandstone light\" so faces stay clearly lit without dark silhouettes."
+    ],
+    "faqs": [
+      {
+        "question": "How do I keep Rajasthani palace details sharp without making the photo look painted?",
+        "answer": "Include \"real carved sandstone grain, 50mm f/2.0 lens depth, authentic wedding daylight\" and remove CGI buzzwords."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Maharashtrian Couple Look Hub",
+        "href": "/maharashtrian-couple-look-prompt"
+      },
+      {
+        "label": "Haldi Ceremony Couple Portrait",
+        "href": "/haldi-ceremony-yellow-couple-portrait-prompt"
+      },
+      {
+        "label": "Face-Lock Consistency Guide",
+        "href": "/ai-face-consistency-guide"
+      }
     ]
   },
   {
@@ -811,11 +1173,51 @@
     "parameters": {
       "isPremium": false
     },
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T21:05:00.000Z",
     "howToSteps": [
-      "Open the Gemini platform and upload your clear personal reference photo to map your exact facial identity and hair texture into the portrait.",
-      "Paste the prompt detailing the head and shoulders profile pose, yellow-tinted aviator sunglasses, white t-shirt, and striking black-and-white background contrast.",
-      "Adjust color descriptors in the prompt if you prefer a different tint for the sunglasses or a warmer overall monochromatic tone."
+      "Upload a sharp high-resolution selfie so your hairline and jawline remain unmistakable under monochrome contrast.",
+      "Keep \"semi-transparent tinted lenses\" in the prompt so your eyes stay faintly readable and identity never drifts.",
+      "Pick between soft natural window monochrome or outdoor street shade variations below."
+    ],
+    "seoTitle": "Black & White Sunglasses AI Photo Prompt — Realistic Monochrome Boy Portraits",
+    "seoDescription": "Copy-paste realistic black & white photo prompts with sunglasses for Gemini & ChatGPT. High-contrast 35mm monochrome street & window light edits.",
+    "promptVariations": [
+      {
+        "label": "1. Candid Window-Lit 35mm Ilford Monochrome Portrait",
+        "useCase": "Realistic editorial black & white DP",
+        "aspectRatio": "3:4",
+        "prompt": "Use the uploaded photo as strict identity reference and preserve 100% of his exact jawline, beard, nose, and hair texture unchanged. Authentic black-and-white 35mm film portrait seated near a bright cafe window wearing slim round metal sunglasses with semi-transparent lenses showing eyes subtly beneath. Wearing a crisp unbuttoned black linen shirt, natural window highlights across cheekbone, authentic subtle silver-gelatin film grain, soft muted dark background."
+      },
+      {
+        "label": "2. Selective Warm Amber Tint Street Monochrome DP",
+        "useCase": "Bold classic selective-color monochrome edit",
+        "aspectRatio": "1:1",
+        "prompt": "Sharp 1:1 square black-and-white street portrait of the young man from the uploaded selfie wearing classic metal-frame aviator sunglasses with warm subtle amber-tinted lenses while rest of scene stays pure crisp monochrome, dressed in a fitted charcoal shirt, soft afternoon directional sunlight, visible skin pores and natural beard detail."
+      }
+    ],
+    "expertTips": [
+      "Window directional light looks far more realistic in monochrome than pitch-black void studio lighting.",
+      "Always request \"visible skin pores and natural hair strands\" so monochrome doesn’t blur into smooth charcoal."
+    ],
+    "faqs": [
+      {
+        "question": "How do I stop sunglasses from hiding my real facial resemblance?",
+        "answer": "Use \"thin wire frames with lightly tinted semi-transparent lenses\" so brow bridge and eye shape stay recognizable."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Stylish Portrait Prompt for Boys",
+        "href": "/stylish-portrait-prompt-for-boys"
+      },
+      {
+        "label": "Minimalist DP Prompt for Boys",
+        "href": "/minimalist-dp-prompt-for-boy-chatgpt"
+      },
+      {
+        "label": "Face-Lock Consistency Guide",
+        "href": "/ai-face-consistency-guide"
+      }
     ]
   },
   {
@@ -1336,11 +1738,61 @@
     "parameters": {
       "isPremium": false
     },
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T21:05:00.000Z",
     "howToSteps": [
-      "Open ChatGPT and upload a clear reference photo of your face so the tool can accurately model your facial features.",
-      "Copy and paste the complete prompt outlining the white crewneck t-shirt, grey background, and thoughtful hand gesture.",
-      "Generate the output and request subtle refinements to the hair texture or lighting angles to perfect the minimalist studio look."
+      "Upload one sharp front-facing selfie taken in bright window or shade daylight with zero sunglasses.",
+      "Copy the main prompt for a crisp minimal backdrop, or pick any 1:1 LinkedIn / WhatsApp / Instagram DP variation below.",
+      "Keep your uploaded hair and jawline locked by avoiding beautification adjectives."
+    ],
+    "seoTitle": "Minimalist DP Prompt for Boys (ChatGPT & Gemini) — 4 Realistic 1:1 Profiles",
+    "seoDescription": "Copy-paste minimalist DP prompts for boys in ChatGPT & Gemini. Clean 1:1 profile framing, neutral hoodie/shirt aesthetics & 100% real face preservation.",
+    "promptVariations": [
+      {
+        "label": "1. Warm Off-White Wall Linen Shirt Minimalist DP",
+        "useCase": "Clean 1:1 Instagram & WhatsApp boy DP",
+        "aspectRatio": "1:1",
+        "prompt": "Use the uploaded photo as strict identity reference and preserve 100% of the boy’s exact facial structure, beard stubble, eyebrows, and hairline unchanged. Everyday 1:1 square minimalist portrait against a subtly textured warm plaster wall in soft natural window daylight. Wearing an unbuttoned-collar sage or off-white linen shirt, calm subtle half-smile, natural skin pores visible, 50mm smartphone photography, zero studio polish."
+      },
+      {
+        "label": "2. Cozy Dark Grey Hoodie Outdoor Balcony Profile DP",
+        "useCase": "Casual student & creator aesthetic DP",
+        "aspectRatio": "1:1",
+        "prompt": "Authentic candid 1:1 square portrait of the young man from the uploaded selfie leaning gently near an outdoor apartment balcony railing during soft morning overcast light. Wearing a clean charcoal cotton hoodie with zero logos, distant blurred greenery behind, natural skin micro-texture, real-world phone camera quality."
+      },
+      {
+        "label": "3. Matte Black Monochrome Jawline Minimalist DP",
+        "useCase": "High-contrast clean monochrome profile picture",
+        "aspectRatio": "3:4",
+        "prompt": "Minimalist black-and-white daylight portrait of the man from the uploaded reference photo (preserve exact eye shape, nose, and hair unchanged). Wearing a simple black crewneck t-shirt against a soft dark grey wall, natural side window light illuminating one side of his face cleanly, crisp natural skin pores and beard detail."
+      }
+    ],
+    "expertTips": [
+      "Always request 1:1 square framing with generous headroom so circular WhatsApp and Instagram crops never slice off your hair.",
+      "Avoid \"model-like features\" — ask for \"unretouched everyday daylight skin\" so ChatGPT or Gemini keeps your exact face."
+    ],
+    "faqs": [
+      {
+        "question": "Which model makes cleaner Minimalist Boy DPs — ChatGPT or Gemini?",
+        "answer": "Both handle minimalist backgrounds well, though Gemini renders natural window daylight skin texture slightly softer while ChatGPT holds solid-color linen collar structure very cleanly."
+      },
+      {
+        "question": "Why does circular profile cropping cut off my forehead?",
+        "answer": "Add \"generous breathing room above head in 1:1 centered square composition\" so the avatar circle frames your face neatly."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Boy Street Cafe DP Prompt",
+        "href": "/instagram-dp-stylish-boy-cafe-street-portrait-prompt"
+      },
+      {
+        "label": "Gemini vs ChatGPT Photo Test",
+        "href": "/gemini-vs-chatgpt-photo-prompts"
+      },
+      {
+        "label": "Face-Lock Consistency Guide",
+        "href": "/ai-face-consistency-guide"
+      }
     ]
   },
   {
@@ -1492,11 +1944,51 @@
     "parameters": {
       "isPremium": false
     },
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T21:05:00.000Z",
     "howToSteps": [
-      "Open Gemini and upload your personal portrait photograph so the AI can use your facial structure for the double exposure effect.",
-      "Paste the sad boy ai photo editing prompt, ensuring the instructions for the semi-transparent profile overlay and beach backdrop are clearly included.",
-      "Fine-tune the monochromatic contrast and grain levels to achieve the desired moody, contemplative vintage film photography atmosphere."
+      "Upload a calm, unsmiling or neutral front selfie for the most believable emotional expression.",
+      "Pick between the overcast beach reflection, rainy bus-shelter evening, or monochrome double-exposure variations.",
+      "Use our Watermark Remover to clean any corner Gemini mark privately before sharing."
+    ],
+    "seoTitle": "Emotional & Moody Boy AI Photo Prompts for Gemini — Rainy Night & Monsoon Edits",
+    "seoDescription": "Copy-paste realistic emotional & moody boy photo prompts for Gemini & ChatGPT. Rainy bus stop reflection, overcast ocean walk & monochrome portraits.",
+    "promptVariations": [
+      {
+        "label": "1. Overcast Monsoon Evening Streetlight Walk Portrait",
+        "useCase": "Natural emotional reel & WhatsApp status edit",
+        "aspectRatio": "3:4",
+        "prompt": "Use the uploaded photo as strict identity reference and preserve 100% of his exact facial features, eyes, and dark hair unchanged. Candid 35mm overcast dusk photograph walking quietly along a damp rain-washed neighborhood footpath under warm soft streetlamps wearing a muted charcoal jacket with hands in pockets, calm thoughtful gaze slightly down, subtle rain dampness on hair, authentic film grain."
+      },
+      {
+        "label": "2. Quiet Cloudy Shoreline Looking at Calm Sea",
+        "useCase": "Peaceful melancholic coastal portrait",
+        "aspectRatio": "4:5",
+        "prompt": "Authentic everyday candid photograph of the young man from the uploaded photo sitting silently on weathered coastal rocks facing slightly toward calm grey afternoon ocean waves, wearing a dark knit sweater and relaxed trousers, soft diffused cloudy sky lighting, realistic skin pores and calm mood."
+      }
+    ],
+    "expertTips": [
+      "A neutral, relaxed selfie matches moody prompts much better than a wide laughing selfie.",
+      "Describe subtle environmental mood cues (\"overcast grey afternoon, damp pavement, soft rain\") rather than melodramatic crying descriptors."
+    ],
+    "faqs": [
+      {
+        "question": "Why do double-exposure prompts sometimes blur my main portrait face?",
+        "answer": "Keep \"foreground face crisp at 85% opacity over calm sky negative space\" or use Variation 1 above for a single-exposure realistic moody shot."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Black & White Sunglasses Prompt",
+        "href": "/trending-black-and-white-prompt-with-sunglasses"
+      },
+      {
+        "label": "Face-Lock Consistency Guide",
+        "href": "/ai-face-consistency-guide"
+      },
+      {
+        "label": "Free Gemini Watermark Remover",
+        "href": "/free-gemini-watermark-remover-online"
+      }
     ]
   },
   {
@@ -1829,12 +2321,62 @@
     "parameters": {
       "isPremium": false
     },
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T21:05:00.000Z",
     "preferredAi": "Gemini",
     "howToSteps": [
-      "Open Gemini and upload your favorite close-up portrait selfie so the AI can accurately map your facial features onto the final image.",
-      "Paste the detailed prompt specifying the black t-shirt, evening street lighting, and the white quilted crossbody bag with golden chain straps.",
-      "Refine your generation by emphasizing the golden backlighting rim effect to capture that beautiful glowing hair halo against the dark background."
+      "Upload a clear, filter-free front selfie taken in soft daylight so Gemini captures your real eye color and smile.",
+      "Copy the prompt above or pick between the cafe window, floral kurti, and evening terrace variations below.",
+      "After generating in Gemini, remove the bottom-right corner mark privately in 3 seconds with our Watermark Remover."
+    ],
+    "seoTitle": "Gemini AI Photo Prompt Copy Paste for Girls — 4 Natural Everyday Looks",
+    "seoDescription": "Ready-to-paste realistic Gemini AI photo prompts for girls. Natural sunlight cafe portraits, kurti college edits, window light selfies & zero fake skin.",
+    "promptVariations": [
+      {
+        "label": "1. Sunny Campus Lawn Floral Kurti Candid Portrait",
+        "useCase": "Natural college/daytime Instagram DP",
+        "aspectRatio": "3:4",
+        "prompt": "Use the uploaded photo as strict identity reference and keep 100% of her exact face, eyes, hairline, and genuine gentle smile unchanged. Candid outdoor morning photograph standing under soft tree shade on a sunlit campus lawn wearing a pastel peach floral cotton kurti and tiny oxidized jhumka earrings. Soft natural breeze in hair, real skin texture, unedited 35mm smartphone photography."
+      },
+      {
+        "label": "2. Morning Coffee Table Window Light Portrait",
+        "useCase": "Cozy aesthetic story & feed post",
+        "aspectRatio": "4:5",
+        "prompt": "Authentic everyday window-lit portrait of the young woman from the uploaded reference photo seated at a small wooden coffee table holding a ceramic mug, wearing a casual ivory knit sweater, soft morning daylight highlighting natural skin pores and calm smile, blurred warm cafe interior behind."
+      },
+      {
+        "label": "3. Golden Hour Terrace Wind-Blown Hair Snapshot",
+        "useCase": "Warm evening outdoor reel cover & DP",
+        "aspectRatio": "3:4",
+        "prompt": "Everyday candid rooftop golden-hour portrait of the woman from the uploaded photo looking toward camera with a relaxed smile, wearing a minimal denim jacket over a white cotton top, warm late-afternoon sunlight catching stray hair strands, zero artificial retouching, authentic DSLR camera grain."
+      }
+    ],
+    "expertTips": [
+      "Never include beauty-filter adjectives like \"porcelain skin\" — write \"visible natural skin texture, tiny stray hairs\" for real realism.",
+      "Match your reference selfie angle (front-facing vs slight three-quarter) for near-perfect likeness in Gemini."
+    ],
+    "faqs": [
+      {
+        "question": "How do I remove the bottom-right sparkle logo from Gemini girl portraits?",
+        "answer": "Use our Free Gemini Watermark Remover directly on this page — everything processes privately on your device with zero quality loss."
+      },
+      {
+        "question": "Why does Gemini sometimes slightly change saree or kurti colors?",
+        "answer": "Name an exact fabric and shade pair (e.g., \"pastel peach handloom cotton kurti\") rather than generic terms like \"traditional dress\"."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Girl Cafe Window Portrait",
+        "href": "/instagram-girl-golden-hour-cafe-window-portrait-prompt"
+      },
+      {
+        "label": "Free Gemini Watermark Remover",
+        "href": "/free-gemini-watermark-remover-online"
+      },
+      {
+        "label": "Gemini vs ChatGPT Comparison",
+        "href": "/gemini-vs-chatgpt-photo-prompts"
+      }
     ]
   },
   {
@@ -2177,7 +2719,7 @@
       "Urban Style",
       "Hyperrealistic"
     ],
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T21:05:00.000Z",
     "imageFileName": "trending-viral-bike-poster-photo-prompt-for-boy.webp",
     "affiliateProducts": [],
     "imageAlt": "Trending Viral Bike Poster Photo Prompt for Boy",
@@ -2194,9 +2736,49 @@
     ],
     "preferredAi": "Gemini",
     "howToSteps": [
-      "Open Gemini and upload your facial reference photo so the AI can accurately place you inside the glossy black motorcycle helmet.",
-      "Copy and paste the split-composition poster prompt featuring the close-up profile shot above and the dynamic riding action shot below.",
-      "Adjust the studio lighting highlights on the helmet shell to ensure a professional, cinematic finish for your viral bike poster design."
+      "Upload a clear front or slight side selfie of yourself without dark sunglasses for strongest likeness.",
+      "Choose between the natural highway bike portrait above or the night street / minimalist bike poster variations below.",
+      "Customize bike color or jacket style directly inside our free AI Prompt Editor."
+    ],
+    "seoTitle": "Viral Bike Photo Prompt for Boys (Gemini & ChatGPT) — Bullet & Street Edits",
+    "seoDescription": "Copy-paste trending boy bike photo & poster prompts for Gemini & ChatGPT. Royal Enfield Bullet road shots, night city street & clean graphic poster edits.",
+    "promptVariations": [
+      {
+        "label": "1. Clean Everyday Street Café Royal Enfield Parking Shot",
+        "useCase": "Natural realistic Instagram & WhatsApp boy DP",
+        "aspectRatio": "3:4",
+        "prompt": "Use the uploaded photo as strict identity reference and keep 100% of the boy’s exact face, stubble, and thick dark hair unchanged. Everyday candid 35mm afternoon street photograph standing casually beside a classic black and chrome Royal Enfield Classic 350 motorcycle parked along a quiet tree-lined city curb. Wearing a dark olive flannel overshirt over black t-shirt, dark jeans, and casual sneakers, warm late-afternoon sunlight, real skin pores, zero artificial CGI."
+      },
+      {
+        "label": "2. Clean Minimalist Magazine Bike Poster Layout",
+        "useCase": "Viral graphic bike poster reel & story cover",
+        "aspectRatio": "9:16",
+        "prompt": "Vertical 9:16 realistic editorial biker photograph of the man from the uploaded selfie sitting relaxed on a matte black motorcycle parked on an open mountain overlook road at soft overcast daylight, wearing a charcoal leather riding jacket and dark jeans, crisp sky negative space at the top of the frame with subtle matte film grain and sharp focus on face."
+      }
+    ],
+    "expertTips": [
+      "Always specify \"classic round halogen headlight and spoked wheels\" so AI renders a genuine Bullet or retro cruiser instead of twisted fantasy bikes.",
+      "Keep face uncovered (no full-face helmets or opaque dark shades) when likeness is your priority."
+    ],
+    "faqs": [
+      {
+        "question": "Why do wheels or spokes sometimes look warped in AI bike prompts?",
+        "answer": "Keep the prompt concise and use a clean three-quarter parked angle rather than dramatic high-speed motion blur."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Royal Enfield Bullet Boy Hub",
+        "href": "/royal-enfield-bullet-bike-boy-attitude-prompt"
+      },
+      {
+        "label": "Boy Street Cafe DP Prompt",
+        "href": "/instagram-dp-stylish-boy-cafe-street-portrait-prompt"
+      },
+      {
+        "label": "AI Prompt Editor",
+        "href": "/prompt-editor"
+      }
     ]
   },
   {
@@ -2316,7 +2898,7 @@
     "isPremium": false,
     "variables": [],
     "imageAlt": "Viral Instagram DP Prompt",
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T21:05:00.000Z",
     "imageFileName": "viral-instagram-dp-prompt.webp",
     "affiliateProducts": [],
     "id": "prompt-1795176088397",
@@ -2348,9 +2930,49 @@
       "female"
     ],
     "howToSteps": [
-      "Open ChatGPT and upload a clear portrait of yourself to serve as the exact facial identity reference for generating your customized circular Instagram display picture.",
-      "Copy the precise prompt provided above, replacing the placeholder name with your own desired text, and paste it into the generator along with your reference image.",
-      "Examine the generated circular frame and request adjustments to the flower placement or text font style if the composition needs fine-tuning for your social media profile."
+      "Upload a clean solo front selfie with even natural light and zero heavy filters.",
+      "Choose either Girl Golden-Hour DP or Boy Streetwear/Cafe DP variations sized cleanly for 1:1 Instagram avatars.",
+      "Paste directly into ChatGPT or Gemini keeping the opening Face-Lock line first."
+    ],
+    "seoTitle": "Viral Instagram DP Prompts (Girl & Boy) — Natural Square 1:1 Profile Photos",
+    "seoDescription": "Copy-paste trending Instagram DP prompts for ChatGPT & Gemini. Realistic golden-hour portraits, cafe window selfies & sharp 1:1 circle-crop framing.",
+    "promptVariations": [
+      {
+        "label": "1. Girl Sunlit Window Soft Curl Instagram DP",
+        "useCase": "Natural warm female Instagram profile picture",
+        "aspectRatio": "1:1",
+        "prompt": "Use the uploaded photo as strict identity reference and keep 100% of her real face, eyes, and natural skin pores unchanged. Crisp 1:1 square everyday portrait seated near a bright home window with soft afternoon sunlight touching her loose wavy dark hair and sage cotton top, relaxed genuine smile, clean neutral interior softly out of focus behind, centered framing with headroom for circular avatar crop."
+      },
+      {
+        "label": "2. Boy Urban Street Shade Linen Overshirt DP",
+        "useCase": "Clean effortless boy Instagram & WhatsApp DP",
+        "aspectRatio": "1:1",
+        "prompt": "Authentic 1:1 square outdoor portrait of the young man from the uploaded selfie standing relaxed in soft street shade wearing an open textured beige linen overshirt over white tee, calm confident gaze toward camera, soft blurred city trees behind, natural daylight skin texture, zero studio lighting."
+      }
+    ],
+    "expertTips": [
+      "Leave 15–20% empty space above the top of the head so Instagram’s circular crop never clips hair.",
+      "Warm window light or overcast outdoor shade consistently produces higher profile-pic click trust than neon club lighting."
+    ],
+    "faqs": [
+      {
+        "question": "What aspect ratio works best for Instagram DPs?",
+        "answer": "Generate in 1:1 centered square with modest headroom around your shoulders so Instagram’s round profile frame fits cleanly."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Boy Street Cafe DP Prompt",
+        "href": "/instagram-dp-stylish-boy-cafe-street-portrait-prompt"
+      },
+      {
+        "label": "Girl Cafe Window Portrait",
+        "href": "/instagram-girl-golden-hour-cafe-window-portrait-prompt"
+      },
+      {
+        "label": "Minimalist DP Prompt for Boys",
+        "href": "/minimalist-dp-prompt-for-boy-chatgpt"
+      }
     ]
   },
   {
@@ -2483,7 +3105,7 @@
     "id": "prompt-1795175731689",
     "slug": "new-bike-trend-prompt",
     "title": "New Bike Trend Prompt",
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T21:05:00.000Z",
     "variables": [],
     "preferredAi": "ChatGPT",
     "parameters": {
@@ -2496,9 +3118,49 @@
       "male"
     ],
     "howToSteps": [
-      "Open ChatGPT and upload a clear reference photograph of your face so the AI can accurately map your personal appearance onto the subject sitting on the motorcycle.",
-      "Copy the exact prompt provided on this page, detailing the olive-green shirt and the Royal Enfield Interceptor by the waterfront, and paste it into the prompt box.",
-      "Examine the generated output and refine your instructions if you want to alter the angle of the motorcycle or the brightness of the blue sky in the background."
+      "Upload one clear, front-lit selfie without filters or cropped forehead.",
+      "Copy the main bike trend prompt or switch to the Himalayan highway / street curb variations below.",
+      "Check aspect ratio (3:4 for Instagram carousel, 9:16 for Reels cover)."
+    ],
+    "seoTitle": "New Bike Trend AI Photo Prompt (ChatGPT & Gemini) — Realistic Rider Shots",
+    "seoDescription": "Copy-paste realistic new bike trend prompts for ChatGPT & Gemini. Open highway road trip, dusk petrol-pump & street parked motorcycle edits for boys.",
+    "promptVariations": [
+      {
+        "label": "1. Morning Foggy Hill Road Cafe Stop With Classic Bike",
+        "useCase": "Authentic weekend biker ride photo",
+        "aspectRatio": "3:4",
+        "prompt": "Use the uploaded photo as strict identity reference and keep 100% of his exact face, hair, and stubble unchanged. Real-life candid morning smartphone photograph leaning casually against a parked black roadster motorcycle outside a roadside misty hill cafe. Wearing a rugged beige corduroy jacket over white tee and dark jeans, crisp mountain morning mist behind, natural skin texture, zero studio polish."
+      },
+      {
+        "label": "2. Dusk Warm Streetlamp Road Shoulder Standing Portrait",
+        "useCase": "Clean golden-to-blue-hour bike story shot",
+        "aspectRatio": "9:16",
+        "prompt": "Vertical 9:16 candid early-evening outdoor photograph of the man from the uploaded selfie standing next to a matte charcoal street motorcycle along a quiet open highway shoulder, warm pale dusk horizon sky, casual dark bomber jacket and boots, authentic natural lighting."
+      }
+    ],
+    "expertTips": [
+      "Stick to single parked poses beside a specific bike style (\"black roadster\" or \"Royal Enfield Classic 350\") for cleaner hands and handlebars.",
+      "Mention \"holding helmet casually under one arm\" if you want biker authenticity without covering your face."
+    ],
+    "faqs": [
+      {
+        "question": "Can I place myself riding a specific bike model like R15 or Duke?",
+        "answer": "Yes — replace \"black roadster motorcycle\" with your exact model color and fairing description inside our AI Prompt Editor."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Trending Viral Bike Poster Hub",
+        "href": "/trending-viral-bike-poster-photo-prompt-for-boy"
+      },
+      {
+        "label": "Royal Enfield Bullet Boy Hub",
+        "href": "/royal-enfield-bullet-bike-boy-attitude-prompt"
+      },
+      {
+        "label": "AI Prompt Editor",
+        "href": "/prompt-editor"
+      }
     ]
   },
   {
@@ -3206,7 +3868,7 @@
     "slug": "chatgpt-indian-wedding-photo-prompt",
     "preferredAi": "ChatGPT",
     "category": "Photorealistic & Portraits",
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T21:05:00.000Z",
     "variables": [],
     "id": "prompt-1794312788878",
     "isPremium": false,
@@ -3228,9 +3890,49 @@
       "female"
     ],
     "howToSteps": [
-      "Open ChatGPT and upload two distinct frontal portraits of the couple to ensure your facial features match the professional cinematic wedding embrace.",
-      "Copy and paste this exact prompt into ChatGPT to recreate the peach-toned Kanjeevaram silk saree, lotus garlands, and romantic couple pose against a white background.",
-      "Tweak the lighting description in the prompt if you want to add warmer golden hour highlights to the studio backdrop."
+      "Merge both partner selfies side-by-side into one clear photo before pasting into ChatGPT.",
+      "Pick the Reception Lawn, Sangeet Courtyard, or Royal Staircase variation below.",
+      "Keep \"man on left, woman on right\" intact so ChatGPT never swaps partner faces."
+    ],
+    "seoTitle": "ChatGPT Indian Wedding Photo Prompt — Realistic Sangeet, Reception & Couple Edits",
+    "seoDescription": "Copy-paste realistic Indian wedding photo prompts crafted for ChatGPT Image. Sangeet dance floor, outdoor reception & candid couple portrait prompts.",
+    "promptVariations": [
+      {
+        "label": "1. Evening String-Light Wedding Reception Lawn Candid",
+        "useCase": "Realistic night reception couple photo",
+        "aspectRatio": "3:4",
+        "prompt": "Reference the uploaded two-person side-by-side photo strictly: preserve exact face, smile, and hairline of the man on the left and the woman on the right unchanged. Authentic candid evening DSLR photograph standing close together under warm overhead string fairy lights on a garden reception lawn. Man in a tailored dark navy classic Bandhgala suit, woman in an emerald-green embroidered silk lehenga with sheer dupatta, natural skin texture, zero CGI glow."
+      },
+      {
+        "label": "2. Sangeet Terrace Marigold & Fairy Light Candid Laugh",
+        "useCase": "Playful pre-wedding Sangeet story & feed post",
+        "aspectRatio": "4:5",
+        "prompt": "Candid 35mm wedding snapshot of the couple from the uploaded collage laughing mid-conversation on a warm marigold-and-fairy-light decorated terrace at dusk, dressed in festive pastel mint mirror-work kurta and matching lehenga, natural motion and authentic smartphone lighting."
+      }
+    ],
+    "expertTips": [
+      "ChatGPT handles complex embroidered outfits best when fabric color and jewelry pieces are named clearly in plain English.",
+      "Specify \"natural evening garden lighting with warm string bulbs\" so faces aren’t drowned in neon pink/blue DJ lights."
+    ],
+    "faqs": [
+      {
+        "question": "Why does ChatGPT sometimes add extra wedding guests in the background?",
+        "answer": "Write \"intimate open lawn edge softly blurred behind, focus strictly on the couple\" to keep background clutter minimal."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Pre-Wedding Sunset Couple",
+        "href": "/indian-pre-wedding-candid-sunset-couple-portrait-prompt"
+      },
+      {
+        "label": "Indian Husband & Wife Prompts",
+        "href": "/indian-husband-and-wife-prompt-chatgpt"
+      },
+      {
+        "label": "Gemini vs ChatGPT Comparison",
+        "href": "/gemini-vs-chatgpt-photo-prompts"
+      }
     ]
   },
   {
@@ -3443,7 +4145,7 @@
       "isPremium": false
     },
     "promptText": "Create a highly creative, ultra-realistic mixed-media photograph featuring a romantic couple on a quiet urban street, combining a hand-drawn cartoon character with a real-life photographic person.\n\nMain Concept: A playful romantic scene where a large hand-drawn illustrated cartoon boy appears in the foreground, taking a selfie with a real young woman standing beside him. The cartoon character and the real woman are positioned close together as if they are sharing an affectionate moment.\n\nCartoon Character: A cute hand-drawn young male character occupying the left foreground. He has short dark hair, a simple smiling face, expressive cartoon eyes, and thick black hand-drawn outlines. He wears an oversized cream-white short-sleeved shirt with subtle vertical stripes and dark trousers. His right arm is dramatically extended toward the bottom-left foreground, creating an exaggerated selfie-camera perspective. His illustrated body has a slightly rough pencil-and-marker texture with visible sketch lines, soft beige skin shading and imperfect hand-drawn outlines.\n\nReal Female Subject: A beautiful young woman standing closely beside the illustrated character on the right. She has long, naturally flowing dark brown hair, a gentle smile, and closed eyes. She is leaning her head affectionately toward the cartoon character's face, creating a sweet romantic pose.\n\nExact Outfit: A fitted white sleeveless top underneath a soft pastel-pink cardigan with white fluffy detailing around the sleeves. Loose-fitting high-waisted light-blue denim jeans with a drawstring waist and white sneakers.\n\nExact Pose: The woman stands naturally beside the cartoon character, her head tilted toward him, eyes closed and smiling softly. Her right arm extends outward and slightly backward with a relaxed open hand. Her left side is close to the illustrated character. The cartoon character faces the camera with one oversized arm extending dramatically toward the lower-left corner, imitating a close-up selfie perspective.\n\nBackground & Environment: A real urban residential street with a long paved grey concrete road extending into the distance. Tall apartment buildings line both sides of the street. Metal boundary railings, residential balconies, windows and street-side structures are visible. Large mature green trees form a leafy canopy overhead, creating beautiful natural shade. A few distant pedestrians and a motorcycle appear in the background, softly blending into the street scene.\n\nExact Lighting & Color Grading: Warm natural afternoon daylight filtered through overhead trees. Soft golden-beige highlights, gentle shadows, slightly faded vintage film appearance, muted earthy brown tones, natural green foliage and warm skin tones. Subtle film grain, nostalgic Instagram photography aesthetic and slightly hazy atmospheric lighting.\n\nSpecial Artistic Effects: Two light-cyan hand-drawn cloud-shaped stickers appear in the upper background, one toward the upper-left side and another near the upper-right corner. The cartoon character must have a clearly illustrated appearance, while the woman and street remain completely photorealistic. Maintain a seamless visual combination of real photography and hand-drawn illustration.\n\nCamera & Composition: Vertical 3:4 smartphone selfie photograph, wide-angle perspective, slightly elevated selfie angle. The cartoon character dominates the left foreground, while the real woman stands in the center-right. The extended illustrated arm creates dramatic foreground depth. Full-body view of the woman, natural perspective distortion, detailed urban environment, candid romantic composition.\n\nNegative Instructions: No text, no captions, no stickers containing words, no typography, no logos, no watermark, no additional cartoon characters, no extra limbs, no distorted faces, no artificial CGI appearance.",
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T21:05:00.000Z",
     "category": "Digital Art & Creative Illustration",
     "id": "prompt-1794110647204",
     "additionalImages": [],
@@ -3459,9 +4161,49 @@
       "female"
     ],
     "howToSteps": [
-      "Open ChatGPT and upload a clear photo of the female partner's face to match the real-life person leaning against the illustrated cartoon boy.",
-      "Copy and paste this exact prompt into ChatGPT to create the unique mixed-media style featuring a hand-drawn cartoon selfie in an urban street setting.",
-      "Refine the prompt by describing different clothing colors for the real-life person to better match your actual wardrobe."
+      "Start with an unedited front-camera photo taken in normal indoor light.",
+      "Pick any natural everyday girl scene variation below (rainy cafe window, bookstore aisle, or evening street walk).",
+      "Keep \"authentic smartphone camera look\" intact so faces blend naturally into real backgrounds."
+    ],
+    "seoTitle": "Realistic Scene Girl Prompt (ChatGPT & Gemini) — Everyday Candid Aesthetic",
+    "seoDescription": "Copy-paste realistic everyday scene photo prompts for girls in ChatGPT & Gemini. Natural cafe, library, monsoon rain window & street snapshot edits.",
+    "promptVariations": [
+      {
+        "label": "1. Monsoon Raindrop Window Chai Moment",
+        "useCase": "Cozy rainy-day story & aesthetic post",
+        "aspectRatio": "3:4",
+        "prompt": "Use the uploaded photo as strict identity reference and preserve 100% of her real face, eyebrows, and gentle smile unchanged. Everyday candid indoor smartphone photograph sitting beside a glass cafe window dotted with light raindrops, wearing a cozy mustard knit cardigan holding a warm clay kulhad chai cup. Soft overcast rainy street blurred outside, authentic skin pores and natural grain."
+      },
+      {
+        "label": "2. Quiet Bookstore Aisle Casual Oversized Shirt Look",
+        "useCase": "Intellectual everyday lifestyle scene DP",
+        "aspectRatio": "4:5",
+        "prompt": "Natural candid lifestyle photograph of the young woman from the uploaded photo standing casually between warm wooden bookstore shelves browsing a paperback book, wearing an oversized striped cotton shirt and minimal silver watch, soft warm overhead aisle light, real natural photography with zero artificial smoothing."
+      }
+    ],
+    "expertTips": [
+      "Everyday candid props (a paper cup, book, or rain-flecked window) stop AI from generating stiff passport-style poses.",
+      "Use \"everyday smartphone snapshot lighting\" instead of studio spotlights."
+    ],
+    "faqs": [
+      {
+        "question": "What does \"prompt seen / real scene\" girl prompt work best for?",
+        "answer": "It describes natural slice-of-life candid photography — monsoon chai corners, bookstores, or sunny cafe tables — that feels like a real friend took your photo."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Girl Cafe Window Portrait",
+        "href": "/instagram-girl-golden-hour-cafe-window-portrait-prompt"
+      },
+      {
+        "label": "Gemini Copy Paste Girl Hub",
+        "href": "/gemini-ai-photo-prompt-copy-paste-for-girl"
+      },
+      {
+        "label": "Gemini vs ChatGPT Photo Test",
+        "href": "/gemini-vs-chatgpt-photo-prompts"
+      }
     ]
   },
   {
@@ -3701,7 +4443,7 @@
     },
     "imageAlt": "gemini wedding photo prompt generator free",
     "title": "gemini wedding photo prompt generator free",
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T21:05:00.000Z",
     "affiliateProducts": [],
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/gemini-wedding-photo-prompt-generator-free.jpg",
     "imageHeight": 1536,
@@ -3725,9 +4467,55 @@
       "female"
     ],
     "howToSteps": [
-      "Open ChatGPT and upload two clear portrait photographs of the couple to ensure accurate facial recognition and identity preservation.",
-      "Copy and paste this exact prompt detailing the outdoor cherry blossom tree backdrop, cream sherwani, and luxurious deep red lehenga.",
-      "Adjust the prompt slightly if you want to modify the density of the white flower blossoms or enhance the soft natural sunlight."
+      "For couples, merge both clear front selfies side-by-side into one collage image before uploading.",
+      "Copy the realistic mandap, varmala, or solo bridal prompt below — or customize colors inside our AI Prompt Editor.",
+      "Clean any corner Gemini badge privately with zero cloud upload via our Watermark Remover."
+    ],
+    "seoTitle": "Free Gemini Wedding Photo Prompt Generator — Bridal, Groom & Couple Edits",
+    "seoDescription": "Copy-paste realistic wedding photo prompts for Gemini & ChatGPT free. Indian mandap couple portraits, bridal lehenga veil shots & candid varmala moments.",
+    "promptVariations": [
+      {
+        "label": "1. Candid Marigold Mandap Bride & Groom Smile",
+        "useCase": "Authentic Indian wedding album keepsake",
+        "aspectRatio": "3:4",
+        "prompt": "Reference the uploaded two-person side-by-side collage strictly: keep exact face and hairline of man on left (groom) and woman on right (bride) unchanged. Realistic 50mm DSLR wedding photograph seated inside a sunlit open courtyard mandap decorated with fresh orange marigold garlands and jasmine strings. Groom in an ivory silk sherwani with saffron safa, bride in a crimson embroidered bridal lehenga with sheer dupatta. Genuine happy glances, natural skin texture."
+      },
+      {
+        "label": "2. Outdoor Golden Hour Varmala Flower Petal Shower",
+        "useCase": "Romantic candid wedding reel cover",
+        "aspectRatio": "4:5",
+        "prompt": "Candid outdoor Indian wedding photograph of the couple from the uploaded collage laughing as soft rose petals fall around them during evening varmala exchange wearing fresh jasmine floral garlands over pastel ivory and rose wedding attire, warm sunlit lawn backdrop with subtle fairy lights, real photography grain."
+      },
+      {
+        "label": "3. Royal Bridal Courtyard Veiled Window Portrait (Solo)",
+        "useCase": "Realistic solo bride lehenga portrait",
+        "aspectRatio": "3:4",
+        "prompt": "Use the uploaded photo as strict identity reference and preserve 100% of her real face, eyes, and gentle smile unchanged. Authentic wedding photographer portrait standing near carved sandstone palace jali window in warm afternoon daylight, wearing a maroon velvet zardozi bridal lehenga, sheer bordered veil over head, kundan choker and subtle red bindi, crisp fabric weave and natural skin."
+      }
+    ],
+    "expertTips": [
+      "Always use one combined 2-face side-by-side collage for couple weddings — separate uploads frequently merge facial features.",
+      "Write \"fresh jasmine and rose garland\" instead of \"fancy flowers\" so AI gets authentic Indian varmala scale."
+    ],
+    "faqs": [
+      {
+        "question": "Can I customize wedding lehenga or sherwani colors in this prompt?",
+        "answer": "Yes — open any prompt inside our free AI Prompt Editor to swap pastel pink, emerald green, or ivory shades cleanly without breaking the Face-Lock lines."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Haldi Ceremony Couple Hub",
+        "href": "/haldi-ceremony-yellow-couple-portrait-prompt"
+      },
+      {
+        "label": "Indian Husband & Wife Prompts",
+        "href": "/indian-husband-and-wife-prompt-chatgpt"
+      },
+      {
+        "label": "AI Prompt Editor",
+        "href": "/prompt-editor"
+      }
     ]
   },
   {
@@ -4612,14 +5400,60 @@
     },
     "imageHeight": 1536,
     "additionalImages": [],
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T21:05:00.000Z",
     "preferredGender": [
       "male"
     ],
     "howToSteps": [
-      "Open Gemini and upload a clear reference image of your face to guarantee accurate identity preservation on the rocky shoreline.",
-      "Paste the beach photo prompt into the text box, specifying your sage green button-up shirt and the dark volcanic rock background.",
-      "Request that the AI enhance the white sea foam crashing against the rocks and deepen the vivid blue color of the ocean."
+      "Choose a clear daylight selfie without sunglasses so your face stays crisp against bright beach skies.",
+      "Copy the main beach shoreline prompt or pick the Goa sunset walk / girl coastal saree variations below.",
+      "Erase the Gemini corner badge locally with one click inside our Free Watermark Remover."
+    ],
+    "seoTitle": "Gemini Beach Photo Prompt — Realistic Sunset Coastline & Goa Vacation Edits",
+    "seoDescription": "Copy-paste realistic beach photo prompts for Gemini & ChatGPT. Goa sunset shoreline walks, wind-swept linen shirt & coastal breezy saree edits.",
+    "promptVariations": [
+      {
+        "label": "1. Man Open Linen Shirt Golden Hour Shoreline Walk",
+        "useCase": "Authentic Goa / beach vacation profile photo",
+        "aspectRatio": "3:4",
+        "prompt": "Use the uploaded photo as strict identity reference and keep 100% of the man’s exact facial bone structure, stubble, and smile unchanged. Natural candid 35mm beach photograph walking barefoot along damp coastal sand as gentle white ocean waves wash nearby during soft late-afternoon sun. Wearing an unbuttoned cream rolled-sleeve linen shirt over white tee and rolled beige trousers, subtle sea breeze in hair, natural skin texture."
+      },
+      {
+        "label": "2. Woman Breeze Pastel Linen Dress Sunset Beach Candid",
+        "useCase": "Natural female seaside travel portrait",
+        "aspectRatio": "4:5",
+        "prompt": "Authentic candid seaside photograph of the young woman from the uploaded reference photo standing near wet shoreline sand at golden hour holding her sandals casually in one hand, wearing a breezy sage linen midi dress, soft sea wind moving loose hair naturally, calm ocean horizon behind, zero studio flash or artificial HDR."
+      },
+      {
+        "label": "3. Couple Holding Hands Along Quiet Evening Beach",
+        "useCase": "Romantic realistic seaside couple keepsake",
+        "aspectRatio": "3:4",
+        "prompt": "Reference the uploaded side-by-side two-person photo strictly (man on left, woman on right, exact faces unchanged). Natural candid coastal photograph walking side by side near gentle evening ocean waves barefoot in casual white cotton beach shirts and light trousers/skirts, warm sunset clouds overhead, genuine candid laughter, 50mm authentic photography."
+      }
+    ],
+    "expertTips": [
+      "Ask for \"soft late-afternoon coastal sun angled from the side\" instead of harsh noon glare or neon sunset skies so skin tones stay realistic.",
+      "Specify \"wet sand reflection and small gentle foam waves\" to anchor believable beach depth."
+    ],
+    "faqs": [
+      {
+        "question": "Why does AI sometimes make sunset beaches look overly orange and fake?",
+        "answer": "Avoid \"vivid orange tropical paradise sky\" — write \"soft muted golden hour sky, natural smartphone white balance\" for real camera colors."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Pre-Wedding Sunset Couple",
+        "href": "/indian-pre-wedding-candid-sunset-couple-portrait-prompt"
+      },
+      {
+        "label": "Face-Lock Consistency Guide",
+        "href": "/ai-face-consistency-guide"
+      },
+      {
+        "label": "Free Gemini Watermark Remover",
+        "href": "/free-gemini-watermark-remover-online"
+      }
     ]
   },
   {
@@ -4777,7 +5611,7 @@
     "variables": [],
     "imageWidth": 1024,
     "additionalImages": [],
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T21:05:00.000Z",
     "id": "prompt-1793702871292",
     "slug": "muslim-bride-prompt-for-gemini",
     "preferredAi": "Gemini",
@@ -4808,9 +5642,49 @@
       "female"
     ],
     "howToSteps": [
-      "Open Gemini, go to the image generator, and upload a clear portrait photo showing your face and facial proportions clearly.",
-      "Copy and paste this exact prompt to recreate the cinematic red velvet bridal veil and intricate antique gold embroidery work.",
-      "Refine the lighting descriptors in the prompt if you prefer a different warm indoor glow or softer shadow contrast."
+      "Upload a clean, front-lit selfie without filters so natural eyes, brows, and facial contours lock accurately.",
+      "Copy the deep-red bridal prompt above or pick the pastel ivory nikah veil / pearl passa variations below.",
+      "Remove the corner Gemini mark locally inside our Free Watermark Remover before posting."
+    ],
+    "seoTitle": "Muslim Bride Prompt for Gemini & ChatGPT — Realistic Nikah Dupatta & Bridal Edits",
+    "seoDescription": "Copy-paste realistic Muslim bride AI photo prompts for Gemini & ChatGPT. Ivory/crimson zardozi bridal gharara, sheer nikah veil, passa & natural makeup.",
+    "promptVariations": [
+      {
+        "label": "1. Ivory & Champagne Gold Nikah Sheer Veil Bridal Portrait",
+        "useCase": "Graceful daytime Nikah ceremony portrait",
+        "aspectRatio": "3:4",
+        "prompt": "Use the uploaded photo as strict identity reference and preserve 100% of her real face, eyes, natural skin pores, and gentle serene smile unchanged. Natural morning sunlit courtyard bridal photograph wearing an ornate ivory and champagne-gold embroidered nikah gharara with a delicate sheer scalloped tissue dupatta draped gracefully over her head, traditional pearl jhoomar passa on the left side, soft rose-gold makeup, 50mm authentic DSLR portrait."
+      },
+      {
+        "label": "2. Emerald Velvet Bridal Mehndi & Fresh Floral Jewelry Shot",
+        "useCase": "Rich green bridal Mehndi & Sangeet look",
+        "aspectRatio": "4:5",
+        "prompt": "Candid afternoon bridal photograph of the young woman from the uploaded reference photo seated smiling softly on a sunlit garden cushion decorated with marigold flowers, wearing an emerald-green embroidered silk sharara with lightweight gold tissue dupatta, henna-stained hands resting naturally, soft authentic outdoor daylight."
+      }
+    ],
+    "expertTips": [
+      "Specify \"sheer scalloped organza nikah dupatta draped gently over head\" so traditional bridal framing stays graceful and natural.",
+      "Naming exact ornaments (\"pearl passa jhoomar, delicate antique gold nath\") prevents generic western tiaras."
+    ],
+    "faqs": [
+      {
+        "question": "Can I pair this Muslim bride prompt with a groom for a Nikah couple photo?",
+        "answer": "Yes — merge both selfies into one side-by-side collage and visit our Muslim Couple Nikah Prompt hub for ready-made 2-person prompts."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Muslim Couple Prompt ChatGPT",
+        "href": "/muslim-couple-prompt-chatgpt"
+      },
+      {
+        "label": "Muslim Wedding Prompt Gemini",
+        "href": "/muslim-wedding-prompt-for-gemini"
+      },
+      {
+        "label": "Free Gemini Watermark Remover",
+        "href": "/free-gemini-watermark-remover-online"
+      }
     ]
   },
   {
@@ -5909,7 +6783,7 @@
     ]
   },
   {
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T21:05:00.000Z",
     "tags": [
       "Indian Bride",
       "Bridal Couture",
@@ -5944,9 +6818,49 @@
     ],
     "preferredAi": "Gemini",
     "howToSteps": [
-      "Open Gemini and upload a high-resolution reference photo of the bride's face to maintain exact facial identity, skin tone, and natural proportions.",
-      "Copy and paste this specific prompt to generate the bride in a deep red velvet lehenga holding a smartphone for a mirror selfie in a golden-framed mirror.",
-      "Tweak the prompt details if you wish to modify the background floral arrangements or jewelry styles to better match your desired traditional wedding aesthetic."
+      "Upload a bright daylight selfie with clear eyes and hair outline.",
+      "Copy the bridal silk saree prompt above or use the South Indian / Couple mandap variations below.",
+      "Erase any corner Gemini mark cleanly in 3 seconds using our Free Watermark Remover."
+    ],
+    "seoTitle": "Traditional Wedding Prompt for Gemini — Silk Saree, Sherwani & Mandir Edits",
+    "seoDescription": "Copy-paste realistic Indian traditional wedding prompts for Gemini. Kanjeevaram silk sarees, temple jewelry, classic sherwani & marigold mandap portraits.",
+    "promptVariations": [
+      {
+        "label": "1. Classic Red Silk Saree & Jasmine Gajra Bridal Portrait",
+        "useCase": "Timeless traditional bridal portrait",
+        "aspectRatio": "3:4",
+        "prompt": "Use the uploaded photo as strict identity reference and preserve 100% of her real facial features, eyes, and gentle smile unchanged. Candid wedding morning portrait standing in an open sunlit courtyard wearing a traditional crimson Kanjeevaram silk saree with woven gold zari border, fresh white jasmine gajra around her hair bun, delicate gold necklace and small bindi, authentic 50mm daylight camera texture."
+      },
+      {
+        "label": "2. Couple Morning Temple Corridor Blessing Shot",
+        "useCase": "Traditional South & North Indian wedding couple photo",
+        "aspectRatio": "3:4",
+        "prompt": "Reference the uploaded side-by-side couple photo strictly (man on left, woman on right, zero face alteration). Realistic 50mm daylight wedding photograph walking together along a stone heritage corridor with brass hanging lamps, groom in cream silk dhoti and angavastram, bride in pastel gold and red silk saree holding a small brass thali, soft natural light."
+      }
+    ],
+    "expertTips": [
+      "Name real regional elements (\"jasmine gajra, zari pallu, stone temple pillars\") instead of vague \"ethnic dress\" for genuine photography results.",
+      "Avoid overly dark indoor prompts when you want real facial clarity."
+    ],
+    "faqs": [
+      {
+        "question": "How do I adapt this traditional wedding prompt for South Indian vs North Indian outfits?",
+        "answer": "Swap \"Kanjeevaram silk saree and kasavu dhoti\" for \"Banarasi zari saree and ivory Bandhgala kurta\" — the Face-Lock and lighting stay identical."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "South Indian Couple Hub",
+        "href": "/south-indian-husband-and-wife-prompt-in-english"
+      },
+      {
+        "label": "Haldi Ceremony Couple Portrait",
+        "href": "/haldi-ceremony-yellow-couple-portrait-prompt"
+      },
+      {
+        "label": "Free Gemini Watermark Remover",
+        "href": "/free-gemini-watermark-remover-online"
+      }
     ]
   },
   {
@@ -5976,7 +6890,7 @@
     "promptText": "IDENTITY PRESERVATION:\n\nUse the user's uploaded photograph as the primary facial identity reference. Preserve the exact facial identity, facial proportions, natural skin tone, and recognizable appearance.\n\nCreate a highly realistic Indian wedding couple photograph featuring an adult bride and groom.\n\nBRIDE'S OUTFIT:\n\nThe bride wears a luxurious wine-red bridal lehenga with elaborate golden embroidery, a matching embroidered blouse, and a beautifully draped dupatta over her head.\n\nShe wears traditional Kundan bridal jewelry, a statement necklace, maang tikka, oversized earrings, golden bangles, and detailed mehndi on her hands.\n\nGROOM'S OUTFIT:\n\nThe groom wears an elegant ivory sherwani with subtle golden embroidery, a matching stole, and traditional cream-colored footwear.\n\nPOSE AND EXPRESSION:\n\nThe couple stands close together in a natural romantic pose.\n\nThe groom gently holds the bride's hand while looking at her affectionately. The bride looks toward the camera with a genuine, soft smile.\n\nTheir expressions and body language should feel spontaneous and emotionally connected.\n\nBACKGROUND:\n\nA luxurious Indian wedding venue decorated with marigold flowers, red roses, warm fairy lights, elegant chandeliers, and traditional wedding decorations.\n\nLIGHTING:\n\nSoft golden wedding lighting falling naturally on both faces, realistic shadows, accurate skin tones, and detailed clothing textures.\n\nCAMERA:\n\nReal wedding photographer's candid photograph, captured using a modern smartphone camera. Full-body composition, eye-level perspective, realistic proportions, sharp details, and natural colors.\n\nAspect ratio: 9:16.",
     "preferredAi": "Gemini",
     "variables": [],
-    "updatedAt": "2026-12-17T05:54:51.887Z",
+    "updatedAt": "2026-12-20T21:05:00.000Z",
     "affiliateProducts": [],
     "title": "Indian couple wedding prompt for Gemini AI free",
     "category": "Photorealistic & Portraits",
@@ -5986,9 +6900,49 @@
       "female"
     ],
     "howToSteps": [
-      "Open Gemini and upload separate clear photographs of both the bride and groom to serve as precise identity references for the realistic wedding stage setup.",
-      "Copy and paste this exact prompt to generate the couple dressed in a wine-red bridal lehenga and an ivory sherwani surrounded by marigold decorations and chandeliers.",
-      "Refine the image generation output by requesting adjustments to the floral backdrop colors or lighting warmth if you prefer a different ceremonial ambiance."
+      "Join both partner front-facing selfies side-by-side into one single collage before uploading into Gemini.",
+      "Paste the prompt keeping left/right reference roles untouched.",
+      "Download clean unwatermarked results in 3 seconds using our local Watermark Remover."
+    ],
+    "seoTitle": "Free Indian Couple Wedding Prompt for Gemini AI — Real Face Collage Edits",
+    "seoDescription": "Copy-paste free Indian wedding couple prompts for Gemini AI. Natural pre-wedding fields, heritage courtyard & traditional pheras with 100% locked faces.",
+    "promptVariations": [
+      {
+        "label": "1. Sacred Courtyard Wedding Pheras Warm Sunlight Shot",
+        "useCase": "Traditional Indian ceremony keepsake",
+        "aspectRatio": "3:4",
+        "prompt": "Reference the uploaded side-by-side couple photo strictly (man on left, woman on right, keep both faces 100% unchanged). Real-world candid 50mm wedding photograph seated beside warm marigold floral garlands during peaceful morning ceremony rituals, groom in cream silk sherwani with soft pink stole, bride in classic red silk saree with traditional gold jewelry and small red bindi, natural morning shade."
+      },
+      {
+        "label": "2. Post-Wedding Heritage Arch Walk Candid Moment",
+        "useCase": "Clean timeless couple portrait",
+        "aspectRatio": "4:5",
+        "prompt": "Natural daylight wedding photograph of the newlywed couple from the uploaded collage smiling softly as they walk hand-in-hand beneath pale limestone heritage arches decorated with subtle fresh jasmine strings, pastel ivory and dusty-rose outfits, authentic film-like grain and natural skin tones."
+      }
+    ],
+    "expertTips": [
+      "Always use even daylight selfies without sunglasses in your 2-photo collage so Gemini aligns eye gaze properly.",
+      "Include \"authentic wedding documentary 50mm lens\" for realistic skin instead of glossy studio rendering."
+    ],
+    "faqs": [
+      {
+        "question": "Can I use these Gemini wedding couple prompts 100% free?",
+        "answer": "Yes — every prompt and variation on Zeena Prompt is free to copy, customize in our Prompt Editor, and use in Gemini or ChatGPT."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Pre-Wedding Sunset Couple",
+        "href": "/indian-pre-wedding-candid-sunset-couple-portrait-prompt"
+      },
+      {
+        "label": "Face-Lock Consistency Guide",
+        "href": "/ai-face-consistency-guide"
+      },
+      {
+        "label": "Free Gemini Watermark Remover",
+        "href": "/free-gemini-watermark-remover-online"
+      }
     ]
   },
   {
