@@ -107,6 +107,8 @@ const RELATED_HUBS = [
   { label: 'Pre-Wedding Sunset Couple Candid', href: '/indian-pre-wedding-candid-sunset-couple-portrait-prompt' },
   { label: 'Bandhani Saree Terrace Portrait', href: '/indian-girl-bandhani-saree-terrace-golden-hour-prompt' },
   { label: 'Minimalist DP Prompt for Boys', href: '/minimalist-dp-prompt-for-boy-chatgpt' },
+  { label: 'Indian Couple AI Photo Prompts Hub', href: '/indian-couple-ai-photo-prompts' },
+  { label: 'AI Product Photography Prompts Hub', href: '/ai-product-photography-prompts' },
   { label: 'Indian Husband & Wife Prompts', href: '/indian-husband-and-wife-prompt-chatgpt' },
   { label: 'Royal Enfield Bullet Boy Hub', href: '/royal-enfield-bullet-bike-boy-attitude-prompt' },
   { label: 'AI Face Consistency Field Guide', href: '/ai-face-consistency-guide' },

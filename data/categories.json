@@ -285,5 +285,16 @@
     "iconName": "Sparkles",
     "description": "Cyberpunk & Sci-Fi AI image prompts and inspirations.",
     "sortOrder": 27
+  },
+  {
+    "id": "cat-product-photography",
+    "name": "Product Photography",
+    "slug": "product-photography",
+    "iconName": "Camera",
+    "description": "Commercial AI product photography prompts for Gemini, Nano Banana Pro, and ChatGPT — jewellery, perfume, skincare, apparel & Amazon packshots.",
+    "color": "#E60023",
+    "badgeBg": "bg-red-50 text-red-700 border-red-200 dark:bg-red-950/50 dark:text-red-300 dark:border-red-800",
+    "count": 4,
+    "sortOrder": 28
   }
 ]
