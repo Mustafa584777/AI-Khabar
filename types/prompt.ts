@@ -66,6 +66,9 @@ export interface PromptVariation {
   useCase?: string;
   aspectRatio?: string;
   prompt: string;
+  title?: string;
+  promptText?: string;
+  tool?: string;
 }
 
 export interface PromptFaqItem {

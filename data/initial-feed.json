@@ -62,14 +62,14 @@
     "imageFileName": "2026-to-2027-handshake-trend-photo-prompt.webp",
     "promptVariations": [
       {
-        "title": "2026 to 2027 Handshake for Girls (Cozy Coat Street Look)",
-        "promptText": "Use the uploaded woman's selfie strictly as the identical face identity for BOTH twin figures with zero face drift. Candid 50mm dusk street photograph on a quiet stone cafe sidewalk showing two identical versions of her smiling and shaking hands warmly: left self in a charcoal wool coat under cool overcast twilight, right self in a warm camel trench coat and cream scarf under soft golden cafe window light, subtle '2026 → 2027' chalk lettering on brick wall behind, real skin texture, aspect ratio 3:4.",
-        "tool": "Gemini"
+        "label": "2026 to 2027 Handshake for Girls (Cozy Coat Street Look)",
+        "useCase": "Best for Gemini",
+        "prompt": "Use the uploaded woman's selfie strictly as the identical face identity for BOTH twin figures with zero face drift. Candid 50mm dusk street photograph on a quiet stone cafe sidewalk showing two identical versions of her smiling and shaking hands warmly: left self in a charcoal wool coat under cool overcast twilight, right self in a warm camel trench coat and cream scarf under soft golden cafe window light, subtle '2026 → 2027' chalk lettering on brick wall behind, real skin texture, aspect ratio 3:4."
       },
       {
-        "title": "Rooftop Sunset 2026-2027 Side-by-Side Handshake",
-        "promptText": "Preserve 100% exact face and hairline from uploaded photo for both twin figures shaking hands on an open apartment terrace at sunset—left wearing a relaxed grey hoodie, right wearing a crisp beige linen overshirt catching warm golden sunlight, soft city skyline bokeh behind, everyday DSLR realism, 3:4 vertical.",
-        "tool": "ChatGPT"
+        "label": "Rooftop Sunset 2026-2027 Side-by-Side Handshake",
+        "useCase": "Best for ChatGPT",
+        "prompt": "Preserve 100% exact face and hairline from uploaded photo for both twin figures shaking hands on an open apartment terrace at sunset—left wearing a relaxed grey hoodie, right wearing a crisp beige linen overshirt catching warm golden sunlight, soft city skyline bokeh behind, everyday DSLR realism, 3:4 vertical."
       }
     ],
     "expertTips": [
@@ -113,14 +113,14 @@
     ],
     "promptVariations": [
       {
-        "title": "Solo Girl Crimson Saree in Manali Snowfall",
-        "promptText": "Keep 100% of the uploaded woman's exact facial features and smile intact. Candid 85mm outdoor snowfall portrait along a pine-lined Himalayan snow slope, wearing a deep crimson silk saree with a cozy beige woven wool shawl wrapped over shoulders, light snowflakes catching in dark hair, soft overcast winter daylight, natural skin tone and visible pores, aspect ratio 3:4.",
-        "tool": "Gemini"
+        "label": "Solo Girl Crimson Saree in Manali Snowfall",
+        "useCase": "Best for Gemini",
+        "prompt": "Keep 100% of the uploaded woman's exact facial features and smile intact. Candid 85mm outdoor snowfall portrait along a pine-lined Himalayan snow slope, wearing a deep crimson silk saree with a cozy beige woven wool shawl wrapped over shoulders, light snowflakes catching in dark hair, soft overcast winter daylight, natural skin tone and visible pores, aspect ratio 3:4."
       },
       {
-        "title": "Cozy Cafe Balcony Overlooking Snowy Peaks (Couple)",
-        "promptText": "Preserve exact identities of the man on left and woman on right from the uploaded couple collage. Natural 35mm smartphone portrait seated side-by-side at a wooden mountain cafe balcony holding steaming tea mugs while snow-covered cedar peaks stretch behind, wearing cream knit sweaters and fleece scarves, natural lighting, zero airbrushing, 3:4 vertical.",
-        "tool": "ChatGPT"
+        "label": "Cozy Cafe Balcony Overlooking Snowy Peaks (Couple)",
+        "useCase": "Best for ChatGPT",
+        "prompt": "Preserve exact identities of the man on left and woman on right from the uploaded couple collage. Natural 35mm smartphone portrait seated side-by-side at a wooden mountain cafe balcony holding steaming tea mugs while snow-covered cedar peaks stretch behind, wearing cream knit sweaters and fleece scarves, natural lighting, zero airbrushing, 3:4 vertical."
       }
     ],
     "expertTips": [
@@ -180,14 +180,14 @@
     ],
     "promptVariations": [
       {
-        "title": "Solo Girl 90s Direct Flash Birthday Cafe Shot",
-        "promptText": "Preserve 100% of the uploaded woman's exact facial features and natural smile unchanged. Authentic 1990s 35mm point-and-shoot direct camera flash candid indoor evening shot sitting at a vintage wooden diner booth, wearing a simple black ribbed knit top and silver hoop earrings, crisp direct flash highlight, soft background shadow falloff, subtle analog grain, zero airbrushing, 3:4 vertical.",
-        "tool": "Gemini"
+        "label": "Solo Girl 90s Direct Flash Birthday Cafe Shot",
+        "useCase": "Best for Gemini",
+        "prompt": "Preserve 100% of the uploaded woman's exact facial features and natural smile unchanged. Authentic 1990s 35mm point-and-shoot direct camera flash candid indoor evening shot sitting at a vintage wooden diner booth, wearing a simple black ribbed knit top and silver hoop earrings, crisp direct flash highlight, soft background shadow falloff, subtle analog grain, zero airbrushing, 3:4 vertical."
       },
       {
-        "title": "Traditional Kurta & Black Saree 90s Film Flash Couple",
-        "promptText": "Lock exact faces of man on left and woman on right from uploaded couple photo. Candid late-night wedding reception 35mm direct flash photograph standing close beside vintage fairy-lit garden hedges, man in a relaxed ivory linen kurta, woman in a plain matte black chiffon saree with small bindi, spontaneous laughter, authentic analog film grain, 3:4 aspect ratio.",
-        "tool": "ChatGPT"
+        "label": "Traditional Kurta & Black Saree 90s Film Flash Couple",
+        "useCase": "Best for ChatGPT",
+        "prompt": "Lock exact faces of man on left and woman on right from uploaded couple photo. Candid late-night wedding reception 35mm direct flash photograph standing close beside vintage fairy-lit garden hedges, man in a relaxed ivory linen kurta, woman in a plain matte black chiffon saree with small bindi, spontaneous laughter, authentic analog film grain, 3:4 aspect ratio."
       }
     ],
     "expertTips": [
@@ -247,14 +247,14 @@
     ],
     "promptVariations": [
       {
-        "title": "White Chikankari Kurti College Corridor Sunlight",
-        "promptText": "Lock 100% exact facial structure and warm smile from the uploaded selfie without airbrushing. Candid 35mm afternoon portrait standing lightly beside warm cream campus arches with soft dappled leaf shadows, wearing a crisp white Lucknowi chikankari cotton kurti, silver jhumka earrings, open loose hair and canvas tote sling bag, genuine unedited photography, aspect ratio 1:1.",
-        "tool": "Gemini"
+        "label": "White Chikankari Kurti College Corridor Sunlight",
+        "useCase": "Best for Gemini",
+        "prompt": "Lock 100% exact facial structure and warm smile from the uploaded selfie without airbrushing. Candid 35mm afternoon portrait standing lightly beside warm cream campus arches with soft dappled leaf shadows, wearing a crisp white Lucknowi chikankari cotton kurti, silver jhumka earrings, open loose hair and canvas tote sling bag, genuine unedited photography, aspect ratio 1:1."
       },
       {
-        "title": "Mustard Yellow Kurti & Rainy Balcony Chai DP",
-        "promptText": "Keep exact facial identity and skin texture from uploaded reference photo. Cozy overcast afternoon smartphone portrait seated near wet balcony railings holding a warm earthen kulhad cup, wearing a mustard cotton kurti with delicate thread work and tiny silver studs, soft overcast light, authentic camera grain, 3:4 framing.",
-        "tool": "ChatGPT"
+        "label": "Mustard Yellow Kurti & Rainy Balcony Chai DP",
+        "useCase": "Best for ChatGPT",
+        "prompt": "Keep exact facial identity and skin texture from uploaded reference photo. Cozy overcast afternoon smartphone portrait seated near wet balcony railings holding a warm earthen kulhad cup, wearing a mustard cotton kurti with delicate thread work and tiny silver studs, soft overcast light, authentic camera grain, 3:4 framing."
       }
     ],
     "expertTips": [
@@ -628,19 +628,19 @@
     ],
     "promptVariations": [
       {
-        "title": "Amazon Pure-White Background Jewellery Packshot",
-        "promptText": "Place the exact jewellery piece from the uploaded photo centered neatly on a seamless pure white background (RGB 255,255,255). Strictly keep original metal finish, stone hues, and chain proportions untouched. Even diffused studio packshot lighting, sharp macro edges across every bead and prong, subtle natural contact shadow directly underneath, zero props, zero text badges, e-commerce catalog style, aspect ratio 1:1.",
-        "tool": "ChatGPT"
+        "label": "Amazon Pure-White Background Jewellery Packshot",
+        "useCase": "Best for ChatGPT",
+        "prompt": "Place the exact jewellery piece from the uploaded photo centered neatly on a seamless pure white background (RGB 255,255,255). Strictly keep original metal finish, stone hues, and chain proportions untouched. Even diffused studio packshot lighting, sharp macro edges across every bead and prong, subtle natural contact shadow directly underneath, zero props, zero text badges, e-commerce catalog style, aspect ratio 1:1."
       },
       {
-        "title": "Dark Charcoal Slate Luxury Ring & Earring Macro",
-        "promptText": "Keep 100% exact product geometry, engraved motifs, and gemstone sparkle from the uploaded jewellery reference. Macro commercial product shot resting on a weathered dark charcoal slate stone surface, soft directional side-light tracing metallic edges gently, crisp shallow depth of field, zero added text, zero glare stars, aspect ratio 3:4.",
-        "tool": "Gemini"
+        "label": "Dark Charcoal Slate Luxury Ring & Earring Macro",
+        "useCase": "Best for Gemini",
+        "prompt": "Keep 100% exact product geometry, engraved motifs, and gemstone sparkle from the uploaded jewellery reference. Macro commercial product shot resting on a weathered dark charcoal slate stone surface, soft directional side-light tracing metallic edges gently, crisp shallow depth of field, zero added text, zero glare stars, aspect ratio 3:4."
       },
       {
-        "title": "Meesho / Instagram Soft Linen Flat-Lay",
-        "promptText": "Preserve the exact necklace/earring set from the uploaded image without changing bead counts or gold shade. Top-down mobile-shopping flat-lay placed neatly on warm ivory raw cotton fabric with a tiny dried eucalyptus branch at the upper edge, bright natural daylight, soft grounded shadows, clean negative space for carousel framing, aspect ratio 4:5.",
-        "tool": "Gemini"
+        "label": "Meesho / Instagram Soft Linen Flat-Lay",
+        "useCase": "Best for Gemini",
+        "prompt": "Preserve the exact necklace/earring set from the uploaded image without changing bead counts or gold shade. Top-down mobile-shopping flat-lay placed neatly on warm ivory raw cotton fabric with a tiny dried eucalyptus branch at the upper edge, bright natural daylight, soft grounded shadows, clean negative space for carousel framing, aspect ratio 4:5."
       }
     ],
     "expertTips": [
@@ -704,19 +704,19 @@
     ],
     "promptVariations": [
       {
-        "title": "Pure White Reflective Acrylic E-Commerce Packshot",
-        "promptText": "Place the exact perfume bottle from the uploaded reference standing centered on a seamless pure white studio background (RGB 255,255,255). Keep exact cap proportions, glass edges, spray tube, logo, and label spelling untouched. Bright diffused studio softboxes, subtle faint reflection directly below bottle base, crisp glass contours, zero props, commercial packshot, aspect ratio 1:1.",
-        "tool": "ChatGPT"
+        "label": "Pure White Reflective Acrylic E-Commerce Packshot",
+        "useCase": "Best for ChatGPT",
+        "prompt": "Place the exact perfume bottle from the uploaded reference standing centered on a seamless pure white studio background (RGB 255,255,255). Keep exact cap proportions, glass edges, spray tube, logo, and label spelling untouched. Bright diffused studio softboxes, subtle faint reflection directly below bottle base, crisp glass contours, zero props, commercial packshot, aspect ratio 1:1."
       },
       {
-        "title": "Fresh Botanical Citrus / Mint Daylight Campaign",
-        "promptText": "Preserve 100% exact perfume bottle shape and printed typography from the uploaded photo. Natural commercial photograph seated on pale wet limestone beside two crisp citrus slices and fresh mint leaves, bright airy morning sunlight backlighting the glass softly, delicate water mist droplets, unedited editorial freshness, aspect ratio 4:5.",
-        "tool": "Gemini"
+        "label": "Fresh Botanical Citrus / Mint Daylight Campaign",
+        "useCase": "Best for Gemini",
+        "prompt": "Preserve 100% exact perfume bottle shape and printed typography from the uploaded photo. Natural commercial photograph seated on pale wet limestone beside two crisp citrus slices and fresh mint leaves, bright airy morning sunlight backlighting the glass softly, delicate water mist droplets, unedited editorial freshness, aspect ratio 4:5."
       },
       {
-        "title": "Nano Banana Pro Low-Angle Water Splash Hero",
-        "promptText": "Lock the exact perfume bottle geometry and brand label text from the uploaded reference unchanged. Dynamic low-angle commercial studio photograph just above a calm pool of crystal-clear water surrounded by clean frozen splash arcs, crisp rim lighting sculpting glass bevels, clean deep charcoal backdrop, zero altered text, aspect ratio 3:4.",
-        "tool": "Gemini"
+        "label": "Nano Banana Pro Low-Angle Water Splash Hero",
+        "useCase": "Best for Gemini",
+        "prompt": "Lock the exact perfume bottle geometry and brand label text from the uploaded reference unchanged. Dynamic low-angle commercial studio photograph just above a calm pool of crystal-clear water surrounded by clean frozen splash arcs, crisp rim lighting sculpting glass bevels, clean deep charcoal backdrop, zero altered text, aspect ratio 3:4."
       }
     ],
     "expertTips": [
@@ -776,19 +776,19 @@
     ],
     "promptVariations": [
       {
-        "title": "Amazon Clinical White-Background Cosmetic Packshot",
-        "promptText": "Place the exact skincare bottle/jar from the uploaded photo centered cleanly on a seamless pure white background (RGB 255,255,255). Preserve exact printed ingredients, logo typography, pump/dropper proportions, and authentic packaging color. Even clinical diffused studio lighting, sharp focus across label edges, delicate natural contact shadow beneath base, zero props, commercial listing quality, aspect ratio 1:1.",
-        "tool": "ChatGPT"
+        "label": "Amazon Clinical White-Background Cosmetic Packshot",
+        "useCase": "Best for ChatGPT",
+        "prompt": "Place the exact skincare bottle/jar from the uploaded photo centered cleanly on a seamless pure white background (RGB 255,255,255). Preserve exact printed ingredients, logo typography, pump/dropper proportions, and authentic packaging color. Even clinical diffused studio lighting, sharp focus across label edges, delicate natural contact shadow beneath base, zero props, commercial listing quality, aspect ratio 1:1."
       },
       {
-        "title": "Minimalist Bathroom Vanity Morning Shadow Shot",
-        "promptText": "Keep 100% exact skincare product shape and label spelling from the uploaded image unchanged. Authentic lifestyle photograph seated on pale speckled terrazzo countertop beside a folded white waffle hand towel and small glass tumbler, soft morning window light with gentle plant leaf shadows, clean editorial hydration feel, aspect ratio 4:5.",
-        "tool": "Gemini"
+        "label": "Minimalist Bathroom Vanity Morning Shadow Shot",
+        "useCase": "Best for Gemini",
+        "prompt": "Keep 100% exact skincare product shape and label spelling from the uploaded image unchanged. Authentic lifestyle photograph seated on pale speckled terrazzo countertop beside a folded white waffle hand towel and small glass tumbler, soft morning window light with gentle plant leaf shadows, clean editorial hydration feel, aspect ratio 4:5."
       },
       {
-        "title": "Ingredient Flat-Lay (Vitamin C / Aloe / Niacinamide)",
-        "promptText": "Preserve exact product packaging and label typography strictly from reference. Overhead editorial flat-lay on smooth matte off-white stone surface with a clean smear of translucent gel serum texture beside the bottle and minimal fresh green botanical leaf, crisp soft window daylight, realistic drop shadows, aspect ratio 1:1.",
-        "tool": "ChatGPT"
+        "label": "Ingredient Flat-Lay (Vitamin C / Aloe / Niacinamide)",
+        "useCase": "Best for ChatGPT",
+        "prompt": "Preserve exact product packaging and label typography strictly from reference. Overhead editorial flat-lay on smooth matte off-white stone surface with a clean smear of translucent gel serum texture beside the bottle and minimal fresh green botanical leaf, crisp soft window daylight, realistic drop shadows, aspect ratio 1:1."
       }
     ],
     "expertTips": [
@@ -848,19 +848,19 @@
     ],
     "promptVariations": [
       {
-        "title": "Ghost-Mannequin Pure White Amazon/Myntra Packshot",
-        "promptText": "Transform the uploaded garment photo into a clean invisible ghost-mannequin front catalog shot centered on a pure seamless white background (RGB 255,255,255). Preserve exact fabric print, color, neckline shape, sleeve stitching, and button alignment strictly unchanged. Crisp balanced studio softbox lighting, true natural drape, zero hangers, zero props, commercial apparel listing style, aspect ratio 3:4.",
-        "tool": "ChatGPT"
+        "label": "Ghost-Mannequin Pure White Amazon/Myntra Packshot",
+        "useCase": "Best for ChatGPT",
+        "prompt": "Transform the uploaded garment photo into a clean invisible ghost-mannequin front catalog shot centered on a pure seamless white background (RGB 255,255,255). Preserve exact fabric print, color, neckline shape, sleeve stitching, and button alignment strictly unchanged. Crisp balanced studio softbox lighting, true natural drape, zero hangers, zero props, commercial apparel listing style, aspect ratio 3:4."
       },
       {
-        "title": "Wooden Hanger Sunlit Boutique Wall Shot",
-        "promptText": "Keep 100% exact garment color, embroidery, and pattern from the uploaded reference photo unchanged. Realistic editorial boutique photograph of the garment hanging neatly on a warm matte walnut wooden hanger against a softly textured cream plaster wall, gentle afternoon diagonal window shadow, crisp fabric texture, zero text, aspect ratio 4:5.",
-        "tool": "Gemini"
+        "label": "Wooden Hanger Sunlit Boutique Wall Shot",
+        "useCase": "Best for Gemini",
+        "prompt": "Keep 100% exact garment color, embroidery, and pattern from the uploaded reference photo unchanged. Realistic editorial boutique photograph of the garment hanging neatly on a warm matte walnut wooden hanger against a softly textured cream plaster wall, gentle afternoon diagonal window shadow, crisp fabric texture, zero text, aspect ratio 4:5."
       },
       {
-        "title": "Indian Cotton Kurti Festive Flat-Lay (Meesho / Instagram)",
-        "promptText": "Preserve exact embroidery motif, neckline, and fabric dye color of the uploaded kurti. Top-down clean lifestyle flat-lay neatly styled on pale beige raw linen with a pair of small oxidized silver jhumkas and folded cotton dupatta tucked cleanly alongside, soft natural morning daylight, sharp thread texture, aspect ratio 4:5.",
-        "tool": "Gemini"
+        "label": "Indian Cotton Kurti Festive Flat-Lay (Meesho / Instagram)",
+        "useCase": "Best for Gemini",
+        "prompt": "Preserve exact embroidery motif, neckline, and fabric dye color of the uploaded kurti. Top-down clean lifestyle flat-lay neatly styled on pale beige raw linen with a pair of small oxidized silver jhumkas and folded cotton dupatta tucked cleanly alongside, soft natural morning daylight, sharp thread texture, aspect ratio 4:5."
       }
     ],
     "expertTips": [

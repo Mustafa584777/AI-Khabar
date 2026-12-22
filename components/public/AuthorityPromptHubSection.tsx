@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -25,6 +25,15 @@ interface AuthorityPromptHubSectionProps {
   faqs?: PromptFaqItem[];
   relatedLinks?: PromptRelatedLink[];
   onNavigate?: () => void;
+  onOpenLink?: (href: string, label: string, e: React.MouseEvent<HTMLAnchorElement>) => void;
+  onCopySuccess?: (label: string) => void;
+}
+
+interface NormalizedVariation {
+  label: string;
+  useCase: string;
+  aspectRatio: string;
+  prompt: string;
 }
 
 export function AuthorityPromptHubSection({
@@ -35,22 +44,87 @@ export function AuthorityPromptHubSection({
   faqs,
   relatedLinks,
   onNavigate,
+  onOpenLink,
+  onCopySuccess,
 }: AuthorityPromptHubSectionProps) {
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
 
-  const hasVariations = Array.isArray(promptVariations) && promptVariations.length > 0;
+  const normalizedVariations = useMemo<NormalizedVariation[]>(() => {
+    if (!Array.isArray(promptVariations)) return [];
+    return promptVariations
+      .map((item, idx) => {
+        if (!item || typeof item !== 'object') return null;
+        const prompt = (
+          typeof item.prompt === 'string' && item.prompt.trim()
+            ? item.prompt
+            : typeof item.promptText === 'string'
+              ? item.promptText
+              : ''
+        ).trim();
+        if (!prompt) return null;
+        const label = (
+          typeof item.label === 'string' && item.label.trim()
+            ? item.label
+            : typeof item.title === 'string' && item.title.trim()
+              ? item.title
+              : `Variation ${idx + 1}`
+        ).trim();
+        const useCase = (
+          typeof item.useCase === 'string' && item.useCase.trim()
+            ? item.useCase
+            : typeof item.tool === 'string' && item.tool.trim()
+              ? `Best for ${item.tool.trim()}`
+              : ''
+        ).trim();
+        const aspectRatio =
+          typeof item.aspectRatio === 'string' ? item.aspectRatio.trim() : '';
+        return { label, useCase, aspectRatio, prompt };
+      })
+      .filter((entry): entry is NormalizedVariation => entry !== null);
+  }, [promptVariations]);
+
+  const hasVariations = normalizedVariations.length > 0;
   const hasTips = Array.isArray(expertTips) && expertTips.length > 0;
   const hasFaqs = Array.isArray(faqs) && faqs.length > 0;
   const hasLinks = Array.isArray(relatedLinks) && relatedLinks.length > 0;
 
   if (!hasVariations && !hasTips && !hasFaqs && !hasLinks) return null;
 
-  const handleCopyVariation = async (text: string, idx: number) => {
+  const handleCopyVariation = async (text: string, label: string, idx: number) => {
+    const cleanText = text.trim();
+    if (!cleanText) return;
+    let copied = false;
     try {
-      await navigator.clipboard.writeText(text);
+      if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(cleanText);
+        copied = true;
+      }
+    } catch {
+      copied = false;
+    }
+
+    if (!copied && typeof document !== 'undefined') {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = cleanText;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        copied = document.execCommand('copy');
+        document.body.removeChild(textarea);
+      } catch {
+        copied = false;
+      }
+    }
+
+    if (copied) {
       setCopiedIdx(idx);
+      onCopySuccess?.(label);
       setTimeout(() => setCopiedIdx(null), 2000);
-    } catch {}
+    }
   };
 
   return (
@@ -60,10 +134,10 @@ export function AuthorityPromptHubSection({
         <div className="space-y-2.5">
           <h2 className="text-sm font-extrabold text-neutral-900 dark:text-white flex items-center gap-2">
             <Layers className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-            <span>More Copy-Paste Variations ({promptVariations!.length})</span>
+            <span>More Copy-Paste Variations ({normalizedVariations.length})</span>
           </h2>
           <div className="space-y-2.5">
-            {promptVariations!.map((item, idx) => (
+            {normalizedVariations.map((item, idx) => (
               <div
                 key={`${item.label}-${idx}`}
                 className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/80 dark:bg-neutral-800/40 p-3.5 space-y-2"
@@ -83,7 +157,7 @@ export function AuthorityPromptHubSection({
                   </div>
                   <button
                     type="button"
-                    onClick={() => handleCopyVariation(item.prompt, idx)}
+                    onClick={() => handleCopyVariation(item.prompt, item.label, idx)}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-[11px] font-bold hover:opacity-90 transition-opacity cursor-pointer shrink-0"
                   >
                     {copiedIdx === idx ? (
@@ -160,7 +234,14 @@ export function AuthorityPromptHubSection({
               <Link
                 key={`${link.href}-${idx}`}
                 href={link.href}
-                onClick={() => onNavigate?.()}
+                data-in-memory-link="true"
+                onClick={(e) => {
+                  if (onOpenLink) {
+                    onOpenLink(link.href, link.label, e);
+                  } else {
+                    onNavigate?.();
+                  }
+                }}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 hover:border-blue-500/60 text-xs font-semibold text-neutral-800 dark:text-neutral-200 transition-colors"
               >
                 <span>{link.label}</span>

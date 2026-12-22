@@ -209,8 +209,8 @@ const LoadingOverlayInner = () => {
         ) {
           return;
         }
-        // Prompt cards open an instant in-memory modal rather than triggering a full route fetch
-        if (anchor.closest('article[id^="prompt-pin-"]')) {
+        // Prompt cards & in-modal related prompt links swap instantly in memory rather than triggering a full route fetch
+        if (anchor.closest('article[id^="prompt-pin-"]') || anchor.hasAttribute('data-in-memory-link')) {
           return;
         }
         const href = anchor.getAttribute('href') || '';

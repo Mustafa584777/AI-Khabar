@@ -59,6 +59,45 @@ export function deriveDeterministicEngagement(id: string, seedHint?: string) {
   };
 }
 
+export function normalizePromptVariations(rawList: unknown) {
+  if (!Array.isArray(rawList)) return [];
+  return rawList
+    .map((item) => {
+      if (!item || typeof item !== 'object') return null;
+      const obj = item as Record<string, unknown>;
+      const label =
+        typeof obj.label === 'string' && obj.label.trim()
+          ? obj.label.trim()
+          : typeof obj.title === 'string' && obj.title.trim()
+            ? obj.title.trim()
+            : 'Prompt Variation';
+      const prompt =
+        typeof obj.prompt === 'string' && obj.prompt.trim()
+          ? obj.prompt.trim()
+          : typeof obj.promptText === 'string' && obj.promptText.trim()
+            ? obj.promptText.trim()
+            : '';
+      if (!prompt) return null;
+      const useCase =
+        typeof obj.useCase === 'string' && obj.useCase.trim()
+          ? obj.useCase.trim()
+          : typeof obj.tool === 'string' && obj.tool.trim()
+            ? `Best for ${obj.tool.trim()}`
+            : '';
+      const aspectRatio =
+        typeof obj.aspectRatio === 'string' && obj.aspectRatio.trim()
+          ? obj.aspectRatio.trim()
+          : '';
+      return {
+        label,
+        ...(useCase ? { useCase } : {}),
+        ...(aspectRatio ? { aspectRatio } : {}),
+        prompt,
+      };
+    })
+    .filter((entry): entry is NonNullable<typeof entry> => entry !== null);
+}
+
 export function hydrateCompactPost(raw: any): PromptPost {
   const source = raw && typeof raw === 'object' ? raw : {};
   const derivedIso = deriveIsoTimestampFromPost(source);
@@ -136,9 +175,10 @@ export function hydrateCompactPost(raw: any): PromptPost {
           ),
         }
       : {}),
-    ...(Array.isArray(source.promptVariations) && source.promptVariations.length > 0
-      ? { promptVariations: source.promptVariations }
-      : {}),
+    ...(() => {
+      const normalizedVariations = normalizePromptVariations(source.promptVariations);
+      return normalizedVariations.length > 0 ? { promptVariations: normalizedVariations } : {};
+    })(),
     ...(Array.isArray(source.expertTips) && source.expertTips.length > 0
       ? { expertTips: source.expertTips }
       : {}),

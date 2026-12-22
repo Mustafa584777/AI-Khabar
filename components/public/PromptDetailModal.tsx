@@ -45,6 +45,7 @@ import {
   startRouteNavigation,
   pushPromptHistoryState,
   isNonPromptRoute,
+  normalizeRoutePath,
   SHALLOW_POPSTATE_EVENT,
 } from '@/lib/navigation';
 import { PersonalizationEngine } from '@/lib/personalization';
@@ -1330,7 +1331,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
     }
   };
 
-  const handleSelectPin = (pin: PromptPost) => {
+  const handleSelectPin = useCallback((pin: PromptPost) => {
     PersonalizationEngine.recordView(pin);
     prepareMoreToExploreCard(pin);
     setIsDirectClosed(false);
@@ -1342,7 +1343,94 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
     pushPromptHistoryState(pin.id, pinSlug);
     setSelectedPost(pin);
     setDisplayedCount(INITIAL_RECOMMENDED_COUNT);
-  };
+  }, [setSelectedPost]);
+
+  const handleOpenRelatedLink = useCallback(
+    (href: string, label: string, e: React.MouseEvent<HTMLAnchorElement>) => {
+      if (!href) return;
+      // Preserve native new-tab / modified click behavior
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+        return;
+      }
+      if (typeof window === 'undefined') return;
+
+      // Let external URLs behave normally
+      try {
+        const parsed = new URL(href, window.location.origin);
+        if (parsed.origin !== window.location.origin) {
+          return;
+        }
+      } catch {
+        return;
+      }
+
+      const cleanPath = normalizeRoutePath(href);
+      e.preventDefault();
+      e.stopPropagation();
+
+      if (cleanPath === '/') {
+        closeModal();
+        return;
+      }
+
+      // Non-prompt hub / tool routes (e.g. /prompt-editor, /ai-product-photography-prompts)
+      if (isNonPromptRoute(cleanPath)) {
+        const rawState = window.history.state as Record<string, unknown> | null;
+        const isShallowModal = Boolean(rawState?.isShallowModal);
+        startRouteNavigation(href, label ? `Opening ${label}...` : 'Loading page...');
+        if (isShallowModal) {
+          window.location.assign(href);
+          return;
+        }
+        const beforePath = window.location.pathname;
+        router.push(href);
+        window.setTimeout(() => {
+          if (window.location.pathname === beforePath) {
+            window.location.assign(href);
+          }
+        }, 1600);
+        return;
+      }
+
+      // Prompt slug link: swap instantly inside modal without ever flashing or routing to homepage
+      const rawSlug = cleanPath.replace(/^\/+/, '').split('/')[0];
+      if (!rawSlug) return;
+
+      const currentPosts = postsRef.current;
+      const currentInline = inlinePostRef.current;
+      const matched =
+        findPostBySlugOrId(currentPosts, rawSlug) ||
+        (currentInline ? findPostBySlugOrId([currentInline], rawSlug) : undefined);
+
+      if (matched) {
+        handleSelectPin(matched);
+        return;
+      }
+
+      showToast('Opening prompt...');
+      void ensureFullCatalogLoaded()
+        .then((catalog) => {
+          const cdnMatch = findPostBySlugOrId(catalog, rawSlug);
+          if (cdnMatch) {
+            handleSelectPin(cdnMatch);
+            return;
+          }
+          return fetch(`/api/posts/${encodeURIComponent(rawSlug)}`)
+            .then((res) => (res.ok ? res.json() : Promise.reject(res)))
+            .then((data) => {
+              if (data.success && data.post) {
+                handleSelectPin(data.post);
+                return;
+              }
+              window.location.assign(href);
+            });
+        })
+        .catch(() => {
+          window.location.assign(href);
+        });
+    },
+    [closeModal, ensureFullCatalogLoaded, handleSelectPin, router, showToast]
+  );
 
   const handleDeconstructImage = () => {
     if (!selectedPost) return;
@@ -2307,10 +2395,8 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
                         expertTips={selectedPost.expertTips}
                         faqs={selectedPost.faqs}
                         relatedLinks={selectedPost.relatedLinks}
-                        onNavigate={() => {
-                          setIsDirectClosed(true);
-                          setSelectedPost(null);
-                        }}
+                        onOpenLink={handleOpenRelatedLink}
+                        onCopySuccess={() => showToast('Variation prompt copied!')}
                       />
                     </div>
                   );
