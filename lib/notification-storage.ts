@@ -3,6 +3,7 @@ import path from 'path';
 import { PushNotificationItem, PushSubscriber } from '@/types/notification';
 import { db as firestoreDb, isFirebaseConfigured } from './firebase-db';
 import { doc, getDoc, setDoc } from 'firebase/firestore/lite';
+import { sanitizeNotifications } from './notifications-sanitizer';
 
 const DATA_DIR = path.join(process.cwd(), 'data');
 const SUBSCRIBERS_FILE = path.join(DATA_DIR, 'subscribers.json');
@@ -172,7 +173,8 @@ export const NotificationServerStore = {
         console.warn('Firestore getNotifications fallback error:', e);
       }
     }
-    return Array.isArray(local) ? local : [];
+    const { items } = sanitizeNotifications(Array.isArray(local) ? local : []);
+    return items;
   },
 
   syncFromFirestore: async (): Promise<{ count: number; items: PushNotificationItem[] }> => {
@@ -193,10 +195,11 @@ export const NotificationServerStore = {
       const existingIds = new Set(items.map((i) => i.id));
       const extraLocal = current.filter((c) => !existingIds.has(c.id));
       const merged = [...items, ...extraLocal];
-      writeJson(NOTIFICATIONS_FILE, merged);
-      return { count: merged.length, items: merged };
+      const sanitized = sanitizeNotifications(merged).items;
+      writeJson(NOTIFICATIONS_FILE, sanitized);
+      return { count: sanitized.length, items: sanitized };
     }
-    const current = readJson<PushNotificationItem[]>(NOTIFICATIONS_FILE, []);
+    const current = sanitizeNotifications(readJson<PushNotificationItem[]>(NOTIFICATIONS_FILE, [])).items;
     return { count: current.length, items: current };
   },
 

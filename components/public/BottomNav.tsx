@@ -21,6 +21,7 @@ export const BottomNav = ({ onSearchClick }: BottomNavProps) => {
     setIsSearchModalOpen,
     setIsBookmarksDrawerOpen,
     setIsNotificationsModalOpen,
+    setIsUserAuthModalOpen,
     setSelectedPost,
   } = useApp();
 
@@ -46,6 +47,7 @@ export const BottomNav = ({ onSearchClick }: BottomNavProps) => {
     setIsBookmarksDrawerOpen(false);
     setIsSearchModalOpen(false);
     setIsNotificationsModalOpen(false);
+    setIsUserAuthModalOpen(false);
   };
 
   const warmRoute = (path: string) => {
@@ -63,12 +65,38 @@ export const BottomNav = ({ onSearchClick }: BottomNavProps) => {
     e.preventDefault();
     closeAllOverlays();
 
-    if (pathname === targetPath) {
+    const currentBrowserPath =
+      typeof window !== 'undefined' ? window.location.pathname : pathname;
+
+    if (pathname === targetPath && currentBrowserPath === targetPath) {
       if (targetPath === '/') {
         setSelectedSort('random');
         setSearchQuery('');
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    if (typeof window !== 'undefined') {
+      const startPath = window.location.pathname;
+      const isShallow = Boolean(
+        window.history.state &&
+          typeof window.history.state === 'object' &&
+          (window.history.state as Record<string, unknown>).isShallowModal
+      );
+
+      if (isShallow && targetPath !== '/') {
+        window.location.assign(targetPath);
+        return;
+      }
+
+      router.push(targetPath);
+
+      window.setTimeout(() => {
+        if (window.location.pathname === startPath && window.location.pathname !== targetPath) {
+          window.location.assign(targetPath);
+        }
+      }, 1600);
       return;
     }
 
@@ -125,7 +153,6 @@ export const BottomNav = ({ onSearchClick }: BottomNavProps) => {
       {/* 3. Create (+) Button */}
       <a
         href="/create"
-        onTouchStart={() => warmRoute('/create')}
         onMouseEnter={() => warmRoute('/create')}
         onClick={(e) => handleNav(e, 'studio-tool', '/create')}
         className={`flex flex-col items-center justify-center p-1.5 transition-all duration-200 cursor-pointer active:scale-95 ${

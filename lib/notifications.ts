@@ -1,6 +1,11 @@
 import { PushNotificationItem, NotificationPreferences, PushSubscriber } from '@/types/notification';
 import { INITIAL_NOTIFICATIONS } from '@/lib/initial-feed';
 import { VAPID_PUBLIC_KEY, urlB64ToUint8Array } from '@/lib/push-config';
+import {
+  sanitizeNotificationImageUrl,
+  sanitizeNotificationItem,
+  sanitizeNotifications,
+} from '@/lib/notifications-sanitizer';
 
 const STORAGE_KEY_NOTIFICATIONS = 'promptcms_push_notifications';
 const STORAGE_KEY_PREFERENCES = 'promptcms_push_preferences';
@@ -184,7 +189,10 @@ export const NotificationService = {
 
       const iconPath = '/logo.png';
       const badgePath = '/logo.png';
-      const displayImage = item.imageUrl || item.collageImages?.[0] || '/logo.png';
+      const displayImage =
+        sanitizeNotificationImageUrl(item.imageUrl) ||
+        sanitizeNotificationImageUrl(item.collageImages?.[0]) ||
+        '/logo.png';
 
       let shown = false;
 
@@ -249,7 +257,8 @@ export const NotificationService = {
   },
 
   // Handle incoming real notification from server or BroadcastChannel
-  handleIncomingRealNotification: async (item: PushNotificationItem) => {
+  handleIncomingRealNotification: async (rawItem: PushNotificationItem) => {
+    const item = sanitizeNotificationItem(rawItem).item;
     const list = NotificationService.getNotifications();
     if (list.some((n) => n.id === item.id)) return; // Already have it
 
@@ -303,27 +312,29 @@ export const NotificationService = {
 
   // Get notifications from local storage and merge with static notifications.json seeds
   getNotifications: (): PushNotificationItem[] => {
-    if (typeof window === 'undefined') return SEED_NOTIFICATIONS;
+    const seedSanitized = sanitizeNotifications(SEED_NOTIFICATIONS).items;
+    if (typeof window === 'undefined') return seedSanitized;
     try {
       const stored = localStorage.getItem(STORAGE_KEY_NOTIFICATIONS);
       if (stored) {
         const parsed = JSON.parse(stored);
         if (Array.isArray(parsed) && parsed.length > 0) {
+          const { items: cleanedStored, changed: didClean } = sanitizeNotifications(parsed);
           // Merge any newly deployed notifications from notifications.json
-          const storedIds = new Set(parsed.map((item: PushNotificationItem) => item.id));
-          const missingSeeds = SEED_NOTIFICATIONS.filter((seed) => !storedIds.has(seed.id));
-          if (missingSeeds.length > 0) {
-            const merged = [...missingSeeds, ...parsed];
+          const storedIds = new Set(cleanedStored.map((item: PushNotificationItem) => item.id));
+          const missingSeeds = seedSanitized.filter((seed) => !storedIds.has(seed.id));
+          if (missingSeeds.length > 0 || didClean) {
+            const merged = [...missingSeeds, ...cleanedStored];
             localStorage.setItem(STORAGE_KEY_NOTIFICATIONS, JSON.stringify(merged));
             return merged;
           }
-          return parsed;
+          return cleanedStored;
         }
       }
     } catch (e) {
       console.error('Error loading notifications:', e);
     }
-    return SEED_NOTIFICATIONS;
+    return seedSanitized;
   },
 
   // Save notifications

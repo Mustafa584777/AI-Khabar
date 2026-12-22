@@ -84,7 +84,18 @@ export const UserAuthModal = () => {
       return 'The Google sign-in popup was blocked by your browser. Tap "Sign in with Google Redirect" below to sign in directly without popups.';
     }
     if (code === 'auth/unauthorized-domain' || rawMsg.includes('unauthorized-domain')) {
-      return 'Domain authorization required: "eenaprompt.com" is not yet added to Firebase Console > Authentication > Settings > Authorized domains. Please add it to enable Google Sign-In on this domain, or sign in using Email & Password below.';
+      const currentHost =
+        typeof window !== 'undefined' && window.location.hostname
+          ? window.location.hostname
+          : 'zeenaprompt.com';
+      return `Domain authorization required: "${currentHost}" is not yet added to Firebase Console > Authentication > Settings > Authorized domains. Please add "${currentHost}" (and "www.${currentHost.replace(/^www\./, '')}") to enable Google Sign-In on this domain, or sign in using Email & Password below.`;
+    }
+    if (code === 'auth/unauthorized-continue-uri' || rawMsg.includes('unauthorized-continue-uri')) {
+      const currentHost =
+        typeof window !== 'undefined' && window.location.hostname
+          ? window.location.hostname
+          : 'zeenaprompt.com';
+      return `Email verification redirect domain "${currentHost}" is not yet authorized in Firebase Console > Authentication > Settings > Authorized domains.`;
     }
     if (code === 'auth/email-already-in-use' || rawMsg.includes('email-already-in-use')) {
       return 'This email is already registered. Please enter your password to sign in.';
@@ -202,6 +213,14 @@ export const UserAuthModal = () => {
         });
     }
   }, [showToast, setIsUserAuthModalOpen]);
+
+  // Clear stale error banners when modal closes
+  useEffect(() => {
+    if (!isUserAuthModalOpen) {
+      setErrorMessage(null);
+      setShowRedirectOption(false);
+    }
+  }, [isUserAuthModalOpen]);
 
   if (!isUserAuthModalOpen) return null;
 
@@ -463,15 +482,21 @@ export const UserAuthModal = () => {
 
     const cleanEmail = email.trim().toLowerCase();
     if (!cleanEmail || !cleanEmail.includes('@')) {
-      showToast('Please enter a valid email address');
+      const msg = 'Please enter a valid email address.';
+      setErrorMessage(msg);
+      showToast(msg);
       return;
     }
     if (mode === 'signup' && !isValidEmail(cleanEmail)) {
-      showToast('Please enter a valid, real email address. Temporary, test, or fake emails are not allowed.');
+      const msg = 'Please enter a valid, real email address. Temporary, test, or fake emails are not allowed.';
+      setErrorMessage(msg);
+      showToast(msg);
       return;
     }
     if (!password || password.length < 6) {
-      showToast('Password must be at least 6 characters');
+      const msg = 'Password must be at least 6 characters.';
+      setErrorMessage(msg);
+      showToast(msg);
       return;
     }
 

@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { PushNotificationItem } from '@/types/notification';
 import { NotificationService } from '@/lib/notifications';
+import { sanitizeNotificationImageUrl } from '@/lib/notifications-sanitizer';
 import { getOptimizedImageUrl } from '@/lib/utils';
 import { startRouteNavigation } from '@/lib/navigation';
 import { Bell, ChevronUp, ChevronDown, ExternalLink, Sparkles, Check, ArrowRight } from 'lucide-react';
@@ -25,6 +26,7 @@ export const PinterestNotificationCard: React.FC<PinterestNotificationCardProps>
 }) => {
   const router = useRouter();
   const [isExpanded, setIsExpanded] = React.useState(true);
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   const handleClick = (e: React.MouseEvent) => {
     // Prevent if clicking an action button directly
@@ -59,12 +61,15 @@ export const PinterestNotificationCard: React.FC<PinterestNotificationCardProps>
     router.push(url);
   };
 
-  // Determine images to show in the 4-card strip
-  const images = notification.collageImages && notification.collageImages.length > 0
+  // Determine valid sanitized images to show in the collage strip
+  const rawImages = notification.collageImages && notification.collageImages.length > 0
     ? notification.collageImages.slice(0, 4)
     : notification.imageUrl
     ? [notification.imageUrl]
     : [];
+  const images = rawImages
+    .map((u) => sanitizeNotificationImageUrl(u))
+    .filter((u): u is string => Boolean(u) && !failedImages[u]);
 
   const [timeAgo, setTimeAgo] = useState('recently');
 
@@ -156,12 +161,20 @@ export const PinterestNotificationCard: React.FC<PinterestNotificationCardProps>
       {/* Expanded Content: Visual Collage Strip & Actions */}
       {isExpanded && (
         <div className="mt-3 space-y-3">
-          {/* Visual Cards Strip: Exactly 4 rounded vertical columns (Pinterest style) */}
+          {/* Visual Cards Strip: adaptive rounded vertical columns (hides any failed tiles cleanly) */}
           {images.length > 1 ? (
-            <div className="grid grid-cols-4 gap-1.5 sm:gap-2.5 rounded-2xl overflow-hidden aspect-[16/9] sm:aspect-[20/9]">
+            <div
+              className={`grid ${
+                images.length === 2
+                  ? 'grid-cols-2'
+                  : images.length === 3
+                  ? 'grid-cols-3'
+                  : 'grid-cols-4'
+              } gap-1.5 sm:gap-2.5 rounded-2xl overflow-hidden aspect-[16/9] sm:aspect-[20/9]`}
+            >
               {images.map((img, idx) => (
                 <div
-                  key={idx}
+                  key={img}
                   onClick={(e) => {
                     e.stopPropagation();
                     NotificationService.recordNotificationClick(notification.id);
@@ -187,9 +200,17 @@ export const PinterestNotificationCard: React.FC<PinterestNotificationCardProps>
                     referrerPolicy="no-referrer"
                     loading="lazy"
                     onError={(e) => {
-                      if (img && e.currentTarget.src !== img) {
+                      if (
+                        img &&
+                        !img.includes('res.cloudinary.com/') &&
+                        e.currentTarget.src !== img &&
+                        !e.currentTarget.dataset.retried
+                      ) {
+                        e.currentTarget.dataset.retried = '1';
                         e.currentTarget.src = img;
+                        return;
                       }
+                      setFailedImages((prev) => ({ ...prev, [img]: true }));
                     }}
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover/img:bg-black/10 transition-colors" />
@@ -205,9 +226,18 @@ export const PinterestNotificationCard: React.FC<PinterestNotificationCardProps>
                 referrerPolicy="no-referrer"
                 loading="lazy"
                 onError={(e) => {
-                  if (images[0] && e.currentTarget.src !== images[0]) {
-                    e.currentTarget.src = images[0];
+                  const targetUrl = images[0];
+                  if (
+                    targetUrl &&
+                    !targetUrl.includes('res.cloudinary.com/') &&
+                    e.currentTarget.src !== targetUrl &&
+                    !e.currentTarget.dataset.retried
+                  ) {
+                    e.currentTarget.dataset.retried = '1';
+                    e.currentTarget.src = targetUrl;
+                    return;
                   }
+                  setFailedImages((prev) => ({ ...prev, [targetUrl]: true }));
                 }}
               />
             </div>

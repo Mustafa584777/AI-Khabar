@@ -1,22 +1,22 @@
 [
   {
     "id": "notif-1794049367750-ottp",
-    "title": "🔥 New: Glitch-Core Archive Portrait Prompt",
+    "title": "🔥 New: Digital Pop Art Glitch Portrait Prompt",
     "subtitle": "Trending in Digital Art & Creative Portraiture",
-    "body": "Both for girls and boys\nTry in ChatGPT only 👇 \n\nCreate an ultra-realistic black-and-white distressed editorial portrait poster using the uploaded user photo.",
+    "body": "Both for girls and boys — Try in ChatGPT or Gemini. Create an ultra-realistic distressed editorial glitch portrait poster using your uploaded photo.",
     "category": "Digital Art & Creative Portraiture",
-    "imageUrl": "https://res.cloudinary.com/idbpgaqz/image/upload/v1793970417/prompts/prompt-1793970406067.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@03276485ae3fef9701d0ac2591e972e42132a04d/prompts/digital-pop-art-portrait-with-glitch-ui-elements.webp",
     "collageImages": [
-      "https://res.cloudinary.com/idbpgaqz/image/upload/v1793970417/prompts/prompt-1793970406067.jpg",
-      "https://res.cloudinary.com/idbpgaqz/image/upload/v1793789121/prompts/prompt-1793789117792.jpg",
-      "https://res.cloudinary.com/idbpgaqz/image/upload/v1793341269/prompts/prompt-1793341266899.jpg",
-      "https://res.cloudinary.com/idbpgaqz/image/upload/v1793336679/prompts/prompt-1793336668786.jpg"
+      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@03276485ae3fef9701d0ac2591e972e42132a04d/prompts/digital-pop-art-portrait-with-glitch-ui-elements.webp",
+      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@6e8ab6e6b022e5179173fec50936d65f4b30430c/prompts/ethereal-neon-glitch-portrait.webp",
+      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@5c795bfce738dae2f7b15ae9258ee4707574fd1c/prompts/digital-glitch-dispersion-portrait.webp",
+      "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@078d0e89b751ae9ab693f07a5901889e26bc8e21/prompts/glitch-motion-portraiture-high-fashion-editorial-photography.webp"
     ],
-    "url": "/glitch-core-archive-portrait-prompt",
+    "url": "/digital-pop-art-portrait-with-glitch-ui-elements",
     "actionButtons": [
       {
         "label": "Explore Prompt",
-        "url": "/glitch-core-archive-portrait-prompt"
+        "url": "/digital-pop-art-portrait-with-glitch-ui-elements"
       },
       {
         "label": "Studio Tool",

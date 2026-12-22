@@ -5,6 +5,7 @@ import React, { useState, useEffect } from 'react';
 import { useApp } from '@/context/AppContext';
 import { PushNotificationItem } from '@/types/notification';
 import { NotificationService } from '@/lib/notifications';
+import { sanitizeNotifications } from '@/lib/notifications-sanitizer';
 import { NotificationCard } from './NotificationCard';
 import { InterestSelectionModal } from './InterestSelectionModal';
 import {
@@ -42,8 +43,9 @@ export const NotificationsView: React.FC = () => {
       if (res.ok) {
         const data = await res.json();
         if (data.success && Array.isArray(data.notifications) && data.notifications.length > 0) {
-          setNotifications(data.notifications);
-          NotificationService.saveNotifications(data.notifications);
+          const cleaned = sanitizeNotifications(data.notifications).items;
+          setNotifications(cleaned);
+          NotificationService.saveNotifications(cleaned);
         }
       }
     } catch {

@@ -31,6 +31,7 @@ export const Header = () => {
     setSearchQuery,
     setIsSearchModalOpen,
     setIsNotificationsModalOpen,
+    setIsUserAuthModalOpen,
     setSelectedPost,
     isProUser,
     planTier,
@@ -58,6 +59,7 @@ export const Header = () => {
     setIsBookmarksDrawerOpen(false);
     setIsSearchModalOpen(false);
     setIsNotificationsModalOpen(false);
+    setIsUserAuthModalOpen(false);
   };
 
   const handleNav = (
@@ -69,13 +71,41 @@ export const Header = () => {
     e.preventDefault();
     closeAllOverlays();
 
-    if (pathname === targetPath) {
+    const currentBrowserPath =
+      typeof window !== 'undefined' ? window.location.pathname : pathname;
+
+    if (pathname === targetPath && currentBrowserPath === targetPath) {
       if (targetPath === '/') {
         setSelectedCategory('');
         setSelectedSort('random');
         setSearchQuery('');
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    if (typeof window !== 'undefined') {
+      const startPath = window.location.pathname;
+      const isShallow = Boolean(
+        window.history.state &&
+          typeof window.history.state === 'object' &&
+          (window.history.state as Record<string, unknown>).isShallowModal
+      );
+
+      // Avoid Next.js App Router stalling when navigating out of a shallow pushState modal URL
+      if (isShallow && targetPath !== '/') {
+        window.location.assign(targetPath);
+        return;
+      }
+
+      router.push(targetPath);
+
+      // Failsafe: if client navigation fails silently or stalls, force full navigation so the page always opens
+      window.setTimeout(() => {
+        if (window.location.pathname === startPath && window.location.pathname !== targetPath) {
+          window.location.assign(targetPath);
+        }
+      }, 1600);
       return;
     }
 
