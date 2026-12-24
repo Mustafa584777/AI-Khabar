@@ -35,7 +35,7 @@ export default function PrivacyPolicyPage() {
               Privacy Policy
             </h1>
             <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">
-              Effective Date: January 1, 2026 | Last Updated: March 2026
+              Effective Date: January 1, 2026 | Last Updated: December 24, 2026
             </p>
           </div>
 
@@ -60,7 +60,7 @@ export default function PrivacyPolicyPage() {
               <ul className="list-disc pl-5 space-y-1">
                 <li><strong>Voluntary Account Information:</strong> If you register or log in, we store your email address, display name, and your saved prompt bookmarks or AI generation history.</li>
                 <li><strong>Local Device Storage:</strong> We use browser localStorage to keep your taste preferences, theme (dark/light), and bookmarks synced across your visits.</li>
-                <li><strong>Analytics Data:</strong> We utilize Google Analytics (gtag.js) to monitor anonymous traffic trends, session duration, and page interactions. This data is aggregated and does not identify individuals.</li>
+                <li><strong>Analytics Data:</strong> We utilize Google Analytics (gtag.js) and Microsoft Clarity to monitor anonymous traffic trends, session duration, heatmaps, and page interactions so we can improve usability and content quality.</li>
               </ul>
             </section>
 
@@ -84,13 +84,33 @@ export default function PrivacyPolicyPage() {
                 4. Cookies & Web Beacons
               </h2>
               <p>
-                Like most modern websites, we use essential cookies and analytics tags to understand how users interact with our content. You may configure your browser settings to reject cookies, although certain personalized features (such as saved bookmarks) may rely on local browser storage.
+                Like most modern websites, we use essential cookies, first- and third-party cookies, and analytics tags (including Google Analytics and Microsoft Clarity) to understand how users interact with our content and to improve site performance. You may configure your browser settings to reject cookies, although certain personalized features (such as saved bookmarks) may rely on local browser storage.
               </p>
             </section>
 
             <section className="space-y-2">
               <h2 className="text-base sm:text-lg font-bold text-neutral-900 dark:text-white">
-                5. Third-Party Services & Links
+                5. Microsoft Clarity &amp; Behavioral Analytics
+              </h2>
+              <p>
+                We partner with <strong>Microsoft Clarity</strong> and Microsoft Advertising to capture how you use and interact with our website through behavioral metrics, heatmaps, and session replay to improve and market our products and services. Website usage data is captured using first- and third-party cookies and other tracking technologies to determine the popularity of products and services and online activity. Additionally, we use this information for site optimization, fraud/security purposes, and advertising.
+              </p>
+              <p>
+                For more information about how Microsoft collects and uses your data, visit the{' '}
+                <a
+                  href="https://privacy.microsoft.com/en-us/privacystatement"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#E60023] font-bold hover:underline"
+                >
+                  Microsoft Privacy Statement
+                </a>.
+              </p>
+            </section>
+
+            <section className="space-y-2">
+              <h2 className="text-base sm:text-lg font-bold text-neutral-900 dark:text-white">
+                6. Third-Party Services & Links
               </h2>
               <p>
                 Our website may include links to external websites, such as Midjourney, OpenAI ChatGPT, Flux, or Google AI. We do not exercise control over external third-party sites and encourage you to review their individual privacy statements.
@@ -99,7 +119,7 @@ export default function PrivacyPolicyPage() {
 
             <section className="space-y-2">
               <h2 className="text-base sm:text-lg font-bold text-neutral-900 dark:text-white">
-                6. Contacting Us
+                7. Contacting Us
               </h2>
               <p>
                 If you have questions regarding this Privacy Policy or wish to request data removal, please contact us via our{' '}

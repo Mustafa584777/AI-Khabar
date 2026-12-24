@@ -1,0 +1,10 @@
+Reason,Source,Validation,Pages
+Duplicate without user-selected canonical,Website,Failed,23
+Blocked by robots.txt,Website,Failed,23
+Page with redirect,Website,Failed,3
+Excluded by ‘noindex’ tag,Website,Not Started,230
+Alternate page with proper canonical tag,Website,Not Started,3
+Crawled - currently not indexed,Google systems,Not Started,10
+Server error (5xx),Website,N/A,0
+Not found (404),Website,N/A,0
+Discovered - currently not indexed,Google systems,Passed,0
