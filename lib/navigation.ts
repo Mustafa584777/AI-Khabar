@@ -13,6 +13,7 @@ export const NON_PROMPT_ROUTES = new Set([
   '/',
   '/about',
   '/admin',
+  '/aesthetic-exam-motivation-poster-prompts',
   '/affiliate-disclosure',
   '/ai-face-consistency-guide',
   '/ai-policy',

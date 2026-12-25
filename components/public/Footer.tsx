@@ -146,6 +146,11 @@ export const Footer = () => {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/aesthetic-exam-motivation-poster-prompts" prefetch={false} className="hover:text-[#E60023] dark:hover:text-white transition-colors text-xs font-medium">
+                    Exam Motivation Poster Prompts
+                  </Link>
+                </li>
+                <li>
                   <Link href="/free-gemini-watermark-remover-online" className="hover:text-[#E60023] dark:hover:text-white transition-colors text-xs font-medium">
                     Free Gemini Watermark Remover Online
                   </Link>
