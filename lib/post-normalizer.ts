@@ -158,11 +158,62 @@ export function hydrateCompactPost(raw: any): PromptPost {
       }
     : deriveDeterministicEngagement(source.id || source.slug || source.title || '', createdAt);
 
+  const isPack = source.postType === 'pack' && Array.isArray(source.packItems);
+  const normalizedPackItems = isPack
+    ? source.packItems
+        .map((item: any, idx: number) => {
+          if (!item || typeof item !== 'object') return null;
+          const id = typeof item.id === 'string' && item.id.trim() ? item.id.trim() : `item-${idx + 1}`;
+          const title = typeof item.title === 'string' && item.title.trim() ? item.title.trim() : `Prompt ${idx + 1}`;
+          const imageUrl = typeof item.imageUrl === 'string' ? item.imageUrl.trim() : '';
+          const imageAlt = typeof item.imageAlt === 'string' && item.imageAlt.trim() ? item.imageAlt.trim() : title;
+          const promptText = typeof item.promptText === 'string' ? item.promptText : '';
+          return {
+            id,
+            title,
+            imageUrl,
+            imageAlt,
+            ...(typeof item.caption === 'string' && item.caption.trim() ? { caption: item.caption.trim() } : {}),
+            ...(typeof item.tool === 'string' && item.tool.trim() ? { tool: item.tool.trim() } : {}),
+            ...(typeof item.group === 'string' && ['boys', 'girls', 'couple', 'all', 'general'].includes(item.group)
+              ? { group: item.group }
+              : {}),
+            ...(typeof item.aspectRatio === 'string' && item.aspectRatio.trim() ? { aspectRatio: item.aspectRatio.trim() } : {}),
+            promptText,
+            isFreePreview: Boolean(item.isFreePreview),
+            isLocked: Boolean(item.isLocked),
+            order: typeof item.order === 'number' && Number.isFinite(item.order) ? item.order : idx,
+          };
+        })
+        .filter((x: unknown): x is NonNullable<typeof x> => x !== null)
+    : undefined;
+
+  const normalizedPackPricing = isPack
+    ? {
+        accessType: source.packPricing?.accessType === 'paid' ? ('paid' as const) : ('free' as const),
+        ...(typeof source.packPricing?.priceInr === 'number' && Number.isFinite(source.packPricing.priceInr)
+          ? { priceInr: Math.max(0, Math.round(source.packPricing.priceInr)) }
+          : {}),
+        ...(typeof source.packPricing?.originalPriceInr === 'number' && Number.isFinite(source.packPricing.originalPriceInr)
+          ? { originalPriceInr: Math.max(0, Math.round(source.packPricing.originalPriceInr)) }
+          : {}),
+        includedInPro: source.packPricing?.includedInPro !== false,
+        allowPdfPrint: source.packPricing?.allowPdfPrint !== false,
+      }
+    : undefined;
+
   return {
     ...source,
     status,
     aiTool,
     mediaType: isVideo ? 'video' : 'image',
+    ...(isPack
+      ? {
+          postType: 'pack' as const,
+          packItems: normalizedPackItems,
+          packPricing: normalizedPackPricing,
+        }
+      : {}),
     ...(videoUrl ? { videoUrl } : {}),
     ...(videoFileName ? { videoFileName } : {}),
     preferredGender,

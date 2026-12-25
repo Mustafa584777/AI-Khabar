@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ServerStorage } from '@/lib/server-storage';
 import { getPromptSlug, getPromptMetaDescription, getOptimizedImageUrl, getOptimizedVideoUrl } from '@/lib/utils';
 import { isVideoPrompt } from '@/lib/post-visibility';
+import { isPackPost, sanitizePackForPublic } from '@/lib/pack-security';
 import { DirectPromptLoader } from '@/components/public/DirectPromptLoader';
 
 export const dynamic = 'force-dynamic';
@@ -182,17 +183,36 @@ export default async function SinglePromptDetailPage({ params }: PageProps) {
       }
     : null;
 
-  const imageSchema = resolvedImageUrl
+  const isPack = isPackPost(post);
+  const publicPost = sanitizePackForPublic(post);
+
+  const imageSchema = isPack
     ? {
         '@context': 'https://schema.org',
-        '@type': 'ImageObject',
-        contentUrl: resolvedImageUrl,
+        '@type': 'ImageGallery',
         name: post.title,
-        description: post.imageAlt || post.title,
-        caption: post.title,
-        representativeOfPage: !resolvedVideoUrl,
+        description: getPromptMetaDescription(post),
+        url: pageUrl,
+        image: resolvedImageUrl || post.imageUrl || undefined,
+        hasPart: (post.packItems || []).map((item) => ({
+          '@type': 'ImageObject',
+          name: item.title,
+          description: item.imageAlt || item.caption || item.title,
+          contentUrl: item.imageUrl ? getOptimizedImageUrl(item.imageUrl, 1200) : resolvedImageUrl,
+          caption: item.caption || item.title,
+        })),
       }
-    : null;
+    : resolvedImageUrl
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'ImageObject',
+          contentUrl: resolvedImageUrl,
+          name: post.title,
+          description: post.imageAlt || post.title,
+          caption: post.title,
+          representativeOfPage: !resolvedVideoUrl,
+        }
+      : null;
 
   const videoSchema = resolvedVideoUrl
     ? {
@@ -250,7 +270,7 @@ export default async function SinglePromptDetailPage({ params }: PageProps) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
       )}
-      <DirectPromptLoader id={id} initialPost={post} />
+      <DirectPromptLoader id={id} initialPost={publicPost} />
     </>
   );
 }

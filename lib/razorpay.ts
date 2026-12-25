@@ -47,6 +47,9 @@ export interface CheckoutOptions {
     message: string;
     isQueued?: boolean;
     queuedPlan?: any;
+    isPackUnlock?: boolean;
+    packId?: string;
+    unlockedPackIds?: string[];
     userSyncData?: any;
   }) => void;
   onFailure?: (error: { message: string; details?: any }) => void;
@@ -176,6 +179,7 @@ export async function startRazorpayCheckout(options: CheckoutOptions): Promise<v
               planTier: notes?.planTier || notes?.tier_or_pack || 'pro',
               billingCycle: notes?.billingCycle || 'yearly',
               checkoutType: notes?.type,
+              packId: notes?.packId,
               creditsToAdd: notes?.creditsToAdd ? Number(notes?.creditsToAdd) : undefined,
               planName: notes?.plan || notes?.item,
             }),

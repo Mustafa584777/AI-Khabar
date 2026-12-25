@@ -7,6 +7,7 @@ import fs from 'fs';
 import path from 'path';
 import type { PromptPost } from '@/types/prompt';
 import { isVideoPrompt } from '@/lib/post-visibility';
+import { sanitizePostsForPublic } from '@/lib/pack-security';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -68,8 +69,10 @@ export async function GET(req: NextRequest) {
       );
     }
 
+    const responsePosts = forceFreshJson ? posts : sanitizePostsForPublic(posts);
+
     return NextResponse.json(
-      { success: true, posts },
+      { success: true, posts: responsePosts },
       {
         headers: {
           'Cache-Control':

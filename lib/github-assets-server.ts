@@ -1174,6 +1174,9 @@ export async function pushPostsJsonToGitHub(
   error?: string;
 }> {
   const { allPosts, initialFeed } = buildCleanPostsPayload(rawPosts);
+  const { sanitizePostsForPublic } = await import('./pack-security');
+  const sanitizedInitialFeed = sanitizePostsForPublic(initialFeed);
+
   const filesToPush: Array<{ path: string; content: string }> = [
     {
       path: 'data/posts.json',
@@ -1182,7 +1185,7 @@ export async function pushPostsJsonToGitHub(
     {
       path: 'data/initial-feed.json',
       content: JSON.stringify(
-        compactPostsForJson(initialFeed, { omitPublishedStatus: true }),
+        compactPostsForJson(sanitizedInitialFeed, { omitPublishedStatus: true }),
         null,
         2
       ),
@@ -1255,9 +1258,11 @@ export async function pushPublicCdnBundleToAssetsRepo(
     };
   }
 
+  const { sanitizePostsForPublic } = await import('./pack-security');
   const { allPosts, initialFeed } = buildCleanPostsPayload(rawPosts);
-  // Strictly expose ONLY published prompts on the public CDN
-  const publishedPosts = allPosts.filter((p) => p.status === 'published');
+  // Strictly expose ONLY published prompts on the public CDN (with locked pack prompts stripped)
+  const publishedPosts = sanitizePostsForPublic(allPosts.filter((p) => p.status === 'published'));
+  const sanitizedInitialFeed = sanitizePostsForPublic(initialFeed);
 
   const filesToPush: Array<{ path: string; content: string }> = [
     {
@@ -1266,7 +1271,7 @@ export async function pushPublicCdnBundleToAssetsRepo(
     },
     {
       path: 'data/initial-feed.json',
-      content: JSON.stringify(compactPostsForJson(initialFeed, { omitPublishedStatus: true })),
+      content: JSON.stringify(compactPostsForJson(sanitizedInitialFeed, { omitPublishedStatus: true })),
     },
   ];
 

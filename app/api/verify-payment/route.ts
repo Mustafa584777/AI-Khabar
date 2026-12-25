@@ -32,6 +32,7 @@ export async function POST(req: NextRequest) {
       planTier,
       billingCycle: incomingBillingCycle,
       checkoutType,
+      packId,
       creditsToAdd,
       planName,
     } = body;
@@ -106,13 +107,69 @@ export async function POST(req: NextRequest) {
     let updatedSyncData: any = null;
 
     if (cleanEmail) {
-      const isCreditPack = checkoutType === 'credits' || (creditsToAdd && Number(creditsToAdd) > 0);
+      const isPackPurchase = checkoutType === 'pack' && typeof packId === 'string' && packId.trim().length > 0;
+      const isCreditPack = !isPackPurchase && (checkoutType === 'credits' || (creditsToAdd && Number(creditsToAdd) > 0));
 
       // Fetch existing profile and subscription
       const existingProfile = (await ServerStorage.getUserProfile(cleanEmail, userId)) || {};
       const existingSub = await ServerStorage.getUserSubscription(cleanEmail);
 
-      if (isCreditPack) {
+      if (isPackPurchase) {
+        const cleanPackId = String(packId).trim();
+        const pack =
+          (await ServerStorage.getPostById(cleanPackId)) ||
+          (await ServerStorage.getPostBySlug(cleanPackId));
+
+        if (!pack || pack.postType !== 'pack') {
+          return NextResponse.json(
+            { success: false, error: 'Purchased Prompt Pack could not be verified' },
+            { status: 404 }
+          );
+        }
+
+        const existingUnlockedPacks: string[] = Array.isArray(existingProfile.unlockedPackIds)
+          ? existingProfile.unlockedPackIds.filter((x: unknown): x is string => typeof x === 'string')
+          : [];
+        const nextUnlockedPacks = Array.from(new Set([...existingUnlockedPacks, pack.id]));
+
+        updatedSyncData = {
+          ...existingProfile,
+          email: cleanEmail,
+          userId: userId || existingProfile.userId,
+          unlockedPackIds: nextUnlockedPacks,
+          lastPaymentId: paymentId,
+          lastOrderId: orderId,
+          updatedAt: new Date().toISOString(),
+        };
+
+        await ServerStorage.saveUserProfile(cleanEmail, userId, updatedSyncData);
+
+        await ServerStorage.saveOrder({
+          orderId,
+          paymentId,
+          email: cleanEmail,
+          userId,
+          planTier: 'pack',
+          planName: pack.title || planName || 'Prompt Pack',
+          packId: pack.id,
+          checkoutType: 'pack',
+          amountInr: pack.packPricing?.priceInr || 0,
+          verifiedAt: new Date().toISOString(),
+        });
+
+        return NextResponse.json({
+          success: true,
+          isQueued: false,
+          isPackUnlock: true,
+          packId: pack.id,
+          unlockedPackIds: nextUnlockedPacks,
+          message: `Prompt Pack unlocked! All prompts in "${pack.title}" are now ready to copy and print.`,
+          order_id: orderId,
+          payment_id: paymentId,
+          verified_at: new Date().toISOString(),
+          userSyncData: updatedSyncData,
+        });
+      } else if (isCreditPack) {
         const addedCredits = Number(creditsToAdd) || 120;
         const currentCredits = Number(existingProfile.toolCredits || 5);
         const newCredits = currentCredits + addedCredits;

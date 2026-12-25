@@ -4,6 +4,7 @@ import { ServerStorage } from '@/lib/server-storage';
 import { HomeClientWrapper } from '@/components/public/HomeClientWrapper';
 import { dedupeAndAssignUniqueSlugs, getPromptSlug, getOptimizedImageUrl } from '@/lib/utils';
 import { isPromptVisibleOnFrontend } from '@/lib/post-visibility';
+import { sanitizePostsForPublic } from '@/lib/pack-security';
 
 export const revalidate = 60;
 
@@ -18,8 +19,8 @@ export default async function Page() {
   const categories = await ServerStorage.getAllCategories();
   const settings = await ServerStorage.getSettings();
 
-  // Strict deduplication by ID while assigning unique numbered slugs to duplicate titles
-  const posts = dedupeAndAssignUniqueSlugs(rawPosts);
+  // Strict deduplication by ID while assigning unique numbered slugs and stripping locked paid pack promptText
+  const posts = sanitizePostsForPublic(dedupeAndAssignUniqueSlugs(rawPosts));
 
   // Sort newest first deterministically to match PromptGrid default SSR order and preload top 2 hero cards
   const newestSorted = [...posts]

@@ -20,9 +20,11 @@ import {
   MessageSquare,
   Video,
   BarChart3,
+  Package,
 } from 'lucide-react';
 import { getEmailAvatarUrl } from '@/lib/utils';
 import { isVideoPrompt } from '@/lib/post-visibility';
+import { isPackPost } from '@/lib/pack-security';
 
 export const AdminSidebar = () => {
   const {
@@ -35,8 +37,9 @@ export const AdminSidebar = () => {
     currentUser,
   } = useApp();
 
-  const photoPostsCount = posts.filter((p) => p.status !== 'trash' && !isVideoPrompt(p)).length;
-  const videoPostsCount = posts.filter((p) => p.status !== 'trash' && isVideoPrompt(p)).length;
+  const packsCount = posts.filter((p) => p.status !== 'trash' && isPackPost(p)).length;
+  const photoPostsCount = posts.filter((p) => p.status !== 'trash' && !isVideoPrompt(p) && !isPackPost(p)).length;
+  const videoPostsCount = posts.filter((p) => p.status !== 'trash' && isVideoPrompt(p) && !isPackPost(p)).length;
   const photoDraftCount = posts.filter((p) => p.status === 'draft' && !isVideoPrompt(p)).length;
   const videoDraftCount = posts.filter((p) => p.status === 'draft' && isVideoPrompt(p)).length;
   const draftCount = photoDraftCount + videoDraftCount;
@@ -64,6 +67,12 @@ export const AdminSidebar = () => {
       label: 'Video Prompts',
       icon: Video,
       badge: videoPostsCount,
+    },
+    {
+      id: 'packs',
+      label: 'Prompt Packs',
+      icon: Package,
+      badge: packsCount,
     },
     {
       id: 'categories',

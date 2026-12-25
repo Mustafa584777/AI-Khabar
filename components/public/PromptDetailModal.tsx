@@ -39,6 +39,8 @@ import {
 } from 'lucide-react';
 import { MaleIcon, FemaleIcon } from '@/components/ui/GenderIcons';
 import { AuthorityPromptHubSection } from '@/components/public/AuthorityPromptHubSection';
+import { PromptPackDetailView } from '@/components/public/PromptPackDetailView';
+import { isPackPost } from '@/lib/pack-security';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -1455,11 +1457,11 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
   return (
     <div
       ref={setContainerNode}
-      className="fixed inset-0 z-50 overflow-y-auto bg-neutral-100 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 flex flex-col"
+      className="fixed inset-0 z-50 overflow-y-auto bg-neutral-100 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 flex flex-col print:static print:inset-auto print:overflow-visible print:bg-white print:text-black"
       id="fullscreen-prompt-view"
     >
       {/* Top Navigation Bar */}
-      <header className="sticky top-0 z-40 flex items-center justify-between px-3 sm:px-6 lg:px-8 py-3 bg-white dark:bg-neutral-900 border-b border-neutral-200/80 dark:border-neutral-800 shadow-sm">
+      <header className="sticky top-0 z-40 flex items-center justify-between px-3 sm:px-6 lg:px-8 py-3 bg-white dark:bg-neutral-900 border-b border-neutral-200/80 dark:border-neutral-800 shadow-sm print:hidden">
         {/* Left: Back to explore / previous pin button */}
         <div className="flex items-center gap-3">
           <button
@@ -1533,8 +1535,11 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
       </header>
 
       {/* Main Content Area */}
-      <main className="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-12">
-        {/* Master Prompt Card */}
+      <main className="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-12 print:max-w-none print:p-0 print:space-y-0">
+        {isPackPost(selectedPost) ? (
+          <PromptPackDetailView post={selectedPost} onOpenLink={handleOpenRelatedLink} />
+        ) : (
+        /* Master Prompt Card */
         <section
           key={selectedPost.id}
           className="bg-white dark:bg-neutral-900 rounded-[28px] sm:rounded-[36px] shadow-2xl border border-neutral-200/80 dark:border-neutral-800 overflow-hidden"
@@ -2405,9 +2410,10 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
             </div>
           </div>
         </section>
+        )}
 
         {/* "More to explore" / "More Prompts" Masonry Image Grid */}
-        <section className="space-y-6 pt-4">
+        <section className="space-y-6 pt-4 print:hidden">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-neutral-200 dark:border-neutral-800 pb-4">
             <div>
               <h2 className="text-xl sm:text-2xl font-extrabold text-neutral-900 dark:text-white tracking-tight flex items-center gap-2">

@@ -540,6 +540,7 @@ export const StorageService = {
         'auraprompt_tool_credits',
         'auraprompt_last_credit_date',
         'auraprompt_unlocked_prompts',
+        'auraprompt_unlocked_packs',
         'auraprompt_prompt_requests',
         'promptcms_user_taste',
         'auraprompt_user_taste',
@@ -565,6 +566,7 @@ export const StorageService = {
         localStorage.setItem('auraprompt_pro_member', 'false');
         localStorage.setItem('auraprompt_plan_tier', 'free');
         localStorage.setItem('auraprompt_unlocked_prompts', '[]');
+        localStorage.setItem('auraprompt_unlocked_packs', '[]');
         localStorage.setItem('auraprompt_tool_credits', '0');
       } catch {}
 

@@ -11,6 +11,7 @@ import { SearchHistoryManager } from './SearchHistoryManager';
 import { UsersManager } from './UsersManager';
 import { PushNotificationsManager } from './PushNotificationsManager';
 import { SeoAnalyticsManager } from './SeoAnalyticsManager';
+import { PromptPacksManager } from './PromptPacksManager';
 import { X } from 'lucide-react';
 
 export const AdminLayout = () => {
@@ -48,6 +49,8 @@ export const AdminLayout = () => {
       case 'new-video-post':
       case 'edit-video-post':
         return <PostEditor key={`video-${editingPostId || 'new-video-post'}`} mediaType="video" />;
+      case 'packs':
+        return <PromptPacksManager />;
       case 'categories':
         return <CategoriesManager key={settings.popularTags?.join(',') || 'categories'} />;
       case 'notifications':

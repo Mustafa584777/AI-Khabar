@@ -1,4 +1,5 @@
 import { ServerStorage } from '@/lib/server-storage';
+import { sanitizePackForPublic } from '@/lib/pack-security';
 import { NextRequest, NextResponse } from 'next/server';
 
 export const dynamic = 'force-dynamic';
@@ -33,7 +34,7 @@ export async function GET(
       );
     }
     return NextResponse.json(
-      { success: true, post },
+      { success: true, post: sanitizePackForPublic(post) },
       {
         headers: {
           'Cache-Control': 'public, max-age=30, s-maxage=60, stale-while-revalidate=300',

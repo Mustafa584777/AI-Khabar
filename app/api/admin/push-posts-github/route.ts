@@ -97,6 +97,9 @@ export async function POST(req: NextRequest) {
           status: nextStatus,
           isPremium: u.isPremium ?? post.isPremium,
           isNoIndex: u.isNoIndex ?? post.isNoIndex,
+          postType: u.postType ?? post.postType,
+          packItems: Array.isArray(u.packItems) ? u.packItems : post.packItems,
+          packPricing: u.packPricing !== undefined ? u.packPricing : post.packPricing,
           preferredGender: Array.isArray(u.preferredGender)
             ? u.preferredGender
             : post.preferredGender,
@@ -114,7 +117,8 @@ export async function POST(req: NextRequest) {
         if (!u?.id || deletedSet.has(u.id) || seenClientIds.has(u.id) || serverById.has(u.id)) {
           continue;
         }
-        if (u.title && u.promptText) {
+        const isPackWithItems = u.postType === 'pack' && Array.isArray(u.packItems) && u.packItems.length > 0;
+        if (u.title && (u.promptText || isPackWithItems)) {
           nextMerged.unshift(u as PromptPost);
         }
       }

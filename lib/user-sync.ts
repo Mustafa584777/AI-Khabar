@@ -19,6 +19,7 @@ export interface UserSyncData {
   lastDailyCreditDate?: string;
   promptRequestsRemaining?: number;
   unlockedPromptIds?: string[];
+  unlockedPackIds?: string[];
   signupBonusClaimed?: boolean;
   signupModalShown?: boolean;
   billingCycle?: 'monthly' | 'yearly';
@@ -183,6 +184,7 @@ export const UserSyncService = {
     aiSearchRemaining: number;
     promptRequestsRemaining: number;
     unlockedPromptIds: string[];
+    unlockedPackIds: string[];
     planStartedAt?: string;
     planExpiresAt?: string;
     queuedPlan?: QueuedPlan | null;
@@ -326,6 +328,7 @@ export const UserSyncService = {
         aiSearchRemaining: localSearches,
         promptRequestsRemaining: localRequests,
         unlockedPromptIds: localUnlocked,
+        unlockedPackIds: [],
         planStartedAt: localPlanStartedAt,
         planExpiresAt: localPlanExpiresAt,
         queuedPlan: typeof window !== 'undefined' ? (() => {
@@ -405,6 +408,8 @@ export const UserSyncService = {
     const mergedBookmarks = Array.from(new Set([...localBookmarks, ...(Array.isArray(remote.bookmarkedIds) ? remote.bookmarkedIds : [])]));
     const mergedLikes = Array.from(new Set([...localLikes, ...(Array.isArray(remote.likedIds) ? remote.likedIds : [])]));
     const mergedUnlocked = Array.from(new Set([...localUnlocked, ...(Array.isArray(remote.unlockedPromptIds) ? remote.unlockedPromptIds : [])]));
+    // Security: unlockedPackIds always comes strictly from server-verified remote profile
+    const authoritativeUnlockedPacks = Array.isArray(remote.unlockedPackIds) ? Array.from(new Set(remote.unlockedPackIds)) : [];
 
     // Non-destructive AI History merge by ID
     const historyMap = new Map<string, AIHistoryItem>();
@@ -487,6 +492,7 @@ export const UserSyncService = {
       localStorage.setItem('auraprompt_prompt_requests', String(resolvedRequests));
       localStorage.setItem('auraprompt_ai_search_remaining', String(resolvedAiSearches));
       localStorage.setItem('auraprompt_unlocked_prompts', JSON.stringify(mergedUnlocked));
+      localStorage.setItem('auraprompt_unlocked_packs', JSON.stringify(authoritativeUnlockedPacks));
       localStorage.setItem('promptcms_user_bookmarks', JSON.stringify(mergedBookmarks));
       localStorage.setItem('promptcms_user_likes', JSON.stringify(mergedLikes));
       localStorage.setItem('promptcms_ai_history', JSON.stringify(mergedHistory));
@@ -538,6 +544,7 @@ export const UserSyncService = {
       aiSearchRemaining: resolvedAiSearches,
       promptRequestsRemaining: resolvedRequests,
       unlockedPromptIds: mergedUnlocked,
+      unlockedPackIds: authoritativeUnlockedPacks,
       planStartedAt: resolvedPlanStartedAt,
       planExpiresAt: resolvedPlanExpiresAt,
       queuedPlan: activeQueuedPlan,

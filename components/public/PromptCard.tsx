@@ -8,6 +8,7 @@ import Image from 'next/image';
 import { Sparkles, Bookmark, Crown, ChevronLeft, ChevronRight, ChevronUp, ChevronDown, Layers, Copy, Video } from 'lucide-react';
 import { getPromptSlug, getOptimizedImageUrl, getImageFallbackCandidates, getOptimizedVideoUrl, getVideoFallbackCandidates, detectPostAspectRatio, getPromptMetaDescription } from '@/lib/utils';
 import { isVideoPrompt } from '@/lib/post-visibility';
+import { isPackPost, isPaidPack } from '@/lib/pack-security';
 import { startRouteNavigation, pushPromptHistoryState } from '@/lib/navigation';
 import {
   warmPromptDetailModalChunk,
@@ -43,6 +44,9 @@ export const PromptCard = ({
   const [fallbackAttempts, setFallbackAttempts] = useState<Record<string, number>>({});
   const [videoFallbackAttempt, setVideoFallbackAttempt] = useState<number>(-1);
   const isVideo = isVideoPrompt(post) && Boolean(post.videoUrl);
+  const isPack = isPackPost(post);
+  const isPackPaid = isPaidPack(post);
+  const packCount = isPack ? post.packItems!.length : 0;
   const [videoHasEnteredViewport, setVideoHasEnteredViewport] = useState<boolean>(
     () => isVideo && typeof window !== 'undefined' && !('IntersectionObserver' in window)
   );
@@ -329,13 +333,13 @@ export const PromptCard = ({
         href={`/${promptSlug}`}
         onClick={handleCardClick}
         style={{ aspectRatio: effectiveAspectRatio }}
-        aria-label={`${post.title} - ${post.category} AI ${isVideo ? 'Video' : 'Photo'} Prompt`}
+        aria-label={`${post.title} - ${post.category} ${isPack ? `Prompt Pack (${packCount} Prompts)` : `AI ${isVideo ? 'Video' : 'Photo'} Prompt`}`}
         className="block relative w-full overflow-hidden bg-neutral-100 dark:bg-neutral-800 focus:outline-none"
         onContextMenu={(e) => e.preventDefault()}
       >
-        <span className="sr-only">{post.title} - {post.category} copy paste prompt</span>
+        <span className="sr-only">{post.title} - {post.category} {isPack ? `prompt pack with ${packCount} prompts` : 'copy paste prompt'}</span>
         {/* Premium Badge */}
-        {post.isPremium && (
+        {post.isPremium && !isPack && (
           <div className={`absolute top-2.5 left-2.5 z-20 flex items-center justify-center w-7 h-7 rounded-full shadow-lg pointer-events-none ${
             isUnlocked && !isProUser
               ? 'bg-emerald-950/90 border border-emerald-400/60 text-emerald-300'
@@ -345,8 +349,19 @@ export const PromptCard = ({
           </div>
         )}
 
+        {/* Prompt Pack Indicator */}
+        {isPack && (
+          <div className="absolute top-2.5 right-2.5 z-20 flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md text-white text-[10px] font-bold shadow-lg border border-white/15 pointer-events-none tabular-nums">
+            <Layers className="w-3 h-3 text-[#E60023]" />
+            <span>{packCount} Pack</span>
+            {isPackPaid && post.packPricing?.priceInr ? (
+              <span className="text-amber-300 ml-0.5">₹{post.packPricing.priceInr}</span>
+            ) : null}
+          </div>
+        )}
+
         {/* Video Indicator Badge */}
-        {isVideo && (
+        {isVideo && !isPack && (
           <div className="absolute top-2.5 right-2.5 z-20 flex items-center gap-1 px-2 py-1 rounded-full bg-black/75 backdrop-blur-md text-white text-[10px] font-bold shadow-lg border border-white/15 pointer-events-none">
             <Video className="w-3 h-3 text-[#E60023]" />
             <span>Video</span>
@@ -480,8 +495,8 @@ export const PromptCard = ({
           />
         )}
 
-        {/* Dark Semi-Transparent Overlay with White Action Buttons (only for unlocked/free cards so locked cards always open prompt view) */}
-        {!(post.isPremium && !isUnlocked) && (
+        {/* Dark Semi-Transparent Overlay with White Action Buttons (only for unlocked/free single cards) */}
+        {!(post.isPremium && !isUnlocked) && !isPack && (
           <div className="hidden sm:flex absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto justify-center items-center gap-2 z-20 px-3">
             {userAccount?.isLoggedIn && (
               <button

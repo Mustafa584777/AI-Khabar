@@ -1532,6 +1532,7 @@ export const ServerStorage = {
           bookmarkedIds: [],
           likedIds: [],
           unlockedPromptIds: [],
+          unlockedPackIds: [],
           aiHistory: [],
           updatedAt: new Date().toISOString(),
         };
@@ -1585,6 +1586,7 @@ export const ServerStorage = {
     for (const curr of candidates) {
       best.bookmarkedIds = Array.from(new Set([...(best.bookmarkedIds || []), ...(curr.bookmarkedIds || [])]));
       best.unlockedPromptIds = Array.from(new Set([...(best.unlockedPromptIds || []), ...(curr.unlockedPromptIds || [])]));
+      best.unlockedPackIds = Array.from(new Set([...(best.unlockedPackIds || []), ...(curr.unlockedPackIds || [])]));
       best.likedIds = Array.from(new Set([...(best.likedIds || []), ...(curr.likedIds || [])]));
     }
 

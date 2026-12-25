@@ -81,6 +81,29 @@ export interface PromptRelatedLink {
   href: string;
 }
 
+export interface PromptPackItem {
+  id: string;
+  title: string;
+  imageUrl: string;
+  imageAlt: string;
+  caption?: string;
+  tool?: string;
+  group?: 'boys' | 'girls' | 'couple' | 'all' | 'general';
+  aspectRatio?: string;
+  promptText: string;
+  isFreePreview?: boolean;
+  isLocked?: boolean;
+  order?: number;
+}
+
+export interface PromptPackPricing {
+  accessType: 'free' | 'paid';
+  priceInr?: number;
+  originalPriceInr?: number;
+  includedInPro?: boolean;
+  allowPdfPrint?: boolean;
+}
+
 export interface PromptPost {
   id: string;
   title: string;
@@ -88,6 +111,9 @@ export interface PromptPost {
   category: string;
   aiTool: AITool;
   mediaType?: PromptMediaType;
+  postType?: 'prompt' | 'pack';
+  packItems?: PromptPackItem[];
+  packPricing?: PromptPackPricing;
   promptText: string;
   negativePrompt?: string;
   imageUrl: string;
@@ -203,6 +229,7 @@ export interface UserAccount {
   planStartedAt?: string;
   toolCredits?: number;
   unlockedPromptIds?: string[];
+  unlockedPackIds?: string[];
   credits?: number;
   lastCreditRefresh?: string;
   promptRequestsAllowed?: number;
@@ -241,6 +268,7 @@ export interface RegisteredUserRecord {
   toolCredits: number;
   points: number;
   unlockedPromptIds: string[];
+  unlockedPackIds?: string[];
   promptRequestsRemaining?: number;
   aiSearchQuota?: number;
   aiSearchRemaining?: number;

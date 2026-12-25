@@ -4,7 +4,7 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode, useRef, useCallback, useMemo } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { triggerConfetti } from '@/lib/confetti';
-import { PromptPost, Category, SiteSettings, AdminUser, UserAccount, AIHistoryItem, AiSearchResult, PlanTier, PromptRequestItem, QueuedPlan } from '@/types/prompt';
+import { PromptPost, PromptPackPricing, Category, SiteSettings, AdminUser, UserAccount, AIHistoryItem, AiSearchResult, PlanTier, PromptRequestItem, QueuedPlan } from '@/types/prompt';
 import { StorageService, mergeCategoriesWithDefaults } from '@/lib/storage';
 import { UserSyncService } from '@/lib/user-sync';
 import {
@@ -51,8 +51,8 @@ interface AppContextType {
   // Navigation & Views
   currentView: 'public' | 'admin' | 'user-dashboard' | 'studio-tool' | 'for-you' | 'notifications';
   setCurrentView: (view: 'public' | 'admin' | 'user-dashboard' | 'studio-tool' | 'for-you' | 'notifications') => void;
-  adminSubView: 'dashboard' | 'posts' | 'new-post' | 'edit-post' | 'video-posts' | 'new-video-post' | 'edit-video-post' | 'categories' | 'ai-generator' | 'backup-restore' | 'search-history' | 'users' | 'notifications' | 'seo-analytics';
-  setAdminSubView: (subView: 'dashboard' | 'posts' | 'new-post' | 'edit-post' | 'video-posts' | 'new-video-post' | 'edit-video-post' | 'categories' | 'ai-generator' | 'backup-restore' | 'search-history' | 'users' | 'notifications' | 'seo-analytics') => void;
+  adminSubView: 'dashboard' | 'posts' | 'new-post' | 'edit-post' | 'video-posts' | 'new-video-post' | 'edit-video-post' | 'packs' | 'categories' | 'ai-generator' | 'backup-restore' | 'search-history' | 'users' | 'notifications' | 'seo-analytics';
+  setAdminSubView: (subView: 'dashboard' | 'posts' | 'new-post' | 'edit-post' | 'video-posts' | 'new-video-post' | 'edit-video-post' | 'packs' | 'categories' | 'ai-generator' | 'backup-restore' | 'search-history' | 'users' | 'notifications' | 'seo-analytics') => void;
   editingPostId: string | null;
   setEditingPostId: (id: string | null) => void;
   selectedPost: PromptPost | null;
@@ -197,6 +197,9 @@ interface AppContextType {
   unlockedPromptIds: string[];
   isPromptUnlocked: (promptId: string, isPremium?: boolean) => boolean;
   unlockPromptWithCredit: (promptId: string) => { success: boolean; message: string };
+  unlockedPackIds: string[];
+  isPackUnlocked: (packId: string, packPricing?: PromptPackPricing, packSlug?: string) => boolean;
+  addUnlockedPackId: (packId: string) => void;
 
   isUnlockPremiumModalOpen: boolean;
   setIsUnlockPremiumModalOpen: (open: boolean) => void;
@@ -275,7 +278,7 @@ export const AppProvider = ({
   }, [pathname]);
 
   const [adminSubView, setAdminSubView] = useState<
-    'dashboard' | 'posts' | 'new-post' | 'edit-post' | 'video-posts' | 'new-video-post' | 'edit-video-post' | 'categories' | 'ai-generator' | 'backup-restore' | 'search-history' | 'users' | 'notifications' | 'seo-analytics'
+    'dashboard' | 'posts' | 'new-post' | 'edit-post' | 'video-posts' | 'new-video-post' | 'edit-video-post' | 'packs' | 'categories' | 'ai-generator' | 'backup-restore' | 'search-history' | 'users' | 'notifications' | 'seo-analytics'
   >('posts');
   const [editingPostId, setEditingPostId] = useState<string | null>(null);
   const [selectedPost, setSelectedPostState] = useState<PromptPost | null>(null);
@@ -661,6 +664,57 @@ export const AppProvider = ({
     }
     return [];
   });
+
+  const [unlockedPackIds, setUnlockedPackIds] = useState<string[]>(() => {
+    if (typeof window !== 'undefined') {
+      const acc = StorageService.getUserAccount();
+      if (!acc || !acc.isLoggedIn) {
+        return [];
+      }
+      try {
+        const saved = localStorage.getItem('auraprompt_unlocked_packs');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch {}
+    }
+    return [];
+  });
+
+  const addUnlockedPackId = useCallback((packId: string) => {
+    if (!packId) return;
+    setUnlockedPackIds((prev) => {
+      const next = Array.from(new Set([...prev, packId]));
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('auraprompt_unlocked_packs', JSON.stringify(next));
+      }
+      return next;
+    });
+  }, []);
+
+  const isPackUnlocked = useCallback(
+    (packId: string, packPricing?: PromptPackPricing, packSlug?: string): boolean => {
+      if (!packPricing || packPricing.accessType !== 'paid') return true;
+      if (!userAccount || !userAccount.isLoggedIn) return false;
+
+      if (unlockedPackIds.includes(packId) || (packSlug && unlockedPackIds.includes(packSlug))) {
+        return true;
+      }
+
+      if (packPricing.includedInPro !== false) {
+        const effectiveTier = planTier || userAccount.planTier;
+        const isPaidTier = ['starter', 'pro', 'vip'].includes(effectiveTier);
+        const expires = planExpiresAt || userAccount.planExpiresAt;
+        const isExpired = Boolean(expires && new Date(expires).getTime() <= Date.now());
+        if ((isProUser || isPaidTier || userAccount.isProUser) && !isExpired) {
+          return true;
+        }
+      }
+      return false;
+    },
+    [userAccount, isProUser, planTier, planExpiresAt, unlockedPackIds]
+  );
 
   const isPromptUnlocked = useCallback(
     (promptId: string, isPremium?: boolean): boolean => {
@@ -1157,8 +1211,10 @@ export const AppProvider = ({
       setAiSearchRemainingState(resolvedSearches);
 
       setUnlockedPromptIds(synced.unlockedPromptIds || []);
+      setUnlockedPackIds(synced.unlockedPackIds || []);
       if (typeof window !== 'undefined') {
         localStorage.setItem('auraprompt_unlocked_prompts', JSON.stringify(synced.unlockedPromptIds || []));
+        localStorage.setItem('auraprompt_unlocked_packs', JSON.stringify(synced.unlockedPackIds || []));
         localStorage.setItem('auraprompt_first_login_claimed', 'true');
         localStorage.setItem('auraprompt_signup_bonus_claimed', 'true');
         localStorage.setItem(`auraprompt_signup_bonus_claimed_${cleanEmail}`, 'true');
@@ -1238,6 +1294,7 @@ export const AppProvider = ({
       setAiSearchRemainingState(resolvedSearches);
 
       setUnlockedPromptIds(synced.unlockedPromptIds || []);
+      setUnlockedPackIds(synced.unlockedPackIds || []);
       if (typeof window !== 'undefined') {
         localStorage.setItem('auraprompt_plan_tier', resolvedTier);
         localStorage.setItem('auraprompt_pro_member', String(synced.isProUser || false));
@@ -1245,6 +1302,7 @@ export const AppProvider = ({
         localStorage.setItem('auraprompt_prompt_requests', String(resolvedRequests));
         localStorage.setItem('auraprompt_ai_search_remaining', String(resolvedSearches));
         localStorage.setItem('auraprompt_unlocked_prompts', JSON.stringify(synced.unlockedPromptIds || []));
+        localStorage.setItem('auraprompt_unlocked_packs', JSON.stringify(synced.unlockedPackIds || []));
         localStorage.setItem('auraprompt_first_login_claimed', 'true');
         localStorage.setItem('auraprompt_signup_bonus_claimed', 'true');
         localStorage.setItem(`auraprompt_signup_bonus_claimed_${cleanEmail}`, 'true');
@@ -1287,6 +1345,7 @@ export const AppProvider = ({
     setToolCreditsState(0);
     setPromptRequestsRemainingState(0);
     setUnlockedPromptIds([]);
+    setUnlockedPackIds([]);
     setBookmarkedIds([]);
     setLikedIds([]);
     setAiHistory([]);
@@ -1656,6 +1715,10 @@ export const AppProvider = ({
       if (synced.unlockedPromptIds) {
         setUnlockedPromptIds(synced.unlockedPromptIds);
         if (typeof window !== 'undefined') localStorage.setItem('auraprompt_unlocked_prompts', JSON.stringify(synced.unlockedPromptIds));
+      }
+      if (Array.isArray(synced.unlockedPackIds)) {
+        setUnlockedPackIds(synced.unlockedPackIds);
+        if (typeof window !== 'undefined') localStorage.setItem('auraprompt_unlocked_packs', JSON.stringify(synced.unlockedPackIds));
       }
       if (synced.promptRequestsRemaining !== undefined) {
         setPromptRequestsRemainingState(synced.promptRequestsRemaining);
@@ -3662,6 +3725,9 @@ export const AppProvider = ({
         unlockedPromptIds,
         isPromptUnlocked,
         unlockPromptWithCredit,
+        unlockedPackIds,
+        isPackUnlocked,
+        addUnlockedPackId,
         isUnlockPremiumModalOpen,
         setIsUnlockPremiumModalOpen,
         isFirstLoginModalOpen,

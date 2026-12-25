@@ -6,8 +6,9 @@ import defaultCategoriesData from '@/data/categories.json';
 import defaultSettingsData from '@/data/settings.json';
 import defaultNotificationsData from '@/data/notifications.json';
 import { hydrateCompactPosts } from './post-normalizer';
+import { sanitizePostsForPublic } from './pack-security';
 
-export const INITIAL_FEED_POSTS: PromptPost[] = hydrateCompactPosts(initialFeedData);
+export const INITIAL_FEED_POSTS: PromptPost[] = sanitizePostsForPublic(hydrateCompactPosts(initialFeedData));
 
 export const INITIAL_CATEGORY_COUNTS: Record<string, number> =
   categoryCountsData && typeof categoryCountsData === 'object'

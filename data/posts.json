@@ -1,5 +1,141 @@
 [
   {
+    "id": "pack-study-motivation-photo-prompts",
+    "title": "Study Motivation Photo Prompts Pack for Students (Free + PDF)",
+    "slug": "study-motivation-photo-prompts-pack",
+    "category": "Editorial",
+    "aiTool": "Gemini",
+    "preferredAi": "Gemini",
+    "postType": "pack",
+    "promptText": "Curated 4-in-1 study motivation photo prompt pack for students with 2 free preview prompts, 2 locked paid editorial prompts, and a clean printable PDF sheet.",
+    "imageUrl": "/images/prompts/exam-motivation-poster-sunlit-window-girl.jpg",
+    "imageAlt": "Study motivation photo prompt pack cover showing a student at a sunlit desk with Quiet Work Loud Results poster",
+    "imageWidth": 960,
+    "imageHeight": 1280,
+    "articleContent": "Copy-paste 4 realistic study motivation photo prompts for students in one single collection. Includes free previews for girls and late-night revision desks, premium monochrome and Instagram-ready rainy-window scenes, plus a one-click printable PDF sheet for A4/A3 wall posters.",
+    "seoTitle": "Study Motivation Photo Prompts Pack (Free, Girls, Instagram & PDF)",
+    "seoDescription": "Get 4 realistic study motivation photo prompts for students in one pack. Copy free preview prompts for girls & boys, unlock Instagram-ready scenes, and print as PDF.",
+    "tags": [
+      "study motivation photo prompt",
+      "study motivation pic for girl",
+      "study motivation photo prompt pdf",
+      "study motivation photo prompt instagram",
+      "study motivation pictures for students",
+      "study motivation photo prompt free",
+      "prompt pack"
+    ],
+    "status": "published",
+    "isNoIndex": false,
+    "isFeatured": true,
+    "isPremium": true,
+    "preferredGender": [
+      "male",
+      "female"
+    ],
+    "packPricing": {
+      "accessType": "paid",
+      "priceInr": 29,
+      "originalPriceInr": 99,
+      "includedInPro": true,
+      "allowPdfPrint": true
+    },
+    "packItems": [
+      {
+        "id": "sm-girl-sunlit",
+        "title": "Study Motivation Pic for Girl — Sunlit Window Desk",
+        "imageUrl": "/images/prompts/exam-motivation-poster-sunlit-window-girl.jpg",
+        "imageAlt": "Study motivation pic for girl sitting at a sunlit morning window desk with Quiet Work Loud Results poster",
+        "caption": "Soft morning window lighting ideal for A4 wall prints, Pinterest boards, and study desk inspiration.",
+        "tool": "Gemini · ChatGPT",
+        "group": "girls",
+        "aspectRatio": "3:4",
+        "isFreePreview": true,
+        "order": 0,
+        "promptText": "Use only the exact natural face identity, eyes, eyebrows, gentle smile, and long wavy dark hair of the young woman from the uploaded reference photo—remove any neon borders, graphics, or text overlays from the reference. Dress her in an effortless cream cotton oversized shirt. Photorealistic editorial 3:4 study motivation poster photograph: sitting beside a sunlit wooden desk near a tall open window with sheer linen curtains billowing softly, golden morning light across neat handwritten study notes, pastel sticky tabs, and an open planner. Subtle framed minimalist matte wall print in the soft-focus background reading \"QUIET WORK, LOUD RESULTS\". Warm airy tones, 50mm f/1.8 shallow depth of field, authentic skin texture, calm determined expression, aspect ratio 3:4."
+      },
+      {
+        "id": "sm-boy-desk-lamp-free",
+        "title": "Study Motivation Photo Prompt Free — Late-Night Desk Lamp",
+        "imageUrl": "/images/prompts/exam-motivation-poster-desk-lamp-boy.jpg",
+        "imageAlt": "Study motivation photo prompt free late-night student desk under a brass lamp with Discipline Beats Mood print",
+        "caption": "Warm tungsten study lamp aesthetic tailored for focused late-night revision and exam prep motivation.",
+        "tool": "Gemini · ChatGPT",
+        "group": "boys",
+        "aspectRatio": "3:4",
+        "isFreePreview": true,
+        "order": 1,
+        "promptText": "Use the exact face identity, wavy dark hair, eyebrows, jawline, and subtle stubble of the young man from the uploaded reference photo with zero face drift. Replace his original outfit with a relaxed heather-charcoal knit crewneck sweater. Photorealistic editorial 3:4 wall poster photograph: seated at a clean dark walnut study desk late at night under a single warm brass desk lamp, calmly looking up from an open handwritten exam notebook with focused determination, a ceramic mug of black coffee, neatly stacked textbooks, and a minimalist desk clock beside him. Above the desk on a muted matte sage-grey wall hangs a clean minimalist cream typography print reading \"DISCIPLINE BEATS MOOD\". Authentic 35mm film grain, warm tungsten glow contrasting cool midnight window light, natural skin pores, zero neon, aspect ratio 3:4."
+      },
+      {
+        "id": "sm-students-noir-library",
+        "title": "Study Motivation Pictures for Students — Monochrome Library Focus",
+        "imageUrl": "/images/prompts/exam-motivation-poster-noir-library-boy.jpg",
+        "imageAlt": "Study motivation pictures for students monochrome black and white library poster reading One More Chapter",
+        "caption": "High-contrast Kodak Tri-X black-and-white library portrait crafted for deep-focus gallery posters.",
+        "tool": "ChatGPT · Gemini",
+        "group": "boys",
+        "aspectRatio": "3:4",
+        "isFreePreview": false,
+        "order": 2,
+        "promptText": "Use the exact face identity, wavy dark hair, thick eyebrows, and sharp features of the young man from the uploaded reference photo with zero face drift. Dress him in a simple tailored black cotton collared shirt with sleeves rolled to the forearms. High-contrast monochrome black-and-white editorial 3:4 motivation poster photograph: dramatic diagonal window sunlight slicing across a quiet minimalist library table, illuminating him writing thoughtfully with a fountain pen in a linen-bound study journal beside stacked hardcover reference books. Generous clean dark negative space at the top featuring refined white editorial serif typography reading \"ONE MORE CHAPTER\". Timeless Kodak Tri-X fine-grain black-and-white photography, crisp shadows, zero clutter, authentic skin texture, aspect ratio 3:4."
+      },
+      {
+        "id": "sm-instagram-rainy-girl",
+        "title": "Study Motivation Photo Prompt Instagram — Rainy-Evening Cozy Aesthetic",
+        "imageUrl": "/images/prompts/exam-motivation-poster-rainy-study-girl.jpg",
+        "imageAlt": "Study motivation photo prompt Instagram cozy rainy-evening study desk for girl reading Stay Steady Stay Ready",
+        "caption": "Moody rainy-window aesthetic designed for Instagram reels covers, stories, and quiet study wallpapers.",
+        "tool": "Gemini · ChatGPT",
+        "group": "girls",
+        "aspectRatio": "3:4",
+        "isFreePreview": false,
+        "order": 3,
+        "promptText": "Use only the exact natural face identity, eyes, nose, soft smile, and long wavy dark hair of the young woman from the uploaded reference photo—remove any borders, stickers, or text overlays from the reference. Dress her in a cozy olive-green knitted cardigan over a white tee. Photorealistic cozy 3:4 aesthetic exam motivation poster photograph: seated at a warm wooden window desk during a quiet rainy evening, soft rain droplets glistening on the dark glass window behind her, warm amber reading lamp illuminating open exam textbooks, muted highlighters, and a neat weekly study checklist on a cream clipboard. Clean warm serif typography along the upper dark margin reading \"STAY STEADY, STAY READY\". Authentic 35mm film look, warm shadows, genuine skin texture, peaceful focused mood, aspect ratio 3:4."
+      }
+    ],
+    "howToSteps": [
+      "Upload a clear, well-lit reference photo inside Gemini or ChatGPT.",
+      "Copy either free preview prompt (or unlock the full pack for all 4 Instagram & library prompts).",
+      "Paste the prompt and keep the 3:4 aspect ratio for crisp A4/A3 posters or Instagram posts.",
+      "Click Print / Save PDF to download a clean offline prompt sheet for your study desk."
+    ],
+    "faqs": [
+      {
+        "question": "How do I save this study motivation photo prompt as a PDF?",
+        "answer": "Click the Print / Save PDF button at the top of this pack and choose Save as PDF in your browser print dialog. Every unlocked prompt is formatted cleanly with its preview image and no extra clutter."
+      },
+      {
+        "question": "Are there free study motivation photo prompts in this pack?",
+        "answer": "Yes. Both the Sunlit Window Study Pic for Girl and Late-Night Brass Desk Lamp prompts are free to preview, copy, and print right away without signing in."
+      },
+      {
+        "question": "Which prompt works best for Instagram study reels or stories?",
+        "answer": "The Rainy-Evening Cozy Aesthetic prompt works especially well for Instagram posts, story backgrounds, and calm study-with-me reel covers."
+      },
+      {
+        "question": "Do Pro Yearly members get this pack automatically?",
+        "answer": "Yes. Active Pro Yearly subscribers unlock every paid prompt in this pack automatically along with printable PDF access."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Aesthetic Exam Motivation Poster Guide",
+        "href": "/aesthetic-exam-motivation-poster-prompts"
+      },
+      {
+        "label": "Prompt Editor & Customizer",
+        "href": "/prompt-editor"
+      }
+    ],
+    "viewsCount": 420,
+    "copiesCount": 165,
+    "likesCount": 98,
+    "bookmarksCount": 64,
+    "createdAt": "2026-12-25T03:24:44.831Z",
+    "updatedAt": "2026-12-25T03:24:44.831Z",
+    "publishedAt": "2026-12-25T03:24:44.831Z"
+  },
+  {
     "preferredAi": "ChatGPT",
     "isNoIndex": false,
     "seoTitle": "2026 to 2027 Handshake Trend AI Photo Prompt (ChatGPT & Gemini Face Lock)",
