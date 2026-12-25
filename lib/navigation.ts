@@ -229,6 +229,70 @@ export function startRouteNavigation(targetUrl: string, label?: string) {
 }
 
 /**
+ * Returns true when browser history is currently inside a shallow pushState prompt modal.
+ */
+export function isShallowModalActive(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return Boolean(
+      window.history.state &&
+        typeof window.history.state === 'object' &&
+        (window.history.state as Record<string, unknown>).isShallowModal
+    );
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Navigates reliably to an internal route:
+ * - Bypasses Next.js App Router soft navigation when leaving a shallow pushState modal (prevents silent stalls).
+ * - Triggers the global loading skeleton for uncached routes.
+ * - Forces a clean document navigation failsafe if soft routing stalls or bounces back to startUrl.
+ */
+export function navigateSafely(
+  router: { push: (href: string) => void },
+  targetUrl: string,
+  label?: string,
+  fallbackDelayMs = 1600
+): void {
+  if (typeof window === 'undefined') {
+    router.push(targetUrl);
+    return;
+  }
+
+  const normalizedTarget = normalizeInternalUrl(targetUrl);
+  if (!normalizedTarget) {
+    window.location.assign(targetUrl);
+    return;
+  }
+
+  const startUrl = `${window.location.pathname}${window.location.search}`;
+  if (normalizedTarget === startUrl) return;
+
+  startRouteNavigation(normalizedTarget, label);
+
+  if (isShallowModalActive() && normalizeRoutePath(normalizedTarget) !== '/') {
+    window.location.assign(normalizedTarget);
+    return;
+  }
+
+  try {
+    router.push(normalizedTarget);
+  } catch {
+    window.location.assign(normalizedTarget);
+    return;
+  }
+
+  window.setTimeout(() => {
+    const nowUrl = `${window.location.pathname}${window.location.search}`;
+    if (nowUrl === startUrl && nowUrl !== normalizedTarget) {
+      window.location.assign(normalizedTarget);
+    }
+  }, fallbackDelayMs);
+}
+
+/**
  * Updates browser URL to a prompt slug while preserving Next.js App Router
  * internal history state and tracking shallow modal depth/origin so browser Back
  * stays cleanly in memory without triggering Next.js Flight traversals.

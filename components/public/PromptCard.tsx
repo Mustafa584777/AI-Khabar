@@ -9,7 +9,7 @@ import { Sparkles, Bookmark, Crown, ChevronLeft, ChevronRight, ChevronUp, Chevro
 import { getPromptSlug, getOptimizedImageUrl, getImageFallbackCandidates, getOptimizedVideoUrl, getVideoFallbackCandidates, detectPostAspectRatio, getPromptMetaDescription } from '@/lib/utils';
 import { isVideoPrompt } from '@/lib/post-visibility';
 import { isPackPost, isPaidPack } from '@/lib/pack-security';
-import { startRouteNavigation, pushPromptHistoryState } from '@/lib/navigation';
+import { navigateSafely, pushPromptHistoryState } from '@/lib/navigation';
 import {
   warmPromptDetailModalChunk,
   preloadAndCacheImageUrl,
@@ -260,6 +260,12 @@ export const PromptCard = ({
     };
   }, [isVideo, videoHasEnteredViewport, isVideoVisible, isDetailModalOpen, activeVideoSrc]);
 
+  // Report stable Chrome-group collage ratio for Prompt Pack cards so masonry packs them cleanly
+  useEffect(() => {
+    if (!isPack) return;
+    onAspectRatioResolved?.(post.id, 1.42);
+  }, [isPack, post.id, onAspectRatioResolved]);
+
   const handleCardClick = (e: React.MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.button === 1) return;
     e.preventDefault();
@@ -303,10 +309,136 @@ export const PromptCard = ({
       }
       sessionStorage.setItem('promptcms_studio_tab', 'reverse');
     }
-    startRouteNavigation('/create', 'Opening Image-to-Prompt Studio...');
-    router.push('/create');
+    navigateSafely(router, '/create', 'Opening Image-to-Prompt Studio...');
     showToast('Loaded prompt image into Image-to-Prompt tool!');
   };
+
+  if (isPack) {
+    const packItems = post.packItems || [];
+    const remainingCount = Math.max(0, packItems.length - 3);
+    const tileSlots = [0, 1, 2];
+
+    const renderPackTileImage = (itemIdx: number, isBlurredOverlay = false) => {
+      const item = packItems[itemIdx];
+      const rawUrl = item?.imageUrl || (itemIdx === 0 ? post.imageUrl : '');
+      if (!rawUrl) {
+        return (
+          <div className="w-full h-full flex items-center justify-center bg-rose-100/80 dark:bg-neutral-900/80 text-rose-400 dark:text-neutral-500">
+            <Layers className="w-5 h-5 opacity-70" />
+          </div>
+        );
+      }
+      const img360 = getOptimizedImageUrl(rawUrl, 360);
+      const candidates = getImageFallbackCandidates(img360, promptSlug);
+      const attempt = fallbackAttempts[`pack-${itemIdx}-${rawUrl}`] ?? -1;
+      const activeSrc = attempt >= 0 && attempt < candidates.length ? candidates[attempt] : img360;
+      const allFailed = attempt >= candidates.length;
+      if (allFailed) {
+        return (
+          <div className="w-full h-full flex items-center justify-center bg-rose-100/80 dark:bg-neutral-900/80 text-rose-400 dark:text-neutral-500">
+            <Sparkles className="w-5 h-5 opacity-55" />
+          </div>
+        );
+      }
+      return (
+        <img
+          src={activeSrc}
+          alt={item?.imageAlt || item?.title || `${post.title} preview ${itemIdx + 1}`}
+          draggable={false}
+          className={`w-full h-full object-cover object-top select-none pointer-events-none transition-transform duration-300 ${
+            isBlurredOverlay
+              ? 'blur-[1.5px] scale-105 opacity-75'
+              : 'group-hover:scale-[1.03]'
+          }`}
+          referrerPolicy="no-referrer"
+          loading={priority && itemIdx < 2 ? 'eager' : 'lazy'}
+          decoding="async"
+          onError={() => {
+            const nextAttempt = attempt + 1;
+            setFallbackAttempts((prev) => ({ ...prev, [`pack-${itemIdx}-${rawUrl}`]: nextAttempt }));
+          }}
+        />
+      );
+    };
+
+    return (
+      <article
+        ref={cardRef}
+        itemScope
+        itemType="https://schema.org/CreativeWork"
+        className="group relative rounded-[22px] sm:rounded-[26px] overflow-hidden bg-[#FDECEF] dark:bg-neutral-800/95 border border-rose-200/80 dark:border-neutral-700/80 cursor-pointer shadow-xs hover:shadow-xl transition-shadow select-none w-full"
+        id={`prompt-pin-${post.id}`}
+        style={{ WebkitTouchCallout: 'none', userSelect: 'none' }}
+        onMouseEnter={() => {
+          setIsHovered(true);
+          warmPromptDetailModalChunk();
+          if (post.imageUrl) preloadAndCacheImageUrl(post.imageUrl, 800);
+        }}
+        onTouchStart={() => {
+          warmPromptDetailModalChunk();
+          if (post.imageUrl) preloadAndCacheImageUrl(post.imageUrl, 800);
+        }}
+        onMouseLeave={() => setIsHovered(false)}
+      >
+        <h2 className="sr-only" itemProp="name">{post.title}</h2>
+        <p className="sr-only" itemProp="description">{getPromptMetaDescription(post)}</p>
+
+        <a
+          href={`/${promptSlug}`}
+          onClick={handleCardClick}
+          aria-label={`${post.title} - ${post.category} Prompt Pack (${packCount} Prompts)`}
+          className="flex flex-col gap-2 p-2.5 sm:p-3 w-full focus:outline-none"
+          onContextMenu={(e) => e.preventDefault()}
+        >
+          <span className="sr-only">{post.title} - {post.category} prompt pack with {packCount} prompts</span>
+
+          {/* Chrome Tab Group 2×2 Collage Grid */}
+          <div className="grid grid-cols-2 grid-rows-2 gap-2 aspect-[4/5] w-full">
+            {tileSlots.map((idx) => (
+              <div
+                key={`pack-tile-${idx}`}
+                className="relative w-full h-full rounded-[14px] sm:rounded-[16px] overflow-hidden bg-white/85 dark:bg-neutral-900 shadow-xs"
+              >
+                {inView ? renderPackTileImage(idx, false) : null}
+              </div>
+            ))}
+
+            {/* 4th (Bottom-Right) Tile with remaining count overlay */}
+            <div className="relative w-full h-full rounded-[14px] sm:rounded-[16px] overflow-hidden bg-rose-50/90 dark:bg-neutral-900 shadow-xs">
+              {packItems.length >= 4 ? (
+                <>
+                  {inView ? renderPackTileImage(3, true) : null}
+                  <div className="absolute inset-0 bg-[#FDECEF]/72 dark:bg-neutral-950/68 flex items-center justify-center">
+                    <span className="text-2xl sm:text-[28px] font-extrabold text-[#3B0A14] dark:text-white tabular-nums tracking-tight leading-none drop-shadow-xs">
+                      +{remainingCount}
+                    </span>
+                  </div>
+                </>
+              ) : (
+                <div className="w-full h-full flex flex-col items-center justify-center gap-0.5 bg-rose-100/70 dark:bg-neutral-900/90 text-[#3B0A14] dark:text-rose-200">
+                  <Layers className="w-4 h-4 opacity-75" />
+                  <span className="text-xs font-extrabold tabular-nums">{packCount}</span>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Crisp Single-Line Pack Footer inside Tinted Outer Frame */}
+          <div className="flex items-center justify-between gap-2 px-1 pt-0.5 min-w-0">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <Layers className="w-3.5 h-3.5 text-[#E60023] shrink-0" />
+              <span className="text-[11px] sm:text-xs font-bold text-neutral-900 dark:text-white truncate">
+                {post.title}
+              </span>
+            </div>
+            <span className="text-[11px] font-extrabold text-[#E60023] dark:text-rose-300 shrink-0 tabular-nums">
+              {isPackPaid && post.packPricing?.priceInr ? `₹${post.packPricing.priceInr}` : 'Free'}
+            </span>
+          </div>
+        </a>
+      </article>
+    );
+  }
 
   return (
     <article

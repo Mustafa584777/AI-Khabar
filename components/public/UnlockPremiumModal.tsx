@@ -12,7 +12,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { RazorpayCheckoutButton } from './RazorpayCheckoutButton';
-import { startRouteNavigation } from '@/lib/navigation';
+import { navigateSafely } from '@/lib/navigation';
 
 export const UnlockPremiumModal: React.FC = () => {
   const router = useRouter();
@@ -28,8 +28,7 @@ export const UnlockPremiumModal: React.FC = () => {
 
   const handleGoToPricing = () => {
     setIsUnlockPremiumModalOpen(false);
-    startRouteNavigation('/pricing', 'Loading Pro Plans...');
-    router.push('/pricing');
+    navigateSafely(router, '/pricing', 'Loading Pro Plans...');
   };
 
   const handlePlanSuccess = () => {
@@ -44,8 +43,7 @@ export const UnlockPremiumModal: React.FC = () => {
     }
     showToast(congratsMsg);
     setTimeout(() => {
-      startRouteNavigation('/dashboard', 'Loading Creator Dashboard...');
-      router.push('/dashboard');
+      navigateSafely(router, '/dashboard', 'Loading Creator Dashboard...');
     }, 400);
   };
 

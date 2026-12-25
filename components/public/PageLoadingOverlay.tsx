@@ -7,6 +7,8 @@ import {
   SHALLOW_POPSTATE_EVENT,
   NavigationStartDetail,
   normalizeInternalUrl,
+  normalizeRoutePath,
+  isShallowModalActive,
   markRouteCached,
   isRouteCached,
   getCachedRoutesList,
@@ -34,6 +36,7 @@ const LoadingOverlayInner = () => {
   currentFullUrlRef.current = currentFullUrl;
 
   const slowTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const hardNavTimerRef = useRef<NodeJS.Timeout | null>(null);
   const failsafeTimerRef = useRef<NodeJS.Timeout | null>(null);
   const fadeTimerRef = useRef<NodeJS.Timeout | null>(null);
   const rafRef = useRef<number | null>(null);
@@ -42,6 +45,10 @@ const LoadingOverlayInner = () => {
     if (slowTimerRef.current) {
       clearTimeout(slowTimerRef.current);
       slowTimerRef.current = null;
+    }
+    if (hardNavTimerRef.current) {
+      clearTimeout(hardNavTimerRef.current);
+      hardNavTimerRef.current = null;
     }
     if (failsafeTimerRef.current) {
       clearTimeout(failsafeTimerRef.current);
@@ -84,8 +91,24 @@ const LoadingOverlayInner = () => {
     }
   }, [clearAllTimers]);
 
+  const scheduleHardNavFailsafe = useCallback((normalizedTarget: string, startUrl: string, delayMs = 1800) => {
+    if (typeof window === 'undefined') return;
+    if (hardNavTimerRef.current) {
+      clearTimeout(hardNavTimerRef.current);
+      hardNavTimerRef.current = null;
+    }
+    hardNavTimerRef.current = setTimeout(() => {
+      hardNavTimerRef.current = null;
+      const nowUrl = `${window.location.pathname}${window.location.search}`;
+      // If Next.js soft navigation stalled or bounced back to startUrl, force a clean document navigation
+      if (nowUrl === startUrl && nowUrl !== normalizedTarget) {
+        window.location.assign(normalizedTarget);
+      }
+    }, delayMs);
+  }, []);
+
   const beginNavigation = useCallback(
-    (targetUrl: string, label?: string) => {
+    (targetUrl: string, label?: string, enableHardFallback = true) => {
       const normalized = normalizeInternalUrl(targetUrl);
       if (!normalized) return;
 
@@ -96,9 +119,12 @@ const LoadingOverlayInner = () => {
 
       if (normalized === currentUrl) return;
 
-      // If this page was already visited, loaded, and cached, open at 0s delay without showing skeleton
+      // If this page was already visited & cached, skip skeleton immediately — still guard against stalled soft nav
       if (isRouteCached(normalized)) {
         dismissImmediately();
+        if (enableHardFallback) {
+          scheduleHardNavFailsafe(normalized, currentUrl, 1800);
+        }
         return;
       }
 
@@ -111,6 +137,11 @@ const LoadingOverlayInner = () => {
         label,
       });
 
+      // Failsafe: if soft RSC routing fails/stalls and URL stays on startUrl, force full document navigation
+      if (enableHardFallback) {
+        scheduleHardNavFailsafe(normalized, currentUrl, 1800);
+      }
+
       // Mark as slow if target page still hasn't appeared after 4.5s (with manual Dismiss button)
       slowTimerRef.current = setTimeout(() => {
         setIsSlow(true);
@@ -121,7 +152,7 @@ const LoadingOverlayInner = () => {
         dismissImmediately();
       }, 18000);
     },
-    [clearAllTimers, dismissImmediately]
+    [clearAllTimers, dismissImmediately, scheduleHardNavFailsafe]
   );
 
   // Mark the active page as settled & cached once the user spends time on the fully loaded page
@@ -178,8 +209,16 @@ const LoadingOverlayInner = () => {
     return () => window.clearTimeout(warmTimer);
   }, [pathname, router]);
 
-  // Dismiss only once the target route commits & paints in the DOM
+  // Clear pending failsafe & dismiss once the route actually commits in the DOM
+  const prevUrlRef = useRef(currentFullUrl);
   useEffect(() => {
+    if (prevUrlRef.current !== currentFullUrl) {
+      prevUrlRef.current = currentFullUrl;
+      if (hardNavTimerRef.current) {
+        clearTimeout(hardNavTimerRef.current);
+        hardNavTimerRef.current = null;
+      }
+    }
     if (!navState) return;
     if (currentFullUrl !== navState.startUrl) {
       dismissAfterPaint();
@@ -215,7 +254,18 @@ const LoadingOverlayInner = () => {
         }
         const href = anchor.getAttribute('href') || '';
         if (!href) return;
-        beginNavigation(href);
+        const normalized = normalizeInternalUrl(href);
+        if (!normalized) return;
+
+        // Leaving a shallow pushState modal via soft <Link> stalls Next.js App Router — force clean navigation
+        if (isShallowModalActive() && normalizeRoutePath(normalized) !== '/') {
+          e.preventDefault();
+          beginNavigation(normalized, undefined, false);
+          window.location.assign(normalized);
+          return;
+        }
+
+        beginNavigation(normalized, undefined, true);
         return;
       }
 
@@ -223,22 +273,22 @@ const LoadingOverlayInner = () => {
       const navHref = target.getAttribute('data-nav-href');
       if (navHref) {
         const navLabel = target.getAttribute('data-nav-label') || undefined;
-        beginNavigation(navHref, navLabel);
+        beginNavigation(navHref, navLabel, true);
         return;
       }
 
       const actionAttr = target.getAttribute('data-action') || '';
       if (actionAttr === 'decode-prompt') {
-        beginNavigation('/create', 'Opening Image-to-Prompt Studio...');
+        beginNavigation('/create', 'Opening Image-to-Prompt Studio...', false);
       } else if (actionAttr === 'generate-version') {
-        beginNavigation('/create', 'Opening Prompt Generator...');
+        beginNavigation('/create', 'Opening Prompt Generator...', false);
       }
     };
 
     const handleCustomNavStart = (e: Event) => {
       const detail = (e as CustomEvent<NavigationStartDetail>).detail;
       if (detail?.targetUrl) {
-        beginNavigation(detail.targetUrl, detail.label);
+        beginNavigation(detail.targetUrl, detail.label, true);
       }
     };
 

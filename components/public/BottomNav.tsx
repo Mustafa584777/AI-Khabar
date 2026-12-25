@@ -5,6 +5,7 @@ import { useApp } from '@/context/AppContext';
 import { Home, Search, Plus, User, Bell } from 'lucide-react';
 import { usePathname, useRouter } from 'next/navigation';
 import { NotificationService } from '@/lib/notifications';
+import { navigateSafely } from '@/lib/navigation';
 
 interface BottomNavProps {
   onSearchClick?: () => void;
@@ -77,30 +78,7 @@ export const BottomNav = ({ onSearchClick }: BottomNavProps) => {
       return;
     }
 
-    if (typeof window !== 'undefined') {
-      const startPath = window.location.pathname;
-      const isShallow = Boolean(
-        window.history.state &&
-          typeof window.history.state === 'object' &&
-          (window.history.state as Record<string, unknown>).isShallowModal
-      );
-
-      if (isShallow && targetPath !== '/') {
-        window.location.assign(targetPath);
-        return;
-      }
-
-      router.push(targetPath);
-
-      window.setTimeout(() => {
-        if (window.location.pathname === startPath && window.location.pathname !== targetPath) {
-          window.location.assign(targetPath);
-        }
-      }, 1600);
-      return;
-    }
-
-    router.push(targetPath);
+    navigateSafely(router, targetPath);
   };
 
   const handleSearchClick = () => {

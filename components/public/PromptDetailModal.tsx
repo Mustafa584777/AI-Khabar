@@ -45,6 +45,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {
   startRouteNavigation,
+  navigateSafely,
   pushPromptHistoryState,
   isNonPromptRoute,
   normalizeRoutePath,
@@ -917,7 +918,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
     const isUnlocked = isPromptUnlocked(selectedPost.id, selectedPost.isPremium);
     if (!isUnlocked) {
       setSelectedPost(null);
-      router.push('/pricing');
+      navigateSafely(router, '/pricing', 'Loading Pro Plans...');
       return;
     }
     if (typeof window !== 'undefined') {
@@ -928,7 +929,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
       }
     }
     setSelectedPost(null);
-    router.push('/create');
+    navigateSafely(router, '/create', 'Opening Create Studio...');
     showToast('Loaded prompt into Create Studio!');
   };
 
@@ -1261,8 +1262,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
 
   const handleUpgradeToPremium = () => {
     setSelectedPost(null);
-    startRouteNavigation('/pricing', 'Loading Pro Plans...');
-    router.push('/pricing');
+    navigateSafely(router, '/pricing', 'Loading Pro Plans...');
   };
 
   const handleCopyMasterPrompt = () => {
@@ -1281,8 +1281,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
       sessionStorage.setItem('promptcms_studio_tab', 'editor');
     }
     setSelectedPost(null);
-    startRouteNavigation('/create', 'Opening AI Prompt Editor...');
-    router.push('/create');
+    navigateSafely(router, '/create', 'Opening AI Prompt Editor...');
     showToast('Prompt loaded into Prompt Editor!');
   };
 
@@ -1292,8 +1291,7 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
       sessionStorage.setItem('promptcms_studio_tab', 'generator');
     }
     setSelectedPost(null);
-    startRouteNavigation('/create', 'Opening Prompt Generator...');
-    router.push('/create');
+    navigateSafely(router, '/create', 'Opening Prompt Generator...');
     showToast('Prompt loaded into Prompt Generator!');
   };
 

@@ -18,6 +18,7 @@ import Link from 'next/link';
 import { PWAInstallButton } from './PWAInstallButton';
 import { PromoMarqueeBar } from './PromoMarqueeBar';
 import { getEmailAvatarUrl } from '@/lib/utils';
+import { navigateSafely } from '@/lib/navigation';
 
 export const Header = () => {
   const pathname = usePathname();
@@ -64,8 +65,9 @@ export const Header = () => {
 
   const handleNav = (
     e: React.MouseEvent,
-    _targetView: 'public' | 'studio-tool' | 'notifications' | 'user-dashboard',
-    targetPath: string
+    _targetView: 'public' | 'studio-tool' | 'notifications' | 'user-dashboard' | 'pricing' | 'prompt-editor',
+    targetPath: string,
+    label?: string
   ) => {
     if (e.metaKey || e.ctrlKey || e.button === 1) return;
     e.preventDefault();
@@ -84,32 +86,7 @@ export const Header = () => {
       return;
     }
 
-    if (typeof window !== 'undefined') {
-      const startPath = window.location.pathname;
-      const isShallow = Boolean(
-        window.history.state &&
-          typeof window.history.state === 'object' &&
-          (window.history.state as Record<string, unknown>).isShallowModal
-      );
-
-      // Avoid Next.js App Router stalling when navigating out of a shallow pushState modal URL
-      if (isShallow && targetPath !== '/') {
-        window.location.assign(targetPath);
-        return;
-      }
-
-      router.push(targetPath);
-
-      // Failsafe: if client navigation fails silently or stalls, force full navigation so the page always opens
-      window.setTimeout(() => {
-        if (window.location.pathname === startPath && window.location.pathname !== targetPath) {
-          window.location.assign(targetPath);
-        }
-      }, 1600);
-      return;
-    }
-
-    router.push(targetPath);
+    navigateSafely(router, targetPath, label);
   };
 
   const handleBookmarksClick = () => {
@@ -194,7 +171,7 @@ export const Header = () => {
             <Link
               href="/prompt-editor"
               onMouseEnter={() => warmRoute('/prompt-editor')}
-              onClick={closeAllOverlays}
+              onClick={(e) => handleNav(e, 'prompt-editor', '/prompt-editor', 'Opening AI Prompt Editor...')}
               className={`hidden lg:flex px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 items-center gap-1.5 cursor-pointer active:scale-95 ${
                 pathname === '/prompt-editor'
                   ? 'bg-[#E60023] text-white shadow-sm'
@@ -232,9 +209,8 @@ export const Header = () => {
           {/* Notifications Button */}
           <Link
             href="/notifications"
-            prefetch={false}
             onMouseEnter={() => warmRoute('/notifications')}
-            onClick={closeAllOverlays}
+            onClick={(e) => handleNav(e, 'notifications', '/notifications', 'Loading Notifications...')}
             className={`hidden sm:flex relative items-center justify-center p-2 rounded-full transition-colors cursor-pointer active:scale-95 ${
               pathname === '/notifications'
                 ? 'bg-[#E60023] text-white shadow-xs'
@@ -276,9 +252,8 @@ export const Header = () => {
           {/* Razorpay Pro Upgrade Button -> Navigates to /pricing */}
           <Link
             href="/pricing"
-            prefetch={false}
             onMouseEnter={() => warmRoute('/pricing')}
-            onClick={closeAllOverlays}
+            onClick={(e) => handleNav(e, 'pricing', '/pricing', 'Loading Pro Plans...')}
             className={`px-3 py-2 rounded-full text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer active:scale-95 ${
               isProUser
                 ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-800'
@@ -295,9 +270,8 @@ export const Header = () => {
           {userAccount?.isLoggedIn ? (
             <Link
               href="/dashboard"
-              prefetch={false}
               onMouseEnter={() => warmRoute('/dashboard')}
-              onClick={closeAllOverlays}
+              onClick={(e) => handleNav(e, 'user-dashboard', '/dashboard', 'Loading Creator Dashboard...')}
               className={`hidden sm:flex px-3.5 py-2 rounded-full text-xs font-bold transition-colors items-center gap-1.5 cursor-pointer active:scale-95 ${
                 pathname === '/dashboard'
                   ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-950'

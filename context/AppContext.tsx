@@ -45,6 +45,7 @@ import {
   normalizeRoutePath,
   setShallowModalOrigin,
   syncShallowModalState,
+  navigateSafely,
 } from '@/lib/navigation';
 
 interface AppContextType {
@@ -297,9 +298,7 @@ export const AppProvider = ({
       };
       const targetUrl = urlMap[view] || '/';
       if (window.location.pathname !== targetUrl) {
-        try {
-          router.push(targetUrl);
-        } catch {}
+        navigateSafely(router, targetUrl);
       }
     }
   }, [router]);
@@ -3353,7 +3352,7 @@ export const AppProvider = ({
         const unlocked = isPromptUnlocked(postId, post.isPremium);
         if (!unlocked) {
           showToast('🔒 Premium prompt locked. Upgrade to Pro to copy.');
-          router.push('/pricing');
+          navigateSafely(router, '/pricing', 'Loading Pro Plans...');
           return;
         }
       }

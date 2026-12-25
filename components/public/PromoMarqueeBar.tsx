@@ -2,8 +2,10 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Crown, Sparkles, Check } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
+import { navigateSafely } from '@/lib/navigation';
 
 const PROMO_ITEMS = [
   'Unlock premium prompts at ₹99/Year',
@@ -17,6 +19,7 @@ const PROMO_ITEMS = [
 ];
 
 export const PromoMarqueeBar = () => {
+  const router = useRouter();
   const { isActivePremiumUser } = useApp();
   const [hasHydrated, setHasHydrated] = useState(false);
 
@@ -28,6 +31,12 @@ export const PromoMarqueeBar = () => {
     return null;
   }
 
+  const handlePricingClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    navigateSafely(router, '/pricing', 'Loading Pro Plans...');
+  };
+
   return (
     <div
       className="promo-marquee-container w-full h-8 bg-neutral-950 dark:bg-black text-white border-b border-neutral-800 overflow-hidden select-none relative z-30"
@@ -36,7 +45,7 @@ export const PromoMarqueeBar = () => {
     >
       <Link
         href="/pricing"
-        prefetch={false}
+        onClick={handlePricingClick}
         className="flex items-center h-full w-max animate-promo-marquee focus:outline-none"
         title="Unlock all premium prompts & Pro Yearly benefits at ₹99/Year"
       >
