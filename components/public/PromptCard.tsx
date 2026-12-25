@@ -323,7 +323,7 @@ export const PromptCard = ({
       const rawUrl = item?.imageUrl || (itemIdx === 0 ? post.imageUrl : '');
       if (!rawUrl) {
         return (
-          <div className="w-full h-full flex items-center justify-center bg-rose-100/80 dark:bg-neutral-900/80 text-rose-400 dark:text-neutral-500">
+          <div className="w-full h-full flex items-center justify-center bg-transparent text-neutral-400 dark:text-neutral-500">
             <Layers className="w-5 h-5 opacity-70" />
           </div>
         );
@@ -335,7 +335,7 @@ export const PromptCard = ({
       const allFailed = attempt >= candidates.length;
       if (allFailed) {
         return (
-          <div className="w-full h-full flex items-center justify-center bg-rose-100/80 dark:bg-neutral-900/80 text-rose-400 dark:text-neutral-500">
+          <div className="w-full h-full flex items-center justify-center bg-transparent text-neutral-400 dark:text-neutral-500">
             <Sparkles className="w-5 h-5 opacity-55" />
           </div>
         );
@@ -366,7 +366,7 @@ export const PromptCard = ({
         ref={cardRef}
         itemScope
         itemType="https://schema.org/CreativeWork"
-        className="group relative rounded-[22px] sm:rounded-[26px] overflow-hidden bg-[#FDECEF] dark:bg-neutral-800/95 border border-rose-200/80 dark:border-neutral-700/80 cursor-pointer shadow-xs hover:shadow-xl transition-shadow select-none w-full"
+        className="group relative rounded-[22px] sm:rounded-[26px] overflow-hidden bg-transparent cursor-pointer shadow-[0_10px_30px_-10px_rgba(0,0,0,0.16),0_4px_12px_-4px_rgba(0,0,0,0.08)] dark:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.55),0_4px_14px_-4px_rgba(0,0,0,0.35)] hover:shadow-[0_22px_45px_-12px_rgba(0,0,0,0.24),0_10px_20px_-8px_rgba(0,0,0,0.12)] dark:hover:shadow-[0_24px_48px_-10px_rgba(0,0,0,0.72)] hover:-translate-y-1.5 hover:scale-[1.018] active:scale-[0.985] transition-all duration-300 ease-out will-change-transform select-none w-full"
         id={`prompt-pin-${post.id}`}
         style={{ WebkitTouchCallout: 'none', userSelect: 'none' }}
         onMouseEnter={() => {
@@ -397,25 +397,25 @@ export const PromptCard = ({
             {tileSlots.map((idx) => (
               <div
                 key={`pack-tile-${idx}`}
-                className="relative w-full h-full rounded-[14px] sm:rounded-[16px] overflow-hidden bg-white/85 dark:bg-neutral-900 shadow-xs"
+                className="relative w-full h-full rounded-[14px] sm:rounded-[16px] overflow-hidden bg-transparent shadow-[0_6px_16px_-6px_rgba(0,0,0,0.16)] dark:shadow-[0_6px_18px_-6px_rgba(0,0,0,0.5)]"
               >
                 {inView ? renderPackTileImage(idx, false) : null}
               </div>
             ))}
 
             {/* 4th (Bottom-Right) Tile with remaining count overlay */}
-            <div className="relative w-full h-full rounded-[14px] sm:rounded-[16px] overflow-hidden bg-rose-50/90 dark:bg-neutral-900 shadow-xs">
+            <div className="relative w-full h-full rounded-[14px] sm:rounded-[16px] overflow-hidden bg-transparent shadow-[0_6px_16px_-6px_rgba(0,0,0,0.16)] dark:shadow-[0_6px_18px_-6px_rgba(0,0,0,0.5)]">
               {packItems.length >= 4 ? (
                 <>
                   {inView ? renderPackTileImage(3, true) : null}
-                  <div className="absolute inset-0 bg-[#FDECEF]/72 dark:bg-neutral-950/68 flex items-center justify-center">
-                    <span className="text-2xl sm:text-[28px] font-extrabold text-[#3B0A14] dark:text-white tabular-nums tracking-tight leading-none drop-shadow-xs">
+                  <div className="absolute inset-0 bg-white/65 dark:bg-neutral-950/65 backdrop-blur-[2px] flex items-center justify-center">
+                    <span className="text-2xl sm:text-[28px] font-extrabold text-neutral-900 dark:text-white tabular-nums tracking-tight leading-none drop-shadow-xs">
                       +{remainingCount}
                     </span>
                   </div>
                 </>
               ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center gap-0.5 bg-rose-100/70 dark:bg-neutral-900/90 text-[#3B0A14] dark:text-rose-200">
+                <div className="w-full h-full flex flex-col items-center justify-center gap-0.5 bg-transparent text-neutral-900 dark:text-white">
                   <Layers className="w-4 h-4 opacity-75" />
                   <span className="text-xs font-extrabold tabular-nums">{packCount}</span>
                 </div>
@@ -423,7 +423,7 @@ export const PromptCard = ({
             </div>
           </div>
 
-          {/* Crisp Single-Line Pack Footer inside Tinted Outer Frame */}
+          {/* Crisp Single-Line Pack Footer */}
           <div className="flex items-center justify-between gap-2 px-1 pt-0.5 min-w-0">
             <div className="flex items-center gap-1.5 min-w-0">
               <Layers className="w-3.5 h-3.5 text-[#E60023] shrink-0" />
@@ -445,7 +445,7 @@ export const PromptCard = ({
       ref={cardRef}
       itemScope
       itemType="https://schema.org/CreativeWork"
-      className="group relative rounded-[20px] sm:rounded-[24px] overflow-hidden bg-neutral-100 dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800/80 cursor-pointer shadow-xs hover:shadow-xl select-none w-full"
+      className="group relative rounded-[20px] sm:rounded-[24px] overflow-hidden bg-transparent cursor-pointer shadow-[0_10px_28px_-10px_rgba(0,0,0,0.16),0_4px_12px_-4px_rgba(0,0,0,0.08)] dark:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.55),0_4px_14px_-4px_rgba(0,0,0,0.35)] hover:shadow-[0_22px_45px_-12px_rgba(0,0,0,0.24),0_10px_20px_-8px_rgba(0,0,0,0.12)] dark:hover:shadow-[0_24px_48px_-10px_rgba(0,0,0,0.72)] hover:-translate-y-1.5 hover:scale-[1.018] active:scale-[0.985] transition-all duration-300 ease-out will-change-transform select-none w-full"
       id={`prompt-pin-${post.id}`}
       style={{ WebkitTouchCallout: 'none', userSelect: 'none' }}
       onMouseEnter={() => {
@@ -466,7 +466,7 @@ export const PromptCard = ({
         onClick={handleCardClick}
         style={{ aspectRatio: effectiveAspectRatio }}
         aria-label={`${post.title} - ${post.category} ${isPack ? `Prompt Pack (${packCount} Prompts)` : `AI ${isVideo ? 'Video' : 'Photo'} Prompt`}`}
-        className="block relative w-full overflow-hidden bg-neutral-100 dark:bg-neutral-800 focus:outline-none"
+        className="block relative w-full overflow-hidden bg-transparent focus:outline-none"
         onContextMenu={(e) => e.preventDefault()}
       >
         <span className="sr-only">{post.title} - {post.category} {isPack ? `prompt pack with ${packCount} prompts` : 'copy paste prompt'}</span>
