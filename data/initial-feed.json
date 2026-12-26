@@ -1,5 +1,323 @@
 [
   {
+    "id": "pack-new-year-2027-gemini",
+    "title": "Happy New Year 2027 Gemini Prompt Pack for Boys & Girls (6 Free Prompts)",
+    "slug": "new-year-2027-gemini-prompt-pack",
+    "category": "Instagram Trend",
+    "preferredAi": "Gemini",
+    "postType": "pack",
+    "promptText": "Free 6-in-1 Happy New Year 2027 Gemini AI photo editing prompt pack for boys and girls featuring rooftop fireworks sparklers, sequined party glam, glossy 3D double-exposure posters, sunset boat horizons, and cozy fairy-light terrace portraits—all with strict face-lock instructions and printable PDF.",
+    "imageUrl": "/images/prompts/ny2027-boy-rooftop-fireworks-sparkler-prompt.jpg",
+    "imageAlt": "Happy New Year 2027 Gemini prompt pack cover for boys and girls showing rooftop fireworks, 2027 sparkler trails, and festive portraits",
+    "imageWidth": 896,
+    "imageHeight": 1200,
+    "imageFileName": "ny2027-boy-rooftop-fireworks-sparkler-prompt.jpg",
+    "additionalImages": [],
+    "seoTitle": "Happy New Year 2027 Gemini Prompt Pack (Boys & Girls Free Copy-Paste)",
+    "seoDescription": "Copy 6 free Happy New Year 2027 Gemini AI photo prompts for boys and girls—rooftop fireworks, 3D double-exposure posters, party glam, and cozy sparkler portraits with face-lock.",
+    "tags": [
+      "Happy New Year 2027",
+      "New Year 2027 Gemini Prompt",
+      "New Year 2027 Prompt For Boy",
+      "New Year 2027 Prompt For Girl",
+      "2027 AI Photo Editing Prompt",
+      "Double Exposure 2027 Prompt",
+      "Prompt Pack"
+    ],
+    "isNoIndex": false,
+    "isFeatured": true,
+    "isPremium": false,
+    "preferredGender": [
+      "male",
+      "female"
+    ],
+    "parameters": {
+      "isPremium": false
+    },
+    "packPricing": {
+      "accessType": "free",
+      "priceInr": 0,
+      "originalPriceInr": 0,
+      "includedInPro": true,
+      "allowPdfPrint": true
+    },
+    "packItems": [
+      {
+        "id": "ny2027-boy-rooftop",
+        "title": "Boy Rooftop Fireworks & 2027 Sparkler Trail",
+        "imageUrl": "/images/prompts/ny2027-boy-rooftop-fireworks-sparkler-prompt.jpg",
+        "imageAlt": "Happy New Year 2027 Gemini prompt for boy on rooftop terrace with glowing 2027 sparkler light trail and fireworks",
+        "caption": "Viral midnight rooftop portrait in a black leather jacket with glowing golden fireworks and crisp 2027 light-painted sparkler typography.",
+        "tool": "Gemini · ChatGPT",
+        "group": "boys",
+        "aspectRatio": "3:4",
+        "promptText": "Use ONLY the exact facial identity, eyes, eyebrows, nose, jawline, skin tone, and natural hairstyle of the young man in the uploaded reference photo—do not alter his face shape or make it look airbrushed. Photorealistic 3:4 night editorial portrait on a high-rise city rooftop overlooking a glittering skyline filled with golden and white New Year fireworks bursting across the dark sky. He is dressed in a fitted matte black leather jacket over a charcoal ribbed turtleneck, leaning casually beside a glass terrace railing while holding a bright golden sparkler that paints a crisp glowing \"2027\" light trail in the air beside him. Warm amber sparkler rim light illuminating one side of his face against cool indigo city bokeh, natural skin pores, authentic candid slight smile looking toward the camera. Shot on 50mm f/1.8 lens, gentle cinematic film grain, zero extra text overlays, zero watermarks.",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 1
+      },
+      {
+        "id": "ny2027-girl-party",
+        "title": "Girl Gold & Silver Party Glam with 2027 Marquee",
+        "imageUrl": "/images/prompts/ny2027-girl-gold-silver-party-2027-prompt.jpg",
+        "imageAlt": "New Year 2027 AI photo prompt for girl wearing champagne gold sequined dress with glowing 2027 marquee bokeh",
+        "caption": "High-glam New Year Eve celebration portrait with champagne-gold sequins, floating metallic balloons, and warm 2027 marquee lights.",
+        "tool": "Gemini · ChatGPT",
+        "group": "girls",
+        "aspectRatio": "3:4",
+        "promptText": "Preserve ONLY the exact natural facial features, eyes, smile, skin tone, and dark wavy hair of the young woman from the uploaded reference photo—zero face swap distortion or plastic smoothing. Photorealistic 3:4 luxury New Year Eve party portrait inside an upscale dimly lit rooftop lounge. She wears a shimmering champagne-gold and silver sequined cocktail dress with delicate minimal jewelry and soft warm evening makeup, smiling confidently while gently holding a tall sparkling glass. Behind her, out-of-focus giant warm-white marquee bulbs clearly spell \"2027\" framed by metallic gold and pearl balloons and subtle floating golden confetti catching flash highlights. Soft direct editorial flash balanced with warm ambient bokeh, authentic skin texture and crisp fabric sparkle. Shot on 50mm f/1.8 lens, realistic grain, zero watermarks or extra logos.",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 2
+      },
+      {
+        "id": "ny2027-boy-double-exp",
+        "title": "Boy Double-Exposure & Giant Glossy 3D 2027 Poster",
+        "imageUrl": "/images/prompts/ny2027-boy-double-exposure-3d-2027-prompt.jpg",
+        "imageAlt": "Trending 2027 double exposure 3D poster AI photo prompt for boy in black suit jacket sitting on ivory gold 2027 numbers",
+        "caption": "Trending magazine-style poster blending a soft large background portrait with a full-body subject seated on ivory-and-gold 3D 2027 lettering.",
+        "tool": "Gemini · ChatGPT",
+        "group": "boys",
+        "aspectRatio": "3:4",
+        "promptText": "Use ONLY the exact face identity, hairstyle, facial hair, and skin tone of the young man from the uploaded reference photo in BOTH the large translucent background portrait and the full-body foreground figure. Ultra-clean 3:4 editorial double-exposure New Year poster on a soft warm cream-to-champagne studio gradient background. In the background, a slightly faded close-up portrait of him looking calmly upward blends smoothly into the bright airy backdrop. In the foreground, he is seated confidently in a tailored matte black blazer, crisp white shirt, and dark trousers on top of giant glossy ivory-and-brushed-gold 3D sculpted numerals reading \"2027\", with clean refined serif typography below reading \"HAPPY NEW YEAR 2027\". Subtle drifting golden sparkles and crisp soft studio floor shadows, realistic cloth folds and natural skin pores, luxury campaign finish, zero watermarks.",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 3
+      },
+      {
+        "id": "ny2027-girl-double-exp",
+        "title": "Girl Double-Exposure & Welcome 2027 3D Poster",
+        "imageUrl": "/images/prompts/ny2027-girl-double-exposure-3d-2027-prompt.jpg",
+        "imageAlt": "Welcome 2027 double exposure Gemini AI photo prompt for girl wearing cream winter coat and blush scarf beside 3D 2027",
+        "caption": "Pinterest-aesthetic cream winter coat double-exposure poster paired with champagne-gold 3D numerals and soft Welcome 2027 lettering.",
+        "tool": "Gemini · ChatGPT",
+        "group": "girls",
+        "aspectRatio": "3:4",
+        "promptText": "Lock ONLY the exact facial identity, eyes, eyebrows, gentle smile, skin tone, and hair of the young woman from the uploaded reference photo across both the soft faded background portrait and the crisp foreground pose. Editorial 3:4 double-exposure New Year greeting poster on a serene warm ivory and soft blush-beige seamless backdrop. Behind her, a subtle airy close-up profile portrait fades softly into delicate golden bokeh light. In the foreground, she wears a tailored cream wool winter coat draped with a soft dusty-pink cashmere scarf, standing gracefully beside giant glossy champagne-gold 3D sculpted numbers reading \"2027\" and resting one hand lightly on the \"7\". Minimal elegant dark-bronze serif typography centered below reads \"WELCOME 2027\". Soft diffused studio sunlight, natural hair strands, authentic skin texture, zero plastic gloss, zero watermarks.",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 4
+      },
+      {
+        "id": "ny2027-boy-boat",
+        "title": "Boy Sunset Ocean Boat — 2027 New Horizons",
+        "imageUrl": "/images/prompts/ny2027-boy-sunset-boat-2027-new-horizons-prompt.jpg",
+        "imageAlt": "2027 New Horizons boy portrait Gemini prompt sitting on wooden boat at golden sunset",
+        "caption": "Calm cinematic travel-resolution DP featuring golden-hour ocean reflections, a maroon linen shirt, and understated New Horizons typography.",
+        "tool": "Gemini · ChatGPT",
+        "group": "boys",
+        "aspectRatio": "3:4",
+        "promptText": "Use strictly the exact face identity, hairstyle, build, and natural skin tone of the young man in the uploaded reference photo—zero face alteration or artificial smoothing. Photorealistic 3:4 golden-hour lifestyle portrait of him seated relaxed at the bow of a weathered wooden rowboat gliding across calm shimmering sunset ocean waters. He wears a rolled-sleeve deep maroon linen button-down shirt, crisp off-white cotton chinos, and a minimalist silver wristwatch, gazing warmly toward the camera with a calm hopeful expression. Glowing amber and soft coral clouds reflect across gentle ripples behind him. Subtle minimalist clean white editorial typography near the lower sky reads \"2027\" with small spaced caps underneath reading \"NEW HORIZONS\". Shot on 35mm lens at sunset, natural lens flare, crisp linen fabric weave, subtle film grain, zero watermarks.",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 5
+      },
+      {
+        "id": "ny2027-girl-sparkler",
+        "title": "Girl Cozy Terrace Fairy Lights & Dual Sparklers",
+        "imageUrl": "/images/prompts/ny2027-girl-cozy-terrace-sparkler-2027-prompt.jpg",
+        "imageAlt": "Cozy terrace Happy New Year 2027 Gemini prompt for girl holding two sparklers under warm fairy lights",
+        "caption": "Warm aesthetic home-terrace vibe in a burgundy velvet wrap top holding two glowing sparklers against soft golden 2027 bokeh lights.",
+        "tool": "Gemini · ChatGPT",
+        "group": "girls",
+        "aspectRatio": "3:4",
+        "promptText": "Keep ONLY the exact natural facial features, eyes, gentle candid smile, skin tone, and soft dark hair of the young woman from the uploaded reference photo. Intimate photorealistic 3:4 night portrait on a cozy candlelit home terrace draped with warm golden overhead fairy lights and terracotta potted plants. She wears a rich burgundy velvet wrap top with delicate small gold hoop earrings, holding two glowing golden sparklers gently apart near chest height as tiny glittering sparks softly illuminate her face, hair strands, and hands. Softly blurred warm fairy-light bokeh in the distant background subtly suggests glowing \"2027\" digits. Authentic cozy candid energy, natural skin pores and crisp velvet fabric texture, shallow depth of field. Shot on 50mm f/1.4 lens, soft film grain, zero watermarks or extra text.",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 6
+      }
+    ],
+    "howToSteps": [
+      "Pick your favorite New Year 2027 style above (use the Boys or Girls filter tabs to browse quickly) and click Copy Prompt.",
+      "Open Google Gemini (gemini.google.com) or ChatGPT Image and upload one clear, front-facing solo photo with natural lighting and zero sunglasses.",
+      "Paste the copied prompt without removing the face-lock sentence at the start—that keeps your real face, smile, and hair consistent.",
+      "Generate at 3:4 portrait ratio for crisp Instagram posts, WhatsApp DPs, and print-ready posters. Tap Print / Save PDF to keep all 6 prompts offline."
+    ],
+    "faqs": [
+      {
+        "question": "Which AI tool gives the cleanest face-lock for Happy New Year 2027 photos?",
+        "answer": "Google Gemini (Nano Banana / Imagen) and ChatGPT Image both handle these 6 prompts reliably when you upload a well-lit front-facing solo portrait. Gemini preserves warm night lighting and sparkler reflections very naturally, while ChatGPT excels at crisp 3D text like HAPPY NEW YEAR 2027 and WELCOME 2027."
+      },
+      {
+        "question": "Are all 6 prompts in this New Year 2027 pack free to copy and download?",
+        "answer": "Yes. Every prompt for both boys and girls is 100% free to copy, customize, and save via the Print / Save PDF button with no signup or payment required."
+      },
+      {
+        "question": "How do I avoid misspelled 2027 numbers in AI images?",
+        "answer": "Keep the exact quoted phrases like \"2027\", \"HAPPY NEW YEAR 2027\", or \"WELCOME 2027\" intact inside the prompt. If a single digit bends slightly, reply with a short follow-up: \"Fix the glowing text so it reads 2027 cleanly while keeping my face identical.\""
+      },
+      {
+        "question": "Can I change the outfit colors or swap rooftop fireworks for a house party?",
+        "answer": "Yes—only edit the outfit or background phrase (for example, changing \"burgundy velvet wrap top\" to \"black satin kurti\"). Leave the opening face-lock sentence and lens lighting notes untouched for the most natural result."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Trending 2027 ChatGPT Photo Editing Prompt",
+        "href": "/trending-2027-chatgpt-photo-editing-prompt"
+      },
+      {
+        "label": "2026 to 2027 Handshake Trend Photo Prompt",
+        "href": "/2026-to-2027-handshake-trend-photo-prompt"
+      },
+      {
+        "label": "New Year Couple Rooftop Sparkler Prompt",
+        "href": "/new-year-couple-rooftop-sparkler-portrait-prompt"
+      },
+      {
+        "label": "Customize Prompts in Prompt Editor",
+        "href": "/prompt-editor"
+      }
+    ],
+    "updatedAt": "2026-12-26T11:00:29.870Z"
+  },
+  {
+    "id": "pack-ecommerce-product-photography",
+    "title": "E-commerce AI Product Photography Prompts Pack (Watch, Sneakers, Tech & Beverage)",
+    "slug": "ecommerce-product-photography-prompts-pack",
+    "category": "Product Photography",
+    "preferredAi": "Gemini",
+    "postType": "pack",
+    "promptText": "Free 4-in-1 commercial e-commerce AI product photography prompt pack covering luxury watches, floating sneakers, wireless earbuds/tech gadgets, and cold brew beverage splash shots—engineered to lock exact product labels, shapes, and logos from a phone photo.",
+    "imageUrl": "/images/prompts/luxury-watch-macro-product-photography-prompt.jpg",
+    "imageAlt": "E-commerce AI product photography prompts pack featuring luxury watch macro, floating sneaker, wireless earbuds, and cold coffee bottle splash shots",
+    "imageWidth": 896,
+    "imageHeight": 1200,
+    "imageFileName": "luxury-watch-macro-product-photography-prompt.jpg",
+    "additionalImages": [],
+    "seoTitle": "E-commerce Product Photography Prompts Pack (Watch, Shoes, Tech & Food)",
+    "seoDescription": "Copy 4 free label-locked AI product photography prompts for luxury watches, floating sneakers, wireless earbuds, and cold coffee splash shots—built for Gemini, Nano Banana & ChatGPT.",
+    "tags": [
+      "Product Photography Prompt",
+      "AI Product Photography",
+      "Watch Product Photography Prompt",
+      "Sneaker Product Photography Prompt",
+      "Tech Gadget Product Photography",
+      "Beverage Photography Prompt",
+      "Ecommerce Listing Prompts",
+      "Prompt Pack"
+    ],
+    "isNoIndex": false,
+    "isFeatured": true,
+    "isPremium": false,
+    "preferredGender": [],
+    "parameters": {
+      "isPremium": false
+    },
+    "packPricing": {
+      "accessType": "free",
+      "priceInr": 0,
+      "originalPriceInr": 0,
+      "includedInPro": true,
+      "allowPdfPrint": true
+    },
+    "packItems": [
+      {
+        "id": "prod-pack-watch",
+        "title": "Luxury Watch — Dark Velvet Macro Studio Shot",
+        "imageUrl": "/images/prompts/luxury-watch-macro-product-photography-prompt.jpg",
+        "imageAlt": "Luxury stainless-steel chronograph watch macro e-commerce product photography prompt on dark charcoal velvet block",
+        "caption": "High-converting D2C hero shot with controlled metallic bevel reflections, sapphire crystal clarity, and zero harsh glare.",
+        "tool": "Gemini · Nano Banana · ChatGPT",
+        "group": "watch",
+        "aspectRatio": "3:4",
+        "promptText": "Use the uploaded wristwatch photo strictly as the exclusive product reference—preserve the exact case shape, dial layout, hour indices, brand logo spelling, hands, bezel markings, and strap material completely unchanged. Ultra-photorealistic commercial macro e-commerce photograph of the watch resting slightly angled on a matte dark charcoal velvet geometric display block. Crisp pinpoint overhead studio spotlight illuminating brushed metal edges and crystal glass reflections with zero blown-out glare. Moody deep graphite-grey studio backdrop with shallow depth of field and razor-sharp focus across the dial face and crown. Shot on 90mm macro lens, advertising catalog finish, zero extra text overlays, zero watermarks.",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 1
+      },
+      {
+        "id": "prod-pack-sneaker",
+        "title": "Sneakers & Footwear — Floating Hero Cyclorama Shot",
+        "imageUrl": "/images/prompts/sneaker-floating-studio-product-photography-prompt.jpg",
+        "imageAlt": "White and charcoal running sneaker floating mid-air studio product photography prompt on light-grey cyclorama background",
+        "caption": "Clean anti-gravity Shopify, Myntra, and Amazon A+ showcase that pops mesh weave texture and foam midsole contours.",
+        "tool": "Gemini · Nano Banana · ChatGPT",
+        "group": "footwear",
+        "aspectRatio": "3:4",
+        "promptText": "Use the uploaded shoe photograph strictly as the sole product reference—preserve exact sneaker silhouette, colorway, mesh weave, suede panels, stitching, lace pattern, sole tread, and brand logo completely unchanged. Ultra-photorealistic commercial studio photograph capturing the single sneaker floating dynamically mid-air at a heroic three-quarter profile angle against a crisp minimalist light-grey seamless cyclorama backdrop. Soft diffused three-point studio lighting sculpting fabric contours and foam midsole details, casting a gentle realistic elliptical drop shadow onto the studio floor beneath the shoe. Shot on 85mm commercial lens, sharp edge-to-edge focus, modern D2C footwear lookbook style, zero added text, zero watermarks.",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 2
+      },
+      {
+        "id": "prod-pack-earbuds",
+        "title": "Wireless Earbuds & Tech — Minimalist Concrete Pedestal",
+        "imageUrl": "/images/prompts/wireless-earbuds-gadget-product-photography-prompt.jpg",
+        "imageAlt": "Matte black wireless earbuds and open charging case on architectural concrete pedestal tech product photography prompt",
+        "caption": "Hardware-launch aesthetic built for TWS earbuds, smartwatches, power banks, and desk electronics listings.",
+        "tool": "Gemini · Nano Banana · ChatGPT",
+        "group": "tech",
+        "aspectRatio": "3:4",
+        "promptText": "Use the uploaded electronics product photo strictly as the exclusive reference—preserve exact matte/gloss finish, casing proportions, buttons, ports, indicator LED placement, and printed logo completely unchanged. Ultra-photorealistic commercial hardware photograph positioning the product and open charging case on a sculptural light-grey architectural concrete pedestal with crisp beveled edges. Directional soft side studio key light paired with subtle cool rim lighting defining smooth anodized contours. Calm neutral dark-slate studio background with soft tonal gradient, gentle realistic contact shadows, tack-sharp product detail. Shot on 85mm commercial lens, minimalist flagship tech ad quality, zero text overlays, zero watermarks.",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 3
+      },
+      {
+        "id": "prod-pack-beverage",
+        "title": "Food & Beverage — Icy Cold Brew Splash Campaign",
+        "imageUrl": "/images/prompts/cold-brew-coffee-bottle-product-photography-prompt.jpg",
+        "imageAlt": "Amber glass cold brew coffee bottle with icy condensation droplets and espresso splash product photography prompt",
+        "caption": "High-speed frozen liquid splash and sunlit glass condensation ideal for cold coffee, kombucha, juices, and skincare mists.",
+        "tool": "Gemini · Nano Banana · ChatGPT",
+        "group": "beverage",
+        "aspectRatio": "3:4",
+        "promptText": "Use the uploaded bottle or beverage packaging photo strictly as the exclusive product reference—keep exact bottle silhouette, cap style, label graphics, brand typography, and liquid color completely accurate and unaltered. Ultra-photorealistic commercial beverage photograph placing the bottle centered on a warm cream travertine sandstone podium. Fine crisp icy water condensation droplets glisten across the chilled surface while a dynamic frozen-motion splash ribbon of matching liquid arcs gracefully behind the bottle. Warm sunlit studio rim light shining through the glass against a soft earthy beige plaster wall with gentle window shadow lines. Shot on 100mm macro lens at high-speed shutter freeze, editorial campaign realism, zero added text, zero watermarks.",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 4
+      }
+    ],
+    "howToSteps": [
+      "Take a clear, straight-on smartphone photo of your actual product next to a bright window—avoid harsh flash glare over labels or watch glass.",
+      "Copy the matching niche prompt above (Watch, Footwear, Tech Gadgets, or Beverage).",
+      "Open Gemini (Nano Banana Pro) or ChatGPT Image, upload your phone photo first, and paste the prompt with the label-lock sentence unchanged.",
+      "Swap aspect ratio to 1:1 for Amazon/Flipkart/Meesho product tiles or 4:5 / 3:4 for Shopify hero banners and Instagram ad creatives."
+    ],
+    "faqs": [
+      {
+        "question": "How does this pack avoid overlapping with existing Jewellery, Perfume, Skincare, and Apparel prompts?",
+        "answer": "Each existing guide on Zeena Prompt covers Jewellery, Perfume, Skincare, and Clothing Flat-Lays in depth. This 4-in-1 pack expands your toolkit into four new high-converting e-commerce categories: Luxury Watches, Sneakers & Footwear, Wireless Tech Gadgets, and Food & Beverage."
+      },
+      {
+        "question": "Will AI alter my watch dial numbers or product brand spelling?",
+        "answer": "Uploading a sharp high-resolution reference photo paired with our strict label-lock opening instruction keeps logos and geometry intact. Always double-check tiny text before publishing marketplace listings—if a letter drifts, regenerate once with a closer crop of your original product."
+      },
+      {
+        "question": "Can I use these backgrounds for Amazon and Meesho main listing photos?",
+        "answer": "Use these editorial velvet, cyclorama, concrete, and splash shots for A+ content, secondary gallery cards, Shopify banners, and Meta/Instagram ads. For Amazon main thumbnail slots that mandate pure white, copy our RGB 255,255,255 packshot formula inside the AI Product Photography Prompts hub."
+      },
+      {
+        "question": "Is this commercial product photography pack free to use for client work?",
+        "answer": "Yes. Copy all 4 prompts free, adapt the backdrop color or surface material to match your brand palette, and print/save the PDF reference sheet for your studio workflow."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "AI Product Photography Prompts Hub",
+        "href": "/ai-product-photography-prompts"
+      },
+      {
+        "label": "Jewellery Product Photography Prompt",
+        "href": "/jewellery-product-photography-prompt"
+      },
+      {
+        "label": "Perfume Bottle Product Photography Prompt",
+        "href": "/perfume-bottle-product-photography-prompt"
+      },
+      {
+        "label": "Skincare & Serum Product Photography Prompt",
+        "href": "/skincare-serum-product-photography-prompt"
+      },
+      {
+        "label": "Clothing Flat-Lay Product Photography Prompt",
+        "href": "/clothing-ecommerce-flat-lay-product-photography-prompt"
+      }
+    ],
+    "updatedAt": "2026-12-26T11:00:29.870Z"
+  },
+  {
     "id": "prompt-1798276189317",
     "title": "Trending Beach Walk Video Prompt",
     "slug": "trending-beach-walk-video-prompt",
@@ -1094,181 +1412,6 @@
       {
         "label": "Free Gemini Watermark Remover",
         "href": "/free-gemini-watermark-remover-online"
-      }
-    ]
-  },
-  {
-    "id": "prompt-1797752000005",
-    "title": "Republic Day 26 January Realistic Portrait Prompt",
-    "slug": "republic-day-26-january-portrait-prompt",
-    "category": "Photorealistic & Portraits",
-    "promptText": "Use the uploaded photo as the strict identity reference and keep 100% of the subject's exact face, natural skin pores, hairline, and gentle proud smile unchanged. Everyday candid winter morning DSLR photograph standing outdoors near historic sandstone heritage arches in warm early sun. Wearing a crisp white handloom cotton kurta draped neatly with a lightweight saffron, white, and green khadi tricolor stole over one shoulder. Soft clear blue morning sky and green lawn naturally blurred behind. Shot on 50mm f/2.0 lens, realistic natural daylight colors, zero studio polish.",
-    "imageUrl": "/images/prompts/republic-day-26-january-portrait-prompt.jpg",
-    "imageAlt": "Young Indian person in white cotton kurta and khadi tricolor stole standing near sandstone arches morning daylight realistic AI prompt",
-    "imageFileName": "republic-day-26-january-portrait-prompt.jpg",
-    "imageWidth": 896,
-    "imageHeight": 1200,
-    "tags": [
-      "Republic Day",
-      "26 January",
-      "Tricolor",
-      "White Kurta",
-      "Realistic Portrait",
-      "Gemini",
-      "Chatgpt"
-    ],
-    "isPremium": false,
-    "isNoIndex": false,
-    "preferredAi": "Gemini",
-    "preferredGender": [
-      "male",
-      "female"
-    ],
-    "parameters": {
-      "aspectRatio": "3:4",
-      "lighting": "Crisp Winter Morning Sun",
-      "camera": "50mm f/2.0 Natural Daylight",
-      "style": "Authentic Candid Portrait"
-    },
-    "seoTitle": "26 January Republic Day AI Photo Prompt — Realistic White Kurta & Tiranga Edits",
-    "seoDescription": "Copy-paste realistic 26 January Republic Day AI photo prompts for Gemini & ChatGPT. White khadi kurta, tricolor dupatta & India Gate morning portraits with real face lock.",
-    "updatedAt": "2026-12-21T19:55:00.000Z",
-    "howToSteps": [
-      "Open Gemini or ChatGPT and upload a clear front-facing daylight selfie with zero heavy filters.",
-      "Copy and paste the realistic kurta and tricolor stole prompt below without altering the face-lock opening line.",
-      "Download the photo and clean any corner Gemini mark locally inside our Free Watermark Remover before posting."
-    ],
-    "promptVariations": [
-      {
-        "label": "1. Girl White Chikankari Kurti & Tricolor Dupatta Courtyard Look",
-        "useCase": "Realistic Republic Day female WhatsApp & Insta DP",
-        "aspectRatio": "3:4",
-        "prompt": "Use the uploaded photo as the strict identity reference and preserve 100% of her exact face, natural skin texture, eyebrows, and warm smile. Candid morning sunlight portrait standing in an open stone garden courtyard, wearing an ivory lucknowi chikankari cotton kurti paired with a breezy saffron-white-green chiffon tricolor dupatta draped gracefully over one shoulder, small silver jhumkas, and soft natural hair. 50mm everyday daylight photography, crisp fabric detail."
-      },
-      {
-        "label": "2. Boy White Nehru Jacket & Tricolor Pocket Square Portrait",
-        "useCase": "Clean 1:1 Republic Day profile DP",
-        "aspectRatio": "1:1",
-        "prompt": "Authentic 1:1 daylight portrait of the man from the uploaded reference photo (keep exact jawline, beard, and skin pores unchanged). Wearing a tailored white cotton kurta with a charcoal Nehru vest featuring a neat subtle saffron-white-green tricolor pocket square, standing outdoors against sunlit colonial white pillars and green trees. Natural winter morning light, realistic smartphone depth."
-      },
-      {
-        "label": "3. Campus Flag Hoisting Morning Group-Vibe Candid Shot",
-        "useCase": "Natural morning story & 26 Jan status post",
-        "aspectRatio": "9:16",
-        "prompt": "Vertical 9:16 unretouched smartphone photograph of the person from the uploaded photo standing smiling on a sunny school or college lawn during morning Republic Day celebrations, wearing crisp white khadi attire with a small tricolor ribbon badge pinned neatly on the chest, soft blurred festive crowd and sunlit trees behind. Genuine everyday camera realism."
-      }
-    ],
-    "expertTips": [
-      "Always ask for \"khadi or cotton tricolor stole\" so AI renders authentic woven fabric instead of shiny synthetic flags.",
-      "Keep your uploaded photo bright and uncropped around the shoulders for clean dupatta or stole placement."
-    ],
-    "faqs": [
-      {
-        "question": "How do I switch between boy kurta and girl chikankari kurti for 26 January?",
-        "answer": "Use the main prompt for boys or copy Variation 1 above specifically tailored for girls with chikankari kurti and chiffon tricolor dupatta."
-      },
-      {
-        "question": "Why does AI sometimes paint tricolor stripes directly onto skin?",
-        "answer": "Specify \"tricolor woven cotton stole draped over left shoulder\" instead of vague \"tricolor theme\" so colors stay strictly on the fabric."
-      }
-    ],
-    "relatedLinks": [
-      {
-        "label": "Makar Sankranti Kite Festival Prompt",
-        "href": "/makar-sankranti-kite-festival-portrait-prompt"
-      },
-      {
-        "label": "Punjabi Suit Prompt for Girls",
-        "href": "/punjabi-suit-prompt-for-gemini-girl"
-      },
-      {
-        "label": "AI Face Consistency Field Guide",
-        "href": "/ai-face-consistency-guide"
-      }
-    ]
-  },
-  {
-    "id": "prompt-1797752000004",
-    "title": "Haldi Ceremony Yellow Couple Portrait Prompt",
-    "slug": "haldi-ceremony-yellow-couple-portrait-prompt",
-    "category": "Photorealistic & Portraits",
-    "promptText": "Use the uploaded two-person side-by-side reference photo strictly: keep the exact face, eyes, and smile of the woman on the right for the bride, and the exact face, beard, and hairline of the man on the left for the groom with zero face alteration. Real-life candid Indian wedding Haldi ceremony photograph seated together outdoors in a sunlit home courtyard decorated with fresh orange and yellow marigold garlands. Subtle natural dabs of yellow turmeric haldi paste on both cheeks, natural skin pores, bride in a sunny yellow floral cotton-silk saree with white jasmine floral jewelry, groom in a mustard cotton kurta. Warm afternoon daylight through courtyard trees, authentic wedding photographer 50mm DSLR shot.",
-    "imageUrl": "/images/prompts/haldi-ceremony-yellow-couple-portrait-prompt.jpg",
-    "imageAlt": "Happy Indian couple in yellow Haldi outfits with marigold garlands and turmeric paste candid courtyard portrait AI prompt",
-    "imageFileName": "haldi-ceremony-yellow-couple-portrait-prompt.jpg",
-    "imageWidth": 896,
-    "imageHeight": 1200,
-    "tags": [
-      "Haldi Ceremony",
-      "Indian Wedding",
-      "Couple Portrait",
-      "Yellow Saree",
-      "Realistic",
-      "Gemini"
-    ],
-    "isPremium": false,
-    "isNoIndex": false,
-    "preferredAi": "ChatGPT",
-    "preferredGender": [
-      "male",
-      "female"
-    ],
-    "parameters": {
-      "aspectRatio": "3:4",
-      "lighting": "Afternoon Courtyard Sunlight",
-      "camera": "50mm Candid Wedding DSLR",
-      "style": "Authentic Real-Life Wedding"
-    },
-    "seoTitle": "Haldi Ceremony Couple AI Photo Prompt — Realistic Yellow Saree & Kurta Edits",
-    "seoDescription": "Copy-paste realistic Indian Haldi ceremony AI prompts for couples & solo bride/groom. Natural turmeric on cheeks, marigold garlands & sunlit courtyard with 2-face lock.",
-    "updatedAt": "2026-12-21T19:55:00.000Z",
-    "howToSteps": [
-      "Merge both partner selfies side-by-side into one clear image first so neither face swaps or morphs.",
-      "Paste the Haldi courtyard prompt into ChatGPT or Gemini keeping \"left = groom, right = bride\" intact.",
-      "Want a solo bride or solo groom Haldi portrait? Copy the solo variations listed right below."
-    ],
-    "promptVariations": [
-      {
-        "label": "1. Solo Bride Floral Chadar & Jasmine Jewelry Haldi Portrait",
-        "useCase": "Authentic bridal Haldi reel cover & DP",
-        "aspectRatio": "4:5",
-        "prompt": "Use the uploaded photo as strict identity reference and preserve 100% of her real face, natural skin texture, and authentic joyful laugh. Candid real-world Indian Haldi photograph of the bride seated on a wooden courtyard charpai decorated with marigold flowers, wearing a breezy yellow organza saree with handmade white mogra floral earrings and bracelets, light realistic dabs of turmeric haldi on cheeks, natural sunlit home veranda background, 50mm wedding photography."
-      },
-      {
-        "label": "2. Brass Urli Flower Petal Shower Candid Couple Shot",
-        "useCase": "Playful pre-wedding Haldi moment",
-        "aspectRatio": "9:16",
-        "prompt": "Vertical 9:16 candid outdoor wedding snapshot of the couple from the uploaded collage sitting on cushions inside a large brass urli surrounded by yellow marigold petals raining gently down around them, laughing naturally while wearing matching pastel lemon cotton outfits with real haldi smears on cheeks. Bright natural outdoor shade, crisp candid photography."
-      },
-      {
-        "label": "3. Solo Groom Mustard Kurta & Rayban Haldi Courtyard Photo",
-        "useCase": "Candid groom Haldi morning portrait",
-        "aspectRatio": "3:4",
-        "prompt": "Natural candid daylight photograph of the young man from the uploaded reference photo (preserve exact face, stubble, and smile) seated on a marigold-decorated wooden stool in a sunlit Indian home courtyard, wearing a crisp mustard cotton kurta with rolled sleeves and subtle turmeric smear on both cheeks, warm sunlight bokeh, authentic DSLR look."
-      }
-    ],
-    "expertTips": [
-      "Write \"subtle natural dab of yellow turmeric paste on cheeks\" so the model keeps your real skin visible instead of painting bright yellow masks.",
-      "Upload a 2-photo side-by-side collage for couple Haldi shots so left/right identity stays 100% locked."
-    ],
-    "faqs": [
-      {
-        "question": "How do I stop AI from covering the whole face in yellow haldi paste?",
-        "answer": "Specify \"light brushstroke of matte turmeric paste strictly on cheekbones while keeping eyes, nose, and lips clean\" for natural wedding realism."
-      }
-    ],
-    "relatedLinks": [
-      {
-        "label": "Indian Couple AI Photo Prompts Hub",
-        "href": "/indian-couple-ai-photo-prompts"
-      },
-      {
-        "label": "Maharashtrian Wedding Couple Prompt",
-        "href": "/maharashtrian-wedding-look-couple-prompt-free"
-      },
-      {
-        "label": "Pre-Wedding Sunset Couple Candid",
-        "href": "/indian-pre-wedding-candid-sunset-couple-portrait-prompt"
       }
     ]
   }

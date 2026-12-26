@@ -287,6 +287,62 @@ export const ProductPhotographyHubClient: React.FC<{ faqs: GuideFaqItem[] }> = (
             </Link>
           ))}
         </div>
+
+        {/* New 4-in-1 Commercial Pack Callout */}
+        <Link
+          href="/ecommerce-product-photography-prompts-pack"
+          className="group rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-5"
+        >
+          <div className="grid grid-cols-2 gap-1.5 w-full sm:w-44 shrink-0">
+            {[
+              {
+                src: '/images/prompts/luxury-watch-macro-product-photography-prompt.jpg',
+                alt: 'Luxury watch macro studio product shot',
+              },
+              {
+                src: '/images/prompts/sneaker-floating-studio-product-photography-prompt.jpg',
+                alt: 'Floating sneaker studio product shot',
+              },
+              {
+                src: '/images/prompts/wireless-earbuds-gadget-product-photography-prompt.jpg',
+                alt: 'Wireless earbuds concrete pedestal product shot',
+              },
+              {
+                src: '/images/prompts/cold-brew-coffee-bottle-product-photography-prompt.jpg',
+                alt: 'Cold brew coffee bottle splash product shot',
+              },
+            ].map((thumb) => (
+              <div
+                key={thumb.src}
+                className="aspect-square rounded-lg overflow-hidden bg-neutral-200 dark:bg-neutral-800"
+              >
+                <img
+                  src={thumb.src}
+                  alt={thumb.alt}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-300"
+                />
+              </div>
+            ))}
+          </div>
+          <div className="flex-1 space-y-2">
+            <div className="text-xs text-neutral-500 dark:text-neutral-400 flex flex-wrap items-center gap-1.5">
+              <span>Free 4-in-1 Pack</span>
+              <span aria-hidden="true">·</span>
+              <span>Gemini · Nano Banana · ChatGPT</span>
+            </div>
+            <h3 className="text-base sm:text-lg font-bold text-neutral-950 dark:text-white group-hover:text-[#E60023] transition-colors">
+              Watches, Sneakers, Tech &amp; Beverage Product Photography Pack
+            </h3>
+            <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-2xl">
+              Expand beyond jewellery, perfume, skincare, and apparel with 4 label-locked commercial prompts: dark velvet watch macro, floating sneaker cyclorama, concrete-pedestal wireless earbuds, and cold brew coffee splash.
+            </p>
+            <div className="text-xs font-semibold text-[#E60023] inline-flex items-center gap-1 pt-0.5">
+              <span>Open Free 4-Prompt Pack</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </div>
+          </div>
+        </Link>
       </section>
 
       {/* Section 3: Marketplace Image Rules Table */}
