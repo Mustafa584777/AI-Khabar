@@ -5,6 +5,7 @@ export type AITool =
   | 'Stable Diffusion'
   | 'Claude'
   | 'Gemini'
+  | 'Google Flow'
   | 'Sora'
   | 'DALL-E 3'
   | 'Leonardo AI';
@@ -142,7 +143,7 @@ export interface PromptPost {
   isTrending?: boolean;
   isPremium?: boolean;
   isNoIndex?: boolean;
-  preferredAi?: 'ChatGPT' | 'Gemini' | '';
+  preferredAi?: 'ChatGPT' | 'Gemini' | 'Google Flow' | '';
   preferredGender?: PreferredGender[];
   affiliateProducts?: AffiliateProduct[];
   viewsCount: number;

@@ -39,7 +39,37 @@
     "parameters": {
       "isPremium": false
     },
-    "updatedAt": "2026-12-26T09:09:49.447Z"
+    "updatedAt": "2026-12-26T09:09:49.447Z",
+    "preferredAi": "Google Flow",
+    "howToSteps": [
+      "Open Google Flow (labs.google/fx/tools/flow), sign in with your Google account, and click 'New Project' to start a video editing workspace.",
+      "Select the 'Ingredients to Video' / Reference-to-Video mode and set the output aspect ratio to 9:16 vertical (8–10 seconds) for Instagram Reels and YouTube Shorts.",
+      "Upload a clear, well-lit half-body or full-body photo of yourself as your identity reference (@image1). Avoid tight close-up selfies so Google Flow keeps accurate head-to-body proportions.",
+      "Upload or attach the trending beach walk reference clip as @video1 so Google Flow copies the exact walking rhythm, wave motion, camera push-in, and golden-hour lighting.",
+      "Tap 'Copy Prompt' above, paste it directly into the Google Flow prompt box, and make sure @image1 points to your photo and @video1 points to the beach walk video.",
+      "Click Generate and review the clip for face consistency, realistic body proportions, and grounded footsteps on the wet sand. If the head or outfit feels off, retry with a fuller-body photo or mention your exact outfit in the prompt.",
+      "Download the final 9:16 video and optionally sync it in CapCut or VN Video Editor to trending slow-motion beach Reels audio before uploading."
+    ],
+    "expertTips": [
+      "Use a front-facing half-body or full-body reference photo for @image1 — tight face crops force the AI to guess shoulder width and torso length, which causes oversized heads.",
+      "Match your outfit vibe to the scene by adding one line like 'wearing a fitted white linen shirt and relaxed black trousers' so body silhouette stays sharp and consistent.",
+      "Keep the original duration of @video1 (8–10 seconds works best) and avoid uploading low-light or blurry reference clips."
+    ],
+    "faqs": [
+      {
+        "question": "Which AI tool works best for the Beach Walk AI Video trend?",
+        "answer": "Google Flow AI (labs.google/fx/tools/flow) works best because it supports pairing both your reference photo (@image1) and a motion reference video (@video1) inside one prompt. You can also adapt the prompt for Kling AI or Dreamina."
+      },
+      {
+        "question": "How do I avoid a big head or distorted body proportions in Google Flow?",
+        "answer": "Upload a clear half-body or full-body photo as @image1 instead of a tight selfie, and keep the natural head-to-shoulder and horizon alignment instructions inside the prompt."
+      },
+      {
+        "question": "What format and duration should I pick for Instagram Reels?",
+        "answer": "Always select vertical 9:16 aspect ratio and an 8 to 10 second duration, then export and beat-sync with your favorite slow-motion beach audio in VN Editor or CapCut."
+      }
+    ],
+    "seoDescription": "Trending Beach Walk AI Video Prompt for Google Flow — replace the subject in any reference beach video with your exact face and natural body proportions. Copy-paste prompt with step-by-step Google Flow guide."
   },
   {
     "id": "pack-study-motivation-photo-prompts",

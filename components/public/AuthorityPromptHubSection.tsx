@@ -19,7 +19,7 @@ import type {
 
 interface AuthorityPromptHubSectionProps {
   postTitle: string;
-  activeAi: 'Gemini' | 'ChatGPT';
+  activeAi: 'Gemini' | 'ChatGPT' | 'Google Flow';
   promptVariations?: PromptVariation[];
   expertTips?: string[];
   faqs?: PromptFaqItem[];

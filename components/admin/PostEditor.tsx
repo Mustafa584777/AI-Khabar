@@ -167,8 +167,8 @@ export const PostEditor = ({ mediaType }: { mediaType?: 'image' | 'video' }) => 
   const [affiliateProducts, setAffiliateProducts] = useState<AffiliateProduct[]>(
     () => Array.isArray(existingPost?.affiliateProducts) ? existingPost.affiliateProducts : []
   );
-  const [preferredAi, setPreferredAi] = useState<'ChatGPT' | 'Gemini' | ''>(
-    () => (existingPost?.preferredAi === 'ChatGPT' || existingPost?.preferredAi === 'Gemini') ? existingPost.preferredAi : ''
+  const [preferredAi, setPreferredAi] = useState<'ChatGPT' | 'Gemini' | 'Google Flow' | ''>(
+    () => (existingPost?.preferredAi === 'ChatGPT' || existingPost?.preferredAi === 'Gemini' || existingPost?.preferredAi === 'Google Flow') ? existingPost.preferredAi : ''
   );
   const [preferredGender, setPreferredGender] = useState<PreferredGender[]>(() => {
     if (Array.isArray(existingPost?.preferredGender)) {
@@ -250,7 +250,7 @@ export const PostEditor = ({ mediaType }: { mediaType?: 'image' | 'video' }) => 
       setStatus(existingPost.status === 'draft' ? 'draft' : 'published');
       setIsPremium(Boolean(existingPost.isPremium || existingPost.parameters?.isPremium));
       setIsNoIndex(Boolean(existingPost.isNoIndex));
-      setPreferredAi((existingPost.preferredAi === 'ChatGPT' || existingPost.preferredAi === 'Gemini') ? existingPost.preferredAi : '');
+      setPreferredAi((existingPost.preferredAi === 'ChatGPT' || existingPost.preferredAi === 'Gemini' || existingPost.preferredAi === 'Google Flow') ? existingPost.preferredAi : '');
       setPreferredGender(
         Array.isArray(existingPost.preferredGender)
           ? normalizePreferredGenders(existingPost.preferredGender)
@@ -290,7 +290,7 @@ export const PostEditor = ({ mediaType }: { mediaType?: 'image' | 'video' }) => 
       setAffiliateProducts([]);
       setArticleContent(
         isVideoMode
-          ? '## How to Use This Video Prompt\n\nRun this prompt in your favorite AI video generator (Sora, Veo, Kling, Runway, or Gemini) for cinematic motion results.'
+          ? ''
           : '## How to Use This Prompt\n\nRun this prompt in your favorite AI image generator to produce photorealistic results.'
       );
       setTags(isVideoMode ? ['AI Video', 'Cinematic', 'Motion'] : ['AI Prompt', 'Photorealistic', 'Masterpiece']);
@@ -2317,7 +2317,7 @@ export const PostEditor = ({ mediaType }: { mediaType?: 'image' | 'video' }) => 
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <button
                 type="button"
                 onClick={() => setPreferredAi('')}
@@ -2350,6 +2350,17 @@ export const PostEditor = ({ mediaType }: { mediaType?: 'image' | 'video' }) => 
                 }`}
               >
                 <span>Gemini</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setPreferredAi('Google Flow')}
+                className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all flex items-center justify-center gap-1.5 ${
+                  preferredAi === 'Google Flow'
+                    ? 'bg-[#E60023] text-white border-[#E60023] shadow-sm'
+                    : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 border-neutral-200 dark:border-neutral-700 hover:bg-neutral-200'
+                }`}
+              >
+                <span>Google Flow</span>
               </button>
             </div>
           </div>
