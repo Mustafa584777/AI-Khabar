@@ -3523,12 +3523,36 @@
       "isPremium": false
     },
     "updatedAt": "2026-12-17T05:54:51.887Z",
-    "preferredAi": "Gemini",
+    "preferredAi": "Google Flow",
     "howToSteps": [
-      "Open Gemini and upload your source portrait photo to power the comprehensive six-shot cinematic face and wardrobe replacement sequence.",
-      "Copy and paste the viral aura farming video prompt, ensuring it maintains the 16:9 landscape format and consistent identity across all shots.",
-      "Review the generated video clips carefully to guarantee smooth transitions and flawless lighting continuity between each of the changing scenes."
-    ]
+      "Open Google Flow (labs.google/fx/tools/flow), sign in with your Google account, and click 'New Project' to start a new video editing workspace.",
+      "Switch to 'Ingredients to Video' (Reference-to-Video) mode and select 16:9 landscape format to match the six-shot aura farming video sequence.",
+      "Upload a clear, well-lit, front-facing photo of yourself (half-body or full-body works best so your outfit and body proportions stay accurate) as the identity & wardrobe reference.",
+      "Attach the viral Aura Farming reference video clip (white fence walk → close-ups → brown leather sofa → dark blazer pointing shot → office scene) so Google Flow locks the exact actions, camera angles, and timing.",
+      "Tap 'Copy Prompt' above and paste the full 6-shot replacement prompt into Google Flow — this preserves your own face, hairstyle, and outfit across all shots while keeping only the dark shoulder jacket (Shot 1) and dark blazer (Shot 5) from the reference video.",
+      "Click Generate and check Shot 5 (dark blazer pointing shot) and Shot 6 (office scene) carefully to make sure your face and hairstyle stay 100% consistent with zero leakage from the original performer.",
+      "Download the final clip and sync it in CapCut or VN Video Editor to the trending Aura Farming phonk/BGM audio before posting."
+    ],
+    "expertTips": [
+      "Because Shot 5 (dark blazer) is the critical identity shot, make sure your reference photo clearly shows your hairline, jawline, and hairstyle in even lighting.",
+      "If you want vertical 9:16 Reels output instead of 16:9 landscape, change the format line inside the prompt to 9:16 and crop/reframe smoothly in CapCut or VN Editor.",
+      "Avoid low-res or heavily filtered reference photos — clean natural lighting prevents face blending during the fast cuts between the sofa, blazer, and office shots."
+    ],
+    "faqs": [
+      {
+        "question": "Which AI tool should I use for the Aura Farming 6-shot video prompt?",
+        "answer": "Google Flow AI (labs.google/fx/tools/flow) is best because it lets you combine your reference photo and the original Aura Farming reference video so the exact 6-shot timing, poses, and transitions stay intact."
+      },
+      {
+        "question": "Will my own outfit stay on or change in the video?",
+        "answer": "Your uploaded photo's outfit is kept across the whole sequence — only the dark jacket over the shoulder in Shot 1 and the dark blazer in Shot 5 are borrowed from the reference video."
+      },
+      {
+        "question": "Why did the original person's hairstyle show up in one shot?",
+        "answer": "That happens when the reference photo angle is unclear or dimly lit. Upload a sharp front-facing photo and regenerate with the hairstyle replacement lines kept intact."
+      }
+    ],
+    "seoDescription": "Viral Instagram Trending Boys Aura Farming AI Video Editing Prompt for Google Flow — replace the performer across all 6 cinematic shots with your exact face, hairstyle, and outfit."
   },
   {
     "additionalImages": [],
