@@ -1,5 +1,47 @@
 [
   {
+    "id": "prompt-1798276189317",
+    "title": "Trending Beach Walk Video Prompt",
+    "slug": "trending-beach-walk-video-prompt",
+    "category": "Lifestyle & Travel Photography",
+    "mediaType": "video",
+    "promptText": "Recreate @video1 in vertical 9:16 format by replacing the original subject completely with the person from @image1. Preserve the exact walking rhythm, slow-motion timing, wave movement, camera push-in/tracking path, and golden-hour coastline lighting of @video1.\n\nKeep @image1's exact face, skin tone, hair, and expression unchanged in every frame. Match body build naturally to @image1 with accurate human proportions (natural head-to-shoulder ratio, realistic arm and leg lengths, balanced height relative to the shoreline and horizon — never oversized head or skinny/distorted body).\n\nBlend naturally into the beach scene: bare feet or footwear pressing realistic wet-sand footprints with soft water ripples around the ankles, soft sea breeze moving hair and shirt naturally, warm sunset rim light wrapping evenly across the face, shoulders, and outfit, and accurate shadow cast onto wet reflective sand. Ultra-realistic, crisp focus, stable anatomy, smooth slow-motion physics, no flicker, no warped hands/feet, no text, no watermarks.",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a14d39969ab34ef138495a81b096de5fd24de282/videos/trending-beach-walk-video-prompt-poster.webp",
+    "imageAlt": "Trending Beach Walk Video Prompt",
+    "imageFileName": "trending-beach-walk-video-prompt-poster.webp",
+    "imageWidth": 720,
+    "imageHeight": 1280,
+    "videoUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@3602ef1d08d8e2588a6911e7d688188a79145f3c/videos/trending-beach-walk-video-prompt.mp4",
+    "videoFileName": "trending-beach-walk-video-prompt.mp4",
+    "additionalImages": [],
+    "variables": [],
+    "tags": [
+      "AI Video Generation",
+      "Video Swap",
+      "Lip Sync",
+      "AI Consistency",
+      "Motion Control",
+      "AI Filmmaking",
+      "Digital Portraiture",
+      "AI",
+      "Photorealistic",
+      "Masterpiece",
+      "Trending Beach Walk Video",
+      "Instagram Trend"
+    ],
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredGender": [
+      "male",
+      "female"
+    ],
+    "affiliateProducts": [],
+    "parameters": {
+      "isPremium": false
+    },
+    "updatedAt": "2026-12-26T09:09:49.447Z"
+  },
+  {
     "id": "pack-study-motivation-photo-prompts",
     "title": "Study Motivation Photo Prompts Pack for Students (Free + PDF)",
     "slug": "study-motivation-photo-prompts-pack",
@@ -74,9 +116,9 @@
         "tool": "ChatGPT · Gemini",
         "group": "boys",
         "aspectRatio": "3:4",
-        "promptText": "Use the exact face identity, wavy dark hair, thick eyebrows, and sharp features of the young man from the uploaded reference photo with zero face drift. Dress him in a simple tailored black cotton collared shirt with sleeves rolled to the forearms. High-contrast monochrome black-and-white editorial 3:4 motivation poster photograph: dramatic diagonal window sunlight slicing across a quiet minimalist library table, illuminating him writing thoughtfully with a fountain pen in a linen-bound study journal beside stacked hardcover reference books. Generous clean dark negative space at the top featuring refined white editorial serif typography reading \"ONE MORE CHAPTER\". Timeless Kodak Tri-X fine-grain black-and-white photography, crisp shadows, zero clutter, authentic skin texture, aspect ratio 3:4.",
+        "promptText": "",
         "isFreePreview": false,
-        "isLocked": false,
+        "isLocked": true,
         "order": 2
       },
       {
@@ -88,9 +130,9 @@
         "tool": "Gemini · ChatGPT",
         "group": "girls",
         "aspectRatio": "3:4",
-        "promptText": "Use only the exact natural face identity, eyes, nose, soft smile, and long wavy dark hair of the young woman from the uploaded reference photo—remove any borders, stickers, or text overlays from the reference. Dress her in a cozy olive-green knitted cardigan over a white tee. Photorealistic cozy 3:4 aesthetic exam motivation poster photograph: seated at a warm wooden window desk during a quiet rainy evening, soft rain droplets glistening on the dark glass window behind her, warm amber reading lamp illuminating open exam textbooks, muted highlighters, and a neat weekly study checklist on a cream clipboard. Clean warm serif typography along the upper dark margin reading \"STAY STEADY, STAY READY\". Authentic 35mm film look, warm shadows, genuine skin texture, peaceful focused mood, aspect ratio 3:4.",
+        "promptText": "",
         "isFreePreview": false,
-        "isLocked": false,
+        "isLocked": true,
         "order": 3
       }
     ],
@@ -5129,7 +5171,7 @@
   },
   {
     "isPremium": false,
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@6981c0fb13385de2030259b895dbfaa1e5776a6d/prompts/prompt-seen-gemini-boy.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@3602ef1d08d8e2588a6911e7d688188a79145f3c/prompts/prompt-seen-gemini-boy.jpg",
     "imageFileName": "prompt-seen-gemini-boy.webp",
     "preferredAi": "Gemini",
     "imageAlt": "prompt seen gemini boy",
@@ -5238,7 +5280,7 @@
   },
   {
     "imageFileName": "prompt-seen-girl-prompt.webp",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@6981c0fb13385de2030259b895dbfaa1e5776a6d/prompts/prompt-seen-girl-prompt.jpg",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@3602ef1d08d8e2588a6911e7d688188a79145f3c/prompts/prompt-seen-girl-prompt.jpg",
     "imageHeight": 1536,
     "imageAlt": "prompt seen girl prompt",
     "isNoIndex": false,
@@ -9020,6 +9062,39 @@
       "Paste the cinematic noir prompt into the chat box, retaining details about the vintage leather armchair, side profile lighting, and curling cigarette smoke plume.",
       "Enhance the dramatic storytelling vibe by instructing the AI to make the window light rays piercing through the dusty room more pronounced and tangible."
     ]
+  },
+  {
+    "isNoIndex": true,
+    "title": "Ethereal Garden Editorial Portrait",
+    "imageAlt": "Ethereal Garden Editorial Portrait",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@main/prompts/prompt-1793339685469.jpg",
+    "id": "prompt-1793339737203",
+    "promptText": "Professional real photograph of a person sitting on an old wooden chair in the middle of a lush tropical garden at daytime. The garden is overflowing with blooming pink rose bushes, large dark green banana leaves, and dense foliage. Extremely realistic natural lighting with ethereal god rays cascading through the trees, creating a dreamy atmosphere. The sunlight creates a strong rim light around the subject and the leaves, with a subtle haze and cinematic lens flare effect. The composition is balanced and serene. Natural light saturated colours, aspect ratio 3:4",
+    "slug": "ethereal-garden-editorial-portrait",
+    "imageWidth": 1024,
+    "variables": [],
+    "additionalImages": [],
+    "affiliateProducts": [],
+    "imageHeight": 1536,
+    "tags": [
+      "Golden-hour",
+      "Editorial-fashion",
+      "Nature-photography",
+      "Cinematic-portrait",
+      "Linen-style",
+      "Sun-drenched",
+      "Candid-pose"
+    ],
+    "imageFileName": "ethereal-garden-editorial-portrait.webp",
+    "isPremium": false,
+    "category": "Fashion & Editorial Photography",
+    "parameters": {
+      "isPremium": false
+    },
+    "previousStatus": "published",
+    "deletedAt": "2026-11-27T10:51:24.845Z",
+    "updatedAt": "2026-11-27T10:51:24.845Z",
+    "status": "trash"
   },
   {
     "affiliateProducts": [],

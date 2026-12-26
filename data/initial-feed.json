@@ -1,5 +1,47 @@
 [
   {
+    "id": "prompt-1798276189317",
+    "title": "Trending Beach Walk Video Prompt",
+    "slug": "trending-beach-walk-video-prompt",
+    "category": "Lifestyle & Travel Photography",
+    "mediaType": "video",
+    "promptText": "Recreate @video1 in vertical 9:16 format by replacing the original subject completely with the person from @image1. Preserve the exact walking rhythm, slow-motion timing, wave movement, camera push-in/tracking path, and golden-hour coastline lighting of @video1.\n\nKeep @image1's exact face, skin tone, hair, and expression unchanged in every frame. Match body build naturally to @image1 with accurate human proportions (natural head-to-shoulder ratio, realistic arm and leg lengths, balanced height relative to the shoreline and horizon — never oversized head or skinny/distorted body).\n\nBlend naturally into the beach scene: bare feet or footwear pressing realistic wet-sand footprints with soft water ripples around the ankles, soft sea breeze moving hair and shirt naturally, warm sunset rim light wrapping evenly across the face, shoulders, and outfit, and accurate shadow cast onto wet reflective sand. Ultra-realistic, crisp focus, stable anatomy, smooth slow-motion physics, no flicker, no warped hands/feet, no text, no watermarks.",
+    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a14d39969ab34ef138495a81b096de5fd24de282/videos/trending-beach-walk-video-prompt-poster.webp",
+    "imageAlt": "Trending Beach Walk Video Prompt",
+    "imageFileName": "trending-beach-walk-video-prompt-poster.webp",
+    "imageWidth": 720,
+    "imageHeight": 1280,
+    "videoUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@3602ef1d08d8e2588a6911e7d688188a79145f3c/videos/trending-beach-walk-video-prompt.mp4",
+    "videoFileName": "trending-beach-walk-video-prompt.mp4",
+    "additionalImages": [],
+    "variables": [],
+    "tags": [
+      "AI Video Generation",
+      "Video Swap",
+      "Lip Sync",
+      "AI Consistency",
+      "Motion Control",
+      "AI Filmmaking",
+      "Digital Portraiture",
+      "AI",
+      "Photorealistic",
+      "Masterpiece",
+      "Trending Beach Walk Video",
+      "Instagram Trend"
+    ],
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredGender": [
+      "male",
+      "female"
+    ],
+    "affiliateProducts": [],
+    "parameters": {
+      "isPremium": false
+    },
+    "updatedAt": "2026-12-26T09:09:49.447Z"
+  },
+  {
     "id": "pack-study-motivation-photo-prompts",
     "title": "Study Motivation Photo Prompts Pack for Students (Free + PDF)",
     "slug": "study-motivation-photo-prompts-pack",
@@ -1197,85 +1239,6 @@
       {
         "label": "Pre-Wedding Sunset Couple Candid",
         "href": "/indian-pre-wedding-candid-sunset-couple-portrait-prompt"
-      }
-    ]
-  },
-  {
-    "id": "prompt-1797752000003",
-    "title": "Makar Sankranti Kite Festival Portrait Prompt",
-    "slug": "makar-sankranti-kite-festival-portrait-prompt",
-    "category": "Photorealistic & Portraits",
-    "promptText": "Use the uploaded photo as strict identity reference and keep 100% of the subject's exact face, natural skin pores, beard, and genuine smile unchanged. Natural candid morning sunlight photograph standing on a sunlit Indian residential terrace during Makar Sankranti kite festival. Wearing a crisp sky-blue cotton kurta with sunglasses tucked at the collar, holding a colorful diamond paper kite and wooden firki thread spool in his hands. Clear winter blue sky filled with tiny distant paper kites flying overhead and neighboring rooftops softly out of focus. Realistic 35mm everyday sunlight photography, natural shadows.",
-    "imageUrl": "/images/prompts/makar-sankranti-kite-festival-portrait-prompt.jpg",
-    "imageAlt": "Smiling Indian young man in blue cotton kurta holding colorful kite and firki on sunny rooftop Makar Sankranti AI prompt",
-    "imageFileName": "makar-sankranti-kite-festival-portrait-prompt.jpg",
-    "imageWidth": 896,
-    "imageHeight": 1200,
-    "tags": [
-      "Makar Sankranti",
-      "Uttarayan",
-      "Kite Festival",
-      "Kurta",
-      "Realistic",
-      "Gemini"
-    ],
-    "isPremium": false,
-    "isNoIndex": false,
-    "preferredAi": "Gemini",
-    "preferredGender": [
-      "male",
-      "female"
-    ],
-    "parameters": {
-      "aspectRatio": "3:4",
-      "lighting": "Crisp Morning Rooftop Sun",
-      "camera": "35mm Natural Daylight",
-      "style": "Everyday Festival Snapshot"
-    },
-    "seoTitle": "Makar Sankranti & Uttarayan AI Photo Prompt — Rooftop Kite & Black Saree Edits",
-    "seoDescription": "Copy-paste realistic Makar Sankranti & Uttarayan terrace photo prompts for Gemini & ChatGPT. Paper patang, wooden firki, yellow kurta & black saree edits with face match.",
-    "updatedAt": "2026-12-21T19:55:00.000Z",
-    "howToSteps": [
-      "Upload a bright outdoor or window-lit front selfie so the winter rooftop sunlight matches naturally.",
-      "Choose the boy kurta terrace prompt above or copy the girl black-saree Uttarayan variation below.",
-      "Generate in Gemini or ChatGPT and clean any corner badge locally with our Watermark Remover."
-    ],
-    "promptVariations": [
-      {
-        "label": "1. Girl Black Cotton Saree & Kite Terrace Morning Look",
-        "useCase": "Traditional Maharashtra / Gujarat Makar Sankranti post",
-        "aspectRatio": "3:4",
-        "prompt": "Use the uploaded photo as strict identity reference and preserve 100% of her real face, eyes, and warm smile. Natural morning rooftop photograph of a young Indian woman wearing a classic black handloom cotton saree with subtle golden border and small bindi, holding a bright yellow paper kite against a crisp blue winter sky dotted with tiny distant kites, loose hair catching gentle morning breeze, authentic 50mm daylight camera texture."
-      },
-      {
-        "label": "2. Couple Uttarayan Terrace Kite Flying Candid Shot",
-        "useCase": "Festival couple story & Instagram carousel",
-        "aspectRatio": "4:5",
-        "prompt": "Candid daylight rooftop photograph of the couple from the uploaded side-by-side collage smiling together on an Indian terrace during Uttarayan, man holding the wooden kite spool while woman aims a bright red paper kite toward the sunny winter sky, casual pastel cotton kurtas, authentic rooftop background with tiny flying kites, natural unedited smartphone photography."
-      }
-    ],
-    "expertTips": [
-      "Avoid words like \"giant neon kite\" — write \"authentic thin diamond-shaped Indian paper patang kite and wooden manja spool\" for real terrace authenticity.",
-      "In Maharashtra, Makar Sankranti traditionally pairs black attire with bright sun; use Variation 1 for the classic black saree look."
-    ],
-    "faqs": [
-      {
-        "question": "Why does AI sometimes generate a giant boxy European kite instead of a patang?",
-        "answer": "Include \"traditional Indian diamond-shaped colorful tissue paper patang kite with bamboo stick spine\" to lock the authentic festival shape."
-      }
-    ],
-    "relatedLinks": [
-      {
-        "label": "26 January Republic Day Prompts",
-        "href": "/republic-day-26-january-portrait-prompt"
-      },
-      {
-        "label": "Haldi Ceremony Yellow Couple Prompt",
-        "href": "/haldi-ceremony-yellow-couple-portrait-prompt"
-      },
-      {
-        "label": "Indian Couple AI Photo Prompts Hub",
-        "href": "/indian-couple-ai-photo-prompts"
       }
     ]
   }
