@@ -279,22 +279,232 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/trending-minimal-dp-prompt-for-boys-chatgpt-2',
-        destination: '/trending-minimal-dp-prompt-for-boys-chatgpt',
+        destination: '/instagram-dp-stylish-boy-cafe-street-portrait-prompt',
         permanent: true,
       },
       {
         source: '/trending-minimal-dp-prompt-for-boys-chatgpt-2-2',
-        destination: '/trending-minimal-dp-prompt-for-boys-chatgpt',
+        destination: '/instagram-dp-stylish-boy-cafe-street-portrait-prompt',
         permanent: true,
       },
       {
         source: '/trending-minimal-dp-prompt-for-boys-chatgpt-2-2-2',
-        destination: '/trending-minimal-dp-prompt-for-boys-chatgpt',
+        destination: '/instagram-dp-stylish-boy-cafe-street-portrait-prompt',
         permanent: true,
       },
       {
         source: '/trending-minimal-dp-prompt-for-boys-chatgpt-2-2-2-2',
-        destination: '/trending-minimal-dp-prompt-for-boys-chatgpt',
+        destination: '/instagram-dp-stylish-boy-cafe-street-portrait-prompt',
+        permanent: true,
+      },
+      {
+        source: '/mirror-selfie-prompt-gemini',
+        destination: '/trending-mirror-selfie-prompt-instagram',
+        permanent: true,
+      },
+      {
+        source: '/minimalist-chic-mirror-selfie-portrait',
+        destination: '/trending-mirror-selfie-prompt-instagram',
+        permanent: true,
+      },
+      {
+        source: '/warm-vanity-mirror-selfie-portrait',
+        destination: '/trending-mirror-selfie-prompt-instagram',
+        permanent: true,
+      },
+      {
+        source: '/cinematic-noir-mirror-selfie-portrait',
+        destination: '/trending-mirror-selfie-prompt-instagram',
+        permanent: true,
+      },
+      {
+        source: '/indian-wedding-prompt-for-gemini',
+        destination: '/indian-couple-wedding-prompt-for-gemini-ai-free',
+        permanent: true,
+      },
+      {
+        source: '/traditional-wedding-prompt-for-gemini',
+        destination: '/indian-couple-wedding-prompt-for-gemini-ai-free',
+        permanent: true,
+      },
+      {
+        source: '/gemini-wedding-photo-prompt-generator-free',
+        destination: '/indian-couple-wedding-prompt-for-gemini-ai-free',
+        permanent: true,
+      },
+      {
+        source: '/indian-wedding-couple-prompts-free',
+        destination: '/indian-couple-wedding-prompt-for-gemini-ai-free',
+        permanent: true,
+      },
+      {
+        source: '/chatgpt-indian-wedding-photo-prompt',
+        destination: '/indian-couple-wedding-prompt-for-gemini-ai-free',
+        permanent: true,
+      },
+      {
+        source: '/indian-girl-in-saare-gemini-prompt',
+        destination: '/indian-girl-in-saree-chatgpt-prompt',
+        permanent: true,
+      },
+      {
+        source: '/royal-enfield-bike-prompt',
+        destination: '/royal-enfield-bullet-bike-boy-attitude-prompt',
+        permanent: true,
+      },
+      {
+        source: '/trending-bullet-bike-prompt-for-chatgpt',
+        destination: '/royal-enfield-bullet-bike-boy-attitude-prompt',
+        permanent: true,
+      },
+      {
+        source: '/new-royal-enfield-bike-trend-prompt-ai-photo',
+        destination: '/royal-enfield-bullet-bike-boy-attitude-prompt',
+        permanent: true,
+      },
+      {
+        source: '/trending-bike-prompt-for-boy',
+        destination: '/trending-viral-bike-poster-photo-prompt-for-boy',
+        permanent: true,
+      },
+      {
+        source: '/new-bike-trend-prompt',
+        destination: '/trending-viral-bike-poster-photo-prompt-for-boy',
+        permanent: true,
+      },
+      {
+        source: '/biker-chic-adventure-portrait',
+        destination: '/trending-viral-bike-poster-photo-prompt-for-boy',
+        permanent: true,
+      },
+      {
+        source: '/urban-lifestyle-professional-rider-portrait',
+        destination: '/trending-viral-bike-poster-photo-prompt-for-boy',
+        permanent: true,
+      },
+      {
+        source: '/boy-aesthetic-photo-prompt-for-gemini',
+        destination: '/prompt-seen-gemini-boy',
+        permanent: true,
+      },
+      {
+        source: '/stylish-portrait-prompt-for-boys',
+        destination: '/prompt-seen-gemini-boy',
+        permanent: true,
+      },
+      {
+        source: '/trending-boy-prompt-for-gemini',
+        destination: '/prompt-seen-gemini-boy',
+        permanent: true,
+      },
+      {
+        source: '/minimalist-street-style-prompt-for-boy',
+        destination: '/prompt-seen-gemini-boy',
+        permanent: true,
+      },
+      {
+        source: '/minimalist-dp-prompt-for-boy-chatgpt',
+        destination: '/instagram-dp-stylish-boy-cafe-street-portrait-prompt',
+        permanent: true,
+      },
+      {
+        source: '/trending-minimal-dp-prompt-for-boys-chatgpt',
+        destination: '/instagram-dp-stylish-boy-cafe-street-portrait-prompt',
+        permanent: true,
+      },
+      {
+        source: '/gemini-ai-photo-prompt-copy-paste-for-girl',
+        destination: '/trending-girl-prompt-for-instagram',
+        permanent: true,
+      },
+      {
+        source: '/gemini-dp-prompt-for-girls',
+        destination: '/trending-girl-prompt-for-instagram',
+        permanent: true,
+      },
+      {
+        source: '/trending-girl-prompt-for-chatgpt',
+        destination: '/trending-girl-prompt-for-instagram',
+        permanent: true,
+      },
+      {
+        source: '/pahadi-look-for-girls-gemini-prompt',
+        destination: '/prompt-for-pahadi-look-for-girl',
+        permanent: true,
+      },
+      {
+        source: '/muslim-wedding-prompt-for-gemini',
+        destination: '/muslim-couple-prompt-chatgpt',
+        permanent: true,
+      },
+      {
+        source: '/best-marathi-look-prompt-for-chatgpt-for-girls-free',
+        destination: '/maharashtrian-couple-look-prompt',
+        permanent: true,
+      },
+      {
+        source: '/punjabi-look-prompt-for-girl',
+        destination: '/punjabi-suit-prompt-for-gemini-girl',
+        permanent: true,
+      },
+      {
+        source: '/ryomen-sukuna-prompt-for-chatgpt-and-gemini',
+        destination: '/sukuna-prompt-for-chatgpt',
+        permanent: true,
+      },
+      {
+        source: '/gojo-mirror-selfie-prompt',
+        destination: '/gojo-image-prompt',
+        permanent: true,
+      },
+      {
+        source: '/hyper-realistic-kakashi-hatake-lightning-blade-portrait',
+        destination: '/kakashi-hatake-prompt-naruto',
+        permanent: true,
+      },
+      {
+        source: '/coastal-melancholy-cinematic-portrait-photography',
+        destination: '/gemini-beach-photo-prompt',
+        permanent: true,
+      },
+      {
+        source: '/trending-black-and-white-prompt-with-sunglasses',
+        destination: '/greyscale-gemini-prompt-for-boys',
+        permanent: true,
+      },
+      {
+        source: '/romantic-couple-golden-hour-portrait',
+        destination: '/couple-prompt-for-chatgpt',
+        permanent: true,
+      },
+      {
+        source: '/gemini-trending-couple-prompt-for-stylish-look',
+        destination: '/couple-prompt-for-chatgpt',
+        permanent: true,
+      },
+      {
+        source: '/golden-hour-serenity-portrait',
+        destination: '/golden-hour-editorial-portrait',
+        permanent: true,
+      },
+      {
+        source: '/cinematic-golden-hour-portrait-in-art-gallery',
+        destination: '/golden-hour-editorial-portrait',
+        permanent: true,
+      },
+      {
+        source: '/serene-mountain-solitude-portrait',
+        destination: '/cinematic-mountain-portrait-photography',
+        permanent: true,
+      },
+      {
+        source: '/casual-urban-guy-with-blue-sports-car-portrait',
+        destination: '/luxury-lifestyle-portrait-the-modern-professional',
+        permanent: true,
+      },
+      {
+        source: '/car-selfie-gemini-prompt',
+        destination: '/luxury-lifestyle-portrait-the-modern-professional',
         permanent: true,
       },
     ];
