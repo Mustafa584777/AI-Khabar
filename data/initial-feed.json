@@ -1,5 +1,203 @@
 [
   {
+    "id": "pack-sheru-bhai-drawing-coloring",
+    "title": "Sheru Bhai Drawing & Coloring Pages Pack (7 Free Printable Outlines + PDF)",
+    "slug": "sheru-bhai-drawing-coloring-pages-prompt-pack",
+    "category": "Photorealistic & Portraits",
+    "preferredAi": "Gemini",
+    "postType": "pack",
+    "promptText": "Free 7-sheet Sheru Bhai drawing, outline, and black-and-white coloring pages pack for easy drawing, kids coloring, pencil sketching, full-body suit poses, royal chair throne, and step-by-step practice. Includes direct PNG/JPG downloads, single-sheet A4 print, full printable PDF coloring book, and copy-paste Gemini/ChatGPT outline prompts.",
+    "articleContent": "Looking for clean black-and-white outlines for colorful photo of Sheru Bhai ka drawing for drawing easy, simple, or step-by-step? This free printable pack gives you 7 crisp watermark-free A4 coloring sheets—covering classic front portrait, pointing boss attitude, full body standing suit, royal armchair throne, easy thick-line kids outline, 4-stage step-by-step drawing guide, and arms-crossed pencil sketch pose. Download individual sheets, print any page full-size A4, save the complete 7-page PDF coloring book, or copy the tested Gemini/ChatGPT prompts to generate your own unique Sheru Bhai drawing reference.",
+    "imageUrl": "/images/prompts/sheru-bhai-classic-outline-coloring-page-a4.png",
+    "imageAlt": "Sheru Bhai drawing and coloring page outline pack cover showing classic black-and-white lion boss portrait wearing aviator sunglasses and suit",
+    "imageWidth": 2480,
+    "imageHeight": 3508,
+    "imageFileName": "sheru-bhai-classic-outline-coloring-page-a4.png",
+    "additionalImages": [],
+    "seoTitle": "Sheru Bhai Drawing & Coloring Pages (7 Free Outlines, Easy Step & PDF)",
+    "seoDescription": "Download 7 free Sheru Bhai black & white outline coloring pages for easy drawing, full body, pencil sketch & step-by-step practice. Print A4 sheets or save PDF + AI prompts.",
+    "tags": [
+      "Sheru Bhai",
+      "Sheru Bhai Drawing",
+      "Sheru Bhai Coloring Page",
+      "Colorful Photo Of Sheru Bhai For Drawing",
+      "Sheru Bhai Drawing Easy",
+      "Sheru Bhai Drawing Full Body",
+      "Sheru Bhai Outline",
+      "Sheru Bhai Drawing Pencil",
+      "Sheru Bhai Step By Step Drawing",
+      "Prompt Pack"
+    ],
+    "isNoIndex": false,
+    "isFeatured": true,
+    "isPremium": false,
+    "preferredGender": [
+      "male",
+      "female"
+    ],
+    "parameters": {
+      "isPremium": false
+    },
+    "packPricing": {
+      "accessType": "free",
+      "priceInr": 0,
+      "originalPriceInr": 0,
+      "includedInPro": true,
+      "allowPdfPrint": true
+    },
+    "packItems": [
+      {
+        "id": "sheru-outline-classic",
+        "title": "Sheru Bhai Classic Front Portrait Outline (A4 300 DPI)",
+        "imageUrl": "/images/prompts/sheru-bhai-classic-outline-coloring-page-a4.png",
+        "imageAlt": "Sheru Bhai photo drawing easy classic front portrait black and white outline coloring page A4 300 DPI",
+        "caption": "Ultra-sharp 2480×3508 A4 300 DPI black-and-white outline—aviator sunglasses, Cuban chain, suit & pocket square ready to trace, color, or print.",
+        "tool": "Gemini · ChatGPT",
+        "group": "portrait",
+        "aspectRatio": "3:4",
+        "promptText": "Clean printable A4 black-and-white coloring book outline of a charismatic majestic lion boss character (Sheru Bhai style) front portrait facing forward, wearing classic aviator sunglasses (clear white unshaded lenses), thick sweeping wavy lion mane, tailored formal white suit blazer, collared shirt, chunky Cuban link chain necklace, and folded pocket square. Pure solid white #FFFFFF background with crisp uniform black vector ink lines ONLY. Zero grey shading, zero gradients, zero color, zero crosshatching, zero text, zero watermark—ideal for drawing reference, tracing, and coloring.",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 1
+      },
+      {
+        "id": "sheru-outline-pointing",
+        "title": "Sheru Bhai Pointing Attitude Pose Outline (Card Drawing)",
+        "imageUrl": "/images/prompts/sheru-bhai-pointing-attitude-drawing-outline.jpg",
+        "imageAlt": "Sheru Bhai attitude pointing pose outline drawing for card skin, pencil sketching and coloring page",
+        "caption": "Framed viral pointing-finger attitude outline with ring and thick chain—perfect for poster art, pencil shading practice, and card drawings.",
+        "tool": "Gemini · ChatGPT",
+        "group": "pose",
+        "aspectRatio": "3:4",
+        "promptText": "Clean printable A4 black-and-white coloring book page illustration on pure solid white #FFFFFF background with crisp bold uniform black vector ink outlines ONLY. Majestically styled lion boss character with sweeping spiky mane, aviator sunglasses (empty white lenses), open suit blazer, collared shirt, and Cuban link chain, pointing one confident hand with a ring directly toward the viewer. Zero grey shading, zero crosshatching, zero color, zero pencils or desk items, zero watermarks. Framed cleanly inside a thin crisp border line for easy coloring and sketching.",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 2
+      },
+      {
+        "id": "sheru-outline-easy-kids",
+        "title": "Sheru Bhai Easy & Simple Drawing Outline (Kids / Beginners)",
+        "imageUrl": "/images/prompts/sheru-bhai-easy-simple-drawing-outline-kids.jpg",
+        "imageAlt": "Colorful photo of Sheru Bhai ka drawing for drawing easy and simple thick outline kids coloring page",
+        "caption": "Built specifically for 'sheru bhai drawing easy' & 'simple'—thick rounded marker lines and large open spaces for kids, beginners, and crayons.",
+        "tool": "Gemini · ChatGPT",
+        "group": "easy",
+        "aspectRatio": "3:4",
+        "promptText": "Ultra-simple beginner-friendly printable A4 black-and-white kids coloring page on pure solid white #FFFFFF background with very thick, smooth, rounded bold black marker outlines ONLY. Cute yet cool simplified cartoon lion boss bust wearing aviator sunglasses (blank white lenses), big simple cloud-shaped wavy mane made of large open sections, simple suit jacket collar, chunky link chain, and pocket square. Designed explicitly for EASY drawing and simple coloring—minimal lines, zero intricate fur strokes, zero shading, zero color, zero text, zero watermark.",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 3
+      },
+      {
+        "id": "sheru-outline-fullbody",
+        "title": "Sheru Bhai Full Body Standing Suit Drawing Outline",
+        "imageUrl": "/images/prompts/sheru-bhai-full-body-suit-drawing-outline.jpg",
+        "imageAlt": "Sheru Bhai drawing full body standing three-piece suit black and white outline coloring page",
+        "caption": "Head-to-toe full body Sheru Bhai outline with three-piece suit, waistcoat buttons, brooch pin, wristwatch, and loafers—zero cropped feet.",
+        "tool": "Gemini · ChatGPT",
+        "group": "full-body",
+        "aspectRatio": "3:4",
+        "promptText": "Clean printable A4 black-and-white coloring book page illustration on pure solid white #FFFFFF background with crisp bold uniform black vector ink outlines ONLY. Full-body standing majestic lion boss character head-to-toe centered with generous white margin around him. Wearing aviator sunglasses (white unshaded lenses), thick sweeping mane, tailored three-piece formal suit blazer, buttoned waistcoat, dress trousers, chain necklace, lapel brooch pin, pocket square, wristwatch, and formal loafers. Zero grey shading, zero color, zero floor shadow, zero background objects, zero text, zero watermark.",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 4
+      },
+      {
+        "id": "sheru-outline-stepbystep",
+        "title": "How to Draw Sheru Bhai Step-by-Step Easy Sheet (1–4)",
+        "imageUrl": "/images/prompts/sheru-bhai-step-by-step-easy-drawing-sheet.jpg",
+        "imageAlt": "Colorful photo of Sheru Bhai ka drawing for drawing step by step 4 panel easy outline tutorial sheet",
+        "caption": "4-panel numbered sheet taking beginners from simple oval face guidelines (Step 1) → glasses & muzzle (Step 2) → mane & suit final outline (Steps 3–4).",
+        "tool": "Gemini · ChatGPT",
+        "group": "step-by-step",
+        "aspectRatio": "3:4",
+        "promptText": "Clean printable A4 black-and-white how-to-draw step-by-step tutorial coloring sheet on pure solid white #FFFFFF background with crisp uniform black ink outlines ONLY. Clean 2x2 grid separated by subtle divider lines showing 4 clear sequential stages to draw a cool lion boss in a suit and aviator sunglasses: panel 1 basic oval head, guidelines, ears, and nose triangle; panel 2 sunglasses, muzzle, whiskers, and basic mane contour; panel 3 full wavy mane, suit shoulders, shirt collar, and chain; panel 4 completed clean final outline ready to color. Zero shading, zero color, zero pencils, zero watermarks.",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 5
+      },
+      {
+        "id": "sheru-outline-throne",
+        "title": "Sheru Bhai Royal Chair Throne Pose Coloring Page",
+        "imageUrl": "/images/prompts/sheru-bhai-royal-chair-throne-coloring-page.jpg",
+        "imageAlt": "Sheru Bhai royal armchair throne holding smartphone full body outline coloring page drawing",
+        "caption": "Detailed adult coloring sheet of Sheru Bhai seated legs-crossed on an ornate tufted throne holding a smartphone—great for colorful art or pencil shading.",
+        "tool": "Gemini · ChatGPT",
+        "group": "full-body",
+        "aspectRatio": "3:4",
+        "promptText": "Clean printable A4 black-and-white coloring book page illustration on pure solid white #FFFFFF background with crisp uniform black ink outlines ONLY. Full-body majestic lion boss seated confidently with legs crossed in an ornate tufted Victorian armchair throne, wearing aviator sunglasses (white unshaded lenses), formal patterned suit blazer, waistcoat, lion pendant chain, lapel brooch, wristwatch, and smart dress shoes while holding a minimalist smartphone in his right hand. Zero grey shading, zero grid lines, zero color, zero background clutter, zero text, zero watermark.",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 6
+      },
+      {
+        "id": "sheru-outline-arms-crossed",
+        "title": "Sheru Bhai Arms Crossed Boss Outline (Pencil Sketch Ready)",
+        "imageUrl": "/images/prompts/sheru-bhai-arms-crossed-boss-pencil-outline.jpg",
+        "imageAlt": "Sheru Bhai drawing easy pencil arms crossed three-quarter pose outline with star lapel pin and watch",
+        "caption": "Clean three-quarter waist-up pose with arms crossed, tie, star lapel pin, watch & signet ring—built for realistic pencil shading or marker coloring.",
+        "tool": "Gemini · ChatGPT",
+        "group": "pose",
+        "aspectRatio": "3:4",
+        "promptText": "Clean printable A4 black-and-white coloring book illustration on pure solid white #FFFFFF background with crisp bold uniform black vector ink outlines ONLY. Heroic waist-up lion boss character at a slight three-quarter angle with arms folded confidently across his chest, wearing aviator sunglasses (blank white lenses), flowing mane, tailored blazer with pocket square and star lapel pin, tie, Cuban chain, wristwatch, and signet ring. Clean vector line weights ready for pencil shading or coloring. Zero grey shading, zero color, zero background scenery, zero text, zero watermark.",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 7
+      }
+    ],
+    "howToSteps": [
+      "Choose any Sheru Bhai outline above using the tabs (Easy & Kids, Portraits, Boss Poses, Full Body, or Step-by-Step).",
+      "Click Download to save the high-resolution black-and-white outline image directly to your phone or PC—all sheets have pure white backgrounds and zero watermarks.",
+      "Want a single page printed? Click Print A4 on that card. Want all 7 sheets together as one coloring book? Click Print / Save A4 PDF Book at the top and select Save as PDF or your printer.",
+      "For custom poses (bike, car, birthday, or colorful drawing reference), click Copy Prompt on any sheet, paste into Google Gemini or ChatGPT, and swap only the outfit/pose words."
+    ],
+    "faqs": [
+      {
+        "question": "Where can I find a colorful photo of Sheru Bhai ka drawing for drawing easy & simple?",
+        "answer": "Use the Easy & Kids thick-outline sheet (#3) for simple coloring and drawing practice, and check our main Sheru Bhai AI Photo Editing & Colorful Reference Guide linked below when you want vibrant color inspiration (gold chain, ivory suit, warm amber mane, black aviators)."
+      },
+      {
+        "question": "Are these Sheru Bhai coloring pages completely free to download and print as PDF?",
+        "answer": "Yes. All 7 black-and-white outline sheets are 100% free with zero signup, zero watermarks, and pure #FFFFFF white backgrounds so they save printer ink. Use Download for PNG/JPG, Print A4 for a single sheet, or Print / Save A4 PDF Book for the full 7-page A4 booklet."
+      },
+      {
+        "question": "Which sheet is best for Sheru Bhai drawing easy pencil sketching?",
+        "answer": "Start with Sheet #5 (How to Draw Sheru Bhai Step-by-Step 1–4) to map out the basic head proportions, then practice light-to-dark pencil shading on Sheet #7 (Arms Crossed) or Sheet #1 (Classic A4 300 DPI Front Portrait)."
+      },
+      {
+        "question": "Do you have Sheru Bhai drawing full body and royal chair poses?",
+        "answer": "Yes—filter by the Full Body tab to download both the head-to-toe standing three-piece suit outline (Sheet #4) and the viral seated royal armchair throne pose holding a smartphone (Sheet #6)."
+      },
+      {
+        "question": "How do I turn these black-and-white outlines into a colorful Sheru Bhai drawing or 4K wallpaper?",
+        "answer": "Open Google Gemini or ChatGPT, upload any outline from this pack, and type: \"Color this exact outline realistically in vibrant 4K—golden-amber lion mane, crisp ivory white suit, metallic gold chain, glossy black aviator sunglasses, warm luxury studio lighting, clean vertical 3:4 wallpaper.\" You can also browse ready 4K & colorful prompts inside our pillar Sheru Bhai post linked below."
+      },
+      {
+        "question": "What colors should kids or artists use for a Sheru Bhai coloring page?",
+        "answer": "Classic viral colors are golden-yellow and warm orange-brown for the mane, soft ivory or crisp white with light sky-grey shadows for the suit, bright metallic gold for the Cuban chain and brooch, deep red or royal blue for the pocket square, and cool charcoal-black for the aviator lenses."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Trending Sheru Bhai AI Photo Editing Prompt (Colorful, 4K & White BG)",
+        "href": "/trending-sheru-bhai-ai-photo-editing-prompt"
+      },
+      {
+        "label": "Royal Enfield Bullet Bike Boy Attitude Prompt",
+        "href": "/royal-enfield-bullet-bike-boy-attitude-prompt"
+      },
+      {
+        "label": "Free Gemini Watermark Remover",
+        "href": "/free-gemini-watermark-remover-online"
+      },
+      {
+        "label": "Customize Prompts in Prompt Editor",
+        "href": "/prompt-editor"
+      }
+    ],
+    "updatedAt": "2026-12-27T04:26:08.436Z"
+  },
+  {
     "id": "pack-new-year-2027-gemini",
     "title": "Happy New Year 2027 Gemini Prompt Pack for Boys & Girls (6 Free Prompts)",
     "slug": "new-year-2027-gemini-prompt-pack",
@@ -1329,85 +1527,6 @@
       {
         "label": "Face-Lock Consistency Guide",
         "href": "/ai-face-consistency-guide"
-      },
-      {
-        "label": "Free Gemini Watermark Remover",
-        "href": "/free-gemini-watermark-remover-online"
-      }
-    ]
-  },
-  {
-    "id": "prompt-1797829400001",
-    "title": "Instagram DP Stylish Boy Cafe Street Portrait Prompt",
-    "slug": "instagram-dp-stylish-boy-cafe-street-portrait-prompt",
-    "category": "Photorealistic & Portraits",
-    "promptText": "Use the uploaded photo as the strict identity reference and keep 100% of the boy’s exact facial structure, trimmed beard, eyebrows, hairline, and natural skin pores unchanged. Everyday candid 35mm outdoor portrait leaning casually beside a warm sandstone cafe wall in soft late-afternoon street shade. Wearing an unbuttoned off-white linen overshirt over a fitted charcoal cotton crew-neck t-shirt, minimal silver wristwatch, genuine calm confident smile. Quiet tree-lined city lane softly out of focus behind, natural daylight tones, zero artificial studio polish.",
-    "imageUrl": "/images/prompts/instagram-dp-stylish-boy-cafe-street-portrait-prompt.jpg",
-    "imageAlt": "Stylish young Indian man in off-white linen overshirt leaning near sandstone cafe wall realistic Instagram DP prompt",
-    "imageFileName": "instagram-dp-stylish-boy-cafe-street-portrait-prompt.jpg",
-    "imageWidth": 896,
-    "imageHeight": 1200,
-    "tags": [
-      "Instagram Dp Boy",
-      "Minimalist Boy Dp",
-      "Street Portrait",
-      "Linen Shirt",
-      "Realistic",
-      "Gemini",
-      "Chatgpt"
-    ],
-    "isPremium": false,
-    "isNoIndex": false,
-    "preferredAi": "Gemini",
-    "preferredGender": [
-      "male"
-    ],
-    "parameters": {
-      "aspectRatio": "3:4",
-      "lighting": "Soft Afternoon Street Shade",
-      "camera": "35mm Everyday Smartphone/DSLR",
-      "style": "Authentic Street Candid"
-    },
-    "seoTitle": "Instagram DP Stylish Boy Prompt — Realistic Cafe Street & 1:1 Profile Edits",
-    "seoDescription": "Copy-paste realistic boy Instagram DP prompts for Gemini & ChatGPT. Sandstone cafe street linen overshirt, 1:1 profile crop & natural daylight skin.",
-    "updatedAt": "2026-12-20T21:05:00.000Z",
-    "howToSteps": [
-      "Upload a clean front selfie taken in normal daylight with zero sunglasses so your eye spacing and jawline match identically.",
-      "Paste the street cafe prompt above for 3:4 feed posts, or copy the 1:1 square Instagram/WhatsApp DP variation below.",
-      "If generated on Gemini, remove the corner badge privately inside our Free Watermark Remover."
-    ],
-    "promptVariations": [
-      {
-        "label": "1. Clean 1:1 Square Cropped Boy Street DP",
-        "useCase": "Direct Instagram & WhatsApp round avatar crop",
-        "aspectRatio": "1:1",
-        "prompt": "Use the uploaded photo as strict identity reference (preserve exact face, beard pattern, and hair unchanged). Centered 1:1 square outdoor portrait leaning slightly beside a sunlit textured cafe wall in soft shade with generous headroom above hair, wearing an open beige linen overshirt over black tee, relaxed natural smile, visible skin pores, authentic camera photo."
-      },
-      {
-        "label": "2. Casual Evening Cafe Terrace Black Polo Look",
-        "useCase": "Warm evening smart-casual boy portrait",
-        "aspectRatio": "4:5",
-        "prompt": "Natural candid evening photograph of the young man from the uploaded selfie seated casually at a wooden outdoor cafe table wearing a fitted textured black knit polo shirt, warm soft cafe string lights gently blurred behind, realistic smartphone low-light grain, zero skin smoothing."
-      }
-    ],
-    "expertTips": [
-      "Always keep \"soft afternoon street shade\" rather than harsh noon sunlight so shadows stay flattering and natural across your cheeks.",
-      "For round WhatsApp or Instagram DPs, switch aspect ratio to 1:1 in Variation 1."
-    ],
-    "faqs": [
-      {
-        "question": "Should I run this boy DP prompt in Gemini or ChatGPT?",
-        "answer": "Gemini handles outdoor street foliage and natural afternoon skin undertones especially smoothly, while ChatGPT captures layered overshirt collars cleanly — try both with our Face-Lock prefix."
-      }
-    ],
-    "relatedLinks": [
-      {
-        "label": "Minimalist DP Prompt for Boys",
-        "href": "/minimalist-dp-prompt-for-boy-chatgpt"
-      },
-      {
-        "label": "Gemini vs ChatGPT Photo Test",
-        "href": "/gemini-vs-chatgpt-photo-prompts"
       },
       {
         "label": "Free Gemini Watermark Remover",

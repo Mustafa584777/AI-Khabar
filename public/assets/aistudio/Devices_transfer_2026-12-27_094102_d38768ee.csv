@@ -1,0 +1,4 @@
+Device,Web: text Clicks,Image Clicks,Web: text Impressions,Image Impressions,Web: text CTR,Image CTR,Web: text Position,Image Position
+Mobile,15,3,352,2686,4.26%,0.11%,5.22,38.63
+Desktop,1,1,64,1337,1.56%,0.07%,43.67,63.34
+Tablet,0,0,4,288,0%,0%,1.75,45.09

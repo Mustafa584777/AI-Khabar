@@ -10,6 +10,7 @@ import {
   Check,
   Lock,
   Printer,
+  Download,
   Layers,
   ChevronDown,
   ArrowUpRight,
@@ -23,7 +24,17 @@ interface PromptPackDetailViewProps {
   onOpenLink?: (href: string, label: string, e: React.MouseEvent<HTMLAnchorElement>) => void;
 }
 
-type PackFilterKey = 'all' | 'free' | 'boys' | 'girls' | 'couple';
+type PackFilterKey =
+  | 'all'
+  | 'free'
+  | 'boys'
+  | 'girls'
+  | 'couple'
+  | 'easy'
+  | 'portrait'
+  | 'pose'
+  | 'full-body'
+  | 'step-by-step';
 
 export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewProps) => {
   const {
@@ -58,6 +69,17 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
   const [activeFilter, setActiveFilter] = useState<PackFilterKey>('all');
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const [singlePrintId, setSinglePrintId] = useState<string | null>(null);
+  const [downloadingId, setDownloadingId] = useState<string | null>(null);
+
+  const isDrawingPack = useMemo(
+    () =>
+      /coloring|colouring|drawing|outline/i.test(packSlug) ||
+      initialItems.some((i) =>
+        ['easy', 'portrait', 'pose', 'full-body', 'step-by-step'].includes(i.group || '')
+      ),
+    [packSlug, initialItems]
+  );
 
   const clientEntitled = isPackUnlocked(post.id, pricing, packSlug);
   const isUnlocked = !isPaid || serverUnlocked || clientEntitled;
@@ -208,11 +230,70 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
     fetchUnlockedItems,
   ]);
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const handleAfterPrint = () => setSinglePrintId(null);
+    window.addEventListener('afterprint', handleAfterPrint);
+    return () => window.removeEventListener('afterprint', handleAfterPrint);
+  }, []);
+
   const handlePrintPdf = useCallback(() => {
+    setSinglePrintId(null);
     if (typeof window !== 'undefined') {
-      window.print();
+      window.setTimeout(() => window.print(), 60);
     }
   }, []);
+
+  const handlePrintSingleSheet = useCallback((id: string) => {
+    setSinglePrintId(id);
+    if (typeof window !== 'undefined') {
+      window.setTimeout(() => {
+        window.print();
+        window.setTimeout(() => setSinglePrintId(null), 1200);
+      }, 80);
+    }
+  }, []);
+
+  const handleDownloadImage = useCallback(
+    async (imageUrl: string, itemId: string, title: string) => {
+      if (!imageUrl || downloadingId) return;
+      setDownloadingId(itemId);
+      const extMatch = imageUrl.match(/\.(png|jpg|jpeg|webp)(?:\?|$)/i);
+      const ext = extMatch ? extMatch[1].toLowerCase() : 'png';
+      const safeName = title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '')
+        .slice(0, 64);
+      const filename = `${safeName || 'prompt-image'}.${ext}`;
+
+      try {
+        const res = await fetch(imageUrl);
+        if (!res.ok) throw new Error('Fetch failed');
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+        showToast(`Downloaded: ${title}`);
+      } catch {
+        const link = document.createElement('a');
+        link.href = imageUrl;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast(`Downloading: ${title}`);
+      } finally {
+        setDownloadingId(null);
+      }
+    },
+    [downloadingId, showToast]
+  );
 
   const freeCount = resolvedItems.filter((i) => !isPaid || Boolean(i.isFreePreview)).length;
   const lockedCount = resolvedItems.length - (isUnlocked ? resolvedItems.length : freeCount);
@@ -227,34 +308,43 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
 
   const availableTabs: Array<{ key: PackFilterKey; label: string; count: number }> = useMemo(() => {
     const tabs: Array<{ key: PackFilterKey; label: string; count: number }> = [
-      { key: 'all', label: 'All Prompts', count: resolvedItems.length },
+      { key: 'all', label: isDrawingPack ? 'All Sheets' : 'All Prompts', count: resolvedItems.length },
     ];
     if (isPaid && !isUnlocked && freeCount > 0 && freeCount < resolvedItems.length) {
       tabs.push({ key: 'free', label: 'Free Preview', count: freeCount });
     }
-    const boysCount = resolvedItems.filter((i) => i.group === 'boys').length;
-    const girlsCount = resolvedItems.filter((i) => i.group === 'girls').length;
-    const coupleCount = resolvedItems.filter((i) => i.group === 'couple').length;
-    if (boysCount > 0) tabs.push({ key: 'boys', label: 'Boys', count: boysCount });
-    if (girlsCount > 0) tabs.push({ key: 'girls', label: 'Girls', count: girlsCount });
-    if (coupleCount > 0) tabs.push({ key: 'couple', label: 'Couple', count: coupleCount });
+    const groupDefs: Array<{ key: PackFilterKey; label: string }> = [
+      { key: 'boys', label: 'Boys' },
+      { key: 'girls', label: 'Girls' },
+      { key: 'couple', label: 'Couple' },
+      { key: 'easy', label: 'Easy & Kids' },
+      { key: 'portrait', label: 'Portraits' },
+      { key: 'pose', label: 'Boss Poses' },
+      { key: 'full-body', label: 'Full Body' },
+      { key: 'step-by-step', label: 'Step-by-Step' },
+    ];
+    for (const def of groupDefs) {
+      const count = resolvedItems.filter((i) => i.group === def.key).length;
+      if (count > 0) tabs.push({ key: def.key, label: def.label, count });
+    }
     return tabs;
-  }, [resolvedItems, isPaid, isUnlocked, freeCount]);
+  }, [resolvedItems, isPaid, isUnlocked, freeCount, isDrawingPack]);
 
   const visibleItems = useMemo(() => {
     switch (activeFilter) {
       case 'free':
         return resolvedItems.filter((i) => Boolean(i.isFreePreview));
-      case 'boys':
-        return resolvedItems.filter((i) => i.group === 'boys');
-      case 'girls':
-        return resolvedItems.filter((i) => i.group === 'girls');
-      case 'couple':
-        return resolvedItems.filter((i) => i.group === 'couple');
-      default:
+      case 'all':
         return resolvedItems;
+      default:
+        return resolvedItems.filter((i) => i.group === activeFilter);
     }
   }, [activeFilter, resolvedItems]);
+
+  const printItems = useMemo(
+    () => (singlePrintId ? resolvedItems.filter((i) => i.id === singlePrintId) : resolvedItems),
+    [singlePrintId, resolvedItems]
+  );
 
   return (
     <div className="space-y-8">
@@ -360,7 +450,9 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
                       className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#E60023] hover:bg-[#ad081b] text-white font-semibold text-sm shadow-sm transition-colors cursor-pointer"
                     >
                       <Printer className="w-4 h-4" />
-                      <span>Print / Save PDF</span>
+                      <span>
+                        {isDrawingPack ? 'Print / Save A4 PDF Book' : 'Print / Save PDF'}
+                      </span>
                     </button>
                   )}
                   {isPaid && isUnlocked && (
@@ -413,14 +505,22 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
                 className="bg-white dark:bg-neutral-900 rounded-[24px] border border-neutral-200/80 dark:border-neutral-800 overflow-hidden flex flex-col shadow-xs"
               >
                 {/* Visual Frame */}
-                <div className="relative aspect-[3/4] w-full bg-neutral-100 dark:bg-neutral-800 overflow-hidden">
+                <div
+                  className={`relative aspect-[3/4] w-full overflow-hidden ${
+                    isDrawingPack ? 'bg-white border-b border-neutral-200/70 p-2' : 'bg-neutral-100 dark:bg-neutral-800'
+                  }`}
+                >
                   {imgSrc ? (
                     <img
                       src={imgSrc}
                       alt={item.imageAlt || item.title}
                       loading={idx < 2 ? 'eager' : 'lazy'}
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover object-top"
+                      className={
+                        isDrawingPack
+                          ? 'w-full h-full object-contain bg-white'
+                          : 'w-full h-full object-cover object-top'
+                      }
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center text-neutral-400">
@@ -483,7 +583,32 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
                   </div>
 
                   {/* Prompt Text Area */}
-                  <div className="mt-auto">
+                  <div className="mt-auto space-y-2.5">
+                    {!itemIsLocked && item.imageUrl && isDrawingPack && (
+                      <div className="grid grid-cols-2 gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleDownloadImage(item.imageUrl, item.id, item.title)}
+                          disabled={downloadingId === item.id}
+                          className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#E60023] hover:bg-[#ad081b] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer disabled:opacity-60"
+                        >
+                          {downloadingId === item.id ? (
+                            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                          ) : (
+                            <Download className="w-3.5 h-3.5" />
+                          )}
+                          <span>Download</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handlePrintSingleSheet(item.id)}
+                          className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-900 dark:text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                        >
+                          <Printer className="w-3.5 h-3.5" />
+                          <span>Print A4</span>
+                        </button>
+                      </div>
+                    )}
                     {showPromptText ? (
                       <div className="rounded-2xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-4 space-y-3">
                         <p className="text-xs sm:text-[13px] text-neutral-700 dark:text-neutral-200 leading-relaxed whitespace-pre-wrap select-text">
@@ -618,54 +743,125 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
       </div>
 
       {/* Dedicated Printable PDF Sheet (Browser print-to-PDF — Cloudflare Workers compatible) */}
-      <div className="hidden print:block text-black bg-white p-4 space-y-6">
-        <div className="border-b-2 border-neutral-900 pb-4">
-          <p className="text-[11px] font-semibold uppercase tracking-widest text-neutral-600">
-            Zeena Prompt Pack · Printable PDF Sheet
-          </p>
-          <h1 className="text-2xl font-bold text-black mt-1">{post.title}</h1>
-          <p className="text-xs text-neutral-600 mt-1">
-            https://zeenaprompt.com/{packSlug} · {resolvedItems.length} Prompts
-          </p>
-        </div>
-
-        <div className="space-y-5">
-          {resolvedItems.map((item, idx) => {
-            const itemIsLocked = isPaid && !isUnlocked && !item.isFreePreview;
-            return (
-              <div
-                key={`print-${item.id || idx}`}
-                className="border border-neutral-300 rounded-xl p-4 flex gap-4 items-start break-inside-avoid"
-              >
-                {item.imageUrl && (
-                  <img
-                    src={item.imageUrl}
-                    alt={item.imageAlt || item.title}
-                    className="w-24 h-32 object-cover object-top rounded-lg shrink-0 border border-neutral-200"
-                    referrerPolicy="no-referrer"
-                  />
-                )}
-                <div className="flex-1 min-w-0 space-y-1.5">
-                  <div className="text-xs font-semibold text-neutral-500">
-                    Prompt #{idx + 1} · {item.tool || post.preferredAi || post.aiTool || 'Gemini & ChatGPT'}
-                    {item.aspectRatio ? ` · ${item.aspectRatio}` : ''}
-                  </div>
-                  <h2 className="text-base font-bold text-black">{item.title}</h2>
-                  {item.caption && <p className="text-xs text-neutral-600">{item.caption}</p>}
-                  {!itemIsLocked && item.promptText ? (
-                    <p className="text-xs leading-relaxed text-neutral-900 bg-neutral-100 p-3 rounded-lg whitespace-pre-wrap">
-                      {item.promptText}
-                    </p>
-                  ) : (
-                    <p className="text-xs italic text-neutral-600 bg-neutral-100 p-3 rounded-lg">
-                      Locked prompt — unlock this pack at https://zeenaprompt.com/{packSlug} to copy and print.
-                    </p>
-                  )}
+      <div className="hidden print:block text-black bg-white">
+        {isDrawingPack ? (
+          <div>
+            {!singlePrintId && (
+              <div className="p-8 space-y-4 border-b border-neutral-300 [break-after:page]">
+                <p className="text-[11px] font-semibold uppercase tracking-widest text-neutral-600">
+                  Zeena Prompt · Printable A4 Coloring &amp; Drawing Book
+                </p>
+                <h1 className="text-3xl font-bold text-black leading-tight">{post.title}</h1>
+                <p className="text-sm text-neutral-700 max-w-2xl leading-relaxed">
+                  {post.seoDescription || post.promptText}
+                </p>
+                <p className="text-xs text-neutral-500">
+                  https://zeenaprompt.com/{packSlug} · {printItems.length} Unique Printable Outline Sheets (A4 300 DPI ready)
+                </p>
+                <div className="grid grid-cols-3 gap-4 pt-6">
+                  {printItems.map((item, idx) => (
+                    <div key={`toc-${item.id || idx}`} className="border border-neutral-300 rounded-lg p-2 text-center">
+                      {item.imageUrl && (
+                        <img
+                          src={item.imageUrl}
+                          alt={item.imageAlt || item.title}
+                          className="w-full h-36 object-contain bg-white"
+                          referrerPolicy="no-referrer"
+                        />
+                      )}
+                      <p className="text-[10px] font-semibold text-neutral-800 mt-1 line-clamp-1">
+                        {idx + 1}. {item.title}
+                      </p>
+                    </div>
+                  ))}
                 </div>
               </div>
-            );
-          })}
-        </div>
+            )}
+
+            {printItems.map((item, idx) => {
+              const itemIsLocked = isPaid && !isUnlocked && !item.isFreePreview;
+              return (
+                <div
+                  key={`print-a4-${item.id || idx}`}
+                  className="p-4 flex flex-col items-center justify-between min-h-[96vh] [break-inside:avoid] [break-after:page] last:[break-after:auto]"
+                >
+                  <div className="w-full flex items-center justify-between border-b border-neutral-300 pb-2 mb-3">
+                    <span className="text-xs font-bold text-black">
+                      Sheet #{idx + 1}: {item.title}
+                    </span>
+                    <span className="text-[10px] text-neutral-500">zeenaprompt.com/{packSlug}</span>
+                  </div>
+                  {item.imageUrl && !itemIsLocked ? (
+                    <img
+                      src={item.imageUrl}
+                      alt={item.imageAlt || item.title}
+                      className="w-full max-h-[82vh] object-contain bg-white my-auto"
+                      referrerPolicy="no-referrer"
+                    />
+                  ) : (
+                    <p className="text-xs italic text-neutral-600 my-auto">
+                      Unlock this sheet at https://zeenaprompt.com/{packSlug} to print.
+                    </p>
+                  )}
+                  <div className="w-full flex items-center justify-between border-t border-neutral-200 pt-2 mt-3 text-[10px] text-neutral-500">
+                    <span>{item.caption || 'Clean black & white outline ready for coloring or drawing practice'}</span>
+                    <span>A4 Printable</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="p-4 space-y-6">
+            <div className="border-b-2 border-neutral-900 pb-4">
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-neutral-600">
+                Zeena Prompt Pack · Printable PDF Sheet
+              </p>
+              <h1 className="text-2xl font-bold text-black mt-1">{post.title}</h1>
+              <p className="text-xs text-neutral-600 mt-1">
+                https://zeenaprompt.com/{packSlug} · {printItems.length} Prompts
+              </p>
+            </div>
+
+            <div className="space-y-5">
+              {printItems.map((item, idx) => {
+                const itemIsLocked = isPaid && !isUnlocked && !item.isFreePreview;
+                return (
+                  <div
+                    key={`print-${item.id || idx}`}
+                    className="border border-neutral-300 rounded-xl p-4 flex gap-4 items-start break-inside-avoid"
+                  >
+                    {item.imageUrl && (
+                      <img
+                        src={item.imageUrl}
+                        alt={item.imageAlt || item.title}
+                        className="w-24 h-32 object-cover object-top rounded-lg shrink-0 border border-neutral-200"
+                        referrerPolicy="no-referrer"
+                      />
+                    )}
+                    <div className="flex-1 min-w-0 space-y-1.5">
+                      <div className="text-xs font-semibold text-neutral-500">
+                        Prompt #{idx + 1} · {item.tool || post.preferredAi || post.aiTool || 'Gemini & ChatGPT'}
+                        {item.aspectRatio ? ` · ${item.aspectRatio}` : ''}
+                      </div>
+                      <h2 className="text-base font-bold text-black">{item.title}</h2>
+                      {item.caption && <p className="text-xs text-neutral-600">{item.caption}</p>}
+                      {!itemIsLocked && item.promptText ? (
+                        <p className="text-xs leading-relaxed text-neutral-900 bg-neutral-100 p-3 rounded-lg whitespace-pre-wrap">
+                          {item.promptText}
+                        </p>
+                      ) : (
+                        <p className="text-xs italic text-neutral-600 bg-neutral-100 p-3 rounded-lg">
+                          Locked prompt — unlock this pack at https://zeenaprompt.com/{packSlug} to copy and print.
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
