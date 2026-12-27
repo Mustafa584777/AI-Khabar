@@ -269,6 +269,26 @@ const nextConfig: NextConfig = {
         destination: '/prompt-for-pahadi-look-for-girl',
         permanent: true,
       },
+      {
+        source: '/trending-minimal-dp-prompt-for-boys-chatgpt-2',
+        destination: '/trending-minimal-dp-prompt-for-boys-chatgpt',
+        permanent: true,
+      },
+      {
+        source: '/trending-minimal-dp-prompt-for-boys-chatgpt-2-2',
+        destination: '/trending-minimal-dp-prompt-for-boys-chatgpt',
+        permanent: true,
+      },
+      {
+        source: '/trending-minimal-dp-prompt-for-boys-chatgpt-2-2-2',
+        destination: '/trending-minimal-dp-prompt-for-boys-chatgpt',
+        permanent: true,
+      },
+      {
+        source: '/trending-minimal-dp-prompt-for-boys-chatgpt-2-2-2-2',
+        destination: '/trending-minimal-dp-prompt-for-boys-chatgpt',
+        permanent: true,
+      },
     ];
   },
   webpack: (config, {dev}) => {

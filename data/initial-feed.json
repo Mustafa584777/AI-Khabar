@@ -195,7 +195,7 @@
         "href": "/prompt-editor"
       }
     ],
-    "updatedAt": "2026-12-27T05:03:34.976Z"
+    "updatedAt": "2026-12-27T05:03:34.906Z"
   },
   {
     "id": "pack-new-year-2027-gemini",
@@ -555,7 +555,7 @@
     "parameters": {
       "isPremium": false
     },
-    "updatedAt": "2026-12-26T09:09:49.447Z",
+    "updatedAt": "2026-12-27T05:17:21.652Z",
     "preferredAi": "Google Flow",
     "howToSteps": [
       "Open Google Flow (labs.google/fx/tools/flow), sign in with your Google account, and click 'New Project' to start a video editing workspace.",
@@ -585,7 +585,22 @@
         "answer": "Always select vertical 9:16 aspect ratio and an 8 to 10 second duration, then export and beat-sync with your favorite slow-motion beach audio in VN Editor or CapCut."
       }
     ],
-    "seoDescription": "Trending Beach Walk AI Video Prompt for Google Flow — replace the subject in any reference beach video with your exact face and natural body proportions. Copy-paste prompt with step-by-step Google Flow guide."
+    "seoDescription": "Copy the trending Beach Walk AI video editing prompt for Google Flow. Replace the subject with your own photo using natural body proportions—step-by-step guide included.",
+    "seoTitle": "Viral Beach Walk AI Video Prompt (Google Flow Copy-Paste + Steps)",
+    "relatedLinks": [
+      {
+        "label": "Aura Farming Boys AI Video Prompt (Google Flow)",
+        "href": "/viral-instagram-trending-boys-aura-farming-ai-video-editing-prompt"
+      },
+      {
+        "label": "Customize Prompts in Prompt Editor",
+        "href": "/prompt-editor"
+      },
+      {
+        "label": "New Year 2027 Gemini Prompt Pack (6 Free)",
+        "href": "/new-year-2027-gemini-prompt-pack"
+      }
+    ]
   },
   {
     "id": "pack-study-motivation-photo-prompts",
@@ -781,19 +796,19 @@
     ],
     "relatedLinks": [
       {
+        "label": "E-commerce 4-in-1 Product Pack (Watch, Shoes, Tech & Coffee)",
+        "href": "/ecommerce-product-photography-prompts-pack"
+      },
+      {
         "label": "AI Product Photography Prompts Hub",
         "href": "/ai-product-photography-prompts"
       },
       {
-        "label": "Jewellery Product Photography Prompts",
+        "label": "Jewellery Product Photography Prompt",
         "href": "/jewellery-product-photography-prompt"
-      },
-      {
-        "label": "Gemini vs ChatGPT Comparison",
-        "href": "/gemini-vs-chatgpt-photo-prompts"
       }
     ],
-    "updatedAt": "2026-12-22T00:30:00.000Z"
+    "updatedAt": "2026-12-27T05:17:21.652Z"
   },
   {
     "id": "prompt-1797928200003",
@@ -853,19 +868,19 @@
     ],
     "relatedLinks": [
       {
+        "label": "E-commerce 4-in-1 Product Pack (Watch, Shoes, Tech & Coffee)",
+        "href": "/ecommerce-product-photography-prompts-pack"
+      },
+      {
         "label": "AI Product Photography Prompts Hub",
         "href": "/ai-product-photography-prompts"
       },
       {
-        "label": "Perfume Bottle Product Prompts",
-        "href": "/perfume-bottle-product-photography-prompt"
-      },
-      {
-        "label": "Clothing Flat-Lay Product Prompts",
+        "label": "Clothing Flat-Lay Product Photography Prompt",
         "href": "/clothing-ecommerce-flat-lay-product-photography-prompt"
       }
     ],
-    "updatedAt": "2026-12-22T00:30:00.000Z"
+    "updatedAt": "2026-12-27T05:17:21.652Z"
   },
   {
     "id": "prompt-1797928200002",
@@ -925,19 +940,19 @@
     ],
     "relatedLinks": [
       {
+        "label": "E-commerce 4-in-1 Product Pack (Watch, Shoes, Tech & Coffee)",
+        "href": "/ecommerce-product-photography-prompts-pack"
+      },
+      {
         "label": "AI Product Photography Prompts Hub",
         "href": "/ai-product-photography-prompts"
       },
       {
-        "label": "Skincare & Serum Product Prompts",
+        "label": "Skincare & Serum Product Photography Prompt",
         "href": "/skincare-serum-product-photography-prompt"
-      },
-      {
-        "label": "Jewellery Product Photography Prompts",
-        "href": "/jewellery-product-photography-prompt"
       }
     ],
-    "updatedAt": "2026-12-22T00:30:00.000Z"
+    "updatedAt": "2026-12-27T05:17:21.652Z"
   },
   {
     "id": "prompt-1797928200001",
@@ -1001,26 +1016,26 @@
     ],
     "relatedLinks": [
       {
+        "label": "E-commerce 4-in-1 Product Pack (Watch, Shoes, Tech & Coffee)",
+        "href": "/ecommerce-product-photography-prompts-pack"
+      },
+      {
         "label": "AI Product Photography Prompts Hub",
         "href": "/ai-product-photography-prompts"
       },
       {
-        "label": "Perfume Bottle Product Prompts",
+        "label": "Perfume Bottle Product Photography Prompt",
         "href": "/perfume-bottle-product-photography-prompt"
-      },
-      {
-        "label": "Skincare & Serum Product Prompts",
-        "href": "/skincare-serum-product-photography-prompt"
       }
     ],
-    "updatedAt": "2026-12-22T00:30:00.000Z"
+    "updatedAt": "2026-12-27T05:17:21.652Z"
   },
   {
     "id": "prompt-1797911500004",
     "slug": "jhumka-kurti-aesthetic-girl-instagram-dp-prompt",
     "title": "Jhumka & Cotton Kurti Aesthetic Girl Instagram DP Prompt",
-    "seoTitle": "Jhumka & Cotton Kurti Girl Instagram DP Prompt (Gemini & ChatGPT Realistic)",
-    "seoDescription": "Copy-paste natural jhumka & cotton kurti aesthetic girl Instagram DP photo prompt for Google Gemini & ChatGPT with 100% real face lock and soft afternoon balcony light.",
+    "seoTitle": "Jhumka & Cotton Kurti Girl DP Prompt — Free Copy-Paste (Gemini)",
+    "seoDescription": "Create a natural Instagram DP wearing cotton kurti & oxidised jhumkas. Free copy-paste Gemini & ChatGPT prompt preserving your exact face, smile & skin texture.",
     "promptText": "Use the uploaded selfie strictly as the exclusive face identity reference—preserve exact eyes, eyebrows, tiny facial moles, nose shape, and warm natural smile unchanged. Everyday smartphone 2x candid portrait in soft late afternoon window light of the young woman seated comfortably on a wooden chair beside an open sunlit apartment balcony with lush indoor potted plants blurred naturally behind, wearing a breathable pastel block-print cotton kurti, oxidized silver jhumka earrings, tiny black bindi, thin glass bangles, and wavy dark hair tucked behind one ear, authentic unretouched skin pores, zero studio gloss, aspect ratio 3:4.",
     "negativePrompt": "plastic skin, heavy glamour makeup, neon filter, cgi render, studio backdrop, blurred face",
     "category": "Photorealistic & Portraits",
@@ -1080,14 +1095,14 @@
         "href": "/punjabi-suit-prompt-for-gemini-girl"
       }
     ],
-    "updatedAt": "2026-12-21T19:52:00.000Z"
+    "updatedAt": "2026-12-27T05:17:21.652Z"
   },
   {
     "id": "prompt-1797911500003",
     "slug": "retro-polaroid-direct-flash-couple-photo-prompt",
     "title": "Retro 90s Polaroid Direct Flash Couple AI Photo Prompt",
-    "seoTitle": "Retro 90s Polaroid Flash Couple Photo Prompt (Gemini & ChatGPT Realistic Film)",
-    "seoDescription": "Copy-paste viral 90s 35mm direct camera flash Polaroid couple AI photo prompt with real skin grain and 100% dual face lock—no airbrushed wax finish.",
+    "seoTitle": "90s Retro Polaroid Flash Couple Prompt — Copy-Paste Film Grain AI",
+    "seoDescription": "Create the viral 90s direct-flash Polaroid couple photo with zero plastic skin. Free copy-paste Gemini & ChatGPT prompt with dual face-lock and authentic grain.",
     "promptText": "Use the uploaded side-by-side reference photo strictly without altering or blending faces: keep the exact face, eyes, and authentic smile of the man on the left, and the exact face, hairline, and expression of the woman on the right. Authentic 1990s 35mm point-and-shoot direct camera flash candid night portrait standing close outdoors along a quiet tree-lined street, man wearing a relaxed indigo vintage denim overshirt over black tee, woman in a simple dark sleeveless top with natural wavy hair and small silver studs, real direct-flash highlights on natural skin pores, subtle 35mm film grain, dark ambient shadows behind, zero beauty filter or CGI polish, aspect ratio 3:4.",
     "negativePrompt": "smooth wax skin, studio beauty lighting, neon glow, cgi, swapped faces, distorted hands",
     "category": "Instagram Trend",
@@ -1147,7 +1162,7 @@
         "href": "/ai-face-consistency-guide"
       }
     ],
-    "updatedAt": "2026-12-21T19:53:00.000Z"
+    "updatedAt": "2026-12-27T05:17:21.652Z"
   },
   {
     "id": "prompt-1797911500002",
@@ -1219,7 +1234,7 @@
   {
     "preferredAi": "ChatGPT",
     "isNoIndex": false,
-    "seoTitle": "2026 to 2027 Handshake Trend AI Photo Prompt (ChatGPT & Gemini Face Lock)",
+    "seoTitle": "2026 to 2027 Handshake Trend Prompt — Free Copy-Paste Gemini Edit",
     "title": "2026 to 2027 Handshake Trend AI Photo Prompt",
     "imageAlt": "2026 to 2027 Handshake Trend AI Photo Prompt",
     "howToSteps": [
@@ -1231,24 +1246,24 @@
     "id": "prompt-1797911500001",
     "promptText": "A masterfully composed conceptual photograph split vertically down the middle. SUBJECT: Two identical user captured shaking hands at the center point. On the left side, representing the year 2026, stands on a wet, jagged, misty, and cold rocky mountain path under a stormy, overcast, desaturated grey sky. The atmosphere is melancholic and rugged. Floating above him is the white Bold Typography metallic  text '2026'. On the right side, representing the year 2027, the user stands in a vibrant, lush, grassy meadow filled with blooming wildflowers under a brilliant, golden sunrise. The atmosphere is optimistic and warm. Floating above him is the white Bold Typography golden metallic text '2027' with faint, celebratory fireworks bursting in the background sky. COMPOSITION: A clear split down the center where the two environments meet, united by the handshake. CAMERA: Shot on a 35mm lens, f/8, capturing deep depth of field across both landscapes, sharp micro-textures on fabrics and skin, cinematic color grading with high dynamic range, transitioning from cold blues/greys to warm golden amber tones, photographic realism, hyper-detailed, aspect ratio 3:4",
     "slug": "2026-to-2027-handshake-trend-photo-prompt",
-    "updatedAt": "2026-12-22T12:04:17.227Z",
+    "updatedAt": "2026-12-27T05:17:21.652Z",
     "imageWidth": 896,
     "variables": [],
     "additionalImages": [],
-    "seoDescription": "Copy-paste viral 2026 to 2027 handshake trend AI photo prompt with real street realism and 100% face lock—no plastic CGI glow. Works on both Gemini & ChatGPT.",
+    "seoDescription": "Make the viral 2026-to-2027 handshake transition photo with your own face! Free copy-paste Gemini & ChatGPT prompt with step-by-step identity lock.",
     "affiliateProducts": [],
     "relatedLinks": [
       {
-        "label": "Trending 2027 ChatGPT Photo Prompts",
+        "label": "Happy New Year 2027 Gemini Prompt Pack (6 Free)",
+        "href": "/new-year-2027-gemini-prompt-pack"
+      },
+      {
+        "label": "New Year 2027 ChatGPT Photo Editing Prompt",
         "href": "/trending-2027-chatgpt-photo-editing-prompt"
       },
       {
-        "label": "New Year Couple Rooftop Sparklers",
+        "label": "New Year Couple Rooftop Sparkler Prompt",
         "href": "/new-year-couple-rooftop-sparkler-portrait-prompt"
-      },
-      {
-        "label": "Gemini vs ChatGPT Comparison",
-        "href": "/gemini-vs-chatgpt-photo-prompts"
       }
     ],
     "imageHeight": 1200,
@@ -1487,9 +1502,9 @@
       "camera": "Everyday Smartphone Portrait",
       "style": "Authentic Cozy Lifestyle"
     },
-    "seoTitle": "Instagram Girl Cafe Window Prompt — Realistic Golden Hour AI Portrait",
-    "seoDescription": "Copy-paste realistic girl Instagram portrait prompts for Gemini & ChatGPT. Sunny cafe window light, cozy sage cardigan & zero plastic skin.",
-    "updatedAt": "2026-12-20T21:05:00.000Z",
+    "seoTitle": "Golden Hour Cafe Window Girl AI Prompt — Free Copy-Paste (Gemini)",
+    "seoDescription": "Get that viral warm cafe-window Instagram girl portrait with 100% real face-lock. Free copy-paste Gemini & ChatGPT prompt with soft sunlight, coffee props & film grain.",
+    "updatedAt": "2026-12-27T05:17:21.652Z",
     "howToSteps": [
       "Start from an unedited front-facing selfie taken near a window so the soft directional light aligns naturally.",
       "Paste the prompt above into Gemini or ChatGPT, or pick the 1:1 DP / Floral Kurti variations below.",
