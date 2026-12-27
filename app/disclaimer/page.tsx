@@ -7,6 +7,9 @@ import { AlertCircle, Home, ArrowLeft } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Disclaimer | Trending Copy Paste Photo Prompts',
   description: 'Website disclaimer and AI generation notices for Trending Copy Paste Photo Prompts.',
+  alternates: {
+    canonical: 'https://zeenaprompt.com/disclaimer',
+  },
 };
 
 export default function DisclaimerPage() {

@@ -1,5 +1,84 @@
 [
   {
+    "id": "prompt-1798362500001",
+    "title": "Coastal Elegance Lifestyle Portrait AI Photo Prompt",
+    "slug": "coastal-elegance-lifestyle-portrait",
+    "category": "Lifestyle & Travel Photography",
+    "mediaType": "image",
+    "preferredAi": "Gemini",
+    "promptText": "Use ONLY the exact natural facial features, eyes, eyebrows, nose, gentle smile, skin tone, and wavy dark hair of the person in the uploaded reference photo—do not alter face structure or apply plastic skin smoothing. Ultra-photorealistic 3:4 sunlit Mediterranean coastal lifestyle portrait standing beside a weathered limestone sea-wall balustrade overlooking sparkling turquoise ocean waves and distant sun-drenched cliffs at late afternoon golden hour. Dressed in an effortless breezy ivory-cream linen midi dress (or rolled-cuff ivory linen shirt and sand chinos), delicate minimal gold bracelet, sunglasses hooked lightly at the neckline, and a woven straw tote bag resting beside the stone ledge as soft wind sweeps natural hair strands across warm sunlight. Authentic linen weave texture, natural skin pores, dappled architectural shadows along the stone railing, crystal-clear horizon. Shot on 50mm f/1.8 lens, natural resort editorial photography look, zero added text, zero logos, zero watermarks.",
+    "imageUrl": "/images/prompts/coastal-elegance-lifestyle-portrait.jpg",
+    "imageAlt": "Coastal elegance lifestyle portrait at golden hour beside a sunlit limestone balustrade overlooking turquoise sea waves",
+    "imageFileName": "coastal-elegance-lifestyle-portrait.jpg",
+    "imageWidth": 896,
+    "imageHeight": 1200,
+    "additionalImages": [],
+    "variables": [],
+    "tags": [
+      "Coastal Elegance",
+      "Coastal Lifestyle Portrait Prompt",
+      "Beach Aesthetic Girl Prompt",
+      "Sunlit Resort Photo Prompt",
+      "Gemini Beach Portrait",
+      "Linen Dress AI Prompt",
+      "Photorealistic & Portraits"
+    ],
+    "isPremium": false,
+    "isNoIndex": false,
+    "preferredGender": [
+      "female",
+      "male"
+    ],
+    "parameters": {
+      "isPremium": false
+    },
+    "seoTitle": "Coastal Elegance Lifestyle Portrait Prompt — Free Copy-Paste (Gemini)",
+    "seoDescription": "Copy the Coastal Elegance Lifestyle Portrait AI prompt for sunlit seaside stone-balustrade photos in ivory linen with turquoise water and strict real face-lock.",
+    "howToSteps": [
+      "Open Google Gemini (gemini.google.com) or ChatGPT Image and upload one clear, front-facing solo selfie taken in soft daylight.",
+      "Copy the Coastal Elegance prompt above without removing the opening identity-lock line so your real facial proportions and hair stay intact.",
+      "Swap outfit details if desired (for example, 'ivory linen midi dress' to 'cream silk resort shirt') and keep 3:4 portrait aspect ratio for Instagram and Pinterest.",
+      "Review skin pores and sunlight reflections; if Gemini adds a sparkle watermark in the corner, clean it locally using our free Watermark Remover tool."
+    ],
+    "expertTips": [
+      "Keep the 'natural skin pores' and 'authentic linen weave texture' cues untouched—they stop AI from over-smoothing coastal highlights.",
+      "Golden-hour side lighting pairs best with neutral ivory, beige, sand, or sky-blue outfits rather than neon colors."
+    ],
+    "faqs": [
+      {
+        "question": "How is Coastal Elegance Lifestyle Portrait different from the regular Beach Photo Prompt?",
+        "answer": "Coastal Elegance focuses on European/Goan resort terrace architecture—weathered limestone sea-wall balustrades, ivory linen tailoring, woven straw totes, and Mediterranean cliffs—rather than bare sand shoreline poses."
+      },
+      {
+        "question": "Can boys also use this coastal elegance portrait prompt?",
+        "answer": "Yes—simply keep the face-lock opening and swap 'ivory-cream linen midi dress' with 'relaxed ivory linen resort shirt and tailored sand chinos' for an equally clean seaside look."
+      },
+      {
+        "question": "Which AI tool produces the best turquoise water and sunlight realism?",
+        "answer": "Google Gemini handles sunlit coastal water highlights and subtle hair breeze naturally, while ChatGPT Image is great for crisp fabric folds and resort props."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Gemini Beach Photo Prompt (Shoreline & Waves)",
+        "href": "/gemini-beach-photo-prompt"
+      },
+      {
+        "label": "Viral Beach Walk AI Video Prompt (Google Flow)",
+        "href": "/trending-beach-walk-video-prompt"
+      },
+      {
+        "label": "Golden Hour Cafe Window Girl AI Prompt",
+        "href": "/instagram-girl-golden-hour-cafe-window-portrait-prompt"
+      },
+      {
+        "label": "Free Gemini Watermark Remover",
+        "href": "/free-gemini-watermark-remover-online"
+      }
+    ],
+    "updatedAt": "2026-12-27T09:07:39.743Z"
+  },
+  {
     "id": "pack-sheru-bhai-drawing-coloring",
     "title": "Sheru Bhai Drawing & Coloring Pages Pack (7 Free Printable Outlines + PDF)",
     "slug": "sheru-bhai-drawing-coloring-pages-prompt-pack",
@@ -195,7 +274,11 @@
         "href": "/prompt-editor"
       }
     ],
-    "updatedAt": "2026-12-27T05:03:34.906Z"
+    "updatedAt": "2026-12-27T09:07:39.743Z",
+    "expertTips": [
+      "Upload a sharp front-facing reference photo in even natural daylight so Gemini preserves exact facial bone structure and natural skin pores.",
+      "Keep the lighting, lens focal length, and clothing texture phrasing inside \"Sheru Bhai Drawing & Coloring Pages Pack (7 Free Printable Outlines + PDF)\" intact when swapping outfit colors."
+    ]
   },
   {
     "id": "pack-new-year-2027-gemini",
@@ -367,7 +450,11 @@
         "href": "/prompt-editor"
       }
     ],
-    "updatedAt": "2026-12-26T11:00:29.870Z"
+    "updatedAt": "2026-12-27T09:07:39.743Z",
+    "expertTips": [
+      "Upload a sharp front-facing reference photo in even natural daylight so Gemini preserves exact facial bone structure and natural skin pores.",
+      "Keep the lighting, lens focal length, and clothing texture phrasing inside \"Happy New Year 2027 Gemini Prompt Pack for Boys & Girls (6 Free Prompts)\" intact when swapping outfit colors."
+    ]
   },
   {
     "id": "pack-ecommerce-product-photography",
@@ -513,7 +600,11 @@
         "href": "/clothing-ecommerce-flat-lay-product-photography-prompt"
       }
     ],
-    "updatedAt": "2026-12-26T11:00:29.870Z"
+    "updatedAt": "2026-12-27T09:07:39.743Z",
+    "expertTips": [
+      "Upload a sharp front-facing reference photo in even natural daylight so Gemini preserves exact facial bone structure and natural skin pores.",
+      "Keep the lighting, lens focal length, and clothing texture phrasing inside \"E-commerce AI Product Photography Prompts Pack (Watch, Sneakers, Tech & Beverage)\" intact when swapping outfit colors."
+    ]
   },
   {
     "id": "prompt-1798276189317",
@@ -731,12 +822,16 @@
         "href": "/prompt-editor"
       }
     ],
-    "updatedAt": "2026-12-25T05:18:16.214Z",
+    "updatedAt": "2026-12-27T09:07:39.743Z",
     "parameters": {
       "isPremium": false
     },
     "imageFileName": "study-motivation-photo-prompts-pack.webp",
-    "additionalImages": []
+    "additionalImages": [],
+    "expertTips": [
+      "Upload a sharp front-facing reference photo in even natural daylight so Gemini preserves exact facial bone structure and natural skin pores.",
+      "Keep the lighting, lens focal length, and clothing texture phrasing inside \"Study Motivation Photo Prompts Pack for Students (Free + PDF)\" intact when swapping outfit colors."
+    ]
   },
   {
     "id": "prompt-1797928200004",
@@ -1468,84 +1563,6 @@
       {
         "label": "Face-Lock Consistency Guide",
         "href": "/ai-face-consistency-guide"
-      }
-    ]
-  },
-  {
-    "id": "prompt-1797829400002",
-    "title": "Instagram Girl Golden Hour Cafe Window Portrait Prompt",
-    "slug": "instagram-girl-golden-hour-cafe-window-portrait-prompt",
-    "category": "Instagram Trend",
-    "promptText": "Use the uploaded photo as the strict identity reference and preserve 100% of her exact facial geometry, eyebrows, eyes, natural skin pores, and genuine gentle smile unchanged. Everyday candid window-lit smartphone portrait of a young woman seated at a sunny wooden cafe window table with a ceramic coffee mug. Wearing a cozy sage-green knit cardigan over a simple cream cotton tee and delicate small gold hoop earrings, natural loose dark wavy hair catching warm afternoon window sunlight. Warm brick interior and blurred sunlit trees visible through the glass, zero studio polish or beauty filters.",
-    "imageUrl": "/images/prompts/instagram-girl-golden-hour-cafe-window-portrait-prompt.jpg",
-    "imageAlt": "Young Indian woman smiling at sunlit wooden cafe window table in sage cardigan realistic Instagram AI prompt",
-    "imageFileName": "instagram-girl-golden-hour-cafe-window-portrait-prompt.jpg",
-    "imageWidth": 896,
-    "imageHeight": 1200,
-    "tags": [
-      "Instagram Girl",
-      "Cafe Portrait",
-      "Golden Hour",
-      "Window Light",
-      "Realistic Selfie",
-      "Gemini"
-    ],
-    "isPremium": false,
-    "isNoIndex": false,
-    "preferredAi": "Gemini",
-    "preferredGender": [
-      "female"
-    ],
-    "parameters": {
-      "aspectRatio": "3:4",
-      "lighting": "Natural Window Afternoon Sun",
-      "camera": "Everyday Smartphone Portrait",
-      "style": "Authentic Cozy Lifestyle"
-    },
-    "seoTitle": "Golden Hour Cafe Window Girl AI Prompt — Free Copy-Paste (Gemini)",
-    "seoDescription": "Get that viral warm cafe-window Instagram girl portrait with 100% real face-lock. Free copy-paste Gemini & ChatGPT prompt with soft sunlight, coffee props & film grain.",
-    "updatedAt": "2026-12-27T05:17:21.652Z",
-    "howToSteps": [
-      "Start from an unedited front-facing selfie taken near a window so the soft directional light aligns naturally.",
-      "Paste the prompt above into Gemini or ChatGPT, or pick the 1:1 DP / Floral Kurti variations below.",
-      "Erase any bottom-right Gemini mark cleanly offline with our Watermark Remover."
-    ],
-    "promptVariations": [
-      {
-        "label": "1. Clean 1:1 Square Window-Light Girl DP Crop",
-        "useCase": "Warm natural female Instagram & WhatsApp DP",
-        "aspectRatio": "1:1",
-        "prompt": "Use the uploaded photo as strict identity reference (preserve exact face, smile, and natural skin texture unchanged). Centered 1:1 square candid portrait seated beside a warm sunlit cafe wooden window wearing an ivory linen shirt and small gold hoops, soft afternoon glow touching hair waves, real unedited camera grain."
-      },
-      {
-        "label": "2. Pastel Kurti Garden Balcony Tea Time Snapshot",
-        "useCase": "Simple Desi aesthetic Instagram feed photo",
-        "aspectRatio": "4:5",
-        "prompt": "Candid daylight smartphone portrait of the woman from the uploaded reference photo sitting on a sunny apartment balcony chair with potted terracotta plants behind, wearing a breezy lavender cotton chikankari kurti and tiny silver studs, genuine warm smile, zero retouching."
-      }
-    ],
-    "expertTips": [
-      "Phrases like \"unretouched window sunlight, visible tiny hair strands\" stop Gemini from turning cafe lighting into fake studio glow.",
-      "Avoid mentioning heavy eyeshadow or matte foundation if you want your natural complexion preserved."
-    ],
-    "faqs": [
-      {
-        "question": "Why do window-lit prompts produce better face likeness than outdoor flash?",
-        "answer": "Window light provides soft wrap-around shadows across cheekbones and eyes very similar to indoor selfies, helping the AI lock onto your exact bone structure."
-      }
-    ],
-    "relatedLinks": [
-      {
-        "label": "Gemini Copy Paste Girl Hub",
-        "href": "/gemini-ai-photo-prompt-copy-paste-for-girl"
-      },
-      {
-        "label": "Face-Lock Consistency Guide",
-        "href": "/ai-face-consistency-guide"
-      },
-      {
-        "label": "Free Gemini Watermark Remover",
-        "href": "/free-gemini-watermark-remover-online"
       }
     ]
   }

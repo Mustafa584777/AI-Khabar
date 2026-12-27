@@ -181,7 +181,20 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: '/go/:path*',
+        source: '/(admin|cms-login|auth|go|blog)',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow, noarchive',
+          },
+          {
+            key: 'Cache-Control',
+            value: 'private, no-store, no-cache, must-revalidate',
+          },
+        ],
+      },
+      {
+        source: '/(admin|cms-login|api|auth|go|blog)/:path*',
         headers: [
           {
             key: 'X-Robots-Tag',
@@ -242,11 +255,6 @@ const nextConfig: NextConfig = {
       {
         source: '/golden-hour-mountain-balcony-portrait',
         destination: '/pahadi-look-prompt-generator',
-        permanent: true,
-      },
-      {
-        source: '/coastal-elegance-lifestyle-portrait',
-        destination: '/gemini-beach-photo-prompt',
         permanent: true,
       },
       {

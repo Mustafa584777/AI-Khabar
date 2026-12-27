@@ -7,6 +7,9 @@ import { ShieldCheck, Home, ArrowLeft } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Affiliate Disclosure | Trending Copy Paste Photo Prompts',
   description: 'Affiliate and sponsored links disclosure notice for Zeena Prompt (zeenaprompt.com).',
+  alternates: {
+    canonical: 'https://zeenaprompt.com/affiliate-disclosure',
+  },
   robots: {
     index: false,
     follow: false,

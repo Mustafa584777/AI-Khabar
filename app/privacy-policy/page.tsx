@@ -7,6 +7,9 @@ import { ShieldCheck, Home, ArrowLeft } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Privacy Policy | Trending Copy Paste Photo Prompts',
   description: 'Learn how Trending Copy Paste Photo Prompts collects, uses, and safeguards user data and cookies.',
+  alternates: {
+    canonical: 'https://zeenaprompt.com/privacy-policy',
+  },
 };
 
 export default function PrivacyPolicyPage() {
