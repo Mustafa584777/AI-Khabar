@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   },
   reactStrictMode: true,
   compress: true,
+  poweredByHeader: false,
   turbopack: {},
   typescript: {
     ignoreBuildErrors: false,
@@ -145,6 +146,28 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: '/_next/static/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+      {
+        source: '/(sitemap.xml|robots.txt)',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400',
+          },
+          {
+            key: 'CDN-Cache-Control',
+            value: 'public, max-age=3600, stale-while-revalidate=86400',
+          },
+        ],
+      },
+      {
         source: '/(favicon.ico|logo.png|ads.txt|manifest.webmanifest)',
         headers: [
           {
@@ -158,7 +181,11 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: 'Cache-Control',
-            value: 'public, max-age=0, must-revalidate, s-maxage=60, stale-while-revalidate=300',
+            value: 'public, max-age=60, s-maxage=600, stale-while-revalidate=3600',
+          },
+          {
+            key: 'CDN-Cache-Control',
+            value: 'public, max-age=600, stale-while-revalidate=3600',
           },
         ],
       },

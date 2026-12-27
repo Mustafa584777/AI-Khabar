@@ -3,6 +3,21 @@ import type { NextRequest } from 'next/server';
 
 const CANONICAL_ORIGIN = 'https://zeenaprompt.com';
 
+const PRIVATE_PREFIXES = [
+  '/api',
+  '/admin',
+  '/cms-login',
+  '/auth',
+  '/go',
+  '/dashboard',
+  '/checkout',
+  '/notifications',
+  '/blog',
+  '/create',
+  '/prompt-editor',
+  '/pricing',
+];
+
 export function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
@@ -38,9 +53,50 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL('/ads.txt', request.url), 301);
   }
 
-  return NextResponse.next();
+  // Short-circuit exploit/legacy CMS probes before waking React SSR (slashes Worker CPU & TTFB)
+  if (
+    /^\/(wp-admin|wp-content|wp-includes|wp-login\.php|xmlrpc\.php|cgi-bin|\.env|\.git)/i.test(pathname) ||
+    /\.(php|asp|aspx|cgi|sql|bak)$/i.test(pathname)
+  ) {
+    return new NextResponse('Not Found', {
+      status: 404,
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'X-Robots-Tag': 'noindex, nofollow, noarchive',
+        'Cache-Control': 'public, max-age=3600, s-maxage=86400',
+      },
+    });
+  }
+
+  const response = NextResponse.next();
+
+  // Enable aggressive Cloudflare Edge caching for safe public GET/HEAD pages to slash TTFB for Googlebot
+  if (request.method === 'GET' || request.method === 'HEAD') {
+    const isPrivate = PRIVATE_PREFIXES.some(
+      (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+    );
+    if (!isPrivate && !search) {
+      if (pathname === '/sitemap.xml' || pathname === '/robots.txt') {
+        response.headers.set('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400');
+        response.headers.set('CDN-Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
+        response.headers.set('Cloudflare-CDN-Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
+      } else if (pathname === '/') {
+        response.headers.set('Cache-Control', 'public, max-age=60, s-maxage=600, stale-while-revalidate=3600');
+        response.headers.set('CDN-Cache-Control', 'public, max-age=600, stale-while-revalidate=3600');
+        response.headers.set('Cloudflare-CDN-Cache-Control', 'public, max-age=600, stale-while-revalidate=3600');
+      } else {
+        response.headers.set('Cache-Control', 'public, max-age=60, s-maxage=3600, stale-while-revalidate=86400');
+        response.headers.set('CDN-Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
+        response.headers.set('Cloudflare-CDN-Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
+      }
+    }
+  }
+
+  return response;
 }
 
 export const config = {
-  matcher: ['/:path*'],
+  matcher: [
+    '/((?!_next/static|_next/image|images/|favicon\\.ico|logo\\.png|sw\\.js|manifest\\.webmanifest|ads\\.txt).*)',
+  ],
 };

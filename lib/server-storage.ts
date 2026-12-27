@@ -128,13 +128,63 @@ function cleanForFirestore<T = any>(obj: any): T {
   return obj;
 }
 
-// In-memory runtime cache with short remote refresh TTL
+// In-memory runtime cache with stale-while-revalidate remote sync
 let memoryPosts: PromptPost[] | null = null;
 let memoryPostsTimestamp = 0;
-const POSTS_CACHE_TTL = 2 * 60 * 1000; // 2 minutes for automatic cross-lambda GitHub sync
+let memoryPostsBySlug = new Map<string, PromptPost>();
+let memoryPostsById = new Map<string, PromptPost>();
+let cachedLocalPosts: PromptPost[] | null = null;
+let cachedLocalPostsMtime = -1;
+let lastRemoteMissSyncAt = 0;
+const POSTS_CACHE_TTL = 15 * 60 * 1000; // 15 minutes (non-blocking SWR when cache already populated)
+const REMOTE_MISS_COOLDOWN_MS = 5 * 60 * 1000; // 5 minutes cooldown so 404 bot probes never stall SSR
 let memoryRecentEdits: Record<string, PromptPost> = {};
 let inflightRemoteMerge: Promise<PromptPost[]> | null = null;
 let inflightForceRemoteMerge: Promise<PromptPost[]> | null = null;
+
+function setMemoryPosts(list: PromptPost[]): void {
+  memoryPosts = list;
+  memoryPostsTimestamp = Date.now();
+  const bySlug = new Map<string, PromptPost>();
+  const byId = new Map<string, PromptPost>();
+  for (const p of list) {
+    if (!p) continue;
+    if (p.id) byId.set(p.id, p);
+    const s = getPromptSlug(p);
+    if (s) bySlug.set(s.toLowerCase(), p);
+    if (p.slug) bySlug.set(String(p.slug).toLowerCase(), p);
+  }
+  memoryPostsBySlug = bySlug;
+  memoryPostsById = byId;
+}
+
+function getLocalPostsCached(): PromptPost[] {
+  try {
+    if (fs.existsSync(POSTS_FILE)) {
+      const mtime = fs.statSync(POSTS_FILE).mtimeMs;
+      if (cachedLocalPosts && cachedLocalPosts.length > 0 && cachedLocalPostsMtime === mtime) {
+        return cachedLocalPosts;
+      }
+      const parsed = hydrateCompactPosts(readJsonFile<unknown[]>(POSTS_FILE, []));
+      if (parsed.length > 0) {
+        cachedLocalPosts = parsed;
+        cachedLocalPostsMtime = mtime;
+        return parsed;
+      }
+    }
+  } catch {
+    if (cachedLocalPosts && cachedLocalPosts.length > 0) return cachedLocalPosts;
+  }
+  return [];
+}
+
+function isLikelyAssetProbe(target: string): boolean {
+  if (!target || target.length > 200) return true;
+  if (/\.(php|asp|aspx|env|git|xml|json|txt|map|ico|png|jpg|jpeg|webp|gif|svg|css|js|woff2?|ttf|eot|zip|sql|bak)$/i.test(target)) {
+    return true;
+  }
+  return /^(_next|wp-admin|wp-content|wp-includes|xmlrpc|cgi-bin)/i.test(target);
+}
 
 function readPendingEditsTemp(): Record<string, PromptPost> {
   try {
@@ -282,6 +332,11 @@ export const ServerStorage = {
   clearMemoryCache: (): void => {
     memoryPosts = null;
     memoryPostsTimestamp = 0;
+    memoryPostsBySlug = new Map();
+    memoryPostsById = new Map();
+    cachedLocalPosts = null;
+    cachedLocalPostsMtime = -1;
+    lastRemoteMissSyncAt = 0;
     memoryCategories = null;
     memorySettings = null;
     memoryTags = null;
@@ -329,7 +384,7 @@ export const ServerStorage = {
     }
 
     const runMerge = async (): Promise<PromptPost[]> => {
-      const localPosts = hydrateCompactPosts(readJsonFile<unknown[]>(POSTS_FILE, []));
+      const localPosts = getLocalPostsCached();
       const sources: PromptPost[][] = [];
       if (localPosts.length > 0) {
         sources.push(localPosts);
@@ -348,7 +403,8 @@ export const ServerStorage = {
       }
 
       const cacheExpired = !memoryPosts || Date.now() - memoryPostsTimestamp > POSTS_CACHE_TTL;
-      if (forceRemote || cacheExpired || localPosts.length === 0) {
+      // Fast non-blocking SSR: only wait for remote GitHub/CDN when forced OR when we have zero local posts!
+      if (forceRemote || localPosts.length === 0) {
         const [githubPosts, cdnPosts, overlay] = await Promise.all([
           fetchPostsJsonFromGitHub().catch(() => null),
           fetchPublicCatalogFromCdn({ fresh: forceRemote }).catch(() => null),
@@ -374,11 +430,27 @@ export const ServerStorage = {
         if (overlayPosts.length > 0) {
           sources.push(overlayPosts);
         }
+      } else if (cacheExpired) {
+        // Trigger background refresh without stalling the current crawl/page response
+        void Promise.all([
+          fetchPublicCatalogFromCdn({ fresh: false }).catch(() => null),
+          readRecentPostEditsOverlay(false).catch(
+            () => ({ edits: {} as Record<string, PromptPost>, deletedIds: [] as string[] })
+          ),
+        ]).then(([cdnPosts, overlay]) => {
+          const bgSources: PromptPost[][] = [];
+          if (memoryPosts && memoryPosts.length > 0) bgSources.push(memoryPosts);
+          if (Array.isArray(cdnPosts) && cdnPosts.length > 0) bgSources.push(cdnPosts);
+          const overlayPosts = Object.values(overlay?.edits || {}) as PromptPost[];
+          if (overlayPosts.length > 0) bgSources.push(overlayPosts);
+          if (bgSources.length > 0) {
+            setMemoryPosts(ServerStorage.deduplicatePosts(mergePostListsPreferNewest(bgSources)));
+          }
+        }).catch(() => {});
       }
 
       const merged = ServerStorage.deduplicatePosts(mergePostListsPreferNewest(sources));
-      memoryPosts = merged;
-      memoryPostsTimestamp = Date.now();
+      setMemoryPosts(merged);
       return merged;
     };
 
@@ -411,8 +483,7 @@ export const ServerStorage = {
     options?: { writeLocalJson?: boolean }
   ): PromptPost[] => {
     const cleaned = ServerStorage.deduplicatePosts(posts);
-    memoryPosts = cleaned;
-    memoryPostsTimestamp = Date.now();
+    setMemoryPosts(cleaned);
     for (const p of cleaned) {
       if (p?.id && memoryRecentEdits[p.id]) {
         const currentTime = getPostVersionTime(p);
@@ -442,7 +513,10 @@ export const ServerStorage = {
   },
 
   getStaticPosts: async (): Promise<PromptPost[]> => {
-    if (memoryPosts && memoryPosts.length > 0 && Date.now() - memoryPostsTimestamp < POSTS_CACHE_TTL) {
+    if (memoryPosts && memoryPosts.length > 0) {
+      if (Date.now() - memoryPostsTimestamp >= POSTS_CACHE_TTL && !inflightRemoteMerge) {
+        void ServerStorage.mergePostsWithSources({ forceRemote: false }).catch(() => {});
+      }
       return memoryPosts;
     }
     return ServerStorage.mergePostsWithSources({ forceRemote: false });
@@ -478,11 +552,12 @@ export const ServerStorage = {
       ...readPendingEditsTemp(),
       ...memoryRecentEdits,
     });
-    const localPosts = hydrateCompactPosts(readJsonFile<unknown[]>(POSTS_FILE, []));
+    const localPosts = getLocalPostsCached();
     if (localPosts.length > 0) {
       const base = recentLocal.length > 0
         ? ServerStorage.deduplicatePosts(mergePostListsPreferNewest([localPosts, recentLocal]))
         : localPosts;
+      setMemoryPosts(base);
       return base.filter((p) => p.status === 'published');
     }
 
@@ -512,26 +587,61 @@ export const ServerStorage = {
   },
 
   getPostBySlug: async (slug: string): Promise<PromptPost | undefined> => {
+    const cleanTarget = (slug || '').trim();
+    if (!cleanTarget || isLikelyAssetProbe(cleanTarget)) {
+      return undefined;
+    }
+
     const posts = await ServerStorage.getStaticPosts();
-    const fastMatch = matchPostBySlugOrId(posts, slug);
+    const fastKey = cleanTarget.toLowerCase();
+    const fastMatch =
+      memoryPostsBySlug.get(fastKey) ||
+      memoryPostsById.get(cleanTarget) ||
+      matchPostBySlugOrId(posts, cleanTarget);
     if (fastMatch && fastMatch.status === 'published') {
       return fastMatch;
     }
 
-    // On miss (or if cached version was non-published), force fresh remote sync across GitHub/CDN/recent-edits
+    // Cooldown-guarded remote miss check so 404 bot probes never hammer GitHub/Firestore
+    if (Date.now() - lastRemoteMissSyncAt < REMOTE_MISS_COOLDOWN_MS) {
+      return fastMatch;
+    }
+    lastRemoteMissSyncAt = Date.now();
     const freshPosts = await ServerStorage.mergePostsWithSources({ forceRemote: true });
-    return matchPostBySlugOrId(freshPosts, slug) || fastMatch;
+    return (
+      memoryPostsBySlug.get(fastKey) ||
+      memoryPostsById.get(cleanTarget) ||
+      matchPostBySlugOrId(freshPosts, cleanTarget) ||
+      fastMatch
+    );
   },
 
   getPostById: async (id: string): Promise<PromptPost | undefined> => {
+    const cleanId = (id || '').trim();
+    if (!cleanId || isLikelyAssetProbe(cleanId)) {
+      return undefined;
+    }
+
     const posts = await ServerStorage.getStaticPosts();
-    const fastMatch = posts.find((p) => p.id === id) || matchPostBySlugOrId(posts, id);
+    const fastMatch =
+      memoryPostsById.get(cleanId) ||
+      memoryPostsBySlug.get(cleanId.toLowerCase()) ||
+      posts.find((p) => p.id === cleanId) ||
+      matchPostBySlugOrId(posts, cleanId);
     if (fastMatch) {
       return fastMatch;
     }
 
+    if (Date.now() - lastRemoteMissSyncAt < REMOTE_MISS_COOLDOWN_MS) {
+      return undefined;
+    }
+    lastRemoteMissSyncAt = Date.now();
     const freshPosts = await ServerStorage.mergePostsWithSources({ forceRemote: true });
-    return freshPosts.find((p) => p.id === id) || matchPostBySlugOrId(freshPosts, id);
+    return (
+      memoryPostsById.get(cleanId) ||
+      freshPosts.find((p) => p.id === cleanId) ||
+      matchPostBySlugOrId(freshPosts, cleanId)
+    );
   },
 
   savePost: async (post: PromptPost, token?: string): Promise<PromptPost> => {
@@ -1076,7 +1186,6 @@ export const ServerStorage = {
 
     const merged = Array.from(catMap.values()).sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
     memoryCategories = merged;
-    writeJsonFile(CATEGORIES_FILE, merged);
 
     return merged;
   },

@@ -23,8 +23,11 @@ export interface PublicSiteMetaSnapshot {
 async function fetchJsonWithFallback<T>(urls: string[], fresh = false): Promise<T | null> {
   const isBrowser = typeof window !== 'undefined';
   const fetchInit: RequestInit = isBrowser
-    ? { cache: 'no-cache', mode: 'cors' }
-    : { cache: 'no-store', headers: { Accept: 'application/json' } };
+    ? { cache: fresh ? 'no-cache' : 'default', mode: 'cors' }
+    : {
+        ...(fresh ? { cache: 'no-store' as const } : { next: { revalidate: 300 } }),
+        headers: { Accept: 'application/json' },
+      };
 
   for (const baseUrl of urls) {
     try {
@@ -32,7 +35,11 @@ async function fetchJsonWithFallback<T>(urls: string[], fresh = false): Promise<
         fresh && baseUrl.includes('raw.githubusercontent.com')
           ? `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}t=${Date.now()}`
           : baseUrl;
-      const res = await fetch(url, fetchInit);
+      const signal =
+        typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function'
+          ? AbortSignal.timeout(2500)
+          : undefined;
+      const res = await fetch(url, { ...fetchInit, signal });
       if (!res.ok) continue;
       const data = (await res.json()) as T;
       if (data) return data;

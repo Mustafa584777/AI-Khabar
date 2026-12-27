@@ -5,29 +5,27 @@ import { ServerStorage } from '@/lib/server-storage';
 import { getPromptSlug, getPromptMetaDescription, getOptimizedImageUrl, getOptimizedVideoUrl } from '@/lib/utils';
 import { isVideoPrompt } from '@/lib/post-visibility';
 import { isPackPost, sanitizePackForPublic } from '@/lib/pack-security';
+import { cache } from 'react';
 import { DirectPromptLoader } from '@/components/public/DirectPromptLoader';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
 export const dynamicParams = true;
 
 interface PageProps {
   params: Promise<{ id: string }>;
 }
 
-async function resolvePost(id: string) {
+const resolvePost = cache(async (id: string) => {
   let decodedId = id;
   try {
     decodedId = decodeURIComponent(id);
   } catch {}
 
-  const post =
+  return (
     (await ServerStorage.getPostBySlug(decodedId)) ||
-    (await ServerStorage.getPostById(decodedId)) ||
-    (await ServerStorage.getPostBySlug(id)) ||
-    (await ServerStorage.getPostById(id));
-
-  return post;
-}
+    (decodedId !== id ? await ServerStorage.getPostBySlug(id) : undefined)
+  );
+});
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params;

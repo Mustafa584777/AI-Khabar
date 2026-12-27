@@ -6,7 +6,7 @@ import { dedupeAndAssignUniqueSlugs, getPromptSlug, getOptimizedImageUrl } from 
 import { isPromptVisibleOnFrontend } from '@/lib/post-visibility';
 import { sanitizePostsForPublic } from '@/lib/pack-security';
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   alternates: {
@@ -49,19 +49,13 @@ export default async function Page() {
       return getTs(b) - getTs(a);
     });
 
-  for (let i = 0; i < Math.min(6, newestSorted.length); i++) {
+  for (let i = 0; i < Math.min(2, newestSorted.length); i++) {
     const img = newestSorted[i]?.imageUrl;
     if (img) {
       ReactDOM.preload(getOptimizedImageUrl(img, 360), {
         as: 'image',
-        fetchPriority: i < 4 ? 'high' : 'auto',
+        fetchPriority: 'high',
       });
-      if (i < 4) {
-        ReactDOM.preload(getOptimizedImageUrl(img, 800), {
-          as: 'image',
-          fetchPriority: 'low',
-        });
-      }
     }
   }
 

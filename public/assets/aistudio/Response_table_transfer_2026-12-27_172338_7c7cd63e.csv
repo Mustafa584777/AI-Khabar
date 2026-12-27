@@ -1,0 +1,11 @@
+Response,Total requests ratio
+OK (200),0.9620
+Page could not be reached,0.0095
+Server error (5XX),0.0079
+Moved permanently (301),0.0063
+Other client error (4XX),0.0041
+DNS error,0.0038
+Moved temporarily (302),0.0022
+robots.txt not available,0.0020
+Not found (404),0.0017
+Unauthorized (401/407),0.0006
