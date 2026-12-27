@@ -347,7 +347,7 @@ export const PromptCard = ({
           draggable={false}
           className={`w-full h-full object-cover object-top select-none pointer-events-none transition-transform duration-300 ${
             isBlurredOverlay
-              ? 'blur-[1.5px] scale-105 opacity-75'
+              ? 'scale-[1.03]'
               : 'group-hover:scale-[1.03]'
           }`}
           referrerPolicy="no-referrer"
@@ -404,12 +404,12 @@ export const PromptCard = ({
             ))}
 
             {/* 4th (Bottom-Right) Tile with remaining count overlay */}
-            <div className="relative w-full h-full rounded-[14px] sm:rounded-[16px] overflow-hidden bg-transparent shadow-[0_6px_16px_-6px_rgba(0,0,0,0.16)] dark:shadow-[0_6px_18px_-6px_rgba(0,0,0,0.5)]">
+            <div className="relative isolate w-full h-full rounded-[14px] sm:rounded-[16px] overflow-hidden bg-transparent shadow-[0_6px_16px_-6px_rgba(0,0,0,0.16)] dark:shadow-[0_6px_18px_-6px_rgba(0,0,0,0.5)]">
               {packItems.length >= 4 ? (
                 <>
                   {inView ? renderPackTileImage(3, true) : null}
-                  <div className="absolute inset-0 bg-white/65 dark:bg-neutral-950/65 backdrop-blur-[2px] flex items-center justify-center">
-                    <span className="text-2xl sm:text-[28px] font-extrabold text-neutral-900 dark:text-white tabular-nums tracking-tight leading-none drop-shadow-xs">
+                  <div className="absolute inset-0 rounded-[inherit] overflow-hidden bg-white/35 dark:bg-neutral-950/35 backdrop-blur-[2px] flex items-center justify-center">
+                    <span className="text-2xl sm:text-[28px] font-extrabold text-neutral-900 dark:text-white tabular-nums tracking-tight leading-none drop-shadow-[0_1px_6px_rgba(255,255,255,0.65)] dark:drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)]">
                       +{remainingCount}
                     </span>
                   </div>

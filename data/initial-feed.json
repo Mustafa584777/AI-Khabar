@@ -8,11 +8,11 @@
     "postType": "pack",
     "promptText": "Free 7-sheet Sheru Bhai drawing, outline, and black-and-white coloring pages pack for easy drawing, kids coloring, pencil sketching, full-body suit poses, royal chair throne, and step-by-step practice. Includes direct PNG/JPG downloads, single-sheet A4 print, full printable PDF coloring book, and copy-paste Gemini/ChatGPT outline prompts.",
     "articleContent": "Looking for clean black-and-white outlines for colorful photo of Sheru Bhai ka drawing for drawing easy, simple, or step-by-step? This free printable pack gives you 7 crisp watermark-free A4 coloring sheets—covering classic front portrait, pointing boss attitude, full body standing suit, royal armchair throne, easy thick-line kids outline, 4-stage step-by-step drawing guide, and arms-crossed pencil sketch pose. Download individual sheets, print any page full-size A4, save the complete 7-page PDF coloring book, or copy the tested Gemini/ChatGPT prompts to generate your own unique Sheru Bhai drawing reference.",
-    "imageUrl": "/images/prompts/sheru-bhai-classic-outline-coloring-page-a4.png",
-    "imageAlt": "Sheru Bhai drawing and coloring page outline pack cover showing classic black-and-white lion boss portrait wearing aviator sunglasses and suit",
-    "imageWidth": 2480,
-    "imageHeight": 3508,
-    "imageFileName": "sheru-bhai-classic-outline-coloring-page-a4.png",
+    "imageUrl": "/images/prompts/sheru-bhai-sunglasses-adjust-outline-coloring-page.jpg",
+    "imageAlt": "Sheru Bhai drawing and coloring page outline pack cover showing unique black-and-white lion boss adjusting aviator sunglasses in suit",
+    "imageWidth": 896,
+    "imageHeight": 1200,
+    "imageFileName": "sheru-bhai-sunglasses-adjust-outline-coloring-page.jpg",
     "additionalImages": [],
     "seoTitle": "Sheru Bhai Drawing & Coloring Pages (7 Free Outlines, Easy Step & PDF)",
     "seoDescription": "Download 7 free Sheru Bhai black & white outline coloring pages for easy drawing, full body, pencil sketch & step-by-step practice. Print A4 sheets or save PDF + AI prompts.",
@@ -47,15 +47,15 @@
     },
     "packItems": [
       {
-        "id": "sheru-outline-classic",
-        "title": "Sheru Bhai Classic Front Portrait Outline (A4 300 DPI)",
-        "imageUrl": "/images/prompts/sheru-bhai-classic-outline-coloring-page-a4.png",
-        "imageAlt": "Sheru Bhai photo drawing easy classic front portrait black and white outline coloring page A4 300 DPI",
-        "caption": "Ultra-sharp 2480×3508 A4 300 DPI black-and-white outline—aviator sunglasses, Cuban chain, suit & pocket square ready to trace, color, or print.",
+        "id": "sheru-outline-sunglasses-adjust",
+        "title": "Sheru Bhai Adjusting Aviators Portrait Outline (A4 Ready)",
+        "imageUrl": "/images/prompts/sheru-bhai-sunglasses-adjust-outline-coloring-page.jpg",
+        "imageAlt": "Unique Sheru Bhai portrait black and white outline coloring page adjusting aviator sunglasses in double-breasted suit",
+        "caption": "Brand-new unique front portrait outline featuring Sheru Bhai adjusting classic aviator sunglasses with a star-and-crown lapel pin, Cuban chain & pocket square.",
         "tool": "Gemini · ChatGPT",
         "group": "portrait",
         "aspectRatio": "3:4",
-        "promptText": "Clean printable A4 black-and-white coloring book outline of a charismatic majestic lion boss character (Sheru Bhai style) front portrait facing forward, wearing classic aviator sunglasses (clear white unshaded lenses), thick sweeping wavy lion mane, tailored formal white suit blazer, collared shirt, chunky Cuban link chain necklace, and folded pocket square. Pure solid white #FFFFFF background with crisp uniform black vector ink lines ONLY. Zero grey shading, zero gradients, zero color, zero crosshatching, zero text, zero watermark—ideal for drawing reference, tracing, and coloring.",
+        "promptText": "Clean printable A4 black-and-white coloring book illustration on pure solid white #FFFFFF background with crisp bold uniform black vector ink outlines ONLY. Regal charismatic lion boss character (Sheru Bhai style) centered chest-up heroic front portrait, slightly lifting his right hand to adjust sleek classic aviator sunglasses (blank clear white unshaded lenses with thin shine line). Thick flowing symmetrical mane, crisp tailored double-breasted suit blazer with star-and-crown lapel pin, collared shirt, chunky Cuban link chain necklace, and neatly folded pocket square. Zero grey shading, zero crosshatching, zero color, zero border frame, zero text, zero watermarks.",
         "isFreePreview": true,
         "isLocked": false,
         "order": 1
@@ -162,7 +162,7 @@
       },
       {
         "question": "Which sheet is best for Sheru Bhai drawing easy pencil sketching?",
-        "answer": "Start with Sheet #5 (How to Draw Sheru Bhai Step-by-Step 1–4) to map out the basic head proportions, then practice light-to-dark pencil shading on Sheet #7 (Arms Crossed) or Sheet #1 (Classic A4 300 DPI Front Portrait)."
+        "answer": "Start with Sheet #5 (How to Draw Sheru Bhai Step-by-Step 1–4) to map out the basic head proportions, then practice light-to-dark pencil shading on Sheet #7 (Arms Crossed) or Sheet #1 (Adjusting Aviators Front Portrait)."
       },
       {
         "question": "Do you have Sheru Bhai drawing full body and royal chair poses?",
@@ -195,7 +195,7 @@
         "href": "/prompt-editor"
       }
     ],
-    "updatedAt": "2026-12-27T04:26:08.436Z"
+    "updatedAt": "2026-12-27T05:03:34.976Z"
   },
   {
     "id": "pack-new-year-2027-gemini",
