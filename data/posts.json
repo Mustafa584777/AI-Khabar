@@ -1,5 +1,156 @@
 [
   {
+    "id": "prompt-1798699900001",
+    "title": "Kashmiri Winter Couple Gemini Prompt Pack — 3 Real Phone-Camera Pheran Looks (Free)",
+    "slug": "kashmiri-couple-winter-look-gemini-prompt-pack",
+    "category": "Photorealistic & Portraits",
+    "postType": "pack",
+    "isPremium": false,
+    "isNoIndex": false,
+    "packPricing": {
+      "accessType": "free",
+      "priceInr": 0,
+      "originalPriceInr": 0,
+      "includedInPro": true,
+      "allowPdfPrint": true
+    },
+    "imageUrl": "/images/prompts/kashmiri-couple-dal-lake-shikara-pheran-gemini-prompt.jpg",
+    "imageAlt": "Unedited overcast smartphone Gemini prompt of Indian couple wearing Kashmiri wool Pherans inside weathered Dal Lake shikara with misty Zabarwan hills behind",
+    "imageFileName": "kashmiri-couple-dal-lake-shikara-pheran-gemini-prompt.jpg",
+    "imageWidth": 896,
+    "imageHeight": 1200,
+    "promptText": "Use ONLY the exact facial identities of BOTH uploaded reference photos—zero face blending or airbrushed skin. Generate an unedited candid real-life iPhone rear-camera photo (26mm wide lens) inside a classic weathered wooden Kashmiri shikara on misty grey Dal Lake, Srinagar on a cold overcast winter afternoon. Woman in deep maroon embroidered wool Pheran, cream pashmina shawl, and patterned headscarf; man in plain charcoal-grey heavy wool Pheran and knit beanie. Cold flat cloudy winter daylight, honest cool skin tones with natural cold-air redness, visible wool fuzz, faded floral cushions, pale-grey sky, NO golden sunset, NO studio lighting, NO fake DSLR bokeh, vertical 3:4.",
+    "articleContent": "Three free copy-paste Kashmiri winter couple Gemini prompts crafted specifically to look like genuine, unedited iPhone photos from Srinagar and Gulmarg—not glossy AI fantasies. Featuring real wool Pheran embroidery, flat overcast Kashmir daylight, slushy footprinted pine-forest snow, faded Dal Lake shikara cushions, carved wooden pinjrakari balconies, and honest unretouched human skin with strict dual face-lock.",
+    "tags": [
+      "Kashmiri Couple Prompt",
+      "Kashmiri Pheran Prompt",
+      "Kashmir Winter Couple Gemini",
+      "Dal Lake Shikara Prompt",
+      "Gulmarg Snow Couple Prompt",
+      "Kashmiri Girl Pheran Prompt",
+      "Realistic Phone Camera Prompt",
+      "Prompt Pack",
+      "Gemini"
+    ],
+    "preferredAi": "Gemini",
+    "preferredGender": [
+      "couple",
+      "female"
+    ],
+    "parameters": {
+      "aspectRatio": "3:4",
+      "lighting": "Cold Flat Overcast Kashmir Winter Daylight (Zero Warm Filter)",
+      "camera": "Smartphone 24mm–26mm Rear Camera (Natural Deep Focus)",
+      "style": "Unedited Candid Travel Photograph"
+    },
+    "seoTitle": "Kashmiri Winter Couple Gemini Prompt Pack — 3 Real Phone-Camera Pheran Looks",
+    "seoDescription": "Copy 3 free Kashmiri winter couple Gemini prompts built like real unedited phone photos—no AI glow or plastic skin. Dal Lake shikara, Gulmarg snow trail & Srinagar balcony Pheran looks.",
+    "updatedAt": "2026-12-31T06:51:53.727Z",
+    "packItems": [
+      {
+        "id": "kashmiri-couple-dal-lake-shikara",
+        "title": "Dal Lake Shikara Pheran Couple — Overcast Srinagar Photo",
+        "imageUrl": "/images/prompts/kashmiri-couple-dal-lake-shikara-pheran-gemini-prompt.jpg",
+        "imageAlt": "Real overcast smartphone Gemini prompt of Indian couple seated inside weathered wooden Kashmiri shikara on foggy Dal Lake wearing maroon and charcoal wool Pherans",
+        "caption": "Honest cold-weather Srinagar shikara snapshot taken from the boatman seat—faded floral cushions, flat misty Dal Lake water, Kashmiri wool Pherans, and zero orange filter.",
+        "tool": "Gemini · ChatGPT",
+        "group": "couple",
+        "aspectRatio": "3:4",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 1,
+        "promptText": "Use ONLY the exact facial identities, eyes, eyebrows, noses, smiles, skin tones, and facial hair of BOTH uploaded reference photos—zero face blending, zero beautification drift, zero plastic smoothed skin. Generate an authentic unedited real-life smartphone photograph captured on an iPhone rear camera (26mm wide lens) from the boatman seat inside a classic weathered white-painted wooden Kashmiri shikara floating on Dal Lake, Srinagar on a cold overcast winter afternoon. The young Indian couple sit side-by-side on worn faded floral cushions beneath weathered maroon-and-cream striped shikara canopy curtains, smiling candidly and warmly toward the camera. The woman wears a genuine deep maroon Kashmiri wool tweed Pheran with authentic subtle Kashida embroidery down the neckline and cuffs, a dark patterned wool scarf wrapped neatly around her head and neck, a cream pashmina wool shawl draped casually over her shoulders, and everyday blue jeans peeking underneath; her hands rest naturally clasped in her lap (five clean fingers). The man wears a plain dark charcoal-grey heavy wool Kashmiri Pheran layered over a striped knit sweater, a muted brown-grey knit beanie, and blue jeans peeking beneath; his right hand rests casually on his thigh. Plain cold flat overcast winter daylight—honest cool neutral skin tones with natural mild rosy cheeks from the cold, visible wool fuzz and natural garment creases, unedited pores. Behind them stretches flat silver-grey misty Dal Lake water, ordinary dark wooden houseboats tucked far to the left, and hazy fog-covered snowy Zabarwan mountains under a solid pale-grey sky. Deep everyday smartphone focus, subtle minor grain in shaded roof planks, NO warm orange glow, NO flash, NO artificial DSLR blur, vertical 3:4 portrait, zero watermarks, zero logos, zero text."
+      },
+      {
+        "id": "kashmiri-couple-gulmarg-snow-trail",
+        "title": "Gulmarg Snowy Pine Trail Pheran Couple — Handheld Snapshot",
+        "imageUrl": "/images/prompts/kashmiri-couple-gulmarg-snow-trail-pheran-gemini-prompt.jpg",
+        "imageAlt": "Raw smartphone Gemini prompt of Indian couple wearing teal and olive Kashmiri wool Pherans standing on footprinted snowy slush trail between wet pine trees in Gulmarg",
+        "caption": "Messy, real winter Gulmarg trip photo with footprinted slushy snow, damp wet boots, olive & teal wool Pherans, knit beanies, and rosy cold-air cheeks.",
+        "tool": "Gemini · ChatGPT",
+        "group": "couple",
+        "aspectRatio": "3:4",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 2,
+        "promptText": "Use ONLY the exact facial identities, eyes, eyebrows, noses, smiles, skin tones, and hair of BOTH uploaded reference photos—preserve both real faces honestly without blending or synthetic skin smoothing. Generate a raw candid real-life smartphone photograph captured by a fellow traveler on a handheld Android or iPhone rear camera (24mm wide lens) on a trodden snowy footpath in Gulmarg, Kashmir during a cold overcast snowy winter midday. The young Indian couple stand close together smiling naturally toward the camera. The man wears an ordinary olive-brown thick wool Kashmiri Pheran layered over dark winter trousers, a muted grey knit muffler, and wet weathered winter lace-up boots; his left arm wraps naturally around her shoulders (five clean fingers) while his right arm rests comfortably by his side. The woman wears a dark teal-green Kashmiri wool Pheran with modest tan-and-black traditional cuff embroidery layered over dark thermal sleeves, a simple cream ribbed knit beanie, patterned dark charcoal wool scarf, dark grey knit gloves, and black snow boots. Cool flat overcast winter light with honest slightly pale winter skin tones, natural cold redness on noses and cheeks, messy dark hair strands peeking under the beanie, and slightly damp creased wool fabric. Authentic imperfect ground with compacted footprinted snow and grey slush beside tall dark wet pine trees, misty white-grey clouds blanketing pine slopes far behind them, and tiny faint natural snowflakes drifting softly in the cold air. Standard deep smartphone camera focus, muted honest winter colors, NO sunset glow, NO orange tint, NO flash, NO fake HDR sparkle, vertical 3:4 portrait, zero watermarks, zero logos, zero text."
+      },
+      {
+        "id": "kashmiri-girl-srinagar-balcony",
+        "title": "Old Srinagar Carved Balcony Pheran Girl — Cloudy Shade",
+        "imageUrl": "/images/prompts/kashmiri-girl-srinagar-balcony-pheran-gemini-prompt.jpg",
+        "imageAlt": "Candid unedited smartphone Gemini prompt of Indian woman in sage-grey Aari-embroidered Kashmiri Pheran leaning on weathered dark carved wooden pinjrakari balcony overlooking old Srinagar rooftops",
+        "caption": "Authentic old Srinagar heritage home balcony portrait showing sage-grey Aari-embroidered wool Pheran, weathered deodar pinjrakari railing, bare winter trees, and misty rooftops.",
+        "tool": "Gemini · ChatGPT",
+        "group": "girls",
+        "aspectRatio": "3:4",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 3,
+        "promptText": "Use ONLY the exact facial identity, eyes, eyebrows, nose, smile, jawline, skin tone, and hair texture of the uploaded female reference photo—do not alter face geometry or over-smooth natural skin. Generate a candid unedited real-life smartphone photograph taken on an iPhone rear camera (26mm wide lens) on a cool cloudy winter afternoon at a traditional old Srinagar Kashmiri wooden house balcony. The young Indian woman leans casually with her left hand resting on a weathered dark carved deodar-wood pinjrakari lattice railing (five clean natural fingers), smiling softly toward a friend holding the phone while wearing a simple silver bangle and brown leather strap watch peeking beneath her sleeve. She wears an authentic soft sage-grey wool Kashmiri Pheran featuring understated navy-and-rust Aari floral embroidery at the chest and wide cuffs over a dark navy thermal inner sleeve, a plain muted charcoal pashmina wool shawl draped loosely around her neck and shoulders, and small ordinary silver jhumkas. Plain cool flat overcast daylight from the cloudy sky—honest neutral skin tone with visible pores, faint natural under-eye shadows, tiny smile lines, loose dark flyaway hairs, and fuzzy textured wool creases. Authentic everyday Srinagar neighborhood background: bare winter tree branches, damp corrugated tin and wooden old house rooftops, overhead wires, and hazy snow-dusted mountain ridges beneath a pale grey sky. Natural deep smartphone sharpness with slight grain in shadowed wooden planks, NO warm filter, NO backlit rays, NO artificial creamy DSLR blur, NO waxy retouched skin, vertical 3:4 portrait, zero watermarks, zero logos, zero text."
+      }
+    ],
+    "howToSteps": [
+      "Upload sharp, everyday front-facing photos of BOTH faces (or 1 photo for the solo old Srinagar balcony look) taken near plain daylight with zero filters.",
+      "Copy the prompt as-is—especially keeping \"cold flat overcast winter daylight\", \"NO warm orange glow\", and \"deep smartphone focus\" untouched.",
+      "Paste into Google Gemini (gemini.google.com) or ChatGPT Image and generate at 3:4 portrait ratio.",
+      "If Gemini tries to beautify faces or make the sky look overly dramatic, send a follow-up tweak: \"Keep the lighting flat cloudy grey like a real unedited phone photo with natural skin pores and muted winter colors.\""
+    ],
+    "expertTips": [
+      "Real Kashmir winter photos feel cool, grey, and slightly misty—never warm orange. Keeping color words like \"silver-grey lake\", \"pale-grey sky\", and \"honest cold redness on cheeks\" instantly removes the AI-slop vibe.",
+      "Notice how small imperfect props (wet slushy snow boots, faded shikara cushions, damp tin rooftops) trick the eye into immediately reading the photo as real travel photography.",
+      "Want a couple scarf or Pheran color swap? Change only the garment hue (e.g., \"deep maroon\" to \"mustard-ochre\" or \"navy-blue\") while keeping camera lens and lighting unchanged."
+    ],
+    "faqs": [
+      {
+        "question": "Why do these Kashmiri couple prompts look like real phone photos instead of AI art?",
+        "answer": "They intentionally avoid glowing sunset words, artificial DSLR blur, and glossy beauty lighting. Instead, they specify an everyday 24mm–26mm iPhone rear camera on a flat overcast Kashmir day with real wool fuzz, messy footprinted snow, and natural skin pores."
+      },
+      {
+        "question": "Can I use these prompts in both Google Gemini and ChatGPT Image?",
+        "answer": "Yes. Upload 2 clear portraits for the Dal Lake Shikara and Gulmarg Snow Trail couple prompts, or 1 portrait for the old Srinagar balcony solo shot. Both Gemini and ChatGPT handle the face-lock opening line accurately."
+      },
+      {
+        "question": "Can I remove the scarf or beanie to show my full hairstyle?",
+        "answer": "Yes—simply delete \"a dark patterned wool scarf wrapped neatly around her head\" or \"simple cream ribbed knit beanie\" and add \"leaving natural hairstyle from reference photo visible with slight winter wind wisps.\""
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Rajasthani & Rajputi Couple Gemini Prompt Pack (4 Free Real Phone)",
+        "href": "/rajasthani-royal-couple-palace-portrait-prompt"
+      },
+      {
+        "label": "Winter Snow Mountain Saree Couple Prompt",
+        "href": "/winter-snow-mountain-saree-couple-photo-prompt"
+      },
+      {
+        "label": "Pahadi Look Prompt for Girls (Free Pack)",
+        "href": "/prompt-for-pahadi-look-for-girl"
+      },
+      {
+        "label": "Pahadi Look Prompt Generator",
+        "href": "/pahadi-look-prompt-generator"
+      },
+      {
+        "label": "Pahadi Look Copy-Paste Prompt",
+        "href": "/pahadi-look-prompt-chatgpt-copy-and-paste"
+      },
+      {
+        "label": "Indian Couple AI Photo Prompts Hub",
+        "href": "/indian-couple-ai-photo-prompts"
+      },
+      {
+        "label": "AI Face Consistency Guide",
+        "href": "/ai-face-consistency-guide"
+      },
+      {
+        "label": "Customize Prompts in Prompt Editor",
+        "href": "/prompt-editor"
+      }
+    ]
+  },
+  {
     "id": "prompt-1798651600001",
     "title": "Meesho Seller Product Photography Gemini Prompt Pack (6 Free Listing Prompts)",
     "slug": "meesho-product-photography-gemini-prompt-pack",
@@ -2404,6 +2555,14 @@
     ],
     "relatedLinks": [
       {
+        "label": "Kashmiri Winter Couple Gemini Prompt Pack (3 Free)",
+        "href": "/kashmiri-couple-winter-look-gemini-prompt-pack"
+      },
+      {
+        "label": "Rajasthani & Rajputi Couple Gemini Prompt Pack (4 Free)",
+        "href": "/rajasthani-royal-couple-palace-portrait-prompt"
+      },
+      {
         "label": "Indian Couple AI Photo Prompts Hub",
         "href": "/indian-couple-ai-photo-prompts"
       },
@@ -2648,6 +2807,10 @@
       }
     ],
     "relatedLinks": [
+      {
+        "label": "Rajasthani & Rajputi Couple Gemini Prompt Pack (4 Free)",
+        "href": "/rajasthani-royal-couple-palace-portrait-prompt"
+      },
       {
         "label": "Propose Day 2027 Gemini Prompt Pack (6 Free)",
         "href": "/propose-day-2027-gemini-prompt-copy-paste-pack"
@@ -3342,42 +3505,47 @@
   },
   {
     "id": "prompt-1797476124459",
-    "title": "Rajasthani Royal Couple Palace Portrait Prompt",
+    "title": "Rajasthani & Rajputi Couple Gemini Prompt Pack — 4 Real Phone-Camera Looks (Free)",
     "slug": "rajasthani-royal-couple-palace-portrait-prompt",
     "category": "Photorealistic & Portraits",
     "promptText": "Hyperrealistic full-body royal editorial portrait using the uploaded man and woman reference photos. Preserve both exact faces, hairstyles, skin tones, and expressions 100% identically. The man wears a regal royal-blue velvet Bandhgala sherwani with gold collar embroidery and cream churidar; the woman wears an ornate dusty-pink and gold Rajasthani bridal lehenga with sheer embroidered dupatta and kundan jewelry. They stand together inside a grand carved sandstone Udaipur palace arched corridor bathed in warm 2700K sunset glow and soft glowing diyas along the floor. Shot on 85mm f/1.6 lens, rich fabric texture, magazine-grade sharpness, clean 3:4 vertical frame.",
-    "imageUrl": "/images/prompts/rajasthani-royal-couple-palace-portrait-prompt.jpg",
-    "imageAlt": "Rajasthani Royal Couple Heritage Palace Sherwani Lehenga Gemini Prompt",
-    "imageFileName": "rajasthani-royal-couple-palace-portrait-prompt.jpg",
+    "imageUrl": "/images/prompts/rajputi-couple-jaipur-courtyard-raw-phone-gemini-prompt.jpg",
+    "imageAlt": "Rajasthani Rajputi couple wearing crimson gota-patti Poshak and ivory bandhgala with saffron Bandhani safa in Jaipur courtyard — raw overcast smartphone Gemini prompt",
+    "imageFileName": "rajputi-couple-jaipur-courtyard-raw-phone-gemini-prompt.jpg",
     "tags": [
-      "Couple",
-      "Rajasthani",
-      "Royal Wedding",
-      "Sherwani",
-      "Lehenga",
+      "Rajasthani Couple Prompt",
+      "Rajputi Poshak Prompt",
+      "Rajputi Couple Gemini Prompt",
+      "Jaipur Couple Photo Prompt",
+      "Udaipur Couple Prompt",
+      "Jodhpur Blue City Prompt",
+      "Marwari Couple Prompt",
+      "Realistic Phone Camera Prompt",
+      "Prompt Pack",
       "Gemini"
     ],
     "isPremium": false,
     "isNoIndex": false,
     "preferredAi": "Gemini",
     "preferredGender": [
-      "male",
+      "couple",
       "female"
     ],
     "parameters": {
       "aspectRatio": "3:4",
-      "lighting": "2700K Sunset & Diya Glow",
-      "camera": "85mm f/1.6",
-      "style": "Royal Editorial"
+      "lighting": "Plain Overcast Daylight & Cool Open Shade (Zero Warm Filter)",
+      "camera": "Smartphone 24mm–26mm Rear Camera (Real Deep Focus)",
+      "style": "Unedited Candid Real-Life Travel Photograph"
     },
-    "updatedAt": "2026-12-27T05:17:21.652Z",
+    "updatedAt": "2026-12-31T06:51:53.727Z",
     "howToSteps": [
-      "Combine clear front selfies of both partners side-by-side into one single collage before uploading.",
-      "Keep left = groom, right = bride explicitly stated in the prompt below so faces never mix.",
-      "Pick between Sandstone Jharokha Palace, Golden Courtyard Walk, or Jaipur Stepwell variations."
+      "Upload clear, front-facing photos of BOTH faces (or 1 photo for the solo Jodhpur Rajputi look) taken in ordinary daylight without filters or sunglasses.",
+      "Copy your preferred raw phone-camera prompt above without deleting the \"plain overcast daylight / NO warm orange filter\" instructions—that is what prevents the fake AI look.",
+      "Paste into Google Gemini (gemini.google.com) or ChatGPT Image and generate at 3:4 vertical ratio.",
+      "If the output still looks too polished or yellow, send a quick follow-up: \"Make this look like an unedited iPhone camera photo on a cloudy day with natural skin pores and neutral white balance.\""
     ],
-    "seoTitle": "Royal Rajasthani Couple Palace Photo Prompt — Free Copy-Paste AI",
-    "seoDescription": "Turn your couple selfie into an Udaipur/Jaipur royal palace portrait! Free dual face-lock Gemini & ChatGPT prompt with lehenga, sherwani & golden courtyard light.",
+    "seoTitle": "Rajasthani & Rajputi Couple Gemini Prompt Pack (4 Free Real Phone Prompts)",
+    "seoDescription": "Copy 4 free Rajasthani & Rajputi couple Gemini prompts built for raw realistic smartphone photos—no fake orange glow or AI skin. Jaipur Poshak, Jodhpur blue alley, Udaipur ghat & heritage palace.",
     "promptVariations": [
       {
         "label": "1. Sandstone Jharokha Window Sunset Couple Portrait",
@@ -3393,31 +3561,129 @@
       }
     ],
     "expertTips": [
-      "Specify \"traditional Rajasthani borla maang tikka and sheer gota-patti odhani\" for authentic Rajputi attire rather than generic lehengas.",
-      "Keep background lighting \"warm afternoon sandstone light\" so faces stay clearly lit without dark silhouettes."
+      "Why avoid words like \"golden hour\", \"8k\", \"cinematic\", or \"studio lighting\"? Gemini immediately adds orange waxy skin and heavy fake blur—plain phrases like \"overcast midday iPhone rear camera 24mm\" produce dramatically more believable photos.",
+      "Real imperfections sell authenticity: mentioning \"slightly creased fabric\", \"blurred tourists far behind\", and \"mild under-eye shadows\" stops AI from generating glossy plastic magazine faces.",
+      "For the Rajputi Poshak looks, upload photos with clear unobstructed hairlines so borla placement and odhani draping align cleanly."
     ],
     "faqs": [
       {
-        "question": "How do I keep Rajasthani palace details sharp without making the photo look painted?",
-        "answer": "Include \"real carved sandstone grain, 50mm f/2.0 lens depth, authentic wedding daylight\" and remove CGI buzzwords."
+        "question": "Why do these Rajasthani & Rajputi prompts look more real than typical AI photos?",
+        "answer": "Every prompt in this updated pack deliberately removes trigger words like \"golden hour\", \"8k cinematic\", and \"studio softbox\". Instead, they mimic an unedited 24mm–26mm smartphone camera in plain overcast or open-shade daylight—giving real skin pores, ordinary clothing creases, and natural background depth."
+      },
+      {
+        "question": "How do I get accurate dual face-lock for the Jaipur and Udaipur couple prompts?",
+        "answer": "Upload two crisp, separate reference portraits (one male, one female) in neutral indoor/window daylight and keep the opening \"Use ONLY the exact facial identities... zero face blending\" instruction untouched."
+      },
+      {
+        "question": "Can I customize the Rajputi Poshak or Bandhani saree color?",
+        "answer": "Yes—swap just the fabric color words (e.g., \"crimson-red\" to \"emerald-green\" or \"maroon and muted teal\" to \"rani pink and mustard\"). Keep the camera lens, overcast daylight, and skin texture lines unchanged."
       }
     ],
     "relatedLinks": [
       {
-        "label": "Maharashtrian Couple Look Hub",
+        "label": "Kashmiri Winter Couple Gemini Prompt Pack (3 Free Real Phone)",
+        "href": "/kashmiri-couple-winter-look-gemini-prompt-pack"
+      },
+      {
+        "label": "Maharashtrian Couple Look Pack (Free)",
         "href": "/maharashtrian-couple-look-prompt"
       },
       {
-        "label": "Haldi Ceremony Couple Portrait",
-        "href": "/haldi-ceremony-yellow-couple-portrait-prompt"
+        "label": "Maharashtrian Wedding Couple Prompt",
+        "href": "/maharashtrian-wedding-look-couple-prompt-free"
       },
       {
-        "label": "Face-Lock Consistency Guide",
+        "label": "Winter Snow Mountain Saree Couple Prompt",
+        "href": "/winter-snow-mountain-saree-couple-photo-prompt"
+      },
+      {
+        "label": "Indian Pre-Wedding Candid Couple Prompt",
+        "href": "/indian-pre-wedding-candid-sunset-couple-portrait-prompt"
+      },
+      {
+        "label": "Indian Couple Engagement Prompt for Instagram",
+        "href": "/indian-couple-engagement-prompt-for-instagram"
+      },
+      {
+        "label": "AI Face Consistency Guide",
         "href": "/ai-face-consistency-guide"
       },
       {
-        "label": "indian couple engagement prompt for instagram",
-        "href": "/indian-couple-engagement-prompt-for-instagram"
+        "label": "Indian Couple AI Photo Prompts Hub",
+        "href": "/indian-couple-ai-photo-prompts"
+      },
+      {
+        "label": "Customize Prompts in Prompt Editor",
+        "href": "/prompt-editor"
+      }
+    ],
+    "postType": "pack",
+    "packPricing": {
+      "accessType": "free",
+      "priceInr": 0,
+      "originalPriceInr": 0,
+      "includedInPro": true,
+      "allowPdfPrint": true
+    },
+    "imageWidth": 896,
+    "imageHeight": 1200,
+    "articleContent": "Four free copy-paste Rajasthani & Rajputi couple Gemini prompts engineered to look like unedited real-life smartphone photos from Jaipur, Jodhpur, and Udaipur—NOT polished AI posters. Every prompt skips orange filters, fake lens blur, and waxy skin, using plain overcast daylight, real pores, creased Poshak/kurta fabric, and deep everyday phone camera focus with strict face-lock identity preservation.",
+    "packItems": [
+      {
+        "id": "rajputi-couple-jaipur-courtyard",
+        "title": "Rajputi Poshak Couple — Jaipur Courtyard (Overcast Phone Shot)",
+        "imageUrl": "/images/prompts/rajputi-couple-jaipur-courtyard-raw-phone-gemini-prompt.jpg",
+        "imageAlt": "Candid real smartphone Gemini prompt of Rajputi couple in crimson gota-patti Poshak with borla and ivory Jodhpuri achkan with saffron safa inside weathered Jaipur sandstone courtyard",
+        "caption": "Raw overcast midday Jaipur haveli snapshot with real blurred tourists behind, genuine crimson Rajputi Poshak folds, bajuband, mehndi, and ivory bandhgala achkan.",
+        "tool": "Gemini · ChatGPT",
+        "group": "couple",
+        "aspectRatio": "3:4",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 1,
+        "promptText": "Use ONLY the exact facial identities, eyes, eyebrows, noses, smiles, skin tones, hairlines, and facial hair of BOTH uploaded reference photos—zero face blending, zero beautification, zero waxy AI skin. Generate an unedited candid real-life smartphone photograph taken on an iPhone rear camera (24mm wide lens) during a plain overcast midday visit to a weathered pink-terracotta sandstone courtyard in Jaipur, Rajasthan. The woman wears a traditional crimson-red Rajputi Poshak with antique gota-patti trim, translucent red odhani draped naturally over her head and shoulder, classic small gold borla maang-tikka on her forehead, traditional gold bajuband armlet on her upper right sleeve, red-and-ivory chooda bangles, and faint natural henna mehndi on her hand resting softly on her odhani edge (five clean natural fingers). The man wears a slightly creased ivory cotton-silk Jodhpuri bandhgala achkan with matching fabric buttons, muted saffron-orange Bandhani safa turban, tiny traditional red tilak on his forehead, and neat natural beard; his left arm hangs naturally at his side. Both stand slightly off-center sharing real candid laughing smiles while looking slightly toward the side and camera. Flat neutral cloudy daylight with plain soft natural shadows—NO sunset warmth, NO orange color grading, NO flash, NO airbrushed skin. Preserve real pores, faint uneven skin tone, smile creases, and stray flyaway hairs. Worn dusty sandstone tiles, faded painted arches, and a few ordinary tourists in everyday shirts/jeans far behind softly out of focus. Deep everyday smartphone focus, subtle grain in shaded corners, vertical 3:4 portrait, zero watermarks, zero logos, zero text."
+      },
+      {
+        "id": "rajputi-girl-jodhpur-blue-alley",
+        "title": "Solo Rajputi Poshak Girl — Jodhpur Blue Alley (Open Shade)",
+        "imageUrl": "/images/prompts/rajputi-girl-jodhpur-blue-alley-raw-phone-gemini-prompt.jpg",
+        "imageAlt": "Unedited open-shade smartphone Gemini prompt of Indian girl wearing mustard-yellow and rani-pink Rajputi Poshak with green bangles standing in weathered indigo Jodhpur lane",
+        "caption": "Real afternoon open-shade Jodhpur lane portrait featuring mustard & rani-pink Rajputi Poshak, peeling blue plaster wall, parked bike far back, and authentic everyday skin.",
+        "tool": "Gemini · ChatGPT",
+        "group": "girls",
+        "aspectRatio": "3:4",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 2,
+        "promptText": "Use ONLY the exact facial identity, eyes, eyebrows, nose, smile, jawline, skin tone, and hair of the uploaded female reference photo—do not alter face geometry or smooth real skin texture. Generate a candid real-life smartphone photograph taken on a Pixel or iPhone rear camera (26mm wide lens) in cool open afternoon shade along an authentic weathered indigo-blue lime-plaster alley in old Jodhpur, Rajasthan. The young Indian woman stands casually near a slightly chipped painted blue wooden doorway, smiling naturally and unposed toward a friend holding the phone. She wears a traditional mustard-yellow and rani-pink Rajputi Poshak with antique gota-patti border trim, translucent mustard odhani draped over her head and shoulders, delicate pearl borla, green glass bangles paired with ivory chooda bracelets, and embroidered beige mojari flats visible on the worn stone pavement; both hands rest comfortably at waist/thigh height with five natural fingers. Cool plain neutral shade daylight with honest blue-grey shadows—NO warm orange filter, NO sunlit rays, NO flash, NO artificial portrait blur. Real everyday skin with visible pores, light ordinary makeup, natural dark circles, minor loose hair wisps, and wrinkled Poshak pleats. Keep authentic imperfect Jodhpur alley details sharp enough to recognize: peeling blue wall paint exposing raw brick patches, stone drainage curb, overhead utility wires, and a parked motorbike far down the lane softly out of focus. Handheld tourist photo framing, vertical 3:4 portrait, zero watermarks, zero logos, zero text."
+      },
+      {
+        "id": "rajasthani-couple-udaipur-ghat",
+        "title": "Marwari Bandhani Saree Couple — Udaipur Lake Ghat (Cloudy Day)",
+        "imageUrl": "/images/prompts/rajasthani-couple-udaipur-ghat-cloudy-gemini-prompt.jpg",
+        "imageAlt": "Candid overcast smartphone Gemini prompt of Indian couple in maroon-teal Bandhani saree and off-white kurta with charcoal Nehru jacket on worn Udaipur stone lake ghat steps",
+        "caption": "Unpolished friend-taken cloudy-afternoon lake ghat photo with honest greenish-grey lake water, weathered Udaipur havelis, natural wind-blown hair, and zero filter look.",
+        "tool": "Gemini · ChatGPT",
+        "group": "couple",
+        "aspectRatio": "3:4",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 3,
+        "promptText": "Use ONLY the exact facial identities, eyes, eyebrows, noses, lips, jawlines, skin tones, and hairstyles of BOTH uploaded reference photos—preserve both real faces honestly without blending or smoothing imperfections. Generate an unedited candid everyday smartphone photograph taken by a friend sitting on worn stone lake ghat steps in Udaipur, Rajasthan on a plain cloudy overcast afternoon. The young Indian couple stand close side-by-side smiling relaxed half-smiles toward the phone camera. The woman wears a realistic deep maroon and muted teal Rajasthani Bandhani silk saree with tiny scattered dots, natural imperfect pleated drape, plain small black bindi, delicate black-bead gold mangalsutra, and a low slightly messy hair bun with loose strands blowing naturally across her cheek in the breeze. The man wears an ordinary slightly wrinkled off-white cotton kurta under a muted charcoal-grey sleeveless Nehru jacket with dark buttons, light natural beard shadow, and everyday silver steel wristwatch on his left wrist. Plain flat cool-neutral cloudy daylight with overcast grey-white sky reflecting across ordinary greenish-grey rippled lake water and weathered whitewashed old Udaipur haveli buildings along the far shore. Damp weathered stone steps in the lower foreground, authentic unedited skin texture with visible pores and mild under-eye shadows, deep everyday smartphone focus from couple to distant buildings—NO sunset orange glow, NO artificial DSLR background blur, NO HDR sheen, NO retouched skin. Vertical 3:4 portrait, zero watermarks, zero logos, zero text."
+      },
+      {
+        "id": "rajasthani-couple-heritage-archway",
+        "title": "Heritage Palace Archway — Velvet Sherwani & Blush Lehenga",
+        "imageUrl": "/images/prompts/rajasthani-royal-couple-palace-portrait-prompt.jpg",
+        "imageAlt": "Rajasthani couple standing beneath carved heritage palace sandstone arch wearing royal blue velvet sherwani and blush-pink embroidered lehenga — realistic natural daylight Gemini prompt",
+        "caption": "Classic carved Rajasthan palace archway portrait for couples who want formal wedding-album attire (royal blue velvet sherwani & blush lehenga) in honest natural shade.",
+        "tool": "Gemini · ChatGPT",
+        "group": "couple",
+        "aspectRatio": "3:4",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 4,
+        "promptText": "Use ONLY the exact facial identities, eyes, eyebrows, noses, lips, jawlines, skin tones, and hairstyles of BOTH uploaded reference photos—zero face blending or plastic skin smoothing. Photograph the young Indian couple standing together beneath a tall carved sandstone scalloped archway inside a historic Rajasthan heritage palace courtyard during soft overcast shade. The woman wears a blush-pink embroidered bridal lehenga with antique gold threadwork, translucent matching net dupatta draped softly across her shoulder, small gold necklace, matching earrings, red bangles, and dark braided hair adorned with natural white mogra flowers; her left hand rests softly against his forearm with five normal fingers. The man wears a royal navy-blue velvet sherwani with modest gold collar embroidery, brass buttons, cream churidar trousers, brown leather mojari shoes, and a classic wristwatch. Capture in plain even shaded daylight from the open courtyard behind them with natural realistic stone shadow depth, honest neutral skin tone, visible fabric weave and pores, zero over-processed orange glow, zero artificial lens flares, zero watermarks, zero logos, zero text. Vertical 3:4 aspect ratio."
       }
     ]
   },
@@ -9000,6 +9266,10 @@
     ],
     "relatedLinks": [
       {
+        "label": "Kashmiri Winter Couple Gemini Prompt Pack (3 Free)",
+        "href": "/kashmiri-couple-winter-look-gemini-prompt-pack"
+      },
+      {
         "label": "Pahadi Look Girl AI Photo Prompt Pack (Full Pack)",
         "href": "/prompt-for-pahadi-look-for-girl"
       },
@@ -9085,6 +9355,10 @@
       }
     ],
     "relatedLinks": [
+      {
+        "label": "Kashmiri Winter Couple Gemini Prompt Pack (3 Free)",
+        "href": "/kashmiri-couple-winter-look-gemini-prompt-pack"
+      },
       {
         "label": "Cinematic Mountain Portrait AI Prompt Pack (Full Pack)",
         "href": "/cinematic-mountain-portrait-photography"
@@ -10606,6 +10880,10 @@
     ],
     "relatedLinks": [
       {
+        "label": "Rajasthani & Rajputi Couple Gemini Prompt Pack (4 Free)",
+        "href": "/rajasthani-royal-couple-palace-portrait-prompt"
+      },
+      {
         "label": "Maharashtrian Look AI Photo Prompt Pack (Full Pack)",
         "href": "/maharashtrian-couple-look-prompt"
       },
@@ -11345,6 +11623,10 @@
       }
     ],
     "relatedLinks": [
+      {
+        "label": "Kashmiri Winter Couple Gemini Prompt Pack (3 Free)",
+        "href": "/kashmiri-couple-winter-look-gemini-prompt-pack"
+      },
       {
         "label": "Punjabi Suit & Look AI Prompt Pack for Girls (Full Pack)",
         "href": "/punjabi-suit-prompt-for-gemini-girl"
