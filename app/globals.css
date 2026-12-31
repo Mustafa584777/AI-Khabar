@@ -94,3 +94,54 @@ a[href*="netlify.com"] {
   height: 0 !important;
   z-index: -99999 !important;
 }
+
+@page {
+  size: auto;
+  margin: 10mm;
+}
+
+@media print {
+  html {
+    zoom: 100% !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  body.printing-pack-sheet > :not(#pack-print-sheet),
+  body:has(> #pack-print-sheet) > :not(#pack-print-sheet) {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  body.printing-pack-sheet > #pack-print-sheet,
+  body > #pack-print-sheet {
+    display: block !important;
+    visibility: visible !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #pack-print-sheet * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+

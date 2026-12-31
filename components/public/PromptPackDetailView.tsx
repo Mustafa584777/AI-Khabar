@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useSyncExternalStore } from 'react';
+import { createPortal } from 'react-dom';
 import { PromptPackItem, PromptPost } from '@/types/prompt';
 import { useApp } from '@/context/AppContext';
 import { getOptimizedImageUrl, getPromptSlug } from '@/lib/utils';
@@ -72,6 +73,11 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [singlePrintId, setSinglePrintId] = useState<string | null>(null);
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
+  const isClient = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
 
   const isDrawingPack = useMemo(
     () =>
@@ -234,27 +240,38 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const handleAfterPrint = () => setSinglePrintId(null);
+    const handleAfterPrint = () => {
+      document.body.classList.remove('printing-pack-sheet');
+      setSinglePrintId(null);
+    };
     window.addEventListener('afterprint', handleAfterPrint);
-    return () => window.removeEventListener('afterprint', handleAfterPrint);
+    return () => {
+      document.body.classList.remove('printing-pack-sheet');
+      window.removeEventListener('afterprint', handleAfterPrint);
+    };
+  }, []);
+
+  const triggerIsolatedPrint = useCallback(() => {
+    if (typeof window === 'undefined') return;
+    document.body.classList.add('printing-pack-sheet');
+    window.print();
   }, []);
 
   const handlePrintPdf = useCallback(() => {
     setSinglePrintId(null);
     if (typeof window !== 'undefined') {
-      window.setTimeout(() => window.print(), 60);
+      window.setTimeout(() => triggerIsolatedPrint(), 60);
     }
-  }, []);
+  }, [triggerIsolatedPrint]);
 
   const handlePrintSingleSheet = useCallback((id: string) => {
     setSinglePrintId(id);
     if (typeof window !== 'undefined') {
       window.setTimeout(() => {
-        window.print();
-        window.setTimeout(() => setSinglePrintId(null), 1200);
+        triggerIsolatedPrint();
       }, 80);
     }
-  }, []);
+  }, [triggerIsolatedPrint]);
 
   const handleDownloadImage = useCallback(
     async (imageUrl: string, itemId: string, title: string) => {
@@ -744,127 +761,133 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
         )}
       </div>
 
-      {/* Dedicated Printable PDF Sheet (Browser print-to-PDF — Cloudflare Workers compatible) */}
-      <div className="hidden print:block text-black bg-white">
-        {isDrawingPack ? (
-          <div>
-            {!singlePrintId && (
-              <div className="p-8 space-y-4 border-b border-neutral-300 [break-after:page]">
-                <p className="text-[11px] font-semibold uppercase tracking-widest text-neutral-600">
-                  Zeena Prompt · Printable A4 Coloring &amp; Drawing Book
-                </p>
-                <h1 className="text-3xl font-bold text-black leading-tight">{post.title}</h1>
-                <p className="text-sm text-neutral-700 max-w-2xl leading-relaxed">
-                  {post.seoDescription || post.promptText}
-                </p>
-                <p className="text-xs text-neutral-500">
-                  https://zeenaprompt.com/{packSlug} · {printItems.length} Unique Printable Outline Sheets (A4 300 DPI ready)
-                </p>
-                <div className="grid grid-cols-3 gap-4 pt-6">
-                  {printItems.map((item, idx) => (
-                    <div key={`toc-${item.id || idx}`} className="border border-neutral-300 rounded-lg p-2 text-center">
-                      {item.imageUrl && (
+      {/* Dedicated Printable PDF Sheet portaled directly to body (zero homepage/header/footer bleed) */}
+      {isClient &&
+        createPortal(
+          <div id="pack-print-sheet" className="hidden print:block text-black bg-white">
+            {isDrawingPack ? (
+              <div>
+                {!singlePrintId && (
+                  <div className="p-6 space-y-4 border-b border-neutral-300 [break-after:page]">
+                    <p className="text-[10px] font-semibold uppercase tracking-widest text-neutral-600">
+                      Zeena Prompt · Printable A4 Coloring &amp; Drawing Book
+                    </p>
+                    <h1 className="text-2xl font-bold text-black leading-tight">{post.title}</h1>
+                    <p className="text-xs text-neutral-700 max-w-2xl leading-relaxed">
+                      {post.seoDescription || post.promptText}
+                    </p>
+                    <p className="text-[10px] text-neutral-500">
+                      https://zeenaprompt.com/{packSlug} · {printItems.length} Unique Printable Outline Sheets (A4 300 DPI ready)
+                    </p>
+                    <div className="grid grid-cols-3 gap-3 pt-4">
+                      {printItems.map((item, idx) => (
+                        <div key={`toc-${item.id || idx}`} className="border border-neutral-300 rounded-lg p-2 text-center">
+                          {item.imageUrl && (
+                            <img
+                              src={item.imageUrl}
+                              alt={item.imageAlt || item.title}
+                              className="w-full h-32 object-contain bg-white"
+                              referrerPolicy="no-referrer"
+                            />
+                          )}
+                          <p className="text-[10px] font-semibold text-neutral-800 mt-1 line-clamp-1">
+                            {idx + 1}. {item.title}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {printItems.map((item, idx) => {
+                  const itemIsLocked = isPaid && !isUnlocked && !item.isFreePreview;
+                  return (
+                    <div
+                      key={`print-a4-${item.id || idx}`}
+                      className="p-3 flex flex-col items-center justify-between min-h-[95vh] [break-inside:avoid] [break-after:page] last:[break-after:auto]"
+                    >
+                      <div className="w-full flex items-center justify-between border-b border-neutral-300 pb-2 mb-2">
+                        <span className="text-xs font-bold text-black">
+                          Sheet #{idx + 1}: {item.title}
+                        </span>
+                        <span className="text-[10px] text-neutral-500">zeenaprompt.com/{packSlug}</span>
+                      </div>
+                      {item.imageUrl && !itemIsLocked ? (
                         <img
                           src={item.imageUrl}
                           alt={item.imageAlt || item.title}
-                          className="w-full h-36 object-contain bg-white"
+                          className="w-full max-h-[82vh] object-contain bg-white my-auto"
                           referrerPolicy="no-referrer"
                         />
+                      ) : (
+                        <p className="text-xs italic text-neutral-600 my-auto">
+                          Unlock this sheet at https://zeenaprompt.com/{packSlug} to print.
+                        </p>
                       )}
-                      <p className="text-[10px] font-semibold text-neutral-800 mt-1 line-clamp-1">
-                        {idx + 1}. {item.title}
-                      </p>
+                      <div className="w-full flex items-center justify-between border-t border-neutral-200 pt-2 mt-2 text-[10px] text-neutral-500">
+                        <span>{item.caption || 'Clean black & white outline ready for coloring or drawing practice'}</span>
+                        <span>A4 Printable</span>
+                      </div>
                     </div>
-                  ))}
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="space-y-4">
+                <div className="border-b-2 border-neutral-900 pb-3">
+                  <p className="text-[10px] font-semibold uppercase tracking-widest text-neutral-600">
+                    Zeena Prompt Pack · Printable PDF Sheet
+                  </p>
+                  <h1 className="text-xl font-bold text-black leading-snug mt-0.5">{post.title}</h1>
+                  <p className="text-[10px] text-neutral-600 mt-0.5">
+                    https://zeenaprompt.com/{packSlug} · {printItems.length} Prompts
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  {printItems.map((item, idx) => {
+                    const itemIsLocked = isPaid && !isUnlocked && !item.isFreePreview;
+                    return (
+                      <div
+                        key={`print-${item.id || idx}`}
+                        className="border border-neutral-300 rounded-xl p-3 flex gap-3 items-start break-inside-avoid"
+                      >
+                        {item.imageUrl && (
+                          <img
+                            src={item.imageUrl}
+                            alt={item.imageAlt || item.title}
+                            className="w-20 h-28 object-cover object-top rounded-lg shrink-0 border border-neutral-200"
+                            referrerPolicy="no-referrer"
+                          />
+                        )}
+                        <div className="flex-1 min-w-0 space-y-1">
+                          <div className="text-[10px] font-semibold text-neutral-500">
+                            Prompt #{idx + 1} · {item.tool || post.preferredAi || post.aiTool || 'Gemini & ChatGPT'}
+                            {item.aspectRatio ? ` · ${item.aspectRatio}` : ''}
+                          </div>
+                          <h2 className="text-sm font-bold text-black leading-snug">{item.title}</h2>
+                          {item.caption && (
+                            <p className="text-[10px] text-neutral-600 leading-snug">{item.caption}</p>
+                          )}
+                          {!itemIsLocked && item.promptText ? (
+                            <p className="text-[10.5px] leading-[1.45] text-neutral-900 bg-neutral-100 px-2.5 py-2 rounded-lg whitespace-pre-wrap">
+                              {item.promptText}
+                            </p>
+                          ) : (
+                            <p className="text-[10.5px] italic text-neutral-600 bg-neutral-100 px-2.5 py-2 rounded-lg">
+                              Locked prompt — unlock this pack at https://zeenaprompt.com/{packSlug} to copy and print.
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             )}
-
-            {printItems.map((item, idx) => {
-              const itemIsLocked = isPaid && !isUnlocked && !item.isFreePreview;
-              return (
-                <div
-                  key={`print-a4-${item.id || idx}`}
-                  className="p-4 flex flex-col items-center justify-between min-h-[96vh] [break-inside:avoid] [break-after:page] last:[break-after:auto]"
-                >
-                  <div className="w-full flex items-center justify-between border-b border-neutral-300 pb-2 mb-3">
-                    <span className="text-xs font-bold text-black">
-                      Sheet #{idx + 1}: {item.title}
-                    </span>
-                    <span className="text-[10px] text-neutral-500">zeenaprompt.com/{packSlug}</span>
-                  </div>
-                  {item.imageUrl && !itemIsLocked ? (
-                    <img
-                      src={item.imageUrl}
-                      alt={item.imageAlt || item.title}
-                      className="w-full max-h-[82vh] object-contain bg-white my-auto"
-                      referrerPolicy="no-referrer"
-                    />
-                  ) : (
-                    <p className="text-xs italic text-neutral-600 my-auto">
-                      Unlock this sheet at https://zeenaprompt.com/{packSlug} to print.
-                    </p>
-                  )}
-                  <div className="w-full flex items-center justify-between border-t border-neutral-200 pt-2 mt-3 text-[10px] text-neutral-500">
-                    <span>{item.caption || 'Clean black & white outline ready for coloring or drawing practice'}</span>
-                    <span>A4 Printable</span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="p-4 space-y-6">
-            <div className="border-b-2 border-neutral-900 pb-4">
-              <p className="text-[11px] font-semibold uppercase tracking-widest text-neutral-600">
-                Zeena Prompt Pack · Printable PDF Sheet
-              </p>
-              <h1 className="text-2xl font-bold text-black mt-1">{post.title}</h1>
-              <p className="text-xs text-neutral-600 mt-1">
-                https://zeenaprompt.com/{packSlug} · {printItems.length} Prompts
-              </p>
-            </div>
-
-            <div className="space-y-5">
-              {printItems.map((item, idx) => {
-                const itemIsLocked = isPaid && !isUnlocked && !item.isFreePreview;
-                return (
-                  <div
-                    key={`print-${item.id || idx}`}
-                    className="border border-neutral-300 rounded-xl p-4 flex gap-4 items-start break-inside-avoid"
-                  >
-                    {item.imageUrl && (
-                      <img
-                        src={item.imageUrl}
-                        alt={item.imageAlt || item.title}
-                        className="w-24 h-32 object-cover object-top rounded-lg shrink-0 border border-neutral-200"
-                        referrerPolicy="no-referrer"
-                      />
-                    )}
-                    <div className="flex-1 min-w-0 space-y-1.5">
-                      <div className="text-xs font-semibold text-neutral-500">
-                        Prompt #{idx + 1} · {item.tool || post.preferredAi || post.aiTool || 'Gemini & ChatGPT'}
-                        {item.aspectRatio ? ` · ${item.aspectRatio}` : ''}
-                      </div>
-                      <h2 className="text-base font-bold text-black">{item.title}</h2>
-                      {item.caption && <p className="text-xs text-neutral-600">{item.caption}</p>}
-                      {!itemIsLocked && item.promptText ? (
-                        <p className="text-xs leading-relaxed text-neutral-900 bg-neutral-100 p-3 rounded-lg whitespace-pre-wrap">
-                          {item.promptText}
-                        </p>
-                      ) : (
-                        <p className="text-xs italic text-neutral-600 bg-neutral-100 p-3 rounded-lg">
-                          Locked prompt — unlock this pack at https://zeenaprompt.com/{packSlug} to copy and print.
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+          </div>,
+          document.body
         )}
-      </div>
     </div>
   );
 };
