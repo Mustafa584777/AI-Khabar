@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Check, ChevronDown, Copy } from 'lucide-react';
+import { playCopySound } from '@/lib/copy-sound';
 import type { GuideFaqItem } from './FaceLockGuideClient';
 
 type ProductGroup = 'All' | 'Jewellery' | 'Perfume' | 'Skincare' | 'Apparel';
@@ -108,6 +109,7 @@ export const ProductPhotographyHubClient: React.FC<{ faqs: GuideFaqItem[] }> = (
   const handleCopy = async (id: string, text: string) => {
     try {
       await navigator.clipboard.writeText(text);
+      playCopySound();
       setCopiedId(id);
       setTimeout(() => setCopiedId(null), 1800);
     } catch {}

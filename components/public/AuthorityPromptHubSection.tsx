@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
+import { playCopySound } from '@/lib/copy-sound';
 import {
   ArrowRight,
   Check,
@@ -121,6 +122,7 @@ export function AuthorityPromptHubSection({
     }
 
     if (copied) {
+      playCopySound();
       setCopiedIdx(idx);
       onCopySuccess?.(label);
       setTimeout(() => setCopiedIdx(null), 2000);

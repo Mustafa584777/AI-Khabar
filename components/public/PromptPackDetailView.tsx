@@ -5,6 +5,7 @@ import { PromptPackItem, PromptPost } from '@/types/prompt';
 import { useApp } from '@/context/AppContext';
 import { getOptimizedImageUrl, getPromptSlug } from '@/lib/utils';
 import { startRazorpayCheckout } from '@/lib/razorpay';
+import { playCopySound } from '@/lib/copy-sound';
 import {
   Copy,
   Check,
@@ -161,6 +162,7 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
         } catch {}
       }
       if (copied) {
+        playCopySound();
         setCopiedId(id);
         showToast(`Copied: ${title}`);
         window.setTimeout(() => setCopiedId((prev) => (prev === id ? null : prev)), 2000);

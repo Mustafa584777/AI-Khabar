@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { useApp } from '@/context/AppContext';
+import { playCopySound } from '@/lib/copy-sound';
 import { AIHistoryItem } from '@/types/prompt';
 import {
   Sparkles,
@@ -281,6 +282,7 @@ export const AIStudioTool = ({
 
   const copyToClipboard = (text: string, key: string, label = 'Copied to clipboard!') => {
     navigator.clipboard.writeText(formatPromptForClipboard(text, isActivePremiumUser));
+    playCopySound();
     setCopiedKey(key);
     showToast(label);
     setTimeout(() => setCopiedKey(null), 2000);

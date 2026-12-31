@@ -760,7 +760,7 @@
         "href": "/punjabi-suit-prompt-for-gemini-girl"
       },
       {
-        "label": "Happy New Year 2027 Prompt Pack (6 Free Prompts)",
+        "label": "Happy New Year 2027 Prompt Pack (11 Free Prompts)",
         "href": "/new-year-2027-gemini-prompt-pack"
       },
       {
@@ -850,7 +850,7 @@
         "href": "/lohri-2027-gemini-ai-photo-prompt-pack"
       },
       {
-        "label": "Happy New Year 2027 Prompt Pack (6 Free Prompts)",
+        "label": "Happy New Year 2027 Prompt Pack (11 Free Prompts)",
         "href": "/new-year-2027-gemini-prompt-pack"
       },
       {
@@ -1255,7 +1255,7 @@
   },
   {
     "id": "pack-new-year-2027-gemini",
-    "title": "Happy New Year 2027 Gemini Prompt Pack for Boys & Girls (6 Free Prompts)",
+    "title": "Happy New Year 2027 Gemini Prompt Pack for Boys, Girls & Couples (11 Free Prompts)",
     "slug": "new-year-2027-gemini-prompt-pack",
     "category": "Instagram Trend",
     "preferredAi": "Gemini",
@@ -1267,15 +1267,17 @@
     "imageHeight": 1200,
     "imageFileName": "ny2027-boy-rooftop-fireworks-sparkler-prompt.jpg",
     "additionalImages": [],
-    "seoTitle": "Happy New Year 2027 Gemini Prompt Pack (Boys & Girls Free Copy-Paste)",
-    "seoDescription": "Copy 6 free Happy New Year 2027 Gemini AI photo prompts for boys and girls—rooftop fireworks, 3D double-exposure posters, party glam, and cozy sparkler portraits with face-lock.",
+    "seoTitle": "Happy New Year 2027 Gemini Prompt Pack — 11 Free Boys, Girls & Couple Prompts",
+    "seoDescription": "Copy 11 free Happy New Year 2027 Gemini AI photo prompts for boys, girls, and couples—rooftop fireworks, luxury car midnight, confetti balloons, mountain bonfire cabin, direct-flash tinsel party & 3D posters.",
     "tags": [
       "Happy New Year 2027",
       "New Year 2027 Gemini Prompt",
       "New Year 2027 Prompt For Boy",
       "New Year 2027 Prompt For Girl",
+      "New Year 2027 Couple Prompt",
       "2027 AI Photo Editing Prompt",
       "Double Exposure 2027 Prompt",
+      "Direct Flash New Year Prompt",
       "Prompt Pack"
     ],
     "isNoIndex": false,
@@ -1283,7 +1285,8 @@
     "isPremium": false,
     "preferredGender": [
       "male",
-      "female"
+      "female",
+      "couple"
     ],
     "parameters": {
       "isPremium": false
@@ -1379,30 +1382,104 @@
         "isFreePreview": true,
         "isLocked": false,
         "order": 6
+      },
+      {
+        "id": "ny2027-couple-balcony-fireworks",
+        "title": "Couple Luxury Balcony Fireworks & LED 2027 Toast",
+        "imageUrl": "/images/prompts/ny2027-couple-balcony-fireworks-2027-prompt.jpg",
+        "imageAlt": "Happy New Year 2027 Gemini prompt for Indian couple in black wool coat and ivory satin dress holding champagne flutes on high-rise glass balcony with fireworks and glowing 2027 neon sign",
+        "caption": "Glamorous midnight couple celebration on a fairy-lit glass high-rise terrace with golden fireworks and a crisp glowing LED 2027 stand.",
+        "tool": "Gemini · ChatGPT",
+        "group": "couple",
+        "aspectRatio": "3:4",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 7,
+        "promptText": "Use ONLY the exact facial identities, eyes, eyebrows, noses, lips, jawlines, skin tones, and hairstyles of BOTH uploaded reference photos—zero face blending, zero beautification drift, and zero altered features. Create a photorealistic candid editorial New Year 2027 midnight portrait of the young Indian couple standing close together on a luxury high-rise glass balcony terrace overlooking a glowing night city skyline. The man wears a tailored matte-black wool overcoat layered over a dark charcoal knit turtleneck, dark trousers, and a classic wristwatch, gently wrapping his right arm around her waist while holding one tall crystal champagne flute softly in his left hand with natural five fingers. The woman wears an elegant ivory-cream satin evening dress draped with a soft cream fringed cashmere shawl and delicate pearl drop earrings, laughing warmly up toward him while holding one crystal champagne flute in her right hand. Behind them on the right side of the terrace rests a sleek tall minimalist black stand holding a crisp warm-white glowing LED neon sign reading \"2027\" cleanly left to right. Warm delicate fairy string lights line the brushed-gold and glass balustrade, catching soft natural glass reflections. Massive radiant champagne-gold and silver fireworks burst across the dark midnight sky above colorful city bokeh towers. Shot on 35mm DSLR lens, f/2.0, authentic natural skin texture and pores, warm-vs-cool cinema contrast, soft ambient glow on faces, vertical 3:4 portrait, zero watermarks, zero logos, zero extra text."
+      },
+      {
+        "id": "ny2027-boy-luxury-car-midnight",
+        "title": "Boy Luxury Black Car Overlook — Midnight Fireworks",
+        "imageUrl": "/images/prompts/ny2027-boy-luxury-car-midnight-fireworks-prompt.jpg",
+        "imageAlt": "Happy New Year 2027 Gemini prompt for boy in black long wool overcoat and ivory turtleneck leaning against glossy black car hood with midnight golden fireworks reflecting off hood",
+        "caption": "Sleek urban skyline overlook portrait pairing a tailored matte-black overcoat and ivory knit turtleneck with fireworks mirrored on a glossy black sedan.",
+        "tool": "Gemini · ChatGPT",
+        "group": "boys",
+        "aspectRatio": "3:4",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 8,
+        "promptText": "Use ONLY the exact facial identity, eyes, eyebrows, nose, lips, jawline, beard density, natural skin tone, and hairstyle of the uploaded male reference photo—zero face swap drift or synthetic smoothing. Generate a photorealistic cinematic midnight New Year 2027 editorial portrait of the confident young Indian man leaning casually against the glossy hood edge of a sleek obsidian-black luxury sedan parked at an elevated city skyline overlook. He wears a sharp tailored charcoal-black long wool overcoat over a crisp ivory ribbed mock-neck knit sweater, slim tailored black trousers, and a minimalist silver wristwatch; his left hand rests casually inside his coat pocket while his right hand rests relaxed against his thigh with five clean natural fingers. Warm golden-amber streetlights glisten softly across the slightly damp asphalt road foreground and mirror vividly across the curved black car hood, including a crisp reflection of an overhead starburst firework. Behind him across the vast deep midnight-blue skyline, vivid golden-amber and crisp white fireworks bloom high above glowing distant skyscrapers and soft bokeh streetlights. Natural calm smile looking directly toward the camera with realistic subtle wind in his hair and gentle shoulder rim light. Shot on 50mm lens at f/2.0, realistic night photography grain, sharp natural skin pores, zero license plate text, zero car logos, zero badges, zero watermarks, vertical 3:4 portrait."
+      },
+      {
+        "id": "ny2027-girl-emerald-confetti-balloons",
+        "title": "Girl Emerald Satin Gown — Confetti & 2027 Balloons",
+        "imageUrl": "/images/prompts/ny2027-girl-emerald-gown-confetti-2027-balloons-prompt.jpg",
+        "imageAlt": "Happy New Year 2027 Gemini prompt for girl in deep emerald-green satin wrap gown laughing amid gold foil confetti and champagne-gold 2027 foil balloons on rooftop terrace",
+        "caption": "High-energy candid penthouse party capture featuring an emerald-green satin dress, fluttering gold confetti, and floating 2027 champagne foil balloons.",
+        "tool": "Gemini · ChatGPT",
+        "group": "girls",
+        "aspectRatio": "3:4",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 9,
+        "promptText": "Use ONLY the exact facial identity, eyes, eyebrows, nose, smile, jawline, natural skin tone, and hair texture of the uploaded female reference photo—zero face alteration or heavy plastic smoothing. Create a photorealistic glamorous candid New Year 2027 party portrait of the radiant young Indian woman laughing joyfully on a wooden-deck fairy-lit penthouse rooftop balcony at midnight. She wears a sleek deep emerald-green satin wrap evening gown, minimalist gold hoop earrings, glossy dark wavy hair draped softly over one shoulder, and subtle luminous evening makeup preserving real skin texture. She turns three-quarters toward the camera in effortless candid motion with her left hand raised playfully near her shoulder (five clean natural fingers, empty hand), as shimmering metallic gold foil confetti flutters gently through the backlit midnight air around her. Floating clearly in the left midground beside her are four glossy champagne-gold metallic foil number balloons stacked cleanly two-by-two reading \"20\" above \"27\" (\"2027\"), tied neatly with thin ribbon strings weighted near the deck. Beyond the glass balustrade wrapped in fairy lights, a deep navy midnight sky erupts with soft golden bokeh fireworks above distant city towers and softly blurred party guests beneath warm Edison string bulbs overhead. Shot on 50mm DSLR lens, f/1.8, balanced subtle party flash with warm ambient bokeh, vertical 3:4 portrait, zero watermarks, zero logos, zero extra text."
+      },
+      {
+        "id": "ny2027-couple-mountain-bonfire",
+        "title": "Couple Cozy Mountain Bonfire Cabin — 2027 Welcome",
+        "imageUrl": "/images/prompts/ny2027-couple-mountain-bonfire-2027-prompt.jpg",
+        "imageAlt": "Happy New Year 2027 Gemini prompt for couple wrapped in plaid blanket holding ceramic mugs beside glowing stone bonfire pit at snowy mountain cabin deck with warm 2027 sign",
+        "caption": "Intimate hill-station getaway aesthetic beside a crackling stone firepit, starry blue pine sky, wool blanket, and warm glowing 2027 railing lights.",
+        "tool": "Gemini · ChatGPT",
+        "group": "couple",
+        "aspectRatio": "3:4",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 10,
+        "promptText": "Use ONLY the exact facial identities, eyes, eyebrows, noses, smiles, jawlines, skin tones, and hairstyles of BOTH uploaded reference photos—preserve both faces accurately without blending or altering features. Create a photorealistic cozy winter editorial New Year 2027 photograph of the affectionate young Indian couple seated side-by-side on a rustic dark timber bench on a scenic mountain hill-station wooden cabin deck at night beside a glowing circular stone firepit with bright crackling amber flames. The man wears an olive-green knitted cable sweater and dark corduroy trousers, holding one matte cream-and-tan ceramic mug in his right hand while wrapping his left arm warmly around her shoulders. The woman wears a soft cream ribbed turtleneck sweater with a warm rust-terracotta wool scarf and a cozy folded plaid cream-navy-and-rust fringed wool blanket draped over her lap, holding one matching ceramic mug in her left hand while her right hand rests gently against his chest (five clean natural fingers on every hand). Behind them along the wooden deck railing sits an understated warm-lit marquee sign clearly reading \"2027\" with glowing golden bulbs. Tall snow-dusted dark pine trees rise against a deep starry indigo midnight sky, while warm golden Edison string bulbs hang beneath the cabin eaves overhead casting a soft campfire glow across their smiling faces. Shot on 35mm lens, f/1.8, gentle filmic grain, authentic rosy winter skin texture, zero watermarks, zero logos, zero extra text."
+      },
+      {
+        "id": "ny2027-couple-direct-flash-tinsel",
+        "title": "Couple Retro 35mm Direct-Flash — Gold 2027 Tinsel Party",
+        "imageUrl": "/images/prompts/ny2027-couple-direct-flash-2027-balloons-prompt.jpg",
+        "imageAlt": "Happy New Year 2027 Gemini prompt for couple in ruby sequin dress and black satin shirt holding gold 2027 foil balloons in front of shimmering tinsel curtain with 90s direct flash",
+        "caption": "Iconic Gen-Z house-party direct-flash aesthetic holding crisp gold 2027 foil balloons before a glittering champagne tinsel curtain.",
+        "tool": "Gemini · ChatGPT",
+        "group": "couple",
+        "aspectRatio": "3:4",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 11,
+        "promptText": "Use ONLY the exact facial identities, eyes, eyebrows, noses, laughs, jawlines, skin tones, and hairstyles of BOTH uploaded reference photos—preserve both real faces cleanly with zero identity drift or AI plastic skin. Generate a photorealistic retro 35mm direct-flash New Year's Eve 2027 house-party portrait of the stylish young Indian couple standing close shoulder-to-shoulder laughing candidly toward the camera in front of a shimmering champagne-gold metallic foil fringe tinsel curtain. On the left, the woman wears a chic deep ruby-burgundy sequin mini dress with small gold hoop earrings, delicate pendant necklace, and soft shoulder-length wavy dark hair. On the right, the man wears a crisp black satin open-collar party shirt layered over a clean white crew-neck tee with a silver wristwatch and tailored dark trousers. Together at waist-to-chest height they hold four large glossy metallic champagne-gold foil number balloons reading \"2027\" accurately from left to right—she supports the \"2\" and \"0\" from below, and he holds the \"2\" and \"7\" cleanly with natural five-finger grip. Capture with authentic 90s compact 35mm film-camera direct flash lighting casting bright crisp illumination across their faces and foil reflections, soft natural shadows directly behind them on the glittering curtain, softly blurred dark house-party doorway corners with a few falling gold confetti specks, genuine skin sheen, and fine film grain, vertical 3:4 portrait, zero watermarks, zero logos, zero extra text."
       }
     ],
     "howToSteps": [
-      "Pick your favorite New Year 2027 style above (use the Boys or Girls filter tabs to browse quickly) and click Copy Prompt.",
-      "Open Google Gemini (gemini.google.com) or ChatGPT Image and upload one clear, front-facing solo photo with natural lighting and zero sunglasses.",
-      "Paste the copied prompt without removing the face-lock sentence at the start—that keeps your real face, smile, and hair consistent.",
-      "Generate at 3:4 portrait ratio for crisp Instagram posts, WhatsApp DPs, and print-ready posters. Tap Print / Save PDF to keep all 6 prompts offline."
+      "Pick your favorite New Year 2027 style above (use the Boys, Girls, or Couple filter tabs to browse all 11 styles quickly) and click Copy Prompt.",
+      "Open Google Gemini (gemini.google.com) or ChatGPT Image and upload clear, front-facing photo(s) in even natural lighting (upload both faces for Couple prompts).",
+      "Paste the copied prompt without removing the opening face-lock sentence—that preserves real facial features, expressions, and skin texture.",
+      "Generate at 3:4 portrait ratio for crisp Instagram posts, Reels covers, WhatsApp DPs, and print-ready posters. Tap Print / Save PDF to keep all 11 prompts offline."
     ],
     "faqs": [
       {
         "question": "Which AI tool gives the cleanest face-lock for Happy New Year 2027 photos?",
-        "answer": "Google Gemini (Nano Banana / Imagen) and ChatGPT Image both handle these 6 prompts reliably when you upload a well-lit front-facing solo portrait. Gemini preserves warm night lighting and sparkler reflections very naturally, while ChatGPT excels at crisp 3D text like HAPPY NEW YEAR 2027 and WELCOME 2027."
+        "answer": "Google Gemini (Nano Banana / Imagen) and ChatGPT Image both handle all 11 prompts reliably when you upload well-lit front-facing photo(s). Gemini preserves warm night lighting, car hood reflections, and campfire glow very naturally, while ChatGPT excels at crisp 3D lettering and metallic 2027 foil balloons."
       },
       {
-        "question": "Are all 6 prompts in this New Year 2027 pack free to copy and download?",
-        "answer": "Yes. Every prompt for both boys and girls is 100% free to copy, customize, and save via the Print / Save PDF button with no signup or payment required."
+        "question": "Are all 11 prompts in this updated New Year 2027 pack free to copy and download?",
+        "answer": "Yes. Every prompt across Boys (4), Girls (4), and Couples (3) is 100% free to copy with instant tactile click confirmation and printable via Save PDF with zero signup or payment required."
       },
       {
-        "question": "How do I avoid misspelled 2027 numbers in AI images?",
-        "answer": "Keep the exact quoted phrases like \"2027\", \"HAPPY NEW YEAR 2027\", or \"WELCOME 2027\" intact inside the prompt. If a single digit bends slightly, reply with a short follow-up: \"Fix the glowing text so it reads 2027 cleanly while keeping my face identical.\""
+        "question": "How do I get accurate faces for the new New Year 2027 Couple prompts?",
+        "answer": "Upload two crisp separate portraits (one male, one female) facing forward without sunglasses or heavy shadows. Leave the opening \"Use ONLY the exact facial identities... zero face blending\" instruction untouched."
       },
       {
-        "question": "Can I change the outfit colors or swap rooftop fireworks for a house party?",
-        "answer": "Yes—only edit the outfit or background phrase (for example, changing \"burgundy velvet wrap top\" to \"black satin kurti\"). Leave the opening face-lock sentence and lens lighting notes untouched for the most natural result."
+        "question": "How do I avoid misspelled 2027 numbers on balloons or neon signs?",
+        "answer": "Keep exact quoted phrases like \"2027\" or \"20\" above \"27\" intact inside the prompt. If a single digit bends slightly, send a quick follow-up reply: \"Fix the glowing/balloon digits so they read 2027 cleanly left to right while keeping our faces identical.\""
+      },
+      {
+        "question": "Can I change outfit colors or swap rooftop fireworks for a house party?",
+        "answer": "Yes—only edit the outfit color or location phrase (for example, changing \"emerald-green satin wrap evening gown\" to \"black velvet gown\"). Leave the face-lock opening line and camera/lighting phrasing untouched for the most natural photo."
       }
     ],
     "relatedLinks": [
@@ -1427,11 +1504,13 @@
         "href": "/prompt-editor"
       }
     ],
-    "updatedAt": "2026-12-27T09:07:39.743Z",
+    "updatedAt": "2026-12-31T03:06:05.352Z",
     "expertTips": [
       "Upload a sharp front-facing reference photo in even natural daylight so Gemini preserves exact facial bone structure and natural skin pores.",
-      "Keep the lighting, lens focal length, and clothing texture phrasing inside \"Happy New Year 2027 Gemini Prompt Pack for Boys & Girls (6 Free Prompts)\" intact when swapping outfit colors."
-    ]
+      "For the 3 new Couple prompts (#7 Balcony Fireworks, #10 Bonfire Cabin, and #11 Direct-Flash Tinsel), upload both solo portraits separately with clear unobstructed eyes for the cleanest dual face-lock.",
+      "Keep the quoted text strings (\"2027\", \"WELCOME 2027\") and lens/lighting phrases intact inside the prompt when customizing outfit colors."
+    ],
+    "articleContent": "Updated with 5 brand-new viral Happy New Year 2027 styles—now featuring 11 free copy-paste Google Gemini & ChatGPT Image prompts (4 Boys, 4 Girls, and 3 Couple portraits). Includes luxury balcony fireworks with LED 2027 toast, black sedan skyline overlook, emerald gown confetti balloons, cozy mountain bonfire cabin, retro 35mm direct-flash tinsel party, double-exposure 3D posters, and sparkler portraits—every prompt engineered with strict face-lock identity preservation."
   },
   {
     "id": "pack-ecommerce-product-photography",
@@ -1673,7 +1752,7 @@
         "href": "/prompt-editor"
       },
       {
-        "label": "New Year 2027 Gemini Prompt Pack (6 Free)",
+        "label": "New Year 2027 Gemini Prompt Pack (11 Free Prompts)",
         "href": "/new-year-2027-gemini-prompt-pack"
       }
     ]
@@ -2366,7 +2445,7 @@
     "affiliateProducts": [],
     "relatedLinks": [
       {
-        "label": "Happy New Year 2027 Gemini Prompt Pack (6 Free Prompts)",
+        "label": "Happy New Year 2027 Gemini Prompt Pack (11 Free Prompts)",
         "href": "/new-year-2027-gemini-prompt-pack"
       },
       {
@@ -3067,7 +3146,7 @@
     ],
     "relatedLinks": [
       {
-        "label": "Happy New Year 2027 Gemini Prompt Pack (6 Free Prompts)",
+        "label": "Happy New Year 2027 Gemini Prompt Pack (11 Free Prompts)",
         "href": "/new-year-2027-gemini-prompt-pack"
       },
       {
@@ -5361,7 +5440,7 @@
     ],
     "relatedLinks": [
       {
-        "label": "Happy New Year 2027 Gemini Prompt Pack (6 Free Prompts)",
+        "label": "Happy New Year 2027 Gemini Prompt Pack (11 Free Prompts)",
         "href": "/new-year-2027-gemini-prompt-pack"
       },
       {

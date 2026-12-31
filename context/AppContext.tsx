@@ -4,6 +4,7 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode, useRef, useCallback, useMemo } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { triggerConfetti } from '@/lib/confetti';
+import { playCopySound } from '@/lib/copy-sound';
 import { PromptPost, PromptPackPricing, Category, SiteSettings, AdminUser, UserAccount, AIHistoryItem, AiSearchResult, PlanTier, PromptRequestItem, QueuedPlan } from '@/types/prompt';
 import { StorageService, mergeCategoriesWithDefaults } from '@/lib/storage';
 import { UserSyncService } from '@/lib/user-sync';
@@ -3359,6 +3360,7 @@ export const AppProvider = ({
     }
     const clipboardText = formatPromptForClipboard(text, isActivePremiumUser);
     navigator.clipboard.writeText(clipboardText);
+    playCopySound();
     void triggerConfetti({
       particleCount: 40,
       spread: 60,

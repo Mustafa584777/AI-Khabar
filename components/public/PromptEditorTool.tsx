@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useApp } from '@/context/AppContext';
+import { playCopySound } from '@/lib/copy-sound';
 import {
   Wand2,
   Copy,
@@ -126,6 +127,7 @@ export const PromptEditorTool = () => {
 
   const copyToClipboard = (text: string, isEnhanced: boolean) => {
     navigator.clipboard.writeText(formatPromptForClipboard(text, isActivePremiumUser));
+    playCopySound();
     if (isEnhanced) {
       setCopiedEnhanced(true);
       setTimeout(() => setCopiedEnhanced(false), 2000);

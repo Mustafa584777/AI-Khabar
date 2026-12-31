@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { Check, Copy, ChevronDown, ArrowRight } from 'lucide-react';
+import { playCopySound } from '@/lib/copy-sound';
 
 interface AnchorSnippet {
   id: string;
@@ -121,6 +122,7 @@ export const FaceLockGuideClient: React.FC<{ faqs: GuideFaqItem[] }> = ({ faqs }
   const handleCopy = async (id: string, text: string) => {
     try {
       await navigator.clipboard.writeText(text);
+      playCopySound();
       setCopiedId(id);
       setTimeout(() => setCopiedId(null), 1800);
     } catch {}

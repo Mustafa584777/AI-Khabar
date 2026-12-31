@@ -6,6 +6,7 @@ import { PromptPost, AIHistoryItem, PlanTier } from '@/types/prompt';
 import { StorageService } from '@/lib/storage';
 import { getPromptSlug, getOptimizedImageUrl, getEmailAvatarUrl, formatPromptForClipboard } from '@/lib/utils';
 import { startRouteNavigation, pushPromptHistoryState } from '@/lib/navigation';
+import { playCopySound } from '@/lib/copy-sound';
 import {
   User,
   Bookmark,
@@ -174,6 +175,7 @@ export const UserDashboard = () => {
 
   const handleCopyFulfilledPrompt = (promptText: string, reqId: string) => {
     navigator.clipboard.writeText(formatPromptForClipboard(promptText, isPaid));
+    playCopySound();
     setCopiedRequestId(reqId);
     showToast('Prompt copied to clipboard!');
     setTimeout(() => setCopiedRequestId(null), 2500);
@@ -221,6 +223,7 @@ export const UserDashboard = () => {
   const handleCopyPrompt = (e: React.MouseEvent, text: string, id: string) => {
     e.stopPropagation();
     navigator.clipboard.writeText(formatPromptForClipboard(text, isPaid));
+    playCopySound();
     setCopiedId(id);
     showToast('Prompt copied to clipboard!');
     setTimeout(() => setCopiedId(null), 2000);

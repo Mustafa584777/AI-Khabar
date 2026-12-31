@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, CalendarDays, Check, ChevronDown, Copy } from 'lucide-react';
+import { playCopySound } from '@/lib/copy-sound';
 import type { GuideFaqItem } from './FaceLockGuideClient';
 
 type PosterFilter = 'All' | 'Boys' | 'Girls';
@@ -91,6 +92,7 @@ export const ExamMotivationPosterClient: React.FC<{ faqs: GuideFaqItem[] }> = ({
   const handleCopy = async (id: string, text: string) => {
     try {
       await navigator.clipboard.writeText(text);
+      playCopySound();
       setCopiedId(id);
       setTimeout(() => setCopiedId(null), 1800);
     } catch {
@@ -103,6 +105,7 @@ export const ExamMotivationPosterClient: React.FC<{ faqs: GuideFaqItem[] }> = ({
       textarea.select();
       try {
         document.execCommand('copy');
+        playCopySound();
         setCopiedId(id);
         setTimeout(() => setCopiedId(null), 1800);
       } catch {}
