@@ -153,22 +153,35 @@ export default async function SinglePromptDetailPage({ params }: PageProps) {
   const resolvedImageUrl = post.imageUrl ? getOptimizedImageUrl(post.imageUrl, 1200) : '';
   const resolvedVideoUrl = isVideo && post.videoUrl ? getOptimizedVideoUrl(post.videoUrl) : '';
 
+  const isPack = isPackPost(post);
+  const publicPost = sanitizePackForPublic(post);
+  const packItemsForSchema = Array.isArray(publicPost.packItems) ? publicPost.packItems : [];
+
   // Structured Data Schema for Google (JSON-LD) - Strict NO AUTHOR
-  const jsonLd = post
+  const jsonLd = isPack
     ? {
         '@context': 'https://schema.org',
-        '@type': 'CreativeWork',
+        '@type': 'CollectionPage',
         name: post.title,
         headline: post.title,
-        description: post.seoDescription || post.seo?.metaDescription || post.promptText,
+        description: post.seoDescription || post.seo?.metaDescription || post.articleContent || post.promptText,
+        url: pageUrl,
         image: resolvedImageUrl || post.imageUrl || undefined,
         datePublished: post.publishedAt || post.createdAt,
         dateModified: post.updatedAt || post.publishedAt || post.createdAt,
-        genre: post.category,
         keywords: post.tags ? post.tags.join(', ') : undefined,
-        mainEntityOfPage: {
-          '@type': 'WebPage',
-          '@id': pageUrl,
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: packItemsForSchema.length,
+          itemListOrder: 'https://schema.org/ItemListOrderAscending',
+          itemListElement: packItemsForSchema.map((item, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: item.title,
+            description: item.caption || item.imageAlt || item.title,
+            image: item.imageUrl ? getOptimizedImageUrl(item.imageUrl, 1200) : resolvedImageUrl,
+            url: `${pageUrl}#prompt-${idx + 1}`,
+          })),
         },
         publisher: {
           '@type': 'Organization',
@@ -179,10 +192,32 @@ export default async function SinglePromptDetailPage({ params }: PageProps) {
           },
         },
       }
-    : null;
-
-  const isPack = isPackPost(post);
-  const publicPost = sanitizePackForPublic(post);
+    : post
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'CreativeWork',
+          name: post.title,
+          headline: post.title,
+          description: post.seoDescription || post.seo?.metaDescription || post.promptText,
+          image: resolvedImageUrl || post.imageUrl || undefined,
+          datePublished: post.publishedAt || post.createdAt,
+          dateModified: post.updatedAt || post.publishedAt || post.createdAt,
+          genre: post.category,
+          keywords: post.tags ? post.tags.join(', ') : undefined,
+          mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': pageUrl,
+          },
+          publisher: {
+            '@type': 'Organization',
+            name: 'Trending Copy Paste Photo Prompts',
+            logo: {
+              '@type': 'ImageObject',
+              url: 'https://zeenaprompt.com/logo.png',
+            },
+          },
+        }
+      : null;
 
   const imageSchema = isPack
     ? {
@@ -192,7 +227,7 @@ export default async function SinglePromptDetailPage({ params }: PageProps) {
         description: getPromptMetaDescription(post),
         url: pageUrl,
         image: resolvedImageUrl || post.imageUrl || undefined,
-        hasPart: (post.packItems || []).map((item) => ({
+        hasPart: packItemsForSchema.map((item) => ({
           '@type': 'ImageObject',
           name: item.title,
           description: item.imageAlt || item.caption || item.title,
@@ -211,6 +246,48 @@ export default async function SinglePromptDetailPage({ params }: PageProps) {
           representativeOfPage: !resolvedVideoUrl,
         }
       : null;
+
+  const howToSchema =
+    isPack && Array.isArray(post.howToSteps) && post.howToSteps.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'HowTo',
+          name: `How to use ${post.title}`,
+          description: getPromptMetaDescription(post),
+          step: post.howToSteps.map((text, idx) => ({
+            '@type': 'HowToStep',
+            position: idx + 1,
+            text,
+          })),
+        }
+      : null;
+
+  const breadcrumbSchema = isPack
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://zeenaprompt.com/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: post.category || 'Prompt Packs',
+            item: 'https://zeenaprompt.com/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: post.title,
+            item: pageUrl,
+          },
+        ],
+      }
+    : null;
 
   const videoSchema = resolvedVideoUrl
     ? {
@@ -254,6 +331,18 @@ export default async function SinglePromptDetailPage({ params }: PageProps) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(imageSchema) }}
+        />
+      )}
+      {howToSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
+        />
+      )}
+      {breadcrumbSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
         />
       )}
       {videoSchema && (
