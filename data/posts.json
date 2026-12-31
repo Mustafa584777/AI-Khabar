@@ -1,5 +1,205 @@
 [
   {
+    "id": "prompt-1798651600001",
+    "title": "Meesho Seller Product Photography Gemini Prompt Pack (6 Free Listing Prompts)",
+    "slug": "meesho-product-photography-gemini-prompt-pack",
+    "category": "Product Photography",
+    "postType": "pack",
+    "isPremium": false,
+    "isNoIndex": false,
+    "packPricing": {
+      "accessType": "free",
+      "priceInr": 0,
+      "originalPriceInr": 0,
+      "includedInPro": true,
+      "allowPdfPrint": true
+    },
+    "imageUrl": "/images/prompts/meesho-cotton-anarkali-kurti-gemini-listing-prompt.jpg",
+    "imageAlt": "Meesho seller cotton Anarkali Kurti product photography Gemini prompt on spotless white studio ghost mannequin background for high-converting catalog listings",
+    "imageFileName": "meesho-cotton-anarkali-kurti-gemini-listing-prompt.jpg",
+    "imageWidth": 896,
+    "imageHeight": 1200,
+    "promptText": "Upload your raw smartphone photo of your exact peacock-teal floral cotton Anarkali Kurti and preserve 100% of its exact teal fabric shade, ivory-and-gold hand-block floral motifs, V-neck antique-gold lace trim, three fabric-covered potli buttons, 3/4 printed cuff sleeves, waist pleats, flare length, and stitch proportions unchanged—zero color shift or invented prints to prevent marketplace returns. Render it as a crisp invisible ghost-mannequin e-commerce catalog hero shot centered straight-on against a spotless seamless pure-white (#FFFFFF) studio sweep with soft even 5500K dual-softbox lighting from 45 degrees left and right, subtle natural fabric depth inside the pleats, zero wrinkles, zero shadows clutter, zero hangers, zero human skin, zero price tags, zero logos, and zero watermarks. Shot on 50mm lens, f/8, razor-sharp cotton weave texture edge to edge, 3:4 vertical aspect ratio.",
+    "articleContent": "Free copy-paste Meesho seller product photography Gemini prompts built specifically for 6 top-selling Indian marketplace categories: Jaipuri Cotton Anarkali Kurti, Banarasi Silk Saree, Oxidised Silver Peacock Jhumka, Bridal Punjabi Jutti, Jaipuri Sanganeri Cotton Bedsheet, and Quilted Tan PU Sling Bag. Every prompt locks your uploaded phone photo for exact color, embroidery, weave, and proportion accuracy—helping reduce Meesho customer returns while upgrading your raw table shots into crisp, ad-ready catalog listings in Google Gemini and ChatGPT Image.",
+    "tags": [
+      "Meesho",
+      "Meesho Seller Prompts",
+      "Meesho Product Photography",
+      "Indian E-commerce",
+      "Kurti Photography",
+      "Banarasi Saree Flat Lay",
+      "Oxidised Jhumka Prompt",
+      "Punjabi Jutti Photography",
+      "Jaipuri Bedsheet Prompt",
+      "Sling Bag Product Photo",
+      "Prompt Pack",
+      "Gemini",
+      "ChatGPT"
+    ],
+    "preferredAi": "Gemini",
+    "preferredGender": [],
+    "parameters": {
+      "aspectRatio": "3:4",
+      "lighting": "5500K Clean Softbox & Natural Sunlit Studio Window",
+      "camera": "50mm–100mm Macro Commercial DSLR",
+      "style": "Indian Marketplace Catalog & Editorial Flat Lay"
+    },
+    "seoTitle": "Meesho Seller Product Photography Gemini Prompt Pack (6 Free Listing Prompts)",
+    "seoDescription": "Copy-paste 6 free Meesho seller product photography Gemini prompts for cotton Kurti, Banarasi saree, oxidised jhumka, Punjabi jutti, Jaipuri bedsheet & quilted sling bag. Exact color-lock prompts to reduce returns.",
+    "updatedAt": "2026-12-30T17:29:15.056Z",
+    "packItems": [
+      {
+        "id": "meesho-cotton-anarkali-kurti-hero",
+        "title": "Cotton Anarkali Kurti — Ghost Mannequin White-BG Hero",
+        "imageUrl": "/images/prompts/meesho-cotton-anarkali-kurti-gemini-listing-prompt.jpg",
+        "imageAlt": "Meesho product photography Gemini prompt for deep peacock-teal Jaipur hand-block floral cotton Anarkali Kurti on invisible ghost mannequin against pure white studio backdrop",
+        "caption": "Marketplace-approved pure-white (#FFFFFF) ghost-mannequin front catalog shot with exact teal print lock, antique-gold V-neck gota lace, 3 potli buttons, and 3/4 bordered sleeves.",
+        "tool": "Gemini · ChatGPT",
+        "group": "all",
+        "aspectRatio": "3:4",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 1,
+        "promptText": "Upload your raw smartphone photo of your exact deep peacock-teal Jaipur hand-block floral cotton Anarkali Kurti and preserve 100% of its exact fabric color, ivory-white and antique-gold floral block-print motif rows, V-neck gold lace gota trim, vertical center placket with exactly three teal fabric-covered potli buttons, 3/4 sleeves with matching printed border cuffs, gathered box-pleated waist, flare silhouette, and hem length unchanged—zero color shift, zero altered prints, and zero invented embroidery to prevent Meesho catalog returns. Present the garment centered straight-on using an invisible ghost-mannequin 3D form against a spotless seamless pure-white (#FFFFFF) studio backdrop with no mannequin plastic, no hanger, and no human model. Light with balanced 5500K diffused dual-softbox catalog lighting from left and right at 45 degrees plus gentle top fill so natural cotton folds and pleats hold crisp depth without blown-out highlights or harsh shadows. Capture at eye level on a 50mm commercial lens at f/8, razor-sharp breathable cotton weave and lace edge texture across the entire frame, zero background props, zero text, zero price stickers, zero brand logos, zero watermarks, 3:4 vertical catalog aspect ratio."
+      },
+      {
+        "id": "meesho-banarasi-silk-saree-flat-lay",
+        "title": "Banarasi Silk Saree — Travertine Stone Pallu Flat Lay",
+        "imageUrl": "/images/prompts/meesho-banarasi-silk-saree-flat-lay-gemini-prompt.jpg",
+        "imageAlt": "Meesho Banarasi silk saree product photography Gemini prompt showing crimson-maroon zari woven pallu, floral gold butti motifs, folded unstitched blouse piece on pale travertine stone tabletop",
+        "caption": "High-trust second-slide saree listing shot displaying the full antique-gold zari pallu weave, circular gold butti body, temple border, and matching folded plain blouse piece.",
+        "tool": "Gemini · ChatGPT",
+        "group": "all",
+        "aspectRatio": "3:4",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 2,
+        "promptText": "Upload your raw phone photo of your exact royal crimson-maroon Banarasi silk saree and matching unstitched blouse piece, preserving 100% of the exact deep crimson-maroon silk hue, metallic antique-gold zari pallu weaving pattern, circular gold floral butti motif spacing, serrated temple-pattern zari border, silk sheen, and blouse fabric color unchanged—zero hue shift or fake zari designs so online buyers receive the exact saree shown. Stage an overhead 45-degree diagonal editorial flat lay resting on a pale off-white porous travertine stone tabletop. Fold and softly fan the saree vertically across the center so the richly woven antique-gold zari pallu spreads wide across the lower foreground while pleats display both the diagonal border and circular gold butti body above. Place the neatly folded plain crimson-maroon matching unstitched blouse piece vertically to the right side of the saree. Keep styling props minimal and strictly off the fabric on the left tabletop near soft natural window light: exactly three fresh white jasmine (mogra) buds and one carved antique brass bangle. Let soft morning window daylight stream diagonally from the top-left white window frame edge (5200K natural light) creating gentle realistic silk reflections and soft contact shadows across the stone grain. Shot on 50mm lens at f/5.6, crisp zari thread macro clarity, no hands, no hangers, no plastic wraps, no text, no watermarks, no price labels, 3:4 vertical aspect ratio."
+      },
+      {
+        "id": "meesho-oxidised-silver-jhumka-macro",
+        "title": "Oxidised Silver Peacock Jhumka — Sandstone Macro Shot",
+        "imageUrl": "/images/prompts/meesho-oxidised-silver-jhumka-jewellery-gemini-prompt.jpg",
+        "imageAlt": "Meesho oxidised silver peacock jhumka earrings jewellery product photography Gemini prompt on raw off-white sandstone risers with tiny white pearl drops and carved silver bangles",
+        "caption": "Scroll-stopping artificial jewellery macro close-up highlighting authentic blackened filigree relief, pearl bead drops, and sandstone contrast without harsh metal glare.",
+        "tool": "Gemini · ChatGPT",
+        "group": "all",
+        "aspectRatio": "3:4",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 3,
+        "promptText": "Upload your raw close-up phone photo of your exact antique oxidised silver peacock-motif jhumka earrings and preserve 100% of the exact peacock stud crest, oxidised silver blackened crevices, carved filigree dome bell pattern, tiny clustered white pearl bead drops along the scalloped bottom rim, jump rings, earring proportions, and authentic matte antique finish unchanged—do not turn silver bright chrome or swap pearl drops for metallic beads. Create a shallow-depth macro jewellery catalog shot arranged on two stacked raw off-white porous sandstone riser blocks resting over warm sand-beige matte linen fabric. Stand the left jhumka upright leaning cleanly against the vertical face of the upper sandstone block, and lay the right jhumka angled on its side across the lower sandstone slab so buyers clearly inspect the open hollow filigree bell underside and pearl fringe. Place a small neat stack of three carved oxidised silver bangles slightly off-center to the right edge for subtle scale and ethnic styling without touching the hero earrings. Light with soft diffused 5000K north-window side light from left-front using a white bounce card on the right to eliminate harsh specular glare while preserving deep engraved silver relief. Shot on 100mm macro lens at f/5.6, tack-sharp focus across both earrings and pearls with creamy softly blurred sand-beige linen background, zero text, zero brand tags, zero watermarks, 3:4 vertical aspect ratio."
+      },
+      {
+        "id": "meesho-bridal-punjabi-jutti-footwear",
+        "title": "Bridal Punjabi Jutti — Ceramic Plinth Pair Showcase",
+        "imageUrl": "/images/prompts/meesho-bridal-punjabi-jutti-footwear-gemini-prompt.jpg",
+        "imageAlt": "Meesho handcrafted ivory raw silk bridal Punjabi jutti footwear product photography Gemini prompt with gold dabka floral embroidery, pastel rose thread buds, and ceramic plinth on warm ivory backdrop",
+        "caption": "Elevated D2C-grade ethnic footwear catalog composition displaying outer toe embroidery on the front jutti and cushioned tan leather inner footbed on the angled rear jutti.",
+        "tool": "Gemini · ChatGPT",
+        "group": "all",
+        "aspectRatio": "3:4",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 4,
+        "promptText": "Upload your raw phone photo of your exact pair of handcrafted ivory-cream raw silk bridal Punjabi juttis and preserve 100% of the exact ivory raw silk base texture, dense antique-gold dabka and zari floral vine embroidery, delicate pastel blush-rose thread rosebuds, tiny seed pearl accents, tan-brown cushioned leather inner lining, white perimeter insole stitching, heel height, and rounded toe shape unchanged—zero invented stones, zero altered embroidery density, and zero color shift to avoid size/design mismatch returns. Photograph the pair on a clean seamless warm-ivory (#F7F4EE) studio sweep. Position the left jutti resting flat in the foreground facing right in a slight three-quarter side profile to showcase full vamp and heel embroidery clearly. Place the right jutti tilted upright at an angled top-three-quarter showcase leaning cleanly on a smooth matte pale-beige rectangular ceramic display plinth behind it so shoppers can clearly inspect both the embroidered toe front and smooth stitched tan leather inner footbed. Light with large soft diffused 5400K overhead-left studio softbox plus subtle right bounce fill creating delicate natural grounding contact shadows beneath the soles and plinth. Shot on 85mm lens at f/8, razor-sharp thread embroidery and raw silk slub texture across both shoes, zero human feet, zero clutter props, zero text, zero price tags, zero logos, zero watermarks, 3:4 vertical aspect ratio."
+      },
+      {
+        "id": "meesho-jaipuri-cotton-bedsheet-bedroom",
+        "title": "Jaipuri Cotton Bedsheet — Sunlit Indian Bedroom Hero",
+        "imageUrl": "/images/prompts/meesho-jaipuri-cotton-bedsheet-bedroom-gemini-prompt.jpg",
+        "imageAlt": "Meesho Jaipuri Sanganeri floral king-size cotton bedsheet home decor product photography Gemini prompt styled cleanly on warm teakwood slatted bed with matching flanged pillow covers and sage throw",
+        "caption": "Authentic minimalist Indian home-decor listing photo displaying crisp bedsheet print repeat, 2 matching flanged pillow covers, and natural daylight drape accuracy.",
+        "tool": "Gemini · ChatGPT",
+        "group": "all",
+        "aspectRatio": "3:4",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 5,
+        "promptText": "Upload your raw smartphone photo of your exact Jaipuri Sanganeri floral printed cotton double/king-size bedsheet and matching pillow covers, preserving 100% of the exact crisp off-white cotton base, sage-green leafy vine repeat, small terracotta-rust lotus blossoms, delicate pale blue-teal outline motifs, border trim, fabric opacity, and print scale unchanged—zero extra colors or enlarged fake flowers so buyers get accurate room-scale expectations. Style the sheet tautly and smoothly over a minimalist solid warm teakwood slatted double bed photographed straight-on from the foot of the bed at slight elevated eye level. Arrange exactly two matching flanged rectangular pillow covers side-by-side upright against the teakwood slatted headboard showing crisp printed borders. Casually drape one neatly folded lightweight solid sage-green cotton throw across the lower-right corner of the bed edge for natural warmth without obscuring the main bedsheet pattern. Set the room in an airy contemporary Indian bedroom featuring a smooth warm off-white plaster wall behind the headboard, a pale speckled terrazzo floor visible below the bed frame, a small terracotta pot with a fresh green money plant on a wooden bedside nightstand to the far left, and floor-length sheer cream-beige curtains framing a bright sunlit window on the right. Soft diffused natural 5200K morning daylight streams from the right window illuminating crisp matte cotton creases evenly with zero harsh shadows. Shot on 35mm architectural lens at f/8, clean vertical lines, zero text, zero brand labels, zero logos, zero watermarks, 3:4 vertical aspect ratio."
+      },
+      {
+        "id": "meesho-tan-quilted-sling-bag-plinth",
+        "title": "Tan Quilted PU Sling Bag — Concrete Plinth Studio Shot",
+        "imageUrl": "/images/prompts/meesho-tan-quilted-sling-bag-gemini-prompt.jpg",
+        "imageAlt": "Meesho women warm cognac-tan diamond-quilted PU leather crossbody sling bag product photography Gemini prompt with brushed gold turn-lock clasp and coiled chain strap on beige concrete plinth",
+        "caption": "Boutique-level Western accessories hero photo capturing crisp diamond PU stitching, true cognac-tan undertone, brushed antique-gold turn-lock hardware, and coiled chain strap.",
+        "tool": "Gemini · ChatGPT",
+        "group": "all",
+        "aspectRatio": "3:4",
+        "isFreePreview": true,
+        "isLocked": false,
+        "order": 6,
+        "promptText": "Upload your raw smartphone photo of your exact warm cognac-tan faux-leather (PU) diamond-quilted crossbody sling bag and preserve 100% of the exact warm cognac-tan leatherette shade, crisp diamond-quilted double-stitched panel spacing, rounded flap shape with stitched clasp tab, brushed antique-gold rectangular turn-lock clasp, interwoven gold link-chain and tan PU shoulder strap proportions, and compact vertical boxy structure unchanged—zero color cast shift and zero altered hardware design to prevent marketplace returns. Stand the structured sling bag upright at a confident three-quarter front angle on top of a crisp sharp-edged matte warm-beige concrete plinth against a smooth neutral cream-taupe studio wall. Drape the interwoven gold link-chain and tan PU strap cleanly down the left edge of the bag and coil it neatly flat onto the concrete plinth surface beside the bag, curving back to a smooth tan PU shoulder strap pad resting softly left. Keep styling ultra-minimal with only one softly out-of-focus pale dried pampas grass stem subtly visible at the far right edge against the wall. Light with soft diffused directional 5300K side window daylight from the upper-left with gentle fill so leatherette grain, fine topstitching, brushed gold hardware reflections, and soft right-falling contact shadows read true to life. Shot on 85mm commercial lens at f/7.1, razor-sharp front-to-side focus across the quilting and turn-lock, zero text, zero fake luxury logos, zero price tags, zero watermarks, 3:4 vertical aspect ratio."
+      }
+    ],
+    "howToSteps": [
+      "Click a clean, straight-on smartphone photo of your actual product next to a bright daylight window on a plain bedsheet or wall—avoid yellow room bulbs or flash glare.",
+      "Copy the matching category prompt from this pack (Kurti, Banarasi Saree, Oxidised Jhumka, Punjabi Jutti, Bedsheet, or Sling Bag).",
+      "Open Google Gemini (gemini.google.com) or ChatGPT Image, upload your raw product photo, and paste the full prompt verbatim without deleting the color-lock opening line.",
+      "Download the generated 3:4 image and compare it side-by-side against your real physical product before uploading to the Meesho Supplier Panel to ensure 100% color and pattern honesty.",
+      "Use the pure-white hero shot (like the Kurti ghost mannequin) as your first thumbnail slot and lifestyle/flat-lay shots (like the Saree travertine or Bedsheet bedroom) as gallery slides 2–3 to lift CTR and reduce returns."
+    ],
+    "expertTips": [
+      "Always inspect the final AI image against your physical stock for exact hue, button count, border width, and print spacing—false AI perfection increases Meesho \"Product Mismatch\" returns.",
+      "For Meesho apparel first thumbnails, pure white (#FFFFFF) backgrounds with crisp ghost-mannequin fit consistently pass catalog checks and stand out clearly on mobile grids.",
+      "Never ask AI to add fake brand logos, \"100% Pure Silk\" badges, discount stickers, or MRP text onto product images—clean watermark-free visuals pass moderation faster and build buyer trust.",
+      "Upload 2 angles if you have them (front + back or close-up weave) in Gemini so intricate zari borders, jhumka filigree, and jutti embroidery remain razor-accurate."
+    ],
+    "faqs": [
+      {
+        "question": "Are these Gemini product photography prompts allowed on Meesho Seller Panel?",
+        "answer": "Yes—as long as the generated image accurately represents your real product’s exact color, print, stitching, material, and size. Every prompt in this pack opens with a strict reference-photo product-lock instruction to keep your listing truthful and minimize returns."
+      },
+      {
+        "question": "Can I reuse these Meesho prompts for Amazon India, Flipkart, or Myntra listings?",
+        "answer": "Yes. All 6 prompts generate spotless 3:4 vertical catalog visuals without watermarks, stickers, or fake branding—ideal for Meesho, Flipkart, Amazon India main/secondary slots, Instagram Shop carousels, and WhatsApp Business catalogs."
+      },
+      {
+        "question": "Why does my AI product photo sometimes change the Kurti or Saree color?",
+        "answer": "Yellow indoor tube lights confuse AI white balance. Take your raw phone photo near natural morning window daylight with flash turned OFF, and keep our opening phrase \"preserve 100% of its exact fabric color... zero color shift\" intact when pasting into Gemini."
+      },
+      {
+        "question": "Do I need a paid studio, DSLR, or mannequin to use this pack?",
+        "answer": "No. These prompts replace expensive ₹500–₹1,500 per-SKU studio shoots for small Indian resellers and D2C sellers—just use your smartphone photo plus free Google Gemini image generation."
+      },
+      {
+        "question": "Which prompt should I pick for artificial jewellery vs ethnic footwear?",
+        "answer": "Use Prompt #3 (Sandstone Macro Shot) for oxidised jhumkas, chandbalis, necklaces, and bangles so intricate filigree shows clearly without metallic glare. Use Prompt #4 (Ceramic Plinth Pair) for Punjabi juttis, mojaris, kolhapuris, and bridal heels."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "AI Product Photography Prompts Hub",
+        "href": "/ai-product-photography-prompts"
+      },
+      {
+        "label": "E-commerce 4-in-1 Product Pack (Watch, Shoes, Tech & Coffee)",
+        "href": "/ecommerce-product-photography-prompts-pack"
+      },
+      {
+        "label": "Clothing Flat-Lay Product Photography Prompt",
+        "href": "/clothing-ecommerce-flat-lay-product-photography-prompt"
+      },
+      {
+        "label": "Jewellery Product Photography Prompt",
+        "href": "/jewellery-product-photography-prompt"
+      },
+      {
+        "label": "Skincare & Serum Product Photography Prompt",
+        "href": "/skincare-serum-product-photography-prompt"
+      },
+      {
+        "label": "Perfume Bottle Product Photography Prompt",
+        "href": "/perfume-bottle-product-photography-prompt"
+      },
+      {
+        "label": "Customize Prompts in Prompt Editor",
+        "href": "/prompt-editor"
+      }
+    ]
+  },
+  {
     "id": "prompt-1798539200001",
     "title": "Propose Day 2027 Gemini Prompt Copy & Paste Pack (6 Free Prompts)",
     "slug": "propose-day-2027-gemini-prompt-copy-paste-pack",
@@ -1357,6 +1557,10 @@
     ],
     "relatedLinks": [
       {
+        "label": "Meesho Seller Product Photography Gemini Prompt Pack (6 Free)",
+        "href": "/meesho-product-photography-gemini-prompt-pack"
+      },
+      {
         "label": "AI Product Photography Prompts Hub",
         "href": "/ai-product-photography-prompts"
       },
@@ -1680,6 +1884,10 @@
     ],
     "relatedLinks": [
       {
+        "label": "Meesho Seller Product Photography Gemini Prompt Pack (6 Free)",
+        "href": "/meesho-product-photography-gemini-prompt-pack"
+      },
+      {
         "label": "E-commerce 4-in-1 Product Pack (Watch, Shoes, Tech & Coffee)",
         "href": "/ecommerce-product-photography-prompts-pack"
       },
@@ -1752,6 +1960,10 @@
     ],
     "relatedLinks": [
       {
+        "label": "Meesho Seller Product Photography Gemini Prompt Pack (6 Free)",
+        "href": "/meesho-product-photography-gemini-prompt-pack"
+      },
+      {
         "label": "E-commerce 4-in-1 Product Pack (Watch, Shoes, Tech & Coffee)",
         "href": "/ecommerce-product-photography-prompts-pack"
       },
@@ -1823,6 +2035,10 @@
       }
     ],
     "relatedLinks": [
+      {
+        "label": "Meesho Seller Product Photography Gemini Prompt Pack (6 Free)",
+        "href": "/meesho-product-photography-gemini-prompt-pack"
+      },
       {
         "label": "E-commerce 4-in-1 Product Pack (Watch, Shoes, Tech & Coffee)",
         "href": "/ecommerce-product-photography-prompts-pack"
@@ -1899,6 +2115,10 @@
       }
     ],
     "relatedLinks": [
+      {
+        "label": "Meesho Seller Product Photography Gemini Prompt Pack (6 Free)",
+        "href": "/meesho-product-photography-gemini-prompt-pack"
+      },
       {
         "label": "E-commerce 4-in-1 Product Pack (Watch, Shoes, Tech & Coffee)",
         "href": "/ecommerce-product-photography-prompts-pack"
