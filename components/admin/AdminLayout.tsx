@@ -12,10 +12,11 @@ import { UsersManager } from './UsersManager';
 import { PushNotificationsManager } from './PushNotificationsManager';
 import { SeoAnalyticsManager } from './SeoAnalyticsManager';
 import { PromptPacksManager } from './PromptPacksManager';
+import { isPackPost } from '@/lib/pack-security';
 import { X } from 'lucide-react';
 
 export const AdminLayout = () => {
-  const { adminSubView, editingPostId, isAuthenticated, setShowLoginModal, settings } = useApp();
+  const { adminSubView, editingPostId, posts, isAuthenticated, setShowLoginModal, settings } = useApp();
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
   if (!isAuthenticated) {
@@ -44,13 +45,23 @@ export const AdminLayout = () => {
       case 'video-posts':
         return <PostsManager key="video" mediaType="video" />;
       case 'new-post':
-      case 'edit-post':
+      case 'edit-post': {
+        const target = editingPostId ? posts.find((p) => p.id === editingPostId) : undefined;
+        if (target && isPackPost(target)) {
+          return <PromptPacksManager key={`pack-${target.id}`} initialPackId={target.id} />;
+        }
         return <PostEditor key={`image-${editingPostId || 'new-post'}`} mediaType="image" />;
+      }
       case 'new-video-post':
-      case 'edit-video-post':
+      case 'edit-video-post': {
+        const target = editingPostId ? posts.find((p) => p.id === editingPostId) : undefined;
+        if (target && isPackPost(target)) {
+          return <PromptPacksManager key={`pack-${target.id}`} initialPackId={target.id} />;
+        }
         return <PostEditor key={`video-${editingPostId || 'new-video-post'}`} mediaType="video" />;
+      }
       case 'packs':
-        return <PromptPacksManager />;
+        return <PromptPacksManager key={editingPostId ? `pack-${editingPostId}` : 'packs-list'} initialPackId={editingPostId} />;
       case 'categories':
         return <CategoriesManager key={settings.popularTags?.join(',') || 'categories'} />;
       case 'notifications':

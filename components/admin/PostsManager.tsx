@@ -23,6 +23,7 @@ import { dedupeAndAssignUniqueSlugs, getPromptSlug, getImageFallbackCandidates, 
 import { compactPostsForJson } from '@/lib/post-normalizer';
 import { StorageService } from '@/lib/storage';
 import { isVideoPrompt } from '@/lib/post-visibility';
+import { isPackPost } from '@/lib/pack-security';
 
 const AdminPostThumb = ({ src, alt, slug }: { src: string; alt: string; slug: string }) => {
   const [fallbackIdx, setFallbackIdx] = useState<number>(-1);
@@ -131,6 +132,11 @@ export const PostsManager = ({ mediaType = 'image' }: { mediaType?: 'image' | 'v
       } catch {}
     }
     setEditingPostId(postId);
+    const targetPost = posts.find((p) => p.id === postId);
+    if (targetPost && isPackPost(targetPost)) {
+      setAdminSubView('packs');
+      return;
+    }
     setAdminSubView(isVideoSection ? 'edit-video-post' : 'edit-post');
   };
 

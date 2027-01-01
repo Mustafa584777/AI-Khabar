@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '@/context/AppContext';
 import { PromptFaqItem, PromptPackItem, PromptPost } from '@/types/prompt';
 import { isPackItemPremium, isPackPost } from '@/lib/pack-security';
@@ -11,6 +11,8 @@ import {
   Trash2,
   ArrowUp,
   ArrowDown,
+  ChevronLeft,
+  ChevronRight,
   Save,
   Upload,
   Search,
@@ -109,8 +111,8 @@ function reorderList<T>(list: T[], fromIdx: number, toIdx: number): T[] {
   return next;
 }
 
-export const PromptPacksManager = () => {
-  const { posts, setPosts, savePost, deletePost, categories, showToast, markGitHubPushSynced } = useApp();
+export const PromptPacksManager = ({ initialPackId }: { initialPackId?: string | null } = {}) => {
+  const { posts, setPosts, savePost, deletePost, categories, showToast, markGitHubPushSynced, setEditingPostId } = useApp();
   const [searchQuery, setSearchQuery] = useState('');
   const [editingPack, setEditingPack] = useState<PromptPost | null>(null);
   const [tagsInput, setTagsInput] = useState('');
@@ -180,6 +182,16 @@ export const PromptPacksManager = () => {
     }
     setCollapsedIds(initialCollapsed);
   };
+
+  useEffect(() => {
+    if (!initialPackId) return;
+    if (editingPack?.id === initialPackId) return;
+    const found = posts.find((p) => p.id === initialPackId && isPackPost(p));
+    if (found) {
+      startEdit(found);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialPackId, posts.length]);
 
   const updateItem = (itemId: string, patch: Partial<PromptPackItem>) => {
     setEditingPack((prev) => {
@@ -479,7 +491,10 @@ export const PromptPacksManager = () => {
         <div className="flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20 bg-neutral-50/90 dark:bg-neutral-950/90 backdrop-blur-md py-2 -mx-2 px-2 rounded-xl">
           <button
             type="button"
-            onClick={() => setEditingPack(null)}
+            onClick={() => {
+              setEditingPack(null);
+              setEditingPostId(null);
+            }}
             className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -890,22 +905,53 @@ export const PromptPacksManager = () => {
                   )}
 
                   {isCover && (
-                    <span className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded-md bg-[#E60023] text-white text-[9px] font-bold">
+                    <span className="absolute top-7 left-1 px-1.5 py-0.5 rounded-md bg-[#E60023] text-white text-[9px] font-bold shadow">
                       Cover
                     </span>
                   )}
 
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      removeItem(item.id);
-                    }}
-                    title="Remove card"
-                    className="absolute bottom-1 right-1 p-1 rounded-md bg-black/70 hover:bg-red-600 text-white opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
-                  >
-                    <Trash2 className="w-2.5 h-2.5" />
-                  </button>
+                  <div className="absolute bottom-1 inset-x-1 flex items-center justify-between gap-1">
+                    <div className="flex items-center gap-0.5 bg-black/75 rounded-md p-0.5">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          moveItem(idx, -1);
+                        }}
+                        disabled={idx === 0}
+                        title="Move earlier"
+                        aria-label="Move earlier"
+                        className="p-0.5 text-white disabled:opacity-30 cursor-pointer"
+                      >
+                        <ChevronLeft className="w-3 h-3" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          moveItem(idx, 1);
+                        }}
+                        disabled={idx === items.length - 1}
+                        title="Move later"
+                        aria-label="Move later"
+                        className="p-0.5 text-white disabled:opacity-30 cursor-pointer"
+                      >
+                        <ChevronRight className="w-3 h-3" />
+                      </button>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        removeItem(item.id);
+                      }}
+                      title="Remove card"
+                      aria-label="Remove card"
+                      className="p-1 rounded-md bg-black/75 hover:bg-red-600 text-white cursor-pointer"
+                    >
+                      <Trash2 className="w-2.5 h-2.5" />
+                    </button>
+                  </div>
                 </div>
               );
             })}

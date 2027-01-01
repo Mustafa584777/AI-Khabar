@@ -139,6 +139,7 @@ export const AdminSidebar = () => {
                 if (item.action) {
                   item.action();
                 } else {
+                  if (item.id === 'packs') setEditingPostId(null);
                   setAdminSubView(item.id as any);
                 }
               }}
