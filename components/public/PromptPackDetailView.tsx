@@ -10,6 +10,7 @@ import { getOptimizedImageUrl, getPromptSlug, formatPromptForClipboard } from '@
 import { startRazorpayCheckout } from '@/lib/razorpay';
 import { playCopySound } from '@/lib/copy-sound';
 import { startRouteNavigation } from '@/lib/navigation';
+import { isPackItemPremium } from '@/lib/pack-security';
 import {
   Copy,
   Check,
@@ -79,8 +80,14 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
     [post.packItems]
   );
 
+  const hasPerItemPremium = useMemo(
+    () => initialItems.some((item) => Boolean(item.isPremium)),
+    [initialItems]
+  );
+  const hasAnyLocked = isPaid || hasPerItemPremium;
+
   const [resolvedItems, setResolvedItems] = useState<PromptPackItem[]>(initialItems);
-  const [serverUnlocked, setServerUnlocked] = useState<boolean>(!isPaid);
+  const [serverUnlocked, setServerUnlocked] = useState<boolean>(!hasAnyLocked);
   const [isLoadingUnlock, setIsLoadingUnlock] = useState<boolean>(false);
   const [isCheckingOut, setIsCheckingOut] = useState<boolean>(false);
   const [activeFilter, setActiveFilter] = useState<PackFilterKey>('all');
@@ -103,19 +110,29 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
     [packSlug, initialItems]
   );
 
-  const clientEntitled = isPackUnlocked(post.id, pricing, packSlug);
-  const isUnlocked = !isPaid || serverUnlocked || clientEntitled;
+  const clientEntitled = isPaid
+    ? isPackUnlocked(post.id, pricing, packSlug)
+    : isActivePremiumUser || isPackUnlocked(post.id, pricing, packSlug);
+  const isUnlocked = !hasAnyLocked || serverUnlocked || clientEntitled;
+
+  const checkItemLocked = useCallback(
+    (item: PromptPackItem) => {
+      if (isUnlocked) return false;
+      return isPackItemPremium(item, post);
+    },
+    [isUnlocked, post]
+  );
 
   // Reset when switching between packs inside modal
   useEffect(() => {
     setResolvedItems(initialItems);
     setActiveFilter('all');
     setActiveItemId(null);
-    setServerUnlocked(!isPaid);
-  }, [post.id, isPaid, initialItems]);
+    setServerUnlocked(!hasAnyLocked);
+  }, [post.id, hasAnyLocked, initialItems]);
 
   const fetchUnlockedItems = useCallback(async () => {
-    if (!isPaid) return;
+    if (!hasAnyLocked) return;
     setIsLoadingUnlock(true);
     try {
       const params = new URLSearchParams();
@@ -123,15 +140,23 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
       if (userAccount?.isLoggedIn && userAccount.id) params.set('userId', userAccount.id);
 
       const res = await fetch(
-        `/api/packs/${encodeURIComponent(post.id)}/unlock?${params.toString()}`,
-        { cache: 'no-store' }
+        `/api/packs/${encodeURIComponent(post.id)}/unlock`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: userAccount?.isLoggedIn ? userAccount.email : undefined,
+            userId: userAccount?.isLoggedIn ? userAccount.id : undefined,
+          }),
+          cache: 'no-store',
+        }
       );
       if (!res.ok) return;
       const data = await res.json();
       if (data?.unlocked && Array.isArray(data.packItems)) {
         const merged = initialItems.map((orig) => {
           const found = data.packItems.find((item: PromptPackItem) => item.id === orig.id);
-          return found ? { ...orig, promptText: found.promptText || orig.promptText } : orig;
+          return found ? { ...orig, promptText: found.promptText || orig.promptText, isLocked: false } : orig;
         });
         setResolvedItems(merged);
         setServerUnlocked(true);
@@ -141,15 +166,17 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
     } finally {
       setIsLoadingUnlock(false);
     }
-  }, [isPaid, initialItems, post.id, userAccount?.isLoggedIn, userAccount?.email, userAccount?.id]);
+  }, [hasAnyLocked, initialItems, post.id, userAccount?.isLoggedIn, userAccount?.email, userAccount?.id]);
 
   useEffect(() => {
-    if (!isPaid || !userAccount?.isLoggedIn) return;
-    const hasMissingLockedText = initialItems.some((item) => !item.isFreePreview && !item.promptText);
+    if (!hasAnyLocked || !userAccount?.isLoggedIn) return;
+    const hasMissingLockedText = initialItems.some(
+      (item) => isPackItemPremium(item, post) && !item.promptText
+    );
     if (clientEntitled && hasMissingLockedText) {
       void fetchUnlockedItems();
     }
-  }, [isPaid, clientEntitled, userAccount?.isLoggedIn, initialItems, fetchUnlockedItems]);
+  }, [hasAnyLocked, clientEntitled, userAccount?.isLoggedIn, initialItems, post, fetchUnlockedItems]);
 
   const scrollToTop = useCallback(() => {
     if (typeof window === 'undefined') return;
@@ -386,12 +413,12 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
   );
 
   const freeCount = useMemo(
-    () => resolvedItems.filter((i) => Boolean(i.isFreePreview)).length,
-    [resolvedItems]
+    () => resolvedItems.filter((i) => !isPackItemPremium(i, post)).length,
+    [resolvedItems, post]
   );
   const lockedCount = useMemo(
-    () => resolvedItems.filter((i) => !i.isFreePreview).length,
-    [resolvedItems]
+    () => resolvedItems.filter((i) => isPackItemPremium(i, post)).length,
+    [resolvedItems, post]
   );
 
   const toolsList = useMemo(() => {
@@ -413,8 +440,8 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
     const tabs: Array<{ key: PackFilterKey; label: string; count: number }> = [
       { key: 'all', label: isDrawingPack ? 'All Sheets' : 'All Prompts', count: resolvedItems.length },
     ];
-    if (isPaid && !isUnlocked && freeCount > 0 && freeCount < resolvedItems.length) {
-      tabs.push({ key: 'free', label: 'Free Preview', count: freeCount });
+    if (hasAnyLocked && !isUnlocked && freeCount > 0 && freeCount < resolvedItems.length) {
+      tabs.push({ key: 'free', label: isPaid ? 'Free Preview' : 'Free', count: freeCount });
     }
     const groupDefs: Array<{ key: PackFilterKey; label: string }> = [
       { key: 'boys', label: 'Boys' },
@@ -431,18 +458,18 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
       if (count > 0) tabs.push({ key: def.key, label: def.label, count });
     }
     return tabs;
-  }, [resolvedItems, isPaid, isUnlocked, freeCount, isDrawingPack]);
+  }, [resolvedItems, hasAnyLocked, isPaid, isUnlocked, freeCount, isDrawingPack]);
 
   const visibleItems = useMemo(() => {
     switch (activeFilter) {
       case 'free':
-        return resolvedItems.filter((i) => Boolean(i.isFreePreview));
+        return resolvedItems.filter((i) => !isPackItemPremium(i, post));
       case 'all':
         return resolvedItems;
       default:
         return resolvedItems.filter((i) => i.group === activeFilter);
     }
-  }, [activeFilter, resolvedItems]);
+  }, [activeFilter, resolvedItems, post]);
 
   const activeItemIndex = useMemo(() => {
     if (!activeItemId) return -1;
@@ -533,7 +560,7 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
 
             {/* TRUE Single Prompt Card Layout (mirrors PromptDetailModal single card) */}
             {(() => {
-              const itemIsLocked = isPaid && !isUnlocked && !activeItem.isFreePreview;
+              const itemIsLocked = checkItemLocked(activeItem);
               const hasPrompt = Boolean(activeItem.promptText && activeItem.promptText.trim());
               const showPromptText = !itemIsLocked && hasPrompt;
               const isCopied = copiedId === activeItem.id;
@@ -578,7 +605,7 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
                         <span aria-hidden="true">·</span>
                         <span>
                           {itemIsLocked
-                            ? 'Locked'
+                            ? 'Premium'
                             : isPaid && activeItem.isFreePreview
                               ? 'Free Preview'
                               : 'Free'}
@@ -743,13 +770,23 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
                             </div>
                             <button
                               type="button"
-                              onClick={handleUnlockCheckout}
+                              onClick={() => {
+                                if (isPaid) {
+                                  void handleUnlockCheckout();
+                                } else if (!userAccount?.isLoggedIn) {
+                                  openAuthModal('signin');
+                                } else {
+                                  setIsProCheckoutModalOpen(true);
+                                }
+                              }}
                               disabled={isCheckingOut}
                               className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#E60023] hover:bg-[#ad081b] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
                             >
-                              <Lock className="w-4 h-4" />
+                              {isPaid ? <Lock className="w-4 h-4" /> : <Crown className="w-4 h-4" />}
                               <span>
-                                Unlock Full Pack ({lockedCount} locked) — ₹{priceInr}
+                                {isPaid
+                                  ? `Unlock Full Pack (${lockedCount} locked) — ₹${priceInr}`
+                                  : `Unlock Premium Prompt with Pro`}
                               </span>
                             </button>
                           </div>
@@ -795,7 +832,13 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
                   <span>{resolvedItems.length} Prompts</span>
                   <span aria-hidden="true">·</span>
                   <span>
-                    {isPaid ? (isUnlocked ? 'All Unlocked' : `${freeCount} Free Preview`) : 'All Free'}
+                    {hasAnyLocked
+                      ? isUnlocked
+                        ? 'All Unlocked'
+                        : isPaid
+                          ? `${freeCount} Free Preview`
+                          : `${freeCount} Free · ${lockedCount} Premium`
+                      : 'All Free'}
                   </span>
                   <span aria-hidden="true">·</span>
                   <span>{toolsList}</span>
@@ -872,6 +915,22 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
                   </>
                 ) : (
                   <>
+                    {!isPaid && hasPerItemPremium && !isUnlocked && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (!userAccount?.isLoggedIn) {
+                            openAuthModal('signin');
+                          } else {
+                            setIsProCheckoutModalOpen(true);
+                          }
+                        }}
+                        className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-amber-500 hover:bg-amber-600 text-white font-semibold text-xs sm:text-sm shadow-sm transition-colors cursor-pointer"
+                      >
+                        <Crown className="w-4 h-4" />
+                        <span>Unlock {lockedCount} Premium</span>
+                      </button>
+                    )}
                     {allowPdfPrint && (
                       <button
                         type="button"
@@ -943,7 +1002,7 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
           aria-label="Prompt pack cards"
         >
           {visibleItems.map((item, idx) => {
-            const itemIsLocked = isPaid && !isUnlocked && !item.isFreePreview;
+            const itemIsLocked = checkItemLocked(item);
             const hasPrompt = Boolean(item.promptText && item.promptText.trim());
             const isCopied = copiedId === item.id;
             const isSelected = activeItem?.id === item.id;
@@ -1021,9 +1080,18 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
                   {/* Locked bottom pill */}
                   {itemIsLocked && (
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-2.5 flex items-center justify-between">
-                      <span className="text-[10px] font-semibold text-white">Locked</span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E60023] text-white">
-                        ₹{priceInr}
+                      <span className="text-[10px] font-semibold text-white">
+                        {isPaid ? 'Locked' : 'Premium'}
+                      </span>
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E60023] text-white inline-flex items-center gap-1">
+                        {isPaid ? (
+                          `₹${priceInr}`
+                        ) : (
+                          <>
+                            <Crown className="w-2.5 h-2.5" />
+                            <span>Pro</span>
+                          </>
+                        )}
                       </span>
                     </div>
                   )}
@@ -1091,7 +1159,7 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
                   <p>{post.articleContent?.trim() || post.seoDescription?.trim()}</p>
                   <div className="space-y-3 pt-1">
                     {resolvedItems.map((item, idx) => {
-                      const itemIsLocked = isPaid && !isUnlocked && !item.isFreePreview;
+                      const itemIsLocked = checkItemLocked(item);
                       return (
                         <div
                           key={`seo-item-${item.id || idx}`}
@@ -1229,7 +1297,7 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
                 )}
 
                 {printItems.map((item, idx) => {
-                  const itemIsLocked = isPaid && !isUnlocked && !item.isFreePreview;
+                  const itemIsLocked = checkItemLocked(item);
                   return (
                     <div
                       key={`print-a4-${item.id || idx}`}
@@ -1275,7 +1343,7 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
 
                 <div className="space-y-3">
                   {printItems.map((item, idx) => {
-                    const itemIsLocked = isPaid && !isUnlocked && !item.isFreePreview;
+                    const itemIsLocked = checkItemLocked(item);
                     return (
                       <div
                         key={`print-${item.id || idx}`}

@@ -93,6 +93,7 @@ export interface PromptPackItem {
   aspectRatio?: string;
   promptText: string;
   isFreePreview?: boolean;
+  isPremium?: boolean;
   isLocked?: boolean;
   order?: number;
 }

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { ServerStorage } from '@/lib/server-storage';
 import {
   isPackPost,
-  isPaidPack,
+  hasLockedPackItems,
   isUserEntitledToPack,
   sanitizePackForPublic,
 } from '@/lib/pack-security';
@@ -39,8 +39,8 @@ export async function POST(
       );
     }
 
-    // Free packs are always accessible
-    if (!isPaidPack(pack)) {
+    // Fully free packs (no paid pricing and no per-item premium flags) are always accessible
+    if (!hasLockedPackItems(pack)) {
       const fullItems = (pack.packItems || []).map((item) => ({
         ...item,
         isLocked: false,

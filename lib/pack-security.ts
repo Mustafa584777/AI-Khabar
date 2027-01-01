@@ -10,18 +10,30 @@ export function isPaidPack(post?: Partial<PromptPost> | null): boolean {
   return post?.packPricing?.accessType === 'paid';
 }
 
+export function isPackItemPremium(item: Partial<PromptPackItem>, post?: Partial<PromptPost> | null): boolean {
+  if (item?.isPremium === true) return true;
+  if (isPaidPack(post) && !item?.isFreePreview) return true;
+  return false;
+}
+
+export function hasLockedPackItems(post?: Partial<PromptPost> | null): boolean {
+  if (!isPackPost(post)) return false;
+  if (isPaidPack(post)) return true;
+  return Array.isArray(post?.packItems) && post.packItems.some((item) => Boolean(item?.isPremium));
+}
+
 /**
- * Strips promptText from locked paid pack items so unauthenticated SSR HTML
- * and public catalog API payloads never expose paid prompt copy.
+ * Strips promptText from locked paid or per-item Premium pack items so unauthenticated
+ * SSR HTML and public catalog API payloads never expose gated prompt copy.
  */
 export function sanitizePackForPublic(post: PromptPost): PromptPost {
-  if (!isPaidPack(post) || !Array.isArray(post.packItems)) {
+  if (!hasLockedPackItems(post) || !Array.isArray(post.packItems)) {
     return post;
   }
 
   const sanitizedItems: PromptPackItem[] = post.packItems.map((item) => {
-    const isFree = Boolean(item.isFreePreview);
-    if (isFree) {
+    const locked = isPackItemPremium(item, post);
+    if (!locked) {
       return {
         ...item,
         isLocked: false,
@@ -42,7 +54,7 @@ export function sanitizePackForPublic(post: PromptPost): PromptPost {
 
 export function sanitizePostsForPublic(posts: PromptPost[]): PromptPost[] {
   if (!Array.isArray(posts)) return [];
-  return posts.map((post) => (isPaidPack(post) ? sanitizePackForPublic(post) : post));
+  return posts.map((post) => (hasLockedPackItems(post) ? sanitizePackForPublic(post) : post));
 }
 
 export interface ServerUserEntitlementInput {
@@ -51,9 +63,9 @@ export interface ServerUserEntitlementInput {
 }
 
 /**
- * Authoritative server-side entitlement check for unlocking a Prompt Pack.
+ * Authoritative server-side entitlement check for unlocking a Prompt Pack or its Premium items.
  * Grants access if:
- *  - pack is free (`accessType !== 'paid'`), OR
+ *  - pack has no paid pricing and no per-item Premium flags, OR
  *  - pack id or slug is recorded in the server profile's `unlockedPackIds`, OR
  *  - user holds an active unexpired paid subscription AND `includedInPro !== false`.
  */
@@ -62,7 +74,7 @@ export function isUserEntitledToPack(
   { profile, subscription }: ServerUserEntitlementInput
 ): boolean {
   if (!isPackPost(post)) return false;
-  if (!isPaidPack(post)) return true;
+  if (!hasLockedPackItems(post)) return true;
 
   const unlockedPacks: string[] = Array.isArray(profile?.unlockedPackIds)
     ? profile.unlockedPackIds.filter((x: unknown): x is string => typeof x === 'string')

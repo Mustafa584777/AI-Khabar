@@ -181,6 +181,7 @@ export function hydrateCompactPost(raw: any): PromptPost {
             ...(typeof item.aspectRatio === 'string' && item.aspectRatio.trim() ? { aspectRatio: item.aspectRatio.trim() } : {}),
             promptText,
             isFreePreview: Boolean(item.isFreePreview),
+            ...(item.isPremium === true ? { isPremium: true } : {}),
             isLocked: Boolean(item.isLocked),
             order: typeof item.order === 'number' && Number.isFinite(item.order) ? item.order : idx,
           };
