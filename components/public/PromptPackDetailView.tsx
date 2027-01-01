@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import { PromptPackItem, PromptPost } from '@/types/prompt';
 import { useApp } from '@/context/AppContext';
 import { getOptimizedImageUrl, getPromptSlug, formatPromptForClipboard } from '@/lib/utils';
+import { downloadMediaFile } from '@/lib/download-media';
 import { startRazorpayCheckout } from '@/lib/razorpay';
 import { playCopySound } from '@/lib/copy-sound';
 import { startRouteNavigation } from '@/lib/navigation';
@@ -94,7 +95,7 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
   const [activeItemId, setActiveItemId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [singlePrintId, setSinglePrintId] = useState<string | null>(null);
-  const [downloadingId, setDownloadingId] = useState<string | null>(null);
+  const [downloadingIds, setDownloadingIds] = useState<Record<string, boolean>>({});
   const isClient = useSyncExternalStore(
     () => () => {},
     () => true,
@@ -372,44 +373,31 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
 
   const handleDownloadImage = useCallback(
     async (imageUrl: string, itemId: string, title: string) => {
-      if (!imageUrl || downloadingId) return;
-      setDownloadingId(itemId);
-      const extMatch = imageUrl.match(/\.(png|jpg|jpeg|webp)(?:\?|$)/i);
-      const ext = extMatch ? extMatch[1].toLowerCase() : 'png';
+      if (!imageUrl || downloadingIds[itemId]) return;
+      setDownloadingIds((prev) => ({ ...prev, [itemId]: true }));
       const safeName = title
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '')
+        .replace(/^-+|-+$/g, '')
         .slice(0, 64);
-      const fileName = `${safeName || 'zeena-prompt-sheet'}.${ext}`;
       try {
-        const res = await fetch(imageUrl);
-        if (!res.ok) throw new Error('download_failed');
-        const blob = await res.blob();
-        const objectUrl = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = objectUrl;
-        link.download = fileName;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
+        await downloadMediaFile({
+          url: imageUrl,
+          filename: safeName || 'zeena-prompt-sheet',
+        });
         showToast(`Downloaded: ${title}`);
       } catch {
-        const link = document.createElement('a');
-        link.href = imageUrl;
-        link.download = fileName;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        showToast(`Opened sheet: ${title}`);
+        showToast(`Could not download sheet: ${title}`);
       } finally {
-        setDownloadingId(null);
+        setDownloadingIds((prev) => {
+          if (!prev[itemId]) return prev;
+          const next = { ...prev };
+          delete next[itemId];
+          return next;
+        });
       }
     },
-    [downloadingId, showToast]
+    [downloadingIds, showToast]
   );
 
   const freeCount = useMemo(
@@ -682,10 +670,10 @@ export const PromptPackDetailView = ({ post, onOpenLink }: PromptPackDetailViewP
                                   activeItem.title
                                 )
                               }
-                              disabled={downloadingId === activeItem.id}
+                              disabled={Boolean(downloadingIds[activeItem.id])}
                               className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#E60023] hover:bg-[#ad081b] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer disabled:opacity-60"
                             >
-                              {downloadingId === activeItem.id ? (
+                              {downloadingIds[activeItem.id] ? (
                                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
                               ) : (
                                 <Download className="w-3.5 h-3.5" />

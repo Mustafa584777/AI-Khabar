@@ -5,6 +5,7 @@ import { useApp } from '@/context/AppContext';
 import { PromptPost, AIHistoryItem, PlanTier } from '@/types/prompt';
 import { StorageService } from '@/lib/storage';
 import { getPromptSlug, getOptimizedImageUrl, getEmailAvatarUrl, formatPromptForClipboard } from '@/lib/utils';
+import { downloadMediaFile } from '@/lib/download-media';
 import { startRouteNavigation, pushPromptHistoryState } from '@/lib/navigation';
 import { playCopySound } from '@/lib/copy-sound';
 import {
@@ -229,18 +230,16 @@ export const UserDashboard = () => {
     setTimeout(() => setCopiedId(null), 2000);
   };
 
-  const handleDownloadImage = (e: React.MouseEvent, imageUrl: string, title: string) => {
+  const handleDownloadImage = async (e: React.MouseEvent, imageUrl: string, title: string) => {
     e.stopPropagation();
     try {
-      const a = document.createElement('a');
-      a.href = imageUrl;
-      a.download = `${title.toLowerCase().replace(/[^a-z0-9]/g, '-') || 'aura-generated-art'}.png`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      showToast('Image download started');
+      showToast('Downloading image...');
+      await downloadMediaFile({
+        url: imageUrl,
+        filename: title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'zeenaprompt-generated-art',
+      });
     } catch {
-      window.open(imageUrl, '_blank');
+      showToast('Could not download image. Please try again.');
     }
   };
 

@@ -53,6 +53,7 @@ import {
 } from '@/lib/navigation';
 import { PersonalizationEngine } from '@/lib/personalization';
 import { getPromptSlug, slugify, findPostBySlugOrId, getOptimizedImageUrl, getImageFallbackCandidates, getOptimizedVideoUrl, getVideoFallbackCandidates, detectPostAspectRatio, getPromptMetaDescription, formatPromptForClipboard } from '@/lib/utils';
+import { downloadMediaFile } from '@/lib/download-media';
 import { isPromptVisibleOnFrontend, isVideoPrompt } from '@/lib/post-visibility';
 import { resolvePostPreferredGenders } from '@/lib/gender-utils';
 import {
@@ -524,8 +525,11 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
   const [displayedCount, setDisplayedCount] = useState<number>(INITIAL_RECOMMENDED_COUNT);
   const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
   const [showFullImageModal, setShowFullImageModal] = useState<boolean>(false);
-  const [isDownloadingImage, setIsDownloadingImage] = useState<boolean>(false);
-  const downloadResetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [downloadingUrls, setDownloadingUrls] = useState<Record<string, boolean>>({});
+  const isUrlDownloading = useCallback(
+    (url?: string | null) => Boolean(url && downloadingUrls[url]),
+    [downloadingUrls]
+  );
   const [historyStack, setHistoryStack] = useState<PromptPost[]>(() => (selectedPost ? [selectedPost] : []));
 
   // Gather all images for this prompt strictly for this post
@@ -933,122 +937,63 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
     showToast('Loaded prompt into Create Studio!');
   };
 
-  useEffect(() => {
-    setIsDownloadingImage(false);
-    if (downloadResetTimerRef.current) {
-      clearTimeout(downloadResetTimerRef.current);
-      downloadResetTimerRef.current = null;
-    }
-  }, [selectedPost?.id, currentImageIndex]);
-
-  useEffect(() => {
-    return () => {
-      if (downloadResetTimerRef.current) {
-        clearTimeout(downloadResetTimerRef.current);
-        downloadResetTimerRef.current = null;
+  const handleDownloadImage = useCallback(
+    async (e?: React.MouseEvent, overrideUrl?: string) => {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
       }
-    };
-  }, []);
+      const isSelectedVideo = Boolean(selectedPost && isVideoPrompt(selectedPost) && selectedPost.videoUrl);
+      const isVideoDownload = Boolean(
+        isSelectedVideo && (!overrideUrl || overrideUrl === selectedPost?.videoUrl)
+      );
+      const rawUrl =
+        overrideUrl ||
+        (isVideoDownload
+          ? selectedPost?.videoUrl
+          : allImages[currentImageIndex] || selectedPost?.imageUrl);
+      if (!rawUrl) return;
 
-  const handleDownloadImage = (e?: React.MouseEvent, overrideUrl?: string) => {
-    if (e) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-    const isSelectedVideo = Boolean(selectedPost && isVideoPrompt(selectedPost) && selectedPost.videoUrl);
-    const isVideoDownload = Boolean(
-      isSelectedVideo && (!overrideUrl || overrideUrl === selectedPost?.videoUrl)
-    );
-    const rawUrl =
-      overrideUrl ||
-      (isVideoDownload
-        ? selectedPost?.videoUrl
-        : allImages[currentImageIndex] || selectedPost?.imageUrl);
-    if (!rawUrl) return;
+      // Avoid double-firing the exact same URL while it is actively downloading,
+      // but never block downloading a different photo or video.
+      if (downloadingUrls[rawUrl]) return;
 
-    const cleanSlug =
-      selectedPost?.slug ||
-      selectedPost?.title?.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) ||
-      (isVideoDownload ? 'ai-video-prompt' : 'ai-photo-prompt');
-    const fileSuffix = !isVideoDownload && allImages.length > 1 ? `-${currentImageIndex + 1}` : '';
-    const baseFilename = `${cleanSlug}${fileSuffix}`;
-    const extMatch = rawUrl.split('?')[0].match(/\.(mp4|webm|mov|m4v|ogv|jpg|jpeg|png|webp)$/i);
-    const fileExt = isVideoDownload
-      ? extMatch
-        ? extMatch[1].toLowerCase()
-        : 'mp4'
-      : extMatch
-        ? extMatch[1].toLowerCase()
-        : 'jpg';
+      const cleanSlug =
+        selectedPost?.slug ||
+        selectedPost?.title?.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) ||
+        (isVideoDownload ? 'ai-video-prompt' : 'ai-photo-prompt');
+      const fileSuffix = !isVideoDownload && allImages.length > 1 ? `-${currentImageIndex + 1}` : '';
+      const baseFilename = `${cleanSlug}${fileSuffix}`;
 
-    setIsDownloadingImage(true);
-    if (downloadResetTimerRef.current) {
-      clearTimeout(downloadResetTimerRef.current);
-    }
-    downloadResetTimerRef.current = setTimeout(() => {
-      setIsDownloadingImage(false);
-      downloadResetTimerRef.current = null;
-    }, 600);
+      setDownloadingUrls((prev) => ({ ...prev, [rawUrl]: true }));
+      try {
+        showToast(isVideoDownload ? 'Downloading video...' : 'Downloading photo...');
+        const resolvedUrl = isVideoDownload
+          ? getOptimizedVideoUrl(rawUrl) || rawUrl
+          : getOptimizedImageUrl(rawUrl, 1200) || rawUrl;
+        const fallbackUrls = isVideoDownload
+          ? getVideoFallbackCandidates(rawUrl, selectedPost?.slug)
+          : getImageFallbackCandidates(rawUrl, selectedPost?.slug);
 
-    try {
-      showToast(isVideoDownload ? 'Downloading video...' : 'Downloading photo...');
-      const resolvedUrl = isVideoDownload
-        ? getOptimizedVideoUrl(rawUrl) || rawUrl
-        : getOptimizedImageUrl(rawUrl, 1200) || rawUrl;
-
-      if (resolvedUrl.startsWith('data:') || resolvedUrl.startsWith('blob:')) {
-        let downloadHref = resolvedUrl;
-        let createdBlobUrl: string | null = null;
-
-        if (resolvedUrl.startsWith('data:')) {
-          const parts = resolvedUrl.split(',');
-          const header = parts[0] || '';
-          const mimeMatch = header.match(/data:([^;]+);base64/i);
-          const mime = mimeMatch ? mimeMatch[1] : isVideoDownload ? 'video/mp4' : 'image/jpeg';
-          const binary = atob(parts[1] || '');
-          const bytes = new Uint8Array(binary.length);
-          for (let i = 0; i < binary.length; i++) {
-            bytes[i] = binary.charCodeAt(i);
-          }
-          createdBlobUrl = window.URL.createObjectURL(new Blob([bytes], { type: mime }));
-          downloadHref = createdBlobUrl;
-        }
-
-        const link = document.createElement('a');
-        link.href = downloadHref;
-        link.download = `${baseFilename}.${fileExt}`;
-        link.rel = 'noopener';
-        link.style.display = 'none';
-        document.body.appendChild(link);
-        link.click();
-        setTimeout(() => {
-          if (link.parentNode) link.parentNode.removeChild(link);
-        }, 400);
-        if (createdBlobUrl) {
-          const urlToRevoke = createdBlobUrl;
-          setTimeout(() => {
-            window.URL.revokeObjectURL(urlToRevoke);
-          }, 30000);
-        }
-        return;
+        await downloadMediaFile({
+          url: resolvedUrl,
+          filename: baseFilename,
+          isVideo: isVideoDownload,
+          fallbackUrls,
+        });
+      } catch {
+        showToast('Could not download media. Please try again.');
+      } finally {
+        setDownloadingUrls((prev) => {
+          if (!prev[rawUrl]) return prev;
+          const next = { ...prev };
+          delete next[rawUrl];
+          return next;
+        });
       }
-
-      // Trigger synchronous user-gesture download via same-origin Content-Disposition attachment proxy
-      const proxyUrl = `/api/download-image?url=${encodeURIComponent(resolvedUrl)}&filename=${encodeURIComponent(baseFilename)}`;
-      const link = document.createElement('a');
-      link.href = proxyUrl;
-      link.download = `${baseFilename}.${fileExt}`;
-      link.rel = 'noopener';
-      link.style.display = 'none';
-      document.body.appendChild(link);
-      link.click();
-      setTimeout(() => {
-        if (link.parentNode) link.parentNode.removeChild(link);
-      }, 400);
-    } catch {
-      showToast('Could not start download. Please try again.');
-    }
-  };
+    },
+    [selectedPost, allImages, currentImageIndex, downloadingUrls, showToast]
+  );
 
   // Reset scroll and manage body scroll lock
   useEffect(() => {
@@ -1676,12 +1621,12 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
                     <button
                       type="button"
                       onClick={(e) => handleDownloadImage(e, selectedPost.videoUrl)}
-                      disabled={isDownloadingImage}
-                      className="p-2.5 rounded-full bg-black/75 hover:bg-black text-white backdrop-blur-md transition-all shadow-lg hover:scale-105 active:scale-95 flex items-center justify-center cursor-pointer border border-white/10"
+                      disabled={isUrlDownloading(selectedPost.videoUrl)}
+                      className="p-2.5 rounded-full bg-black/75 hover:bg-black text-white backdrop-blur-md transition-all shadow-lg hover:scale-105 active:scale-95 flex items-center justify-center cursor-pointer border border-white/10 disabled:opacity-70"
                       title="Download Video"
                       aria-label="Download Video"
                     >
-                      {isDownloadingImage ? (
+                      {isUrlDownloading(selectedPost.videoUrl) ? (
                         <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                       ) : (
                         <Download className="w-4 h-4" />
@@ -1855,12 +1800,12 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
                         <button
                           type="button"
                           onClick={(e) => handleDownloadImage(e, allImages[currentImageIndex])}
-                          disabled={isDownloadingImage}
-                          className="p-2.5 rounded-full bg-black/75 hover:bg-black text-white backdrop-blur-md transition-all shadow-lg hover:scale-105 active:scale-95 flex items-center justify-center cursor-pointer border border-white/10"
+                          disabled={isUrlDownloading(allImages[currentImageIndex])}
+                          className="p-2.5 rounded-full bg-black/75 hover:bg-black text-white backdrop-blur-md transition-all shadow-lg hover:scale-105 active:scale-95 flex items-center justify-center cursor-pointer border border-white/10 disabled:opacity-70"
                           title="Download Photo"
                           aria-label="Download Photo"
                         >
-                          {isDownloadingImage ? (
+                          {isUrlDownloading(allImages[currentImageIndex]) ? (
                             <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                           ) : (
                             <Download className="w-4 h-4" />
@@ -1981,12 +1926,12 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
                             <button
                               type="button"
                               onClick={(e) => handleDownloadImage(e, allImages[0] || selectedPost.imageUrl)}
-                              disabled={isDownloadingImage}
-                              className="p-2.5 rounded-full bg-black/75 hover:bg-black text-white backdrop-blur-md transition-all shadow-lg hover:scale-105 active:scale-95 flex items-center justify-center cursor-pointer border border-white/10"
+                              disabled={isUrlDownloading(allImages[0] || selectedPost.imageUrl)}
+                              className="p-2.5 rounded-full bg-black/75 hover:bg-black text-white backdrop-blur-md transition-all shadow-lg hover:scale-105 active:scale-95 flex items-center justify-center cursor-pointer border border-white/10 disabled:opacity-70"
                               title="Download Photo"
                               aria-label="Download Photo"
                             >
-                              {isDownloadingImage ? (
+                              {isUrlDownloading(allImages[0] || selectedPost.imageUrl) ? (
                                 <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                               ) : (
                                 <Download className="w-4 h-4" />
@@ -2572,11 +2517,16 @@ export const PromptDetailModal = ({ inlinePost = null, isDirectRoute = false }: 
                 e.stopPropagation();
                 handleDownloadImage(e, isSelectedVideo ? selectedPost.videoUrl : allImages[currentImageIndex]);
               }}
-              className="p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all hover:scale-105 active:scale-95 shadow-md cursor-pointer"
+              disabled={isUrlDownloading(isSelectedVideo ? selectedPost.videoUrl : allImages[currentImageIndex])}
+              className="p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all hover:scale-105 active:scale-95 shadow-md cursor-pointer disabled:opacity-70"
               title={isSelectedVideo ? 'Download Video' : 'Download Current Photo'}
               aria-label={isSelectedVideo ? 'Download Video' : 'Download Photo'}
             >
-              <Download className="w-5 h-5" />
+              {isUrlDownloading(isSelectedVideo ? selectedPost.videoUrl : allImages[currentImageIndex]) ? (
+                <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+              ) : (
+                <Download className="w-5 h-5" />
+              )}
             </button>
 
             <button
