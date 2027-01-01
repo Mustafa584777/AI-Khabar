@@ -2252,7 +2252,7 @@
         "tool": "ChatGPT · Gemini",
         "group": "boys",
         "aspectRatio": "3:4",
-        "promptText": "",
+        "promptText": "Use ONLY the exact facial identity, eyebrows, nose, jawline, hair volume, and ear/neck structure of the young man in the uploaded reference photo—do not alter his likeness or smooth out natural features. High-contrast monochrome black-and-white editorial library photograph styled as a clean vertical 3:4 motivational study poster. At the top dark grey-toned wall area, place crisp minimalist light-grey uppercase serif typography reading \"ONE MORE CHAPTER\" stacked evenly on two centered lines with generous breathing room. Below, the young man sits leaned slightly forward at a smooth wooden library desk in a dark button-down collared shirt with sleeves rolled to his forearms, eyes focused calmly downward as he writes attentively in an open thick notebook with a sleek black metal pen (natural five-finger hand anatomy). Place a neat stack of two thick hardcover textbooks on the bottom-right foreground corner of the desk. Behind him, a diagonal shaft of sharp afternoon window sunlight slices dramatically across the matte concrete wall and out-of-focus tall bookshelves. Authentic Kodak Tri-X 400 black-and-white silver-halide film aesthetic with rich deep blacks, crisp midtone skin texture, fine organic film grain, shot on 50mm f/2.0 lens, zero watermarks, zero logos.",
         "isFreePreview": false,
         "isLocked": true,
         "order": 2
@@ -2266,7 +2266,7 @@
         "tool": "Gemini · ChatGPT",
         "group": "girls",
         "aspectRatio": "3:4",
-        "promptText": "",
+        "promptText": "Use ONLY the exact facial identity, eyes, eyebrows, nose, gentle smile, skin tone, and wavy hair texture of the young woman in the uploaded reference photo—keep her likeness 100% authentic without beautification drift or waxy AI smoothing. Cozy moody vertical 3:4 study motivation poster photograph designed for Instagram Reels covers and desk wallpapers. Include a clean solid deep-charcoal top banner strip featuring refined uppercase muted-champagne serif lettering reading \"STAY STEADY, STAY READY\" centered neatly in one line. Directly below, she sits at a warm walnut wooden study desk beside a large rain-streaked dark night window covered in glistening raindrops reflecting dim misty silhouettes outside. She wears a chunky olive-green ribbed knit cardigan over a plain white cotton crew-neck tee, a tiny traditional black bindi, and small oxidized silver jhumka earrings; her loose dark wavy hair falls gently over her shoulders. She rests her chin lightly against her left hand while smiling warmly and peacefully toward the camera, her right arm resting calmly beside an open printed textbook. On the desk foreground sit a vintage warm-amber glowing dome desk lamp on the far left casting soft intimate tungsten light across her face, a wooden clipboard holding a printed \"WEEKLY STUDY CHECKLIST\" sheet with small checkboxes, and mint-green, pastel-yellow, and dusty-pink highlighter pens. Natural authentic skin texture with slight grain, shot on 35mm f/1.8 lens, deep cozy shadows, zero glare, zero watermarks.",
         "isFreePreview": false,
         "isLocked": true,
         "order": 3
@@ -2314,7 +2314,7 @@
         "href": "/urban-aesthetic-lifestyle-portrait"
       }
     ],
-    "updatedAt": "2026-12-27T09:07:39.743Z",
+    "updatedAt": "2027-01-01T02:24:04.064Z",
     "parameters": {
       "isPremium": false
     },
@@ -2331,7 +2331,7 @@
     "title": "Clothing & Apparel Flat-Lay Product Photography Prompt (Linen, Kurti & T-Shirt)",
     "seoTitle": "Clothing & Apparel Flat-Lay Product Photography Prompt (Gemini & ChatGPT)",
     "seoDescription": "Copy-paste fashion e-commerce flat-lay product photography prompts for shirts, kurtis, hoodies & D2C apparel brands on Meesho, Shopify, Amazon & Instagram.",
-    "promptText": "Use the uploaded garment photograph strictly as the exclusive reference—preserve exact fabric color, stitching, collar shape, button spacing, print pattern, and woven texture completely unchanged. Clean top-down minimalist fashion flat-lay showing the neatly folded garment centered on a smooth matte off-white raw cotton backdrop, paired neatly with one vintage brown leather wristwatch and classic tortoiseshell sunglasses to the right with balanced breathing room. Soft diffused natural daylight, crisp fabric weave visible, realistic soft grounded contact shadows, zero text, zero brand logos, aspect ratio 3:4.",
+    "promptText": "Use the uploaded garment photograph strictly as the exclusive product reference—preserve exact sage olive-green linen weave, stitching lines, collar cut, placket spacing, dark horn-style buttons, and authentic muted fabric drape with zero redesign or invented logos. Clean overhead top-down 90-degree vertical 3:4 e-commerce flat-lay product photograph arranged on a softly textured matte off-white natural cotton-canvas backdrop with gentle organic fabric ripples. Place the neatly folded sage olive-green long-sleeve linen shirt slightly left of center with its crisp left buttoned cuff tucked neatly across the lower-left front corner. On the right side, align two understated minimalist styling props vertically with airy balanced negative space: a classic vintage brown leather-strap wristwatch featuring a cream dial with crisp dark Arabic numerals and antique brass buckle, beside a pair of folded tortoiseshell acetate round sunglasses with dark green-tinted lenses resting upright. Soft even diffused side-window daylight creating delicate realistic ground shadows beneath the collar, cuff, watch strap, and frames, crisp 50mm commercial studio lens clarity with natural linen slub micro-texture visible, zero harsh glare, zero invented brand tags, zero text overlays, vertical 3:4 aspect ratio.",
     "negativePrompt": "changed fabric pattern, crooked buttons, fake wrinkles, plastic sheen, added logos, watermark",
     "category": "Product Photography",
     "preferredAi": "ChatGPT",
@@ -2399,7 +2399,7 @@
         "href": "/jewellery-product-photography-prompt"
       }
     ],
-    "updatedAt": "2026-12-27T05:17:21.652Z"
+    "updatedAt": "2027-01-01T02:24:04.064Z"
   },
   {
     "id": "prompt-1797928200003",
@@ -2407,7 +2407,7 @@
     "title": "Skincare & Serum Product Photography Prompt (Limestone Podium, Ripple & White BG)",
     "seoTitle": "Skincare & Serum Product Photography Prompt — Gemini & ChatGPT E-Commerce",
     "seoDescription": "Copy-paste clean skincare & cosmetic dropper serum product photography prompts for D2C brands, Shopify, Amazon & Meesho with exact label typography lock.",
-    "promptText": "Use the uploaded skincare bottle photograph strictly as the exclusive reference—preserve exact glass dropper shape, cap finish, serum liquid color, brand logo, and label spelling completely unchanged. Position the serum bottle centered on a smooth warm sand-beige limestone cylindrical podium surrounded by calm shallow clear water ripples. Crisp morning window sunlight casts diagonal architectural shadows across a matte off-white plaster wall behind, authentic glass refraction and realistic soft highlights, shot on 50mm DSLR lens, zero added text, zero logos, aspect ratio 3:4.",
+    "promptText": "Use the uploaded skincare serum bottle photograph strictly as the exclusive product reference—preserve exact frosted translucent glass cylinder proportions, liquid hue, matte brushed-gold collar cap, clear glass dropper bulb, internal pipette length, and any original printed label text with zero redesign or hallucinated typography. Clean vertical 3:4 commercial editorial product photograph placing the frosted serum bottle upright and centered on a thick round porous matte-beige travertine/limestone cylindrical podium resting inside a shallow tray of crystal-clear gently rippling water. Place a crisp white mullioned studio window directly off to the left pouring soft bright morning sunlight across a textured warm off-white plaster back wall, casting delicate diagonal window-frame shadow bands behind the bottle and clean luminous pale-amber caustics through the serum glass onto the stone podium. Shot at slight eye-level on an 85mm commercial macro DSLR lens with sharp crisp glass edges, soft realistic water ripples circling the stone base, clean luxury minimalism, zero artificial neon glow, zero extra props, zero invented watermarks, aspect ratio 3:4.",
     "negativePrompt": "altered label text, blurry glass, cartoon water, neon light, extra badges, watermark",
     "category": "Product Photography",
     "preferredAi": "Gemini",
@@ -2475,7 +2475,7 @@
         "href": "/clothing-ecommerce-flat-lay-product-photography-prompt"
       }
     ],
-    "updatedAt": "2026-12-27T05:17:21.652Z"
+    "updatedAt": "2027-01-01T02:24:04.064Z"
   },
   {
     "id": "prompt-1797928200002",
@@ -2483,7 +2483,7 @@
     "title": "Perfume Bottle Product Photography Prompt (Slate, Mist & Retail White Packshot)",
     "seoTitle": "Perfume Bottle Product Photography Prompt — Gemini, Nano Banana & ChatGPT",
     "seoDescription": "Copy-paste commercial perfume bottle product photography prompts with label text lock: dark slate droplets, botanical daylight & clean Amazon studio packshot.",
-    "promptText": "Use the uploaded perfume bottle photograph strictly as the exclusive reference—preserve exact bottle silhouette, cap shape, liquid color, logo spelling, and label typography completely unchanged. Stand the bottle centered on a textured dark charcoal slate stone block accented with one fresh cedar twig and a pale natural pebble. Tiny crisp condensation droplets cling naturally to the glass, soft warm backlighting glows gently through the liquid, shallow depth of field with matte neutral stone backdrop, shot on 50mm DSLR lens, zero invented text, aspect ratio 3:4.",
+    "promptText": "Use the uploaded perfume bottle photograph strictly as the exclusive product reference—preserve exact heavy square glass silhouette, amber liquid tint, matte black cylindrical cap geometry, internal curved atomizer dip-tube, and original label placement with zero alteration or invented lettering. Moody refined vertical 3:4 commercial fragrance photograph positioning the square amber-brown glass bottle slightly left of center atop a thick rough-edged dark charcoal-black natural basalt slate stone slab covered in natural mineral grain. Lightly mist the exterior glass faces with fine authentic condensation water droplets of varied tiny sizes. Rest a single fresh deep-green cypress/thuja botanical sprig gently along the front-right edge of the dark slab tucked beside one smooth pale speckled river pebble. Back-side warm directional window light pours from the far left through a softly out-of-focus neutral beige linen room background, igniting rich honey-amber glass refraction and sharp dark rim edges without harsh blown-out glare. Crisp 85mm macro DSLR commercial clarity, subtle authentic shadow grain, zero invented logos, zero text overlays, aspect ratio 3:4.",
     "negativePrompt": "misspelled label, warped bottle, fake neon glow, extra text, plastic liquid, watermark",
     "category": "Product Photography",
     "preferredAi": "Gemini",
@@ -2551,6 +2551,6 @@
         "href": "/skincare-serum-product-photography-prompt"
       }
     ],
-    "updatedAt": "2026-12-27T05:17:21.652Z"
+    "updatedAt": "2027-01-01T02:24:04.064Z"
   }
 ]

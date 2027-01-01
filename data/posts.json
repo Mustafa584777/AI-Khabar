@@ -2068,7 +2068,7 @@
         "tool": "ChatGPT · Gemini",
         "group": "boys",
         "aspectRatio": "3:4",
-        "promptText": "",
+        "promptText": "Use ONLY the exact facial identity, eyebrows, nose, jawline, hair volume, and ear/neck structure of the young man in the uploaded reference photo—do not alter his likeness or smooth out natural features. High-contrast monochrome black-and-white editorial library photograph styled as a clean vertical 3:4 motivational study poster. At the top dark grey-toned wall area, place crisp minimalist light-grey uppercase serif typography reading \"ONE MORE CHAPTER\" stacked evenly on two centered lines with generous breathing room. Below, the young man sits leaned slightly forward at a smooth wooden library desk in a dark button-down collared shirt with sleeves rolled to his forearms, eyes focused calmly downward as he writes attentively in an open thick notebook with a sleek black metal pen (natural five-finger hand anatomy). Place a neat stack of two thick hardcover textbooks on the bottom-right foreground corner of the desk. Behind him, a diagonal shaft of sharp afternoon window sunlight slices dramatically across the matte concrete wall and out-of-focus tall bookshelves. Authentic Kodak Tri-X 400 black-and-white silver-halide film aesthetic with rich deep blacks, crisp midtone skin texture, fine organic film grain, shot on 50mm f/2.0 lens, zero watermarks, zero logos.",
         "isFreePreview": false,
         "isLocked": true,
         "order": 2
@@ -2082,7 +2082,7 @@
         "tool": "Gemini · ChatGPT",
         "group": "girls",
         "aspectRatio": "3:4",
-        "promptText": "",
+        "promptText": "Use ONLY the exact facial identity, eyes, eyebrows, nose, gentle smile, skin tone, and wavy hair texture of the young woman in the uploaded reference photo—keep her likeness 100% authentic without beautification drift or waxy AI smoothing. Cozy moody vertical 3:4 study motivation poster photograph designed for Instagram Reels covers and desk wallpapers. Include a clean solid deep-charcoal top banner strip featuring refined uppercase muted-champagne serif lettering reading \"STAY STEADY, STAY READY\" centered neatly in one line. Directly below, she sits at a warm walnut wooden study desk beside a large rain-streaked dark night window covered in glistening raindrops reflecting dim misty silhouettes outside. She wears a chunky olive-green ribbed knit cardigan over a plain white cotton crew-neck tee, a tiny traditional black bindi, and small oxidized silver jhumka earrings; her loose dark wavy hair falls gently over her shoulders. She rests her chin lightly against her left hand while smiling warmly and peacefully toward the camera, her right arm resting calmly beside an open printed textbook. On the desk foreground sit a vintage warm-amber glowing dome desk lamp on the far left casting soft intimate tungsten light across her face, a wooden clipboard holding a printed \"WEEKLY STUDY CHECKLIST\" sheet with small checkboxes, and mint-green, pastel-yellow, and dusty-pink highlighter pens. Natural authentic skin texture with slight grain, shot on 35mm f/1.8 lens, deep cozy shadows, zero glare, zero watermarks.",
         "isFreePreview": false,
         "isLocked": true,
         "order": 3
@@ -2130,7 +2130,7 @@
         "href": "/urban-aesthetic-lifestyle-portrait"
       }
     ],
-    "updatedAt": "2026-12-27T09:07:39.743Z",
+    "updatedAt": "2027-01-01T02:24:04.064Z",
     "parameters": {
       "isPremium": false
     },
@@ -2147,7 +2147,7 @@
     "title": "Clothing & Apparel Flat-Lay Product Photography Prompt (Linen, Kurti & T-Shirt)",
     "seoTitle": "Clothing & Apparel Flat-Lay Product Photography Prompt (Gemini & ChatGPT)",
     "seoDescription": "Copy-paste fashion e-commerce flat-lay product photography prompts for shirts, kurtis, hoodies & D2C apparel brands on Meesho, Shopify, Amazon & Instagram.",
-    "promptText": "Use the uploaded garment photograph strictly as the exclusive reference—preserve exact fabric color, stitching, collar shape, button spacing, print pattern, and woven texture completely unchanged. Clean top-down minimalist fashion flat-lay showing the neatly folded garment centered on a smooth matte off-white raw cotton backdrop, paired neatly with one vintage brown leather wristwatch and classic tortoiseshell sunglasses to the right with balanced breathing room. Soft diffused natural daylight, crisp fabric weave visible, realistic soft grounded contact shadows, zero text, zero brand logos, aspect ratio 3:4.",
+    "promptText": "Use the uploaded garment photograph strictly as the exclusive product reference—preserve exact sage olive-green linen weave, stitching lines, collar cut, placket spacing, dark horn-style buttons, and authentic muted fabric drape with zero redesign or invented logos. Clean overhead top-down 90-degree vertical 3:4 e-commerce flat-lay product photograph arranged on a softly textured matte off-white natural cotton-canvas backdrop with gentle organic fabric ripples. Place the neatly folded sage olive-green long-sleeve linen shirt slightly left of center with its crisp left buttoned cuff tucked neatly across the lower-left front corner. On the right side, align two understated minimalist styling props vertically with airy balanced negative space: a classic vintage brown leather-strap wristwatch featuring a cream dial with crisp dark Arabic numerals and antique brass buckle, beside a pair of folded tortoiseshell acetate round sunglasses with dark green-tinted lenses resting upright. Soft even diffused side-window daylight creating delicate realistic ground shadows beneath the collar, cuff, watch strap, and frames, crisp 50mm commercial studio lens clarity with natural linen slub micro-texture visible, zero harsh glare, zero invented brand tags, zero text overlays, vertical 3:4 aspect ratio.",
     "negativePrompt": "changed fabric pattern, crooked buttons, fake wrinkles, plastic sheen, added logos, watermark",
     "category": "Product Photography",
     "preferredAi": "ChatGPT",
@@ -2215,7 +2215,7 @@
         "href": "/jewellery-product-photography-prompt"
       }
     ],
-    "updatedAt": "2026-12-27T05:17:21.652Z"
+    "updatedAt": "2027-01-01T02:24:04.064Z"
   },
   {
     "id": "prompt-1797928200003",
@@ -2223,7 +2223,7 @@
     "title": "Skincare & Serum Product Photography Prompt (Limestone Podium, Ripple & White BG)",
     "seoTitle": "Skincare & Serum Product Photography Prompt — Gemini & ChatGPT E-Commerce",
     "seoDescription": "Copy-paste clean skincare & cosmetic dropper serum product photography prompts for D2C brands, Shopify, Amazon & Meesho with exact label typography lock.",
-    "promptText": "Use the uploaded skincare bottle photograph strictly as the exclusive reference—preserve exact glass dropper shape, cap finish, serum liquid color, brand logo, and label spelling completely unchanged. Position the serum bottle centered on a smooth warm sand-beige limestone cylindrical podium surrounded by calm shallow clear water ripples. Crisp morning window sunlight casts diagonal architectural shadows across a matte off-white plaster wall behind, authentic glass refraction and realistic soft highlights, shot on 50mm DSLR lens, zero added text, zero logos, aspect ratio 3:4.",
+    "promptText": "Use the uploaded skincare serum bottle photograph strictly as the exclusive product reference—preserve exact frosted translucent glass cylinder proportions, liquid hue, matte brushed-gold collar cap, clear glass dropper bulb, internal pipette length, and any original printed label text with zero redesign or hallucinated typography. Clean vertical 3:4 commercial editorial product photograph placing the frosted serum bottle upright and centered on a thick round porous matte-beige travertine/limestone cylindrical podium resting inside a shallow tray of crystal-clear gently rippling water. Place a crisp white mullioned studio window directly off to the left pouring soft bright morning sunlight across a textured warm off-white plaster back wall, casting delicate diagonal window-frame shadow bands behind the bottle and clean luminous pale-amber caustics through the serum glass onto the stone podium. Shot at slight eye-level on an 85mm commercial macro DSLR lens with sharp crisp glass edges, soft realistic water ripples circling the stone base, clean luxury minimalism, zero artificial neon glow, zero extra props, zero invented watermarks, aspect ratio 3:4.",
     "negativePrompt": "altered label text, blurry glass, cartoon water, neon light, extra badges, watermark",
     "category": "Product Photography",
     "preferredAi": "Gemini",
@@ -2291,7 +2291,7 @@
         "href": "/clothing-ecommerce-flat-lay-product-photography-prompt"
       }
     ],
-    "updatedAt": "2026-12-27T05:17:21.652Z"
+    "updatedAt": "2027-01-01T02:24:04.064Z"
   },
   {
     "id": "prompt-1797928200002",
@@ -2299,7 +2299,7 @@
     "title": "Perfume Bottle Product Photography Prompt (Slate, Mist & Retail White Packshot)",
     "seoTitle": "Perfume Bottle Product Photography Prompt — Gemini, Nano Banana & ChatGPT",
     "seoDescription": "Copy-paste commercial perfume bottle product photography prompts with label text lock: dark slate droplets, botanical daylight & clean Amazon studio packshot.",
-    "promptText": "Use the uploaded perfume bottle photograph strictly as the exclusive reference—preserve exact bottle silhouette, cap shape, liquid color, logo spelling, and label typography completely unchanged. Stand the bottle centered on a textured dark charcoal slate stone block accented with one fresh cedar twig and a pale natural pebble. Tiny crisp condensation droplets cling naturally to the glass, soft warm backlighting glows gently through the liquid, shallow depth of field with matte neutral stone backdrop, shot on 50mm DSLR lens, zero invented text, aspect ratio 3:4.",
+    "promptText": "Use the uploaded perfume bottle photograph strictly as the exclusive product reference—preserve exact heavy square glass silhouette, amber liquid tint, matte black cylindrical cap geometry, internal curved atomizer dip-tube, and original label placement with zero alteration or invented lettering. Moody refined vertical 3:4 commercial fragrance photograph positioning the square amber-brown glass bottle slightly left of center atop a thick rough-edged dark charcoal-black natural basalt slate stone slab covered in natural mineral grain. Lightly mist the exterior glass faces with fine authentic condensation water droplets of varied tiny sizes. Rest a single fresh deep-green cypress/thuja botanical sprig gently along the front-right edge of the dark slab tucked beside one smooth pale speckled river pebble. Back-side warm directional window light pours from the far left through a softly out-of-focus neutral beige linen room background, igniting rich honey-amber glass refraction and sharp dark rim edges without harsh blown-out glare. Crisp 85mm macro DSLR commercial clarity, subtle authentic shadow grain, zero invented logos, zero text overlays, aspect ratio 3:4.",
     "negativePrompt": "misspelled label, warped bottle, fake neon glow, extra text, plastic liquid, watermark",
     "category": "Product Photography",
     "preferredAi": "Gemini",
@@ -2367,7 +2367,7 @@
         "href": "/skincare-serum-product-photography-prompt"
       }
     ],
-    "updatedAt": "2026-12-27T05:17:21.652Z"
+    "updatedAt": "2027-01-01T02:24:04.064Z"
   },
   {
     "id": "prompt-1797928200001",
@@ -2375,7 +2375,7 @@
     "title": "Jewellery Product Photography Prompt (Travertine Marble, Slate & White Packshot)",
     "seoTitle": "Jewellery Product Photography Prompt — Gemini, Nano Banana & ChatGPT (2027)",
     "seoDescription": "Copy-paste jewellery product photography prompts for gold kundan necklaces, jhumkas, rings & Meesho/Amazon listings using Gemini, Nano Banana Pro & ChatGPT.",
-    "promptText": "Use the uploaded jewellery photograph strictly as the exclusive reference—preserve exact metalwork design, gemstone colors, pearl spacing, clasp geometry, and authentic gold-plated tone with zero alteration. Place the choker necklace and matching jhumka earrings resting gracefully flat-lay on a raw matte beige travertine marble slab beside a softly folded ivory linen cloth. Gentle morning window sunlight casting organic soft leaf shadows across the stone, crisp 85mm macro DSLR focus, natural metallic gleam without harsh white glare, zero text, zero logos, aspect ratio 3:4.",
+    "promptText": "Use the uploaded jewellery photograph strictly as the exclusive product reference—preserve exact antique gold metalwork filigree, Kundan stone shapes, alternating ruby-red and emerald-green accent gems, tiny dangling white pearl bead spacing, gold braided dori tie cord, and matching dome jhumka earrings with zero alteration. Refined vertical 3:4 overhead three-quarter luxury e-commerce flat-lay placing the bridal choker necklace centered slightly angled on a thick raw matte porous beige travertine marble slab, with its matching pair of gold ruby-studded jhumka earrings nestled neatly right beside the lower-right corner. Drape softly wrinkled natural unbleached ivory muslin-linen fabric generously along the far-left edge beneath the stone, and let a delicate softly blurred fresh green botanical leaf branch peek naturally into the top-left corner foreground. Bright soft angled morning window daylight casts organic gentle shadows across the porous stone holes and catches realistic understated metallic gold gleam without harsh white sparkle blowout. Crisp 85mm macro DSLR lens focus showing sharp filigree engraving and pearl luster, zero fake CGI shine, zero text, zero watermarks, aspect ratio 3:4.",
     "negativePrompt": "altered gems, blurry pearls, cartoon sparkle, cheap mirror glare, invented logos, watermark",
     "category": "Product Photography",
     "preferredAi": "Gemini",
@@ -2447,7 +2447,7 @@
         "href": "/perfume-bottle-product-photography-prompt"
       }
     ],
-    "updatedAt": "2026-12-27T05:17:21.652Z"
+    "updatedAt": "2027-01-01T02:24:04.064Z"
   },
   {
     "id": "prompt-1797911500004",
@@ -2754,7 +2754,7 @@
     "title": "Indian Girl Bandhani Saree Terrace Golden Hour Prompt",
     "slug": "indian-girl-bandhani-saree-terrace-golden-hour-prompt",
     "category": "Photorealistic & Portraits",
-    "promptText": "Use the uploaded photo as the strict identity reference and preserve 100% of her exact face, eyes, warm smile, hairline, and natural skin texture unchanged. Authentic candid late-afternoon rooftop terrace photograph standing beside terracotta flower pots and an aged parapet wall overlooking warm sunlit city rooftops. Wearing a traditional deep crimson-red Bandhani silk saree with delicate golden zari border, tiny black bindi, oxidized silver jhumka earrings, and loose dark wavy hair gently lifted by evening breeze. Soft warm sunlight, 50mm realistic daylight camera look, zero studio glow.",
+    "promptText": "Use ONLY the exact facial identity, eyes, eyebrows, nose, radiant open smile, hairline, and natural skin texture of the young woman in the uploaded reference photo—preserve 100% likeness without face smoothing or plastic retouching. Candid vertical 3:4 late-afternoon Indian rooftop terrace portrait captured in warm breezy golden sunlight. She stands gracefully relaxed in three-quarter view gazing happily off to the left with windswept dark wavy hair catching natural golden rim light, wearing a traditional deep crimson-red Bandhani tie-dye silk saree adorned with crisp white bandhej geometric dots and a classic antique gold zari border, matching fitted red Bandhani half-sleeve blouse, tiny traditional black bindi, oxidized silver choker necklace, matching oxidized jhumka earrings, thin maroon glass bangles, and a minimal vintage leather-strap wristwatch. She stands on aged terracotta square terrace floor tiles beside a weathered stone parapet railing lined with terracotta pots filled with vibrant magenta bougainvillea blooms and lush green ferns, a simple rustic wooden chair on the right, and delicate warm fairy-bulb string lights stretching faintly across hazy sunlit coastal Mumbai-style city rooftops and distant sea horizon. Shot on 50mm f/2.0 lens, realistic saree drape folds, natural skin pores, subtle film warmth, zero heavy studio glow, zero watermarks.",
     "imageUrl": "/images/prompts/indian-girl-bandhani-saree-terrace-golden-hour-prompt.jpg",
     "imageAlt": "Young Indian woman in crimson red Bandhani saree smiling on sunlit rooftop terrace realistic AI photo prompt",
     "imageFileName": "indian-girl-bandhani-saree-terrace-golden-hour-prompt.jpg",
@@ -2782,7 +2782,7 @@
     },
     "seoTitle": "Bandhani Saree Terrace AI Photo Prompt — Realistic Indian Girl Golden Hour Edits",
     "seoDescription": "Copy-paste realistic Indian saree prompts for Gemini & ChatGPT. Crimson Bandhani terrace portrait, marigold balcony & black handloom cotton saree edits.",
-    "updatedAt": "2026-12-27T10:04:44.044Z",
+    "updatedAt": "2027-01-01T02:24:04.064Z",
     "howToSteps": [
       "Upload a clean, unedited front-facing selfie taken in soft outdoor or window light.",
       "Copy the crimson Bandhani terrace prompt above, or switch to the Floral Organza / Monsoon Balcony saree variations below.",
@@ -2832,7 +2832,7 @@
     "title": "Indian Pre-Wedding Candid Sunset Couple Portrait Prompt",
     "slug": "indian-pre-wedding-candid-sunset-couple-portrait-prompt",
     "category": "Lifestyle & Portrait Photography",
-    "promptText": "Use the uploaded two-person side-by-side reference collage strictly: preserve 100% of the exact face, beard, and genuine laugh of the man on the left, and the exact face, eyes, and smile of the woman on the right with zero blending. Natural candid 50mm DSLR pre-wedding photograph walking hand-in-hand across an open sunlit grass field during warm golden hour sunset. Man wearing a crisp rolled-sleeve white linen shirt and beige chinos; woman wearing a breezy pastel blush-pink chiffon saree catching the soft evening wind. Warm sunset light rim-lighting their hair, authentic candid joy, natural unretouched skin.",
+    "promptText": "Use ONLY the exact facial identities, eyes, eyebrows, noses, radiant open smiles, skin tones, and hairstyles of BOTH uploaded reference photos—preserve both real faces 100% accurately without blending or synthetic smoothing. Joyful candid vertical 3:4 outdoor Indian pre-wedding sunset photograph captured walking naturally forward side-by-side through a serene open meadow of tall swaying golden-green wild grass and subtle wildflowers. The young man wears a crisp slightly unbuttoned white linen shirt with sleeves rolled to the elbows and tailored sand-beige slim chinos, laughing genuinely while glancing affectionately toward his partner with one arm lightly behind her back. The young woman walks gracefully alongside holding his hand, wearing a breezy pastel blush-pink translucent chiffon saree with a matching modest blouse, delicate gold chain, tiny earrings, and slim gold bangles, her long dark wavy hair and delicate translucent pink saree pallu streaming effortlessly behind her in the warm evening breeze as she laughs joyfully. Soft dreamy low sunset glow washes over distant misty tree lines and rolling hills under a pale peach-and-cream cloudy evening sky, illuminating warm backlit rim highlights around their hair and shoulders. Shot on 85mm f/2.0 lens with authentic natural grain, realistic fabric motion, true skin textures, zero over-processed HDR glow, zero watermarks.",
     "imageUrl": "/images/prompts/indian-pre-wedding-candid-sunset-couple-portrait-prompt.jpg",
     "imageAlt": "Happy Indian couple laughing walking across sunset grass field in white linen shirt and pastel saree candid pre-wedding prompt",
     "imageFileName": "indian-pre-wedding-candid-sunset-couple-portrait-prompt.jpg",
@@ -2861,7 +2861,7 @@
     },
     "seoTitle": "Indian Pre-Wedding Sunset Couple AI Prompt — Realistic Chiffon Saree & Linen Walk",
     "seoDescription": "Copy-paste realistic Indian pre-wedding couple prompts for ChatGPT & Gemini. Golden hour meadow walks, wind-swept chiffon saree & real face collage match.",
-    "updatedAt": "2026-12-27T10:04:44.044Z",
+    "updatedAt": "2027-01-01T02:24:04.064Z",
     "howToSteps": [
       "Combine both clear partner selfies side-by-side into one single collage before uploading.",
       "Paste the prompt keeping left = groom and right = bride clearly labeled so neither identity blends.",
@@ -2927,7 +2927,7 @@
     "title": "Instagram Girl Golden Hour Cafe Window Portrait Prompt",
     "slug": "instagram-girl-golden-hour-cafe-window-portrait-prompt",
     "category": "Instagram Trend",
-    "promptText": "Use the uploaded photo as the strict identity reference and preserve 100% of her exact facial geometry, eyebrows, eyes, natural skin pores, and genuine gentle smile unchanged. Everyday candid window-lit smartphone portrait of a young woman seated at a sunny wooden cafe window table with a ceramic coffee mug. Wearing a cozy sage-green knit cardigan over a simple cream cotton tee and delicate small gold hoop earrings, natural loose dark wavy hair catching warm afternoon window sunlight. Warm brick interior and blurred sunlit trees visible through the glass, zero studio polish or beauty filters.",
+    "promptText": "Use ONLY the exact facial geometry, eyebrows, warm eyes, gentle natural smile, skin pores, and dark wavy hair texture of the young woman in the uploaded reference photo—keep her authentic likeness with zero AI beauty filter drift. Cozy candid vertical 3:4 window-lit cafe portrait captured across a rustic weathered natural-wood window table. She sits relaxed facing straight toward the camera with a warm welcoming smile, wearing a soft sage-green ribbed knit button-up cardigan over a simple off-white cream cotton tee, delicate fine gold chain necklace, tiny gold hoop earrings, and thin understated gold rings. Her right hand holds casually onto the handle of a handcrafted speckled ceramic stoneware coffee cup resting on a matching saucer with a small steel spoon filled with freshly brewed frothy latte. Bright warm late-afternoon sunlight floods through the tall open wood-framed glass cafe window directly on her left, lighting up natural hair strands and casting gentle highlights across the table; outside through the window appears a sunlit softly blurred tree-lined street with passing cars and pedestrians, while behind her stretches a warm rustic brick-walled cafe interior with potted greenery and softly blurred patrons. Crisp authentic 35mm f/1.8 lens look, honest natural skin texture, zero studio flash, zero watermarks.",
     "imageUrl": "/images/prompts/instagram-girl-golden-hour-cafe-window-portrait-prompt.jpg",
     "imageAlt": "Young Indian woman smiling at sunlit wooden cafe window table in sage cardigan realistic Instagram AI prompt",
     "imageFileName": "instagram-girl-golden-hour-cafe-window-portrait-prompt.jpg",
@@ -2955,7 +2955,7 @@
     },
     "seoTitle": "Golden Hour Cafe Window Girl AI Prompt — Free Copy-Paste (Gemini)",
     "seoDescription": "Get that viral warm cafe-window Instagram girl portrait with 100% real face-lock. Free copy-paste Gemini & ChatGPT prompt with soft sunlight, coffee props & film grain.",
-    "updatedAt": "2026-12-27T10:04:44.044Z",
+    "updatedAt": "2027-01-01T02:24:04.064Z",
     "howToSteps": [
       "Start from an unedited front-facing selfie taken near a window so the soft directional light aligns naturally.",
       "Paste the prompt above into Gemini or ChatGPT, or pick the 1:1 DP / Floral Kurti variations below.",
@@ -3042,7 +3042,7 @@
     },
     "seoTitle": "Stylish Boy Instagram DP Prompt Pack (3 Free Minimalist & Cafe Copy-Paste)",
     "seoDescription": "Copy 3 free Instagram DP AI prompts for boys—cafe street portrait, clean minimalist 1:1 studio DP, and cobalt-blue wall aesthetic profile edits with face-lock.",
-    "updatedAt": "2026-12-27T10:04:44.044Z",
+    "updatedAt": "2027-01-01T02:24:04.064Z",
     "howToSteps": [
       "Upload a clean front selfie taken in normal daylight with zero sunglasses so your eye spacing and jawline match identically.",
       "Paste the street cafe prompt above for 3:4 feed posts, or copy the 1:1 square Instagram/WhatsApp DP variation below.",
@@ -3127,7 +3127,7 @@
         "caption": "Generate a sharp cafe-street Instagram DP for boys using your real selfie. Free copy-paste ChatGPT & Gemini 1:1 portrait prompt with natural jawline & daylight.",
         "tool": "Gemini · ChatGPT",
         "aspectRatio": "3:4",
-        "promptText": "Use the uploaded photo as the strict identity reference and keep 100% of the boy’s exact facial structure, trimmed beard, eyebrows, hairline, and natural skin pores unchanged. Everyday candid 35mm outdoor portrait leaning casually beside a warm sandstone cafe wall in soft late-afternoon street shade. Wearing an unbuttoned off-white linen overshirt over a fitted charcoal cotton crew-neck t-shirt, minimal silver wristwatch, genuine calm confident smile. Quiet tree-lined city lane softly out of focus behind, natural daylight tones, zero artificial studio polish.",
+        "promptText": "Use ONLY the exact facial structure, trimmed beard, eyebrows, eyes, hairline, warm smile, and natural skin pores of the young man in the uploaded reference photo—preserve 100% identity with zero airbrushing or face drift. Candid everyday 35mm outdoor street portrait framed vertically 3:4, waist-up, leaning casually with his right elbow resting on a weathered narrow dark-wood wall ledge and left thumb tucked effortlessly inside his front jeans pocket. He stands beside an aged warm sandstone brick cafe facade displaying faded dark charcoal painted wall lettering reading \"CAFE BOMBAY\" higher up the brick wall behind him. He wears an unbuttoned off-white textured linen overshirt with rolled-up forearms over a fitted dark charcoal-grey cotton crew-neck t-shirt, a delicate thin silver pendant necklace, a beaded dark bracelet on his right wrist, a classic silver-steel wristwatch on his left wrist, a worn dark brown leather belt, and dark charcoal slightly distressed denim jeans. Behind him stretches a softly out-of-focus tree-lined Mumbai-style paved city lane with dappled green canopy trees, parked scooters, and blurred pedestrians walking naturally in soft late-afternoon shade. Authentic unedited daylight colors, realistic fabric wrinkles and skin pores, shot on 50mm f/2.0 lens, subtle natural film grain, zero artificial studio rim lighting, zero waxy smoothing, zero watermarks.",
         "isFreePreview": true,
         "isLocked": false,
         "order": 1
@@ -5114,7 +5114,7 @@
     "title": "Sad Boy AI Photo Editing Prompts for Gemini",
     "slug": "sad-boy-ai-photo-editing-prompts-for-gemini",
     "category": "Photorealistic & Portraits",
-    "promptText": "An artistic double exposure black and white photograph featuring a large, semi-transparent profile portrait of user with dark wavy hair, seamlessly superimposed over a full-body shot of the same man dressed in a dark suit standing on a beach looking out at a calm sea under an overcast sky. The image has a moody, contemplative atmosphere with high-contrast monochrome silver halide tones, fine film grain, and soft natural diffusion. Masterpiece, highly detailed, award-winning fine art photography, aspect ratio 3:4",
+    "promptText": "Use ONLY the exact facial identity, side-profile nose, lips, jawline, eyebrows, and dark wavy hair texture of the young man in the uploaded reference photo—preserve 100% recognizable likeness with authentic human skin texture. Poetic monochrome fine-art vertical 3:4 double-exposure portrait blending two seamlessly layered compositions in rich black-and-white silver-halide tones: dominate the upper two-thirds with a large softly translucent emotional side-profile close-up of the young man gazing thoughtfully downward in quiet contemplation, smoothly fading along his dark wavy hair and shoulders into a crisp atmospheric full-body wide shot centered inside the lower silhouette where the exact same man stands alone wearing a tailored dark charcoal suit facing outward toward a calm misty ocean horizon under heavy overcast clouds and flat wet sand reflections. Maintain balanced high-contrast grayscale tonal depth with deep velvety blacks, luminous soft silver highlights, authentic fine 35mm film grain, subtle misty coastal edge diffusion, and clean painterly double-exposure masking with zero messy overlap artifacts, zero color tint, zero text, zero watermarks, aspect ratio 3:4.",
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@0cfd36064c5026749768cda49828673e7727e022/prompts/1000133974.webp",
     "imageAlt": "Sad Boy AI Photo Editing Prompts for Gemini",
     "imageFileName": "sad-boy-ai-photo-editing-prompts-for-gemini.webp",
@@ -5140,7 +5140,7 @@
     "parameters": {
       "isPremium": false
     },
-    "updatedAt": "2026-12-20T21:05:00.000Z",
+    "updatedAt": "2027-01-01T02:24:04.064Z",
     "howToSteps": [
       "Upload a calm, unsmiling or neutral front selfie for the most believable emotional expression.",
       "Pick between the overcast beach reflection, rainy bus-shelter evening, or monochrome double-exposure variations.",
@@ -6117,7 +6117,7 @@
       "Urban Style",
       "Hyperrealistic"
     ],
-    "updatedAt": "2026-12-27T10:04:44.044Z",
+    "updatedAt": "2027-01-01T02:24:04.064Z",
     "imageFileName": "trending-viral-bike-poster-photo-prompt-for-boy.webp",
     "affiliateProducts": [],
     "imageAlt": "Trending Viral Bike Poster Photo Prompt for Boy",
@@ -6232,7 +6232,7 @@
         "caption": "Generate a cinematic street superbike boy portrait holding a matte helmet in a dark denim jacket. Free copy-paste Gemini & ChatGPT prompt with real skin texture.",
         "tool": "Gemini · ChatGPT",
         "aspectRatio": "3:4",
-        "promptText": "Full-body portrait of a motorcycle rider wearing, an salmon-white t-shirt, and loose beige trousers, leaning casually against a customized black naked sport motorcycle. Grounded in a lush, dense green tea field. In the background, thick atmospheric fog envelops a solitary twisted bare tree. Soft diffused overcast lighting, cinematic desaturated greens and moody earth tones, raw photographic realism, aspect ratio 3:4",
+        "promptText": "Use ONLY the exact facial identity, eyes, eyebrows, nose, jawline, hair, and skin tone of the young man in the uploaded reference photo—preserve 100% likeness without face blending or plastic retouching. Full-body moody vertical 3:4 editorial lifestyle photograph of the young man leaning casually with relaxed posture against a matte-black customized naked streetfighter sport motorcycle parked along a narrow muddy track inside a lush, dense rolling green hill tea plantation. He wears an oversized clean off-white cotton t-shirt with subtle natural folds, relaxed loose beige-stone wide-leg trousers, and everyday dark sneakers, looking calmly toward the camera with a composed expression. Thick soft atmospheric white fog drifts heavily across the distant terraced tea hills behind him, partially shrouding a solitary twisted bare tree silhouette in the mist. Cool diffused overcast mountain daylight with muted desaturated forest greens and earthy charcoal shadows, authentic skin pores and damp fabric texture, natural deep smartphone-meets-35mm camera realism with crisp bike metal reflections and subtle moisture haze, NO harsh orange filter, NO artificial studio flash, NO fake glossy bokeh, vertical 3:4 portrait, zero text, zero watermarks.",
         "isFreePreview": true,
         "isLocked": false,
         "order": 2
@@ -6245,7 +6245,7 @@
         "caption": "Copy-paste golden-hour highway sports & cruiser bike rider prompt for ChatGPT & Gemini. Clean sunset rim lighting, realistic asphalt depth & face-lock.",
         "tool": "ChatGPT",
         "aspectRatio": "3:4",
-        "promptText": "A high-quality medium shot of user captured from behind from a distance, wearing a casual olive-green button-down shirt. He is sitting on the background seat of pristine Royal Enfield Interceptor motorcycle with a distinctive white and red fuel tank while looking right side . The background features a serene, out-of-focus waterfront with a distant bridge, lush green trees under a vast, clear, bright blue sky, The image has a rich color palette with vibrant greens, deep blues, and warm highlights, no Bokeh, blur or focus effect, aspect ratio 3:4",
+        "promptText": "Use ONLY the exact side-profile facial identity, jawline, hairstyle, skin tone, and build of the young man in the uploaded reference photo—keep his natural likeness sharp and authentic. Scenic outdoor vertical 3:4 medium-wide candid travel photograph captured from a slightly behind three-quarter distance along a calm lakeside or riverfront viewpoint. The young man wears a casual olive-green cotton button-down shirt with sleeves casually rolled up, dark relaxed jeans, and a minimal wristwatch, seated comfortably on the rear edge of a pristine classic Royal Enfield Interceptor twin motorcycle featuring its iconic glossy white-and-red fuel tank and gleaming chrome exhaust pipes, head turned naturally toward the right gazing calmly over the water. Behind him stretches a tranquil open waterfront with a slender distant bridge, dense lush green tree line, and expansive clear bright sky dotted with sparse light clouds. Honest crisp bright afternoon natural daylight with natural balanced blues, vivid foliage greens, authentic sunlit chrome reflections, crisp fabric folds, and deep natural landscape clarity across bike, rider, and shore (minimal artificial blur or heavy DSLR bokeh), shot on 35mm everyday camera lens, vertical 3:4 aspect ratio, zero text overlays, zero watermarks.",
         "isFreePreview": true,
         "isLocked": false,
         "order": 3
@@ -6619,7 +6619,7 @@
     "category": "Photorealistic & Portraits",
     "promptText": "A natural photo of user gazing softly while looking at camera. She is seated on a smooth stone wall, her posture relaxed. Her expression is serene and thoughtful. The background is a dense, lush, and overwhelming wall of brilliant magenta bougainvillea flowers in full bloom. The lighting is soft, diffuse daylight. High-detail skin texture, authentic portrait photography, no focus, blur or Bokeh effect, natural color palette. aspect ratio 3:4",
     "imageFileName": "trending-girl-prompt-for-instagram.webp",
-    "updatedAt": "2026-12-27T10:04:44.044Z",
+    "updatedAt": "2027-01-01T02:24:04.064Z",
     "preferredAi": "ChatGPT",
     "variables": [],
     "isPremium": false,
@@ -6751,7 +6751,7 @@
         "caption": "Copy-paste trending girl photo prompts for Instagram in ChatGPT & Gemini. Lush pink bougainvillea wall, soft golden hour candid look & pastel aesthetic DPs.",
         "tool": "ChatGPT",
         "aspectRatio": "3:4",
-        "promptText": "A natural photo of user gazing softly while looking at camera. She is seated on a smooth stone wall, her posture relaxed. Her expression is serene and thoughtful. The background is a dense, lush, and overwhelming wall of brilliant magenta bougainvillea flowers in full bloom. The lighting is soft, diffuse daylight. High-detail skin texture, authentic portrait photography, no focus, blur or Bokeh effect, natural color palette. aspect ratio 3:4",
+        "promptText": "Use ONLY the exact facial identity, eyes, eyebrows, nose, gentle lips, natural skin tone, and hair texture of the young woman in the uploaded reference photo—do not alter face geometry or over-smooth natural pores. Candid natural daylight vertical 3:4 outdoor portrait of the young woman seated comfortably in a relaxed slightly angled posture on a smooth weathered stone garden wall, gazing thoughtfully and calmly straight into the camera with a serene natural expression. She wears an effortless breezy everyday cotton outfit with soft natural drape and subtle accessories, loose dark hair resting naturally over her shoulders with tiny stray sunlit strands. Directly behind her rises a lush, overflowing dense wall of brilliant vibrant magenta and deep pink bougainvillea blossoms interwoven with rich dark-green leaves cascading organically down the wall. Soft even diffused outdoor shade daylight with true-to-life natural skin tones, authentic fine pores, delicate eye catchlights, and unedited rich botanical color palette without oversaturation or waxy beauty filters. Everyday crisp natural camera sharpness keeping both face and nearby petals clearly defined (no exaggerated fake blur or heavy creamy bokeh), vertical 3:4 portrait, zero text, zero watermarks.",
         "isFreePreview": true,
         "isLocked": false,
         "order": 1
@@ -6955,11 +6955,11 @@
     "isNoIndex": false,
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@d57538a6badab80864d9da775707bb90098b3dbc/prompts/trending-viral-couple-eyes-prompt-free.jpg",
     "slug": "trending-viral-couple-eyes-prompt-free",
-    "promptText": "Split panel diptych in realistic style. Top panel: an extreme close-up of man's eyes and brow, dark brown eyes looking forward, and dappled sunlight dancing across his skin, framed by blurred green leaves. Bottom panel: an extreme close-up of woman's eyes, featuring defined dark eyebrows, radiant hazel-brown eyes, and sunlit dappled shadows, peeking through lush foreground foliage. Rich golden hour lighting, realistic skin with painterly textures, warm green and amber palette, crisp focus on the irises, aspect ratio 1:1",
+    "promptText": "Use ONLY the exact eye shapes, iris colors, eyelid creases, eyebrows, brow bones, skin tone, and natural pores from BOTH uploaded reference photos—preserve 100% authentic human likeness with zero AI eye distortion or plastic retouching. Viral vertical/square 1:1 split-panel photographic diptych divided cleanly down the horizontal center by a razor-thin crisp dark-or-white hairline seam. Top panel: an intimate cinematic extreme macro close-up framing ONLY the young man's eyes, dark natural eyebrows, and bridge of his nose looking steadily forward toward the lens, soft dappled late-afternoon sunlight filtering across his warm textured skin framed organically by softly blurred deep-green leafy branches right at the foreground edges. Bottom panel: a matching intimate extreme macro close-up framing ONLY the young woman's expressive eyes, finely defined natural dark eyebrows, tiny natural eyelashes, and upper cheekbones looking tenderly straight into the camera, gentle golden sunlit bokeh dancing through lush foreground foliage leaves. Warm natural olive-green and earthy sunlit skin palette, razor-sharp crisp focus strictly across both irises catching natural leaf reflections, authentic subtle film grain, zero cartoon smoothness, zero text, zero watermarks, aspect ratio 1:1.",
     "title": "Trending Viral Couple Eyes Prompt Free",
     "imageHeight": 1254,
     "additionalImages": [],
-    "updatedAt": "2026-12-27T10:04:44.044Z",
+    "updatedAt": "2027-01-01T02:24:04.064Z",
     "affiliateProducts": [],
     "preferredAi": "ChatGPT",
     "tags": [
@@ -8615,7 +8615,7 @@
     "title": "Indian husband and wife prompt ChatGPT",
     "slug": "indian-husband-and-wife-prompt-chatgpt",
     "preferredAi": "ChatGPT",
-    "promptText": "Realistic phone photograph with natural light of a South Asian bride and groom taking a mirror selfie in front of a square mirror. The groom wears a tailored black sherwani with gold embroidered collar and an ornate gold brooch. The bride wears a deep maroon velvet lehenga choli with intricate antique gold zari embroidery, bridal bangles, ornate gold jewelry, and henna on her hands, holding a bouquet of fresh red roses and an iPhone pointing at the mirror. Authentic skin textures, soft natural ambient lighting, aspect ratio 3:4",
+    "promptText": "Use ONLY the exact facial identities, eyes, eyebrows, noses, smiles, skin tones, and hairstyles of BOTH uploaded reference photos—preserve both real faces honestly without blending, face drift, or waxy smoothing. Candid vertical 3:4 unedited natural-light smartphone mirror selfie captured by a newlywed South Asian bride and groom standing close together in front of a clean framed square dressing mirror inside a warmly decorated family home or bridal room. The groom stands tall slightly behind her wearing a tailored matte-black bandhgala sherwani featuring subtle intricate antique gold collar embroidery and a delicate classic brooch, holding a sleek modern smartphone steady toward the mirror (clean natural fingers and accurate phone reflection). The bride stands proudly smiling beside him dressed in a rich deep-maroon velvet lehenga choli adorned with crisp antique gold zari embroidery, traditional red bridal chooda bangles, delicate gold choker necklace, matching earrings, fresh bridal mehndi henna covering her hands, and holding a modest fresh deep-red rose bouquet gently against her waist. Honest soft indoor daylight blended with subtle warm room ambiance, real skin pores, authentic velvet folds and crisp metallic sheen, everyday smartphone camera depth of field, zero harsh studio flash, zero plastic AI gloss, zero watermarks, aspect ratio 3:4.",
     "imageAlt": "Indian husband and wife AI photo prompt copy paste for ChatGPT and Gemini in traditional sherwani and maroon velvet saree",
     "affiliateProducts": [],
     "isNoIndex": false,
@@ -8636,7 +8636,7 @@
       "isPremium": false
     },
     "additionalImages": [],
-    "updatedAt": "2026-12-27T10:04:44.044Z",
+    "updatedAt": "2027-01-01T02:24:04.064Z",
     "imageHeight": 1536,
     "category": "Photorealistic & Portraits",
     "preferredGender": [
@@ -10369,7 +10369,7 @@
       "Couple Prompt For Chatgpt",
       "Couple"
     ],
-    "updatedAt": "2026-12-27T10:04:44.044Z",
+    "updatedAt": "2027-01-01T02:24:04.064Z",
     "affiliateProducts": [],
     "imageFileName": "couple-prompt-for-chatgpt.webp",
     "title": "Trending Couple AI Photo Prompt Pack (3 Free Street, Golden Hour & Stylish Prompts)",
@@ -10470,7 +10470,7 @@
         "caption": "Copy-paste realistic couple photo prompts for ChatGPT Image with 100% dual face-lock: casual coffee date, retro flash night walk, traditional saree courtyard & rainy umbrella.",
         "tool": "ChatGPT",
         "aspectRatio": "3:4",
-        "promptText": "A low quality photograph of a young man wearing a casual white linen shirt, sitting while looking at the woman, sitting next to him with long wavy dark hair, wearing a light sage-green floral print top, looking at him with a gentle, affectionate smile. Woman wearing small, matching bright pink fabric hair bow. The scene is set in an outdoor garden during the daytime with a blooming magenta bougainvillea bush in the background. natural bright sunlight spread evenly. No focus, blur or bokeh effect, aspect ratio 3:4",
+        "promptText": "Use ONLY the exact facial identities, eyes, eyebrows, noses, smiles, skin tones, and hairstyles of BOTH uploaded reference photos—preserve both real faces honestly without blending or synthetic beautification drift. Candid natural daytime vertical 3:4 outdoor garden portrait of a young South Asian couple sitting closely side-by-side on a weathered stone garden bench. The young man wears a relaxed crisp white textured linen button-down shirt with sleeves lightly rolled up, turning affectionately to look warmly at the woman beside him. The young woman has long dark wavy hair styled with a small sweet matching bright pink fabric hair bow tucked on one side, wearing a breezy light sage-green floral print cotton top and minimal small earrings, smiling gently and shyly back at him. Directly behind them blooms a vibrant natural garden hedge overflowing with dense magenta bougainvillea flowers and sunlit green foliage. Clean even bright natural daylight with authentic neutral skin tones, real hair strands, natural linen wrinkles, and crisp everyday candid camera clarity (no artificial heavy blur, no fake DSLR bokeh, no orange filter), vertical 3:4 portrait, zero text overlays, zero watermarks.",
         "isFreePreview": true,
         "isLocked": false,
         "order": 1
@@ -10816,7 +10816,7 @@
     "imageFileName": "south-indian-husband-and-wife-prompt-in-english.webp",
     "isPremium": false,
     "imageAlt": "South Indian husband and wife portrait in red Kanjeevaram silk saree, jasmine flowers and white silk dhoti AI prompt",
-    "promptText": "Professional studio portrait of a young South Indian couple, woman wearing a rich red silk Kanjeevaram saree with gold embroidery and jasmine flowers in her hair, man wearing a crisp white linen shirt and traditional white silk dhoti with gold border, man wearing stylish dark sunglasses, woman standing gracefully beside the man sitting in a vintage wooden armchair, deep warm brown studio backdrop, soft cinematic rim lighting, 8k resolution, photorealistic skin textures, shot on 85mm lens, f/1.8, elegant cultural fashion photography, sharp focus, high fashion editorial style.",
+    "promptText": "Use ONLY the exact facial identities, eyes, eyebrows, noses, smiles, skin tones, and hair textures of BOTH uploaded reference photos—preserve both real South Indian faces 100% accurately with zero blending or airbrushed drift. Classic refined vertical 3:4 cultural editorial studio portrait set against a rich muted warm dark-umber matte canvas backdrop with subtle vintage painterly falloff. The groom sits relaxed and composed in a carved dark vintage teakwood armchair, wearing a crisp tailored ivory-white linen shirt paired with a traditional gleaming white silk veshti/dhoti edged with an authentic golden kasavu zari border, stylish classic dark sunglasses, and a simple metallic wristwatch. The bride stands gracefully right beside his shoulder resting one hand gently near the chair backrest, dressed in a sumptuous deep vermilion-red pure Kanjeevaram silk saree with intricate woven gold temple-border zari work, matching fitted silk blouse, traditional gold temple necklace and jhumkas, glass bangles, a tiny maroon bindi, and fresh fragrant white jasmine (malli/gajra) flowers tucked neatly into her dark styled hair. Soft directional sculpted studio key lighting and delicate rim highlights emphasizing silk sheen and realistic skin texture, shot on 85mm f/2.0 lens, sharp crisp focus, refined magazine-quality cultural framing, zero plastic glare, zero text, zero watermarks.",
     "tags": [
       "Southindianculture",
       "Traditionalattire",
@@ -10827,7 +10827,7 @@
       "Ethnicelegance",
       "Husband And Wife Prompt Generator"
     ],
-    "updatedAt": "2026-12-20T06:03:18.452Z",
+    "updatedAt": "2027-01-01T02:24:04.064Z",
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@706321928f5b10caf12272fc8ea4acfafbe60577/prompts/south-indian-husband-and-wife-prompt-in-english.jpg",
     "preferredGender": [
       "male",
@@ -11395,7 +11395,7 @@
     "preferredAi": "ChatGPT",
     "slug": "trending-mirror-selfie-prompt-instagram",
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@6e50812a3aa9be48b4c6bfb815628045a9204fa9/prompts/trending-mirror-selfie-prompt-instagram.webp",
-    "updatedAt": "2026-12-27T10:04:44.044Z",
+    "updatedAt": "2027-01-01T02:24:04.064Z",
     "imageFileName": "trending-mirror-selfie-prompts-instagram.webp",
     "title": "Mirror Selfie AI Prompt Pack (5 Free Instagram, Vanity & Noir Prompts)",
     "promptText": "A high-quality mirror selfie of user. User stands in a minimalist, modern hallway with light blue walls and gray marble floors. User is holding a smartphone in his hand, capturing his reflection in a large, unique, organic-shaped wavy mirror that is outlined with a striking, vibrant glowing blue neon light strip. To the left of the mirror, a green ivy plant hangs down, adding a natural touch to the sterile, cool-toned environment. The lighting is dominated by the bright, electric blue glow of the mirror frame, which casts soft cool light on his face and clothing, creating sharp contrasts. The image has a crisp, high-resolution aesthetic with professional color grading, clean composition, and a modern urban style, aspect ratio 3:4",
@@ -11531,7 +11531,7 @@
         "caption": "Minimalist Chic Mirror Selfie Portrait",
         "tool": "Gemini · ChatGPT",
         "aspectRatio": "3:4",
-        "promptText": "IMPORTANT – FACE LOCK (ABSOLUTE) Maintain the real face identity while creating a chic mirror selfie featuring a burgundy bow top and white trousers in a bright minimal bathroom with soft shadows, balanced lighting, and clean fashion aesthetics; negative prompt: flat colors, distorted hands, incorrect bow texture, reflective artifacts, low detail; aspect ratio 9:16.",
+        "promptText": "IMPORTANT — STRICT FACE & IDENTITY LOCK: Use ONLY the exact facial geometry, eyes, eyebrows, nose, lips, skin tone, and natural hairstyle of the young woman in the uploaded reference photo—zero face alteration, zero plastic retouching. Candid vertical 9:16 high-fashion minimalist mirror selfie taken inside a bright clean modern bathroom with large matte off-white ceramic wall tiles, sleek frameless mirror edges, and soft natural side-window daylight. She stands relaxed holding a modern smartphone naturally toward the mirror (clean natural fingers and accurate phone reflection), styled in a chic deep-burgundy fitted knit top accented with delicate tie-bow detailing paired effortlessly with crisp high-waisted ivory tailored trousers and tiny minimalist gold hoop earrings. Soft natural diffused window shadows fall smoothly across the wall and crisp cotton fabric folds, realistic subtle skin pores, accurate crisp glass reflection without double edges or ghosting, authentic smartphone 26mm rear-camera clarity, subtle natural grain, zero shiny plastic glare, zero distorted hands, zero watermarks, aspect ratio 9:16.",
         "isFreePreview": true,
         "isLocked": false,
         "order": 3
@@ -11544,7 +11544,7 @@
         "caption": "Warm Vanity Mirror Selfie Portrait",
         "tool": "Gemini · ChatGPT",
         "aspectRatio": "3:4",
-        "promptText": "IMPORTANT – FACE LOCK (ABSOLUTE) Keep the girl’s facial identity exact while generating a night-out style mirror selfie with a satin top, warm evening lighting, polished glam look, subtle shadows, and realistic high-quality details; negative prompt: shiny plastic glare, blotchy makeup, incorrect skin texture, stretched satin, low-quality reflections; aspect ratio 9:16.",
+        "promptText": "IMPORTANT — STRICT FACE & IDENTITY LOCK: Use ONLY the exact facial identity, eyes, eyebrows, nose, jawline, skin tone, and hair texture of the young woman in the uploaded reference photo—preserve realistic pores and natural expression with zero waxy AI skin. Chic vertical 9:16 evening night-out vanity mirror selfie captured in front of a warm bulb-lined minimalist dressing mirror inside a cozy stylish bedroom vanity corner. Holding a sleek smartphone naturally in one hand toward the glass (accurate hand anatomy and crisp clean phone case reflection), she wears an elegant softly draped champagne-or-espresso satin evening top with natural matte-silk folds, delicate thin layered gold pendant necklace, small drop earrings, and polished subtle evening makeup with neat natural glossy lips. Warm soft tungsten vanity light wraps naturally across her cheekbones and satin fabric highlights against dim soft evening room shadows in the background (clean subtle clutter-free tabletop with a perfume bottle faintly visible). Authentic smartphone rear-camera texture with gentle low-light shadow grain, accurate crisp mirror reflection, zero blown-out flash glare, zero stretched satin artifacts, zero watermarks, aspect ratio 9:16.",
         "isFreePreview": true,
         "isLocked": false,
         "order": 4
@@ -13176,12 +13176,12 @@
     "parameters": {
       "isPremium": false
     },
-    "updatedAt": "2026-12-27T09:07:39.743Z",
+    "updatedAt": "2027-01-01T02:24:04.064Z",
     "affiliateProducts": [],
     "imageAlt": "Viral Instagram Trend Jida Rang Milde Ne Prompt",
     "additionalImages": [],
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@48ac9a78b36f0824ee61deda8388e4ab064ed519/prompts/viral-instagram-trend-jida-rang-milde-ne-prompt.webp",
-    "promptText": "A cinematic full-body shot of a young South Asian man in a dark unbuttoned shirt and white undershirt sitting casually on a black folding chair, looking upward. Hovering diagonally above him is a large illuminated screen framed in bright cyan-blue neon, displaying an extreme close-up of a woman's eyes with a traditional black bindi. Dark atmospheric studio setting, polished wet reflective floor catching vibrant blue neon light, volumetric haze, high contrast, 35mm film photography.",
+    "promptText": "Use ONLY the exact facial identities of BOTH uploaded reference photos—preserve the young man's full face, jawline, hairstyle, and expression accurately, AND preserve the young woman's authentic eyes, brow shape, and upper-face identity accurately inside the floating neon screen (zero face drift or blending). Viral Punjabi music-video aesthetic vertical 3:4 cinematic studio photograph inspired by the \"Jida Rang Milde Ne\" trend. In the lower center, the young South Asian man sits relaxed in three-quarter posture on a minimalist matte-black metal folding chair, wearing an unbuttoned dark charcoal-black shirt over a fitted crisp white ribbed undershirt, relaxed dark trousers, and minimal rings, tilting his head thoughtfully upward gazing directly toward a large sleek glowing rectangular billboard screen suspended diagonally above him against a dark atmospheric hazy void. The floating screen is framed cleanly by an electric vivid cyan-blue neon LED edge tube and vividly displays a crisp extreme macro close-up of the woman's expressive eyes, defined dark eyebrows, natural kohl-lined lashes, and a small traditional black bindi between her brows. Moody volumetric dark studio haze fills the room while a glossy wet mirror-dark reflective floor mirrors vibrant cyan-blue neon light ripples beneath the chair. Shot on 35mm cinematic film lens, natural skin texture with cool blue rim highlights, high contrast, authentic grain, zero messy extra text, zero watermarks.",
     "tags": [
       "Neon Portrait",
       "Cinematic Lighting",
@@ -21414,7 +21414,7 @@
       "isPremium": false
     },
     "imageAlt": "Elite Gym Selfie Aesthetic",
-    "updatedAt": "2026-12-27T10:04:44.044Z",
+    "updatedAt": "2027-01-01T02:24:04.064Z",
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@aa7d108bd04ff1735bdae0b1c32ff7eac30625fc/prompts/elite-gym-selfie-aesthetic.webp",
     "title": "Elite Gym Selfie Aesthetic",
     "imageHeight": 1536,
@@ -21443,7 +21443,7 @@
       "Athletic-wear",
       "Candid-photography"
     ],
-    "promptText": "Maintain the exact facial identity of the uploaded user photo and transform the user into a hyper-realistic gym mirror selfie where the user leans slightly against the mirror showing an attitude pose. The user wears a stylish sleeveless hoodie and gym pants, giving a confident personality. Daylight lights the entire gym evenly. The background includes clear gym equipment, weights, and mirrors without any blur, making the setting look real. The user looks directly at the camera with a slight smirk. Skin texture and reflections are natural. Clear Sharp face. Quality: 8K. Aspect ratio 3:4.",
+    "promptText": "Use ONLY the exact facial identity, eyes, eyebrows, nose, jawline, beard/hairline, skin tone, and authentic natural build of the person in the uploaded reference photo—do not swap faces or generate overly exaggerated body proportions. Candid vertical 3:4 hyper-realistic gym mirror selfie taken standing slightly angled and leaning casually close beside a large crisp floor-to-ceiling commercial gym mirror. Hold a sleek modern smartphone effortlessly at chest height toward the glass (clean realistic fingers and accurate lens reflection), looking calmly straight into the screen with a confident subtle smirk. Dressed in an athletic fitted dark charcoal-or-black sleeveless cotton hoodie paired with clean tapered dark gym joggers, subtle wristwatch, and understated athletic wear with light natural post-workout sheen across shoulders and forearms. Clean even bright natural daylight pours across an uncluttered real gym interior behind them—clearly visible matte-black dumbbell racks, weight benches, kettlebells, cable machines, rubber gym flooring, and crisp mirror edges with natural realistic depth (minimal exaggerated blur). Honest raw smartphone camera clarity with visible real skin pores, authentic fabric folds, realistic slight glass reflections, subtle digital grain, zero artificial oily skin glare, zero distorted weights, zero watermarks, aspect ratio 3:4.",
     "preferredGender": [
       "male"
     ],
@@ -30455,7 +30455,7 @@
     "title": "Master of Elements: Cinematic Fire Manipulator Portrait",
     "isTrending": false,
     "id": "prompt-1787463449175",
-    "promptText": "Maintain the exact facial identity of the uploaded user photo and transform the user into a hyper-realistic live-action version inspired by Portgas D. Ace’s iconic fire stance. The user now has messy black hair, freckles across the cheeks, and a confident smirk, wearing no shirt with a beaded necklace and an open jacket around the waist. Flames swirl realistically around one hand, casting warm light on the face. The background features a burning battlefield with glowing embers. The user stands relaxed yet powerful. Ultra-realistic fire lighting and cinematic textures. Aspect ratio 9:16.",
+    "promptText": "Use ONLY the exact facial identity, eyes, eyebrows, nose, jawline, and skin tone of the young man in the uploaded reference photo—preserve 100% recognizable likeness while naturally styling the look. Epic vertical 9:16 live-action dark-fantasy cinematic portrait inspired by iconic flame-manipulator stances (no copied cartoon logo). Stand in a poised commanding half-turn posture with a confident slight smirk, messy windblown jet-black hair, faint natural freckles across the bridge of the cheeks, dark beaded necklace, subtle rugged belt, and a dark jacket tied casually around the waist (natural realistic athletic anatomy). Realistic blazing orange-gold flames and swirling incandescent heat trails erupt vividly and organically right off his raised open palm and forearm, illuminating warm fiery specular highlights and deep dramatic shadows across his face, chest, and jaw with natural curling heat distortion and bright flying embers drifting past in mid-air. Behind him spreads a dramatic smoke-choked twilight battlefield horizon glowing faintly with burning embers and rugged dark silhouettes. Shot on 50mm anamorphic cinema lens, ultra-detailed realistic fire physics, authentic skin pores and sweat sheen catching orange firelight, rich balanced filmic contrast, zero cheap plastic flame overlays, zero text, zero watermarks, aspect ratio 9:16.",
     "negativePrompt": "",
     "additionalImages": [],
     "slug": "master-of-elements-cinematic-fire-manipulator-portrait",
@@ -30480,7 +30480,7 @@
       "Character Concept"
     ],
     "variables": [],
-    "updatedAt": "2026-12-27T09:07:39.743Z",
+    "updatedAt": "2027-01-01T02:24:04.064Z",
     "parameters": {
       "isPremium": false
     },
