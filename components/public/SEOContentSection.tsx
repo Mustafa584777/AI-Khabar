@@ -28,7 +28,6 @@ export const SEOContentSection = () => {
       '@type': 'ImageObject',
       url: 'https://zeenaprompt.com/logo.png',
     },
-    sameAs: ['https://whatsapp.com/channel/0029VbDqL9i3AzNKsnn2pb2V'],
   };
 
   return (

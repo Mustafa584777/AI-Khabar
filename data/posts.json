@@ -147,6 +147,10 @@
       {
         "label": "Customize Prompts in Prompt Editor",
         "href": "/prompt-editor"
+      },
+      {
+        "label": "26 January Republic Day 2027 Gemini Prompt Pack (5 Free)",
+        "href": "/republic-day-26-january-portrait-prompt"
       }
     ]
   },
@@ -983,7 +987,7 @@
     "category": "Photorealistic & Portraits",
     "promptText": "Use ONLY the exact facial identity, eyes, eyebrows, nose, lips, jawline, medium-warm skin tone, subtle stubble, and natural thick dark wavy hairstyle of the young Indian man in the uploaded reference photo—preserve 100% face likeness in BOTH the large background double-exposure portrait and the crisp foreground full-body figure, zero airbrushing. Vertical 3:4 minimalist studio double-exposure Republic Day poster on a smooth, spotless warm ivory-cream seamless studio backdrop (#F3E7D3 fading softly to #FAF4E8 near the center) with soft blurred circular confetti dots in warm gold, muted saffron, and pale sage green floating gently across the mid-background. Background layer (double exposure): a large soft-edged, semi-transparent studio close-up portrait of the same man looking calmly upward and to the left in three-quarter profile, wearing the same pearl-white mandarin-collar kurta shirt and matte charcoal-grey sleeveless Nehru jacket, feathered seamlessly into the cream backdrop behind the foreground. Foreground 3D typography: giant architectural 3D sculpted freestanding characters spelling \"26 JAN\" across the lower width of the smooth ivory studio floor with soft realistic contact shadows beneath, crafted with smooth matte pearl-ivory ceramic fronts and thick brushed champagne-gold metallic beveled sides. Foreground full-body subject: the exact same young man seated confidently across the top edge of the giant \"J\" letter (torso centered slightly right of frame, facing straight toward the camera with a calm composed expression), right forearm resting casually near his right knee, left hand relaxed on his thigh, right foot resting lightly on the curve of the giant \"6\", left foot planted flat on the studio floor. Exact outfit and accessories: tailored matte charcoal-black bandhgala Nehru jacket worn slightly open over a crisp pearl-white cotton mandarin-collar kurta shirt, neatly folded satin saffron-white-green tricolor pocket square tucked into the left chest pocket, slim tailored charcoal-black ankle-length trousers, polished matte black leather derby lace-up dress shoes with no-show socks, minimalist silver watch with black leather strap on his left wrist. Bottom typography: clean classic uppercase dark bronze-brown serif text centered neatly directly beneath the 3D letters reading exactly \"HAPPY REPUBLIC DAY\" with even kerning. Lighting and camera: soft diffused studio beauty lighting from front-left, gentle warm cream rim glow separating his hair and jacket edges, spotless commercial poster polish, shot on 85mm f/4 studio lens. Zero extra words, zero misspelled letters, zero watermarks.",
     "imageUrl": "/images/prompts/republic-day-2027-boy-double-exposure-26-jan-prompt.jpg",
-    "imageAlt": "26 January Republic Day AI photo prompt pack cover featuring double-exposure 26 JAN 3D cream studio poster, India Gate tricolor dupatta, Royal Enfield Tiranga bike, and couple portrait",
+    "imageAlt": "26 January 2027 Republic Day AI photo prompt pack — realistic boy double-exposure 26 JAN poster, India Gate tricolor dupatta, Royal Enfield Tiranga bike & couple portrait",
     "imageFileName": "republic-day-2027-boy-double-exposure-26-jan-prompt.jpg",
     "imageWidth": 896,
     "imageHeight": 1200,
@@ -998,7 +1002,11 @@
       "White Kurta",
       "Prompt Pack",
       "Gemini",
-      "ChatGPT"
+      "ChatGPT",
+      "26 January 2027",
+      "Republic Day Photo Prompt",
+      "26 Jan Editing Prompt",
+      "Tiranga Bike Prompt"
     ],
     "isPremium": false,
     "isNoIndex": false,
@@ -1014,9 +1022,9 @@
       "camera": "35mm–85mm Editorial DSLR",
       "style": "Photorealistic & Studio Double-Exposure Poster"
     },
-    "seoTitle": "26 January Republic Day AI Photo Prompt Pack (2027) — 5 Free Gemini Prompts",
-    "seoDescription": "Copy-paste 5 ultra-detailed 26 January Republic Day AI photo prompts for Gemini & ChatGPT. Includes 26 JAN double-exposure poster, India Gate dupatta, Royal Enfield Tiranga bike, couple courtyard & khadi kurta edits.",
-    "updatedAt": "2026-12-29T03:41:14.509Z",
+    "seoTitle": "26 January Republic Day Prompts (5 Free Gemini Edits)",
+    "seoDescription": "Copy-paste 5 realistic 26 January 2027 Republic Day Gemini & ChatGPT photo prompts: 26 JAN double-exposure poster, India Gate tricolor dupatta, Royal Enfield Tiranga bike & khadi kurta looks.",
+    "updatedAt": "2027-01-02T03:15:00.000Z",
     "howToSteps": [
       "Choose a look above (filter by Boys, Girls, or Couple) and click Copy Prompt so you get every outfit, background, and lighting spec intact.",
       "Open Google Gemini (gemini.google.com) or ChatGPT Image and upload one clear, front-facing photo in natural daylight with zero sunglasses or heavy filters.",
@@ -1260,13 +1268,13 @@
     "promptText": "Free 7-sheet Sheru Bhai drawing, outline, and black-and-white coloring pages pack for easy drawing, kids coloring, pencil sketching, full-body suit poses, royal chair throne, and step-by-step practice. Includes direct PNG/JPG downloads, single-sheet A4 print, full printable PDF coloring book, and copy-paste Gemini/ChatGPT outline prompts.",
     "articleContent": "Looking for clean black-and-white outlines for colorful photo of Sheru Bhai ka drawing for drawing easy, simple, or step-by-step? This free printable pack gives you 7 crisp watermark-free A4 coloring sheets—covering classic front portrait, pointing boss attitude, full body standing suit, royal armchair throne, easy thick-line kids outline, 4-stage step-by-step drawing guide, and arms-crossed pencil sketch pose. Download individual sheets, print any page full-size A4, save the complete 7-page PDF coloring book, or copy the tested Gemini/ChatGPT prompts to generate your own unique Sheru Bhai drawing reference.",
     "imageUrl": "/images/prompts/sheru-bhai-sunglasses-adjust-outline-coloring-page.jpg",
-    "imageAlt": "Sheru Bhai drawing and coloring page outline pack cover showing unique black-and-white lion boss adjusting aviator sunglasses in suit",
+    "imageAlt": "Black and white photo of Sheru Bhai coloring page and colorful drawing reference pack cover (only image, white background, no text) — शेरू भाई",
     "imageWidth": 896,
     "imageHeight": 1200,
     "imageFileName": "sheru-bhai-sunglasses-adjust-outline-coloring-page.jpg",
     "additionalImages": [],
-    "seoTitle": "Sheru Bhai Drawing & Coloring Pages (7 Free Outlines, Easy Step & PDF)",
-    "seoDescription": "Download 7 free Sheru Bhai black & white outline coloring pages for easy drawing, full body, pencil sketch & step-by-step practice. Print A4 sheets or save PDF + AI prompts.",
+    "seoTitle": "Sheru Bhai Drawing & Coloring Pages (7 Free Outlines)",
+    "seoDescription": "Download 7 free Sheru Bhai black & white coloring pages, easy step-by-step outlines, white background reference sheets & printable A4 PDF (शेरू भाई ड्राइंग और कलरिंग पेज).",
     "tags": [
       "Sheru Bhai",
       "Sheru Bhai Drawing",
@@ -1277,7 +1285,11 @@
       "Sheru Bhai Outline",
       "Sheru Bhai Drawing Pencil",
       "Sheru Bhai Step By Step Drawing",
-      "Prompt Pack"
+      "Prompt Pack",
+      "Sheru Bhai Reference Image",
+      "Sheru Bhai White Background",
+      "शेरू भाई ड्राइंग",
+      "Black And White Photo Of Sheru Bhai Coloring Page"
     ],
     "isNoIndex": false,
     "isFeatured": true,
@@ -1452,9 +1464,13 @@
       {
         "label": "Mastering the Art of the Sketchbook Flat Lay: Pencil Portrait Prompt Guide",
         "href": "/mastering-the-art-of-the-sketchbook-flat-lay-pencil-portrait-prompt-guide"
+      },
+      {
+        "label": "26 January Republic Day AI Photo Prompt Pack (5 Free)",
+        "href": "/republic-day-26-january-portrait-prompt"
       }
     ],
-    "updatedAt": "2026-12-27T09:07:39.743Z",
+    "updatedAt": "2027-01-02T03:15:00.000Z",
     "expertTips": [
       "Upload a sharp front-facing reference photo in even natural daylight so Gemini preserves exact facial bone structure and natural skin pores.",
       "Keep the lighting, lens focal length, and clothing texture phrasing inside \"Sheru Bhai Drawing & Coloring Pages Pack (7 Free Printable Outlines + PDF)\" intact when swapping outfit colors."
@@ -2699,6 +2715,10 @@
       {
         "label": "New Year Couple Rooftop Sparkler Prompt",
         "href": "/new-year-couple-rooftop-sparkler-portrait-prompt"
+      },
+      {
+        "label": "26 January Republic Day 2027 Gemini Prompt Pack (5 Free)",
+        "href": "/republic-day-26-january-portrait-prompt"
       }
     ],
     "imageHeight": 1200,
@@ -3015,7 +3035,7 @@
     "category": "Photorealistic & Portraits",
     "promptText": "Use the uploaded photo as the strict identity reference and keep 100% of the boy’s exact facial structure, trimmed beard, eyebrows, hairline, and natural skin pores unchanged. Everyday candid 35mm outdoor portrait leaning casually beside a warm sandstone cafe wall in soft late-afternoon street shade. Wearing an unbuttoned off-white linen overshirt over a fitted charcoal cotton crew-neck t-shirt, minimal silver wristwatch, genuine calm confident smile. Quiet tree-lined city lane softly out of focus behind, natural daylight tones, zero artificial studio polish.",
     "imageUrl": "/images/prompts/instagram-dp-stylish-boy-cafe-street-portrait-prompt.jpg",
-    "imageAlt": "Stylish young Indian man in off-white linen overshirt leaning near sandstone cafe wall realistic Instagram DP prompt",
+    "imageAlt": "Stylish boy Instagram DP photo prompt — natural candid cafe street portrait, minimalist 1:1 profile picture, and blue wall aesthetic DP for boys",
     "imageFileName": "instagram-dp-stylish-boy-cafe-street-portrait-prompt.jpg",
     "imageWidth": 896,
     "imageHeight": 1200,
@@ -3026,7 +3046,11 @@
       "Linen Shirt",
       "Realistic",
       "Gemini",
-      "Chatgpt"
+      "Chatgpt",
+      "Instagram DP For Boys",
+      "Boys DP Stylish",
+      "Blue Shirt Boy DP",
+      "Boy Profile Pic"
     ],
     "isPremium": false,
     "isNoIndex": false,
@@ -3040,9 +3064,9 @@
       "camera": "35mm Everyday Smartphone/DSLR",
       "style": "Authentic Street Candid"
     },
-    "seoTitle": "Stylish Boy Instagram DP Prompt Pack (3 Free Minimalist & Cafe Copy-Paste)",
-    "seoDescription": "Copy 3 free Instagram DP AI prompts for boys—cafe street portrait, clean minimalist 1:1 studio DP, and cobalt-blue wall aesthetic profile edits with face-lock.",
-    "updatedAt": "2027-01-01T02:24:04.064Z",
+    "seoTitle": "Stylish Boy Instagram DP Prompts (3 Free Copy-Paste)",
+    "seoDescription": "Copy 3 free Instagram DP for boys prompts: realistic cafe street portrait, minimalist 1:1 studio DP & cobalt-blue shirt/wall profile edits with natural face-lock for Gemini & ChatGPT.",
+    "updatedAt": "2027-01-02T03:15:00.000Z",
     "howToSteps": [
       "Upload a clean front selfie taken in normal daylight with zero sunglasses so your eye spacing and jawline match identically.",
       "Paste the street cafe prompt above for 3:4 feed posts, or copy the 1:1 square Instagram/WhatsApp DP variation below.",
@@ -3108,6 +3132,10 @@
       {
         "label": "Sad Boy AI Photo Editing Prompts for Gemini",
         "href": "/sad-boy-ai-photo-editing-prompts-for-gemini"
+      },
+      {
+        "label": "26 January Republic Day AI Photo Prompt Pack (5 Free)",
+        "href": "/republic-day-26-january-portrait-prompt"
       }
     ],
     "postType": "pack",
@@ -3700,6 +3728,10 @@
       {
         "label": "Customize Prompts in Prompt Editor",
         "href": "/prompt-editor"
+      },
+      {
+        "label": "26 January Republic Day 2027 Gemini Prompt Pack (5 Free)",
+        "href": "/republic-day-26-january-portrait-prompt"
       }
     ],
     "postType": "pack",
@@ -4342,255 +4374,6 @@
       "Open ChatGPT and paste the provided prompt directly into the input field to start creating your ethereal meadow scene.",
       "Attach a clear reference image of a man to ensure the AI captures the correct facial features and likeness.",
       "Refine the output by asking the tool for variations if the lighting or meadow background requires additional adjustments."
-    ]
-  },
-  {
-    "id": "prompt-1797141949554",
-    "title": "Trending Minimal DP Prompt for Boys ChatGPT",
-    "slug": "trending-minimal-dp-prompt-for-boys-chatgpt-2-2-2-2",
-    "category": "Photorealistic & Portraits",
-    "promptText": "SUBJECT: user with olive-toned skin with realistic pores and subtle natural texture. EXPRESSION & GAUGE: A stoic, contemplative expression with a direct, slightly detached gaze looking off-camera to the left, conveying a mood of cool confidence. POSE & BODY LANGUAGE: The subject is standing with his torso slightly angled, hands gently clasped together at chest level in a relaxed posture, shoulders relaxed. COMPOSITION & FRAMING: Medium chest-up portrait shot, centered within a circular crop frame, with the subject occupying the majority of the negative space. CAMERA & OPTICS: Shot with an 85mm portrait lens, f/2.8 aperture, creating a sharp focus on the subject's face while maintaining high clarity throughout the image. CLOTHING & ACCESSORIES: Wearing a light-wash, long-sleeved denim button-up shirt with the sleeves slightly rolled up; the shirt is unbuttoned at the collar. A black tactical chronograph wristwatch with a rubber strap is visible on his left wrist. HAIR: Thick, voluminous, jet-black hair styled with a textured quiff, with well-groomed sides and a natural, slightly tousled finish on top. LIGHTING & SHADOWS: Bright, natural outdoor sunlight creating complex, dappled tree leaf shadows ('gobo' effect) across the blue background and the subject's body, adding depth and dynamic visual interest. BACKGROUND & ENVIRONMENT: A flat, solid, vibrant cobalt blue wall acting as a stark canvas, heavily textured by the irregular shadows of tree foliage cast upon it. COLOR PALETTE & COLOR GRADING: Dominated by vibrant cobalt and denim blues, contrasted with the warm, golden undertones of the subject's skin; color graded for high-contrast, clean, commercial photography aesthetics. IMAGE TEXTURE & PHOTOGRAPHIC CHARACTER: High-resolution digital photograph, crisp detail, sharp edges, natural skin texture, clean and modern commercial lighting style, aspect ratio 1:1",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a3a1c53e6e1cd91f3d1d492646a740b649bebe09/prompts/1000131549.webp",
-    "imageAlt": "Trending Minimal DP Prompt for Boys ChatGPT",
-    "imageFileName": "trending-minimal-dp-prompt-for-boys-chatgpt-2-2-2-2.webp",
-    "additionalImages": [],
-    "variables": [],
-    "tags": [
-      "Denim Fashion",
-      "Gobo Lighting",
-      "Editorial Portrait",
-      "Sun-dappled",
-      "Minimalist Background",
-      "Male Model",
-      "Sharp Focus",
-      "Fashion Photography"
-    ],
-    "status": "trash",
-    "isPremium": false,
-    "isNoIndex": true,
-    "preferredAi": "ChatGPT",
-    "preferredGender": [
-      "male"
-    ],
-    "affiliateProducts": [],
-    "parameters": {
-      "isPremium": false,
-      "isNoIndex": true
-    },
-    "updatedAt": "2026-12-27T05:17:21.652Z",
-    "previousStatus": "published",
-    "deletedAt": "2026-12-13T06:08:54.490Z",
-    "howToSteps": [
-      "Open ChatGPT and upload a high-quality reference photo of the boy to ensure his exact olive-toned skin and hairstyle are accurately replicated.",
-      "Paste the prompt featuring the circular frame, vivid blue background with tree shadow patterns, denim shirt, and stoic contemplative expression.",
-      "Specify circular cropping or minimalist border preferences in your final prompt adjustments to match the exact profile picture display format."
-    ]
-  },
-  {
-    "id": "prompt-1797141947377",
-    "title": "Trending Minimal DP Prompt for Boys ChatGPT",
-    "slug": "trending-minimal-dp-prompt-for-boys-chatgpt-2-2-2",
-    "category": "Photorealistic & Portraits",
-    "promptText": "SUBJECT: user with olive-toned skin with realistic pores and subtle natural texture. EXPRESSION & GAUGE: A stoic, contemplative expression with a direct, slightly detached gaze looking off-camera to the left, conveying a mood of cool confidence. POSE & BODY LANGUAGE: The subject is standing with his torso slightly angled, hands gently clasped together at chest level in a relaxed posture, shoulders relaxed. COMPOSITION & FRAMING: Medium chest-up portrait shot, centered within a circular crop frame, with the subject occupying the majority of the negative space. CAMERA & OPTICS: Shot with an 85mm portrait lens, f/2.8 aperture, creating a sharp focus on the subject's face while maintaining high clarity throughout the image. CLOTHING & ACCESSORIES: Wearing a light-wash, long-sleeved denim button-up shirt with the sleeves slightly rolled up; the shirt is unbuttoned at the collar. A black tactical chronograph wristwatch with a rubber strap is visible on his left wrist. HAIR: Thick, voluminous, jet-black hair styled with a textured quiff, with well-groomed sides and a natural, slightly tousled finish on top. LIGHTING & SHADOWS: Bright, natural outdoor sunlight creating complex, dappled tree leaf shadows ('gobo' effect) across the blue background and the subject's body, adding depth and dynamic visual interest. BACKGROUND & ENVIRONMENT: A flat, solid, vibrant cobalt blue wall acting as a stark canvas, heavily textured by the irregular shadows of tree foliage cast upon it. COLOR PALETTE & COLOR GRADING: Dominated by vibrant cobalt and denim blues, contrasted with the warm, golden undertones of the subject's skin; color graded for high-contrast, clean, commercial photography aesthetics. IMAGE TEXTURE & PHOTOGRAPHIC CHARACTER: High-resolution digital photograph, crisp detail, sharp edges, natural skin texture, clean and modern commercial lighting style, aspect ratio 1:1",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a3a1c53e6e1cd91f3d1d492646a740b649bebe09/prompts/1000131549.webp",
-    "imageAlt": "Trending Minimal DP Prompt for Boys ChatGPT",
-    "imageFileName": "trending-minimal-dp-prompt-for-boys-chatgpt-2-2-2.webp",
-    "additionalImages": [],
-    "variables": [],
-    "tags": [
-      "Denim Fashion",
-      "Gobo Lighting",
-      "Editorial Portrait",
-      "Sun-dappled",
-      "Minimalist Background",
-      "Male Model",
-      "Sharp Focus",
-      "Fashion Photography"
-    ],
-    "status": "trash",
-    "isPremium": false,
-    "isNoIndex": true,
-    "preferredAi": "ChatGPT",
-    "preferredGender": [
-      "male"
-    ],
-    "affiliateProducts": [],
-    "parameters": {
-      "isPremium": false,
-      "isNoIndex": true
-    },
-    "updatedAt": "2026-12-27T05:17:21.652Z",
-    "previousStatus": "published",
-    "deletedAt": "2026-12-13T06:06:26.273Z",
-    "howToSteps": [
-      "Open ChatGPT and upload a clear, high-resolution portrait photograph of your own face to accurately map your facial features.",
-      "Copy and paste the exact prompt provided above, making sure to replace the placeholder with your specific details if necessary.",
-      "Generate the image and refine the output by asking the AI to adjust the denim texture or lighting for a cleaner portrait."
-    ]
-  },
-  {
-    "id": "prompt-1797141938466",
-    "title": "Trending Minimal DP Prompt for Boys ChatGPT",
-    "slug": "trending-minimal-dp-prompt-for-boys-chatgpt-2-2",
-    "category": "Photorealistic & Portraits",
-    "promptText": "SUBJECT: user with olive-toned skin with realistic pores and subtle natural texture. EXPRESSION & GAUGE: A stoic, contemplative expression with a direct, slightly detached gaze looking off-camera to the left, conveying a mood of cool confidence. POSE & BODY LANGUAGE: The subject is standing with his torso slightly angled, hands gently clasped together at chest level in a relaxed posture, shoulders relaxed. COMPOSITION & FRAMING: Medium chest-up portrait shot, centered within a circular crop frame, with the subject occupying the majority of the negative space. CAMERA & OPTICS: Shot with an 85mm portrait lens, f/2.8 aperture, creating a sharp focus on the subject's face while maintaining high clarity throughout the image. CLOTHING & ACCESSORIES: Wearing a light-wash, long-sleeved denim button-up shirt with the sleeves slightly rolled up; the shirt is unbuttoned at the collar. A black tactical chronograph wristwatch with a rubber strap is visible on his left wrist. HAIR: Thick, voluminous, jet-black hair styled with a textured quiff, with well-groomed sides and a natural, slightly tousled finish on top. LIGHTING & SHADOWS: Bright, natural outdoor sunlight creating complex, dappled tree leaf shadows ('gobo' effect) across the blue background and the subject's body, adding depth and dynamic visual interest. BACKGROUND & ENVIRONMENT: A flat, solid, vibrant cobalt blue wall acting as a stark canvas, heavily textured by the irregular shadows of tree foliage cast upon it. COLOR PALETTE & COLOR GRADING: Dominated by vibrant cobalt and denim blues, contrasted with the warm, golden undertones of the subject's skin; color graded for high-contrast, clean, commercial photography aesthetics. IMAGE TEXTURE & PHOTOGRAPHIC CHARACTER: High-resolution digital photograph, crisp detail, sharp edges, natural skin texture, clean and modern commercial lighting style, aspect ratio 1:1",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a3a1c53e6e1cd91f3d1d492646a740b649bebe09/prompts/1000131549.webp",
-    "imageAlt": "Trending Minimal DP Prompt for Boys ChatGPT",
-    "imageFileName": "trending-minimal-dp-prompt-for-boys-chatgpt-2-2.webp",
-    "additionalImages": [],
-    "variables": [],
-    "tags": [
-      "Denim Fashion",
-      "Gobo Lighting",
-      "Editorial Portrait",
-      "Sun-dappled",
-      "Minimalist Background",
-      "Male Model",
-      "Sharp Focus",
-      "Fashion Photography"
-    ],
-    "status": "trash",
-    "isPremium": false,
-    "isNoIndex": true,
-    "preferredAi": "ChatGPT",
-    "preferredGender": [
-      "male"
-    ],
-    "affiliateProducts": [],
-    "parameters": {
-      "isPremium": false,
-      "isNoIndex": true
-    },
-    "updatedAt": "2026-12-27T05:17:21.652Z",
-    "previousStatus": "published",
-    "deletedAt": "2026-12-13T06:06:27.611Z",
-    "howToSteps": [
-      "Open ChatGPT and upload a clear, front-facing selfie of your face so the tool can accurately replicate your facial structure.",
-      "Copy and paste the provided prompt containing the denim shirt, blue wall, and dappled lighting details into the chat window.",
-      "Review the generated image and request minor touch-ups on the skin texture or shadow placement to achieve optimal realism."
-    ]
-  },
-  {
-    "id": "prompt-1797141935881",
-    "title": "Trending Minimal DP Prompt for Boys ChatGPT",
-    "slug": "trending-minimal-dp-prompt-for-boys-chatgpt-2",
-    "category": "Photorealistic & Portraits",
-    "promptText": "SUBJECT: user with olive-toned skin with realistic pores and subtle natural texture. EXPRESSION & GAUGE: A stoic, contemplative expression with a direct, slightly detached gaze looking off-camera to the left, conveying a mood of cool confidence. POSE & BODY LANGUAGE: The subject is standing with his torso slightly angled, hands gently clasped together at chest level in a relaxed posture, shoulders relaxed. COMPOSITION & FRAMING: Medium chest-up portrait shot, centered within a circular crop frame, with the subject occupying the majority of the negative space. CAMERA & OPTICS: Shot with an 85mm portrait lens, f/2.8 aperture, creating a sharp focus on the subject's face while maintaining high clarity throughout the image. CLOTHING & ACCESSORIES: Wearing a light-wash, long-sleeved denim button-up shirt with the sleeves slightly rolled up; the shirt is unbuttoned at the collar. A black tactical chronograph wristwatch with a rubber strap is visible on his left wrist. HAIR: Thick, voluminous, jet-black hair styled with a textured quiff, with well-groomed sides and a natural, slightly tousled finish on top. LIGHTING & SHADOWS: Bright, natural outdoor sunlight creating complex, dappled tree leaf shadows ('gobo' effect) across the blue background and the subject's body, adding depth and dynamic visual interest. BACKGROUND & ENVIRONMENT: A flat, solid, vibrant cobalt blue wall acting as a stark canvas, heavily textured by the irregular shadows of tree foliage cast upon it. COLOR PALETTE & COLOR GRADING: Dominated by vibrant cobalt and denim blues, contrasted with the warm, golden undertones of the subject's skin; color graded for high-contrast, clean, commercial photography aesthetics. IMAGE TEXTURE & PHOTOGRAPHIC CHARACTER: High-resolution digital photograph, crisp detail, sharp edges, natural skin texture, clean and modern commercial lighting style, aspect ratio 1:1",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a3a1c53e6e1cd91f3d1d492646a740b649bebe09/prompts/1000131549.webp",
-    "imageAlt": "Trending Minimal DP Prompt for Boys ChatGPT",
-    "imageFileName": "trending-minimal-dp-prompt-for-boys-chatgpt-2.webp",
-    "additionalImages": [],
-    "variables": [],
-    "tags": [
-      "Denim Fashion",
-      "Gobo Lighting",
-      "Editorial Portrait",
-      "Sun-dappled",
-      "Minimalist Background",
-      "Male Model",
-      "Sharp Focus",
-      "Fashion Photography"
-    ],
-    "status": "trash",
-    "isPremium": false,
-    "isNoIndex": true,
-    "preferredAi": "ChatGPT",
-    "preferredGender": [
-      "male"
-    ],
-    "affiliateProducts": [],
-    "parameters": {
-      "isPremium": false,
-      "isNoIndex": true
-    },
-    "updatedAt": "2026-12-27T05:17:21.652Z",
-    "previousStatus": "published",
-    "deletedAt": "2026-12-13T06:06:28.594Z",
-    "howToSteps": [
-      "Open ChatGPT and upload a clear reference photo of your face to ensure the generated character closely matches your likeness.",
-      "Copy and paste the full prompt detailing the stoic expression, blue backdrop, and denim shirt outfit directly into the interface.",
-      "Generate the image and use follow-up commands to tweak the lighting or watch details if the initial result needs minor adjustments."
-    ]
-  },
-  {
-    "id": "prompt-1797141909145",
-    "title": "Trending Minimal DP Prompt for Boys ChatGPT",
-    "slug": "trending-minimal-dp-prompt-for-boys-chatgpt",
-    "category": "Photorealistic & Portraits",
-    "promptText": "SUBJECT: A striking, athletic young South Asian male with chiseled facial features, olive-toned skin with realistic pores and subtle natural texture. EXPRESSION & GAUGE: A stoic, contemplative expression with a direct, slightly detached gaze looking off-camera to the left, conveying a mood of cool confidence. POSE & BODY LANGUAGE: The subject is standing with his torso slightly angled, hands gently clasped together at chest level in a relaxed posture, shoulders relaxed. COMPOSITION & FRAMING: Medium chest-up portrait shot, centered within a circular crop frame, with the subject occupying the majority of the negative space. CAMERA & OPTICS: Shot with an 85mm portrait lens, f/2.8 aperture, creating a sharp focus on the subject's face while maintaining high clarity throughout the image. CLOTHING & ACCESSORIES: Wearing a light-wash, long-sleeved denim button-up shirt with the sleeves slightly rolled up; the shirt is unbuttoned at the collar. A black tactical chronograph wristwatch with a rubber strap is visible on his left wrist. HAIR: Thick, voluminous, jet-black hair styled with a textured quiff, with well-groomed sides and a natural, slightly tousled finish on top. LIGHTING & SHADOWS: Bright, natural outdoor sunlight creating complex, dappled tree leaf shadows ('gobo' effect) across the blue background and the subject's body, adding depth and dynamic visual interest. BACKGROUND & ENVIRONMENT: A flat, solid, vibrant cobalt blue wall acting as a stark canvas, heavily textured by the irregular shadows of tree foliage cast upon it. COLOR PALETTE & COLOR GRADING: Dominated by vibrant cobalt and denim blues, contrasted with the warm, golden undertones of the subject's skin; color graded for high-contrast, clean, commercial photography aesthetics. IMAGE TEXTURE & PHOTOGRAPHIC CHARACTER: High-resolution digital photograph, crisp detail, sharp edges, natural skin texture, clean and modern commercial lighting style, aspect ratio 1:1",
-    "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a3a1c53e6e1cd91f3d1d492646a740b649bebe09/prompts/1000131549.webp",
-    "imageAlt": "Minimalist 1:1 boy DP portrait against cobalt blue wall with sunlit tree leaf gobo shadows AI photo prompt",
-    "imageFileName": "trending-minimal-dp-prompt-for-boys-chatgpt.webp",
-    "additionalImages": [],
-    "variables": [],
-    "tags": [
-      "Denim Fashion",
-      "Gobo Lighting",
-      "Editorial Portrait",
-      "Sun-dappled",
-      "Minimalist Background",
-      "Male Model",
-      "Sharp Focus",
-      "Fashion Photography"
-    ],
-    "isPremium": false,
-    "isNoIndex": true,
-    "preferredAi": "ChatGPT",
-    "preferredGender": [
-      "male"
-    ],
-    "affiliateProducts": [],
-    "parameters": {
-      "isPremium": false,
-      "isNoIndex": true
-    },
-    "updatedAt": "2026-12-27T10:04:44.044Z",
-    "howToSteps": [
-      "Open ChatGPT and upload a sharp, well-lit reference selfie of yourself to guide the facial reconstruction process accurately.",
-      "Copy and paste the complete prompt featuring the athletic South Asian male, denim shirt, and blue background into the generator.",
-      "Hit generate and refine the final output by asking the AI to enhance the shadow contrast or sharpness if required."
-    ],
-    "seoTitle": "Cobalt Blue Wall Minimal DP Prompt for Boys (ChatGPT Copy-Paste)",
-    "seoDescription": "Create moody cobalt-blue wall & textured editorial minimal DPs for boys in ChatGPT or Gemini. Tested 1:1 face-lock prompts ready to copy free.",
-    "promptVariations": [
-      {
-        "label": "1. Cobalt Blue Wall & Sunlit Leaf Gobo Shadows DP",
-        "useCase": "High-contrast 1:1 WhatsApp & Instagram DP",
-        "aspectRatio": "1:1",
-        "prompt": "Ultra-realistic 1:1 outdoor commercial portrait of the young man from the uploaded reference photo (preserve 100% exact jawline, beard, hairstyle, and realistic skin pores). Wearing a crisp unbuttoned denim-blue cotton overshirt over a clean white crewneck tee and black tactical wristwatch, standing casually against a vivid cobalt-blue painted wall textured with crisp natural sunlight and organic tree-leaf shadows. Sharp 85mm focus, rich blue-and-warm-skin contrast."
-      },
-      {
-        "label": "2. Minimalist Warm Beige Sunlit Wall Profile Shot",
-        "useCase": "Clean understated boy DP aesthetic",
-        "aspectRatio": "1:1",
-        "prompt": "Clean 1:1 natural daylight portrait of the young man from the uploaded photo looking slightly off-camera with calm confidence, wearing an olive-green textured linen shirt and minimal silver chain against a smooth sunlit sandstone wall. Soft afternoon shadow diagonal across backdrop, zero artificial smoothing."
-      },
-      {
-        "label": "3. Monochrome Minimalist Dark Charcoal Studio DP",
-        "useCase": "Sharp black & white boy profile look",
-        "aspectRatio": "3:4",
-        "prompt": "High-contrast black and white portrait of the man from the uploaded photo against a clean dark matte slate backdrop, dressed in a fitted black ribbed mock-neck sweater. Crisp directional side key light sculpting jawline and realistic skin grain, Leica 50mm monochrome film look."
-      }
-    ],
-    "expertTips": [
-      "Always use 1:1 aspect ratio for WhatsApp/Instagram profile DPs so circular cropping never cuts off hair or chin.",
-      "Mention \"realistic skin pores and subtle sun shadow across shirt\" to avoid overly airbrushed studio mannequins."
-    ],
-    "faqs": [
-      {
-        "question": "How do I get that crisp tree-leaf shadow effect behind my boy DP?",
-        "answer": "Include the photography term \"dappled natural tree foliage gobo shadows cast across a solid matte painted wall\" — both ChatGPT and Gemini render sharp sunlight patterns with that phrase."
-      }
-    ],
-    "relatedLinks": [
-      {
-        "label": "Minimalist 1:1 Studio DP Prompt for Boys (Pillar)",
-        "href": "/instagram-dp-stylish-boy-cafe-street-portrait-prompt"
-      },
-      {
-        "label": "Minimalist Street Style Boy Prompt",
-        "href": "/prompt-seen-gemini-boy"
-      }
     ]
   },
   {
@@ -5801,6 +5584,10 @@
       {
         "label": "New Year Couple Rooftop Sparkler Prompt",
         "href": "/new-year-couple-rooftop-sparkler-portrait-prompt"
+      },
+      {
+        "label": "26 January Republic Day 2027 Gemini Prompt Pack (5 Free)",
+        "href": "/republic-day-26-january-portrait-prompt"
       }
     ]
   },
@@ -7628,7 +7415,7 @@
     "isNoIndex": false,
     "preferredAi": "ChatGPT",
     "isPremium": false,
-    "imageAlt": "Sheru Bhai AI photo editing prompt, colorful drawing reference, white background portrait, and coloring page template",
+    "imageAlt": "Colorful photo of Sheru Bhai for drawing (only image, white background reference, no text) and black and white coloring page template — शेरू भाई ड्राइंग",
     "imageUrl": "https://cdn.jsdelivr.net/gh/Mustafa584777/zeena-prompt-assets@a7a20f8b640053bcaa4500a36953813a59e8e04c/prompts/trending-sheru-bhai-ai-photo-editing-prompt.jpg",
     "id": "prompt-1794661703256",
     "variables": [],
@@ -7650,10 +7437,14 @@
       "Sheru Bhai Outline",
       "Sheru Bhai Full Body Drawing",
       "Sheru Bhai 4K Wallpaper",
-      "Colorful Photo Of Sheru Bhai For Drawing"
+      "Colorful Photo Of Sheru Bhai For Drawing",
+      "Sheru Bhai Reference Image",
+      "Sheru Bhai White Background",
+      "शेरू भाई ड्राइंग",
+      "Colorful Photo Of Sheru Bhai For Drawing Only Image"
     ],
     "imageFileName": "trending-sheru-bhai-ai-photo-editing-prompt.webp",
-    "updatedAt": "2026-12-27T04:26:08.436Z",
+    "updatedAt": "2027-01-02T03:15:00.000Z",
     "parameters": {
       "isPremium": false
     },
@@ -7667,8 +7458,8 @@
       "Copy and paste the prompt specifying the white linen shirt, black trousers, and the elegant mansion staircase environment.",
       "Fine-tune the luxury lighting and high-end textures on the white suit and architectural details to complete the ultra-realistic aesthetic."
     ],
-    "seoTitle": "Sheru Bhai Photo & AI Prompt (Drawing, Coloring Page, White BG & Edit)",
-    "seoDescription": "Copy-paste 5 tested Sheru Bhai prompts for ChatGPT & Gemini: classic photo edit, colorful drawing, black & white coloring page, white background reference & card design.",
+    "seoTitle": "Sheru Bhai Photo for Drawing & Coloring (Only Image + AI)",
+    "seoDescription": "Download a clean colorful photo of Sheru Bhai for drawing (only image, no text), white background reference & black-and-white coloring page (शेरू भाई ड्राइंग) plus 5 copy-paste Gemini & ChatGPT prompts.",
     "promptVariations": [
       {
         "label": "1. Colorful Sheru Bhai Drawing Reference (Clean Illustration)",
@@ -7701,6 +7492,10 @@
       "Upload a bright front-facing selfie (no heavy shadows or sunglasses) when creating the selfie-with-character edit so lighting matches the mansion background naturally."
     ],
     "faqs": [
+      {
+        "question": "Where can I download a colorful photo of Sheru Bhai for drawing (only image, no text)?",
+        "answer": "Use the main HD image at the top of this page (click Download Photo for a clean, watermark-free save) or open our 7-sheet Sheru Bhai Drawing & Coloring Pages Pack below for white-background, full-body, and step-by-step outlines (शेरू भाई ड्राइंग और कलरिंग पेज)."
+      },
       {
         "question": "Where can I download free printable Sheru Bhai black-and-white outline coloring pages & PDF?",
         "answer": "Open our dedicated Sheru Bhai Drawing & Coloring Pages Pack linked right below—it includes 7 unique watermark-free A4 outlines (classic front portrait, easy kids outline, pointing attitude, full body standing suit, step-by-step 1–4 drawing sheet, royal chair throne, and arms-crossed sketch pose) with instant Download and A4 PDF print options."
@@ -11126,6 +10921,10 @@
       {
         "label": "Bengali Couple Traditional Wedding Gemini Prompt",
         "href": "/bengali-couple-traditional-wedding-gemini-prompt"
+      },
+      {
+        "label": "26 January Republic Day 2027 Gemini Prompt Pack (5 Free)",
+        "href": "/republic-day-26-january-portrait-prompt"
       }
     ],
     "postType": "pack",
