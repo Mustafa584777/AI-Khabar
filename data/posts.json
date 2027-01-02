@@ -1,5 +1,298 @@
 [
   {
+    "id": "prompt-1798860600001",
+    "title": "Valentine's Day 2027 Gemini Prompt Pack (3 Free Real Phone & Art Looks)",
+    "slug": "valentines-day-2027-gemini-prompt-pack",
+    "category": "Photorealistic & Portraits",
+    "postType": "pack",
+    "isPremium": false,
+    "isNoIndex": false,
+    "packPricing": {
+      "isPaid": false,
+      "priceINR": 0,
+      "priceUSD": 0,
+      "freeCount": 3,
+      "totalCount": 3
+    },
+    "imageUrl": "/images/prompts/valentines-day-2027-couple-rainy-cafe-phone-prompt.jpg",
+    "imageAlt": "Valentine's Day 2027 Gemini AI photo prompt pack featuring realistic overcast cafe couple photo, rooftop direct-flash rose snapshot, and watercolor chai illustration",
+    "imageFileName": "valentines-day-2027-couple-rainy-cafe-phone-prompt.jpg",
+    "imageWidth": 896,
+    "imageHeight": 1200,
+    "promptText": "Use ONLY the exact facial identities, eyes, eyebrows, noses, smiles, skin tones, and hair of BOTH uploaded reference photos—zero face blending, zero beautification filter, zero plastic smoothed skin. Generate a raw unedited candid smartphone rear-camera photograph (24mm wide lens) of a young Indian couple sitting side-by-side at a small worn wooden cafe table next to a rain-speckled glass window on a cool overcast morning. The woman wears a plain maroon ribbed knit sweater, light blue jeans, tiny black bindi, and messy casual bun, smiling naturally while holding a white ceramic coffee mug. The man wears a plain dark charcoal crewneck sweatshirt and simple wristwatch, leaning slightly forward near his coffee mug and a half-eaten puff pastry with crumpled paper tissues and a smartphone face-down on the table. Flat cool grey window daylight, honest unretouched skin with visible pores and stray hairs, everyday cafe chairs and misty street cars outside behind the rain-spotted glass, deep smartphone focus with subtle grain. NO golden hour glow, NO orange filter, NO studio light, NO fake DSLR bokeh, vertical 3:4 portrait, zero text, zero watermarks.",
+    "articleContent": "Skip overly polished studio AI renders this Valentine's Day 2027. This free 3-prompt Gemini & ChatGPT pack gives you two unedited, real-life smartphone camera couple looks—a quiet overcast cafe coffee date and a candid rooftop direct-flash snapshot with a kraft-paper red rose—plus one cozy hand-painted watercolor & ink chai illustration you can post on Instagram, WhatsApp DP, or print as a greeting card. Every realistic prompt uses strict dual face-lock so both partners keep their real skin texture, expressions, and natural clothes without plastic AI smoothing.",
+    "tags": [
+      "Valentine's Day 2027",
+      "Valentine Day Prompt",
+      "Valentine Couple Prompt Gemini",
+      "Gemini",
+      "ChatGPT",
+      "Couple Prompt",
+      "Real Phone Camera Prompt",
+      "Digital Illustration",
+      "Prompt Pack",
+      "Free Copy Paste"
+    ],
+    "preferredAi": "Gemini",
+    "preferredGender": [
+      "couple"
+    ],
+    "parameters": {
+      "aspectRatio": "3:4",
+      "lighting": "Flat Overcast Window Daylight / Direct Phone Flash / Soft Watercolor Paper",
+      "camera": "Smartphone 24mm–26mm Rear Camera (Natural Deep Focus) + Hand-Drawn Ink Art",
+      "style": "Raw Candid Smartphone Photo & Indie Watercolor Illustration"
+    },
+    "seoTitle": "Valentine's Day 2027 Gemini Prompt Pack (Free Copy-Paste)",
+    "seoDescription": "Copy 3 free Valentine's Day 2027 Gemini & ChatGPT couple prompts: raw rainy cafe phone photo, rooftop direct-flash red rose snapshot & cute watercolor chai illustration with dual face-lock.",
+    "updatedAt": "2027-01-02T03:30:00.000Z",
+    "packItems": [
+      {
+        "id": "val2027-couple-rainy-cafe-phone",
+        "title": "Rainy Cafe Window Coffee Date — Unedited Phone Photo",
+        "imageUrl": "/images/prompts/valentines-day-2027-couple-rainy-cafe-phone-prompt.jpg",
+        "imageAlt": "Raw unedited smartphone Gemini prompt of Indian couple at rainy cafe window wearing maroon sweater and charcoal sweatshirt with coffee mugs and pastry",
+        "caption": "Real overcast February coffee date shot on a phone—rain-spotted window, crumpled tissues, puff pastry, natural skin pores, and zero orange filter.",
+        "tool": "Gemini · ChatGPT",
+        "group": "couple",
+        "aspectRatio": "3:4",
+        "isFreePreview": true,
+        "isLocked": false,
+        "isPremium": false,
+        "order": 1,
+        "promptText": "Use ONLY the exact facial identities, eyes, eyebrows, noses, smiles, skin tones, and facial hair of BOTH uploaded reference photos—preserve both real faces faithfully with zero face blending, zero beautification drift, and zero plastic smoothed skin. Generate a raw unedited candid real-life smartphone photograph captured on an iPhone rear camera (24mm wide lens) inside an everyday Indian cafe next to a tall rain-speckled glass window on a cool overcast morning. The young Indian couple sit comfortably side-by-side at a small worn wooden cafe table. The woman wears a plain maroon ribbed knit sweater, light blue straight jeans, a tiny black bindi, and a messy casual top bun, smiling softly while looking out toward the rainy street and holding a white ceramic coffee mug with natural fingers. The man wears a plain dark charcoal crewneck sweatshirt and a simple silver-strap analog wristwatch, resting one forearm near his white coffee mug. On the wooden table sit a small saucer with a half-eaten puff pastry and fork, crumpled used paper napkins, and a smartphone resting face down. Outside the wet glass, everyday blurred city buildings, cars, and pedestrians under umbrellas appear under pale grey skies. Flat cool natural window daylight—honest unretouched skin tones with visible pores, faint under-eye lines, loose flyaway hairs, and slight fabric texture. Everyday deep smartphone focus with subtle sensor grain in darker cafe corners, NO golden hour light, NO warm orange filter, NO studio lighting, NO artificial creamy DSLR bokeh, vertical 3:4 portrait, zero watermarks, zero logos, zero text."
+      },
+      {
+        "id": "val2027-couple-terrace-flash-rose",
+        "title": "Rooftop Terrace Direct-Flash Red Rose — Night Snapshot",
+        "imageUrl": "/images/prompts/valentines-day-2027-couple-terrace-flash-rose-prompt.jpg",
+        "imageAlt": "Honest direct-flash smartphone night photo prompt of Indian couple on concrete terrace holding single red rose in brown kraft paper",
+        "caption": "Authentic direct built-in phone flash night snap on an Indian apartment rooftop—weathered parapet wall, plastic chairs, modest string bulbs, and one kraft-wrapped red rose.",
+        "tool": "Gemini · ChatGPT",
+        "group": "couple",
+        "aspectRatio": "3:4",
+        "isFreePreview": true,
+        "isLocked": false,
+        "isPremium": false,
+        "order": 2,
+        "promptText": "Use ONLY the exact facial identities, eyes, eyebrows, noses, teeth, smiles, skin tones, and facial hair of BOTH uploaded reference photos—zero face blending, zero glam retouching, and zero waxy AI skin. Generate an honest candid night snapshot captured with direct built-in smartphone flash on a 24mm rear camera on an ordinary Indian concrete apartment rooftop terrace. The young Indian couple stand close together looking directly at the lens with wide genuine smiles; the man rests one hand naturally around her shoulder (five realistic fingers visible). The woman wears a plain deep crimson cotton kurta with a dark patterned wool shawl draped loosely over her shoulders, holding a single fresh red rose wrapped simply in plain brown kraft paper tied with thin jute twine. The man wears a wrinkled dark olive button-up overshirt layered open over a plain white crew-neck t-shirt and dark jeans. Authentic slightly harsh direct mobile flash illuminates their faces with natural slight oil shine on cheeks and forehead, realistic shadow falloff against the weathered peeling cream parapet wall behind them, ordinary plastic balcony chairs off to the side, a few simple warm string bulbs tied across the terrace, and dim neighboring Indian apartment buildings under a dark plain night sky. Candid handheld framing, honest unedited colors, faint night sensor grain, visible clothing creases, deep phone focus. NO cinematic bokeh orbs, NO golden rim light, NO studio softbox, NO smoothed skin filter, vertical 3:4 portrait, zero text, zero watermarks."
+      },
+      {
+        "id": "val2027-couple-watercolor-chai-art",
+        "title": "Watercolor Kulhad Chai & Shared Earphones — Couple Illustration",
+        "imageUrl": "/images/prompts/valentines-day-2027-couple-watercolor-chai-art-prompt.jpg",
+        "imageAlt": "Minimalist watercolor and charcoal ink digital illustration prompt of Indian couple sharing wired earphones with kulhad chai cups and red paper heart",
+        "caption": "Cozy hand-painted indie illustration on textured sketchbook paper—perfect for Valentine's Day greeting cards, WhatsApp status, or couple DP.",
+        "tool": "Gemini · ChatGPT",
+        "group": "couple",
+        "aspectRatio": "3:4",
+        "isFreePreview": true,
+        "isLocked": false,
+        "isPremium": false,
+        "order": 3,
+        "promptText": "Using the facial likeness, hairstyles, and natural warm smiles of BOTH uploaded reference photos translated tastefully into a charming hand-drawn indie illustration, create a minimalist editorial digital illustration drawn with fine dark charcoal ink outlines and loose hand-painted watercolor washes on deckled off-white cotton sketchbook paper. The young Indian couple sit cross-legged barefoot side-by-side on a woven muted terracotta rug beside a potted indoor plant and cream window frame, smiling fondly at each other while sharing white wired earphones plugged into a simple smartphone resting on the rug in front of them. Both hold steaming clay kulhad chai cups in one hand while cradling a tiny folded red origami paper heart between them. The man wears a soft muted terracotta-red knitted sweater and slate blue jeans with light beard detail; the woman wears an earthy taupe block-printed cotton kurta, dark leggings, tiny black bindi, silver anklet, and a loose low bun. Muted cozy indie palette of terracotta red, slate navy, warm taupe, sage leaf, and creamy textured paper. Delicate playful hand-drawn doodle hearts, tiny dots, and minimal botanical sprigs frame the top and bottom corners over clean wide white deckled margins. Authentic contemporary Indian watercolor-and-ink sketchbook aesthetic, flat matte paper grain, zero 3D render, zero glossy airbrush, zero anime exaggeration, vertical 3:4 portrait, zero text, zero signature, zero watermarks."
+      }
+    ],
+    "howToSteps": [
+      "Open Gemini (Nano Banana / Imagen) or ChatGPT Image Generation on your phone or browser.",
+      "Upload ONE clear front-facing photo of each partner (good natural light, no heavy Snapchat filters).",
+      "Copy any of the 3 Valentine's Day 2027 prompts above and paste it without removing the dual face-lock sentence.",
+      "Generate in 3:4 portrait ratio for crisp Instagram posts, Stories, or cropped 1:1 WhatsApp DPs.",
+      "If you want to remove the corner Gemini sparkle mark cleanly, use our free Watermark Remover tool."
+    ],
+    "expertTips": [
+      "For the rooftop direct-flash look, avoid uploading brightly filtered studio portraits—everyday phone selfies blend with flash grain way more naturally.",
+      "Want your partner's exact outfit color? Simply swap \"maroon ribbed knit sweater\" or \"olive button-up overshirt\" inside the prompt before generating.",
+      "The watercolor kulhad chai illustration looks great printed on A5 matte card stock as a personal Valentine's Day 2027 card."
+    ],
+    "faqs": [
+      {
+        "question": "How do I keep both faces accurate in a Valentine's Day 2027 Gemini couple prompt?",
+        "answer": "Upload two separate clear, uncropped face photos (one for each partner) and keep the exact dual identity-lock opening line intact inside the prompt so Gemini does not blend or beautify facial features."
+      },
+      {
+        "question": "Why do these prompts look like real phone photos instead of glossy AI edits?",
+        "answer": "Each realistic prompt deliberately avoids golden-hour glows, studio rim lights, and artificial DSLR bokeh—using flat overcast window daylight or honest direct phone flash, natural skin pores, and ordinary Indian cafe/rooftop backgrounds."
+      },
+      {
+        "question": "Can I use these prompts in ChatGPT as well as Google Gemini?",
+        "answer": "Yes. All 3 prompts work directly in both Google Gemini and ChatGPT image generation (and the watercolor kulhad chai prompt is ideal for printable greeting cards too)."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Rose Day 2027 Gemini AI Photo Prompt Pack (7 Free)",
+        "href": "/rose-day-2027-gemini-ai-photo-prompt-pack"
+      },
+      {
+        "label": "Propose Day 2027 Gemini Prompt Pack (8 Free)",
+        "href": "/propose-day-2027-gemini-prompt-copy-paste-pack"
+      },
+      {
+        "label": "Kashmiri Winter Couple Gemini Prompt Pack (3 Free)",
+        "href": "/kashmiri-couple-winter-look-gemini-prompt-pack"
+      },
+      {
+        "label": "Jhumka Kurti Girl DP Gemini Prompt Pack (3 Free)",
+        "href": "/jhumka-kurti-girl-dp-gemini-prompt-pack"
+      },
+      {
+        "label": "Happy New Year 2027 Gemini Prompt Pack (13 Free)",
+        "href": "/new-year-2027-gemini-prompt-pack"
+      },
+      {
+        "label": "Free Gemini Watermark Remover Online",
+        "href": "/free-gemini-watermark-remover-online"
+      }
+    ]
+  },
+  {
+    "id": "prompt-1798860600002",
+    "title": "Jhumka Kurti Girl DP Gemini Prompt Pack (3 Free Aesthetic Profile Looks)",
+    "slug": "jhumka-kurti-girl-dp-gemini-prompt-pack",
+    "category": "Photorealistic & Portraits",
+    "postType": "pack",
+    "isPremium": false,
+    "isNoIndex": false,
+    "packPricing": {
+      "isPaid": false,
+      "priceINR": 0,
+      "priceUSD": 0,
+      "freeCount": 3,
+      "totalCount": 3
+    },
+    "imageUrl": "/images/prompts/jhumka-kurti-girl-dp-sage-cotton-veranda-prompt.jpg",
+    "imageAlt": "Jhumka kurti girl Instagram DP Gemini prompt pack featuring sage cotton kurti veranda portrait, white chikankari rooftop DP, and dusty teal ink illustration",
+    "imageFileName": "jhumka-kurti-girl-dp-sage-cotton-veranda-prompt.jpg",
+    "imageWidth": 896,
+    "imageHeight": 1200,
+    "promptText": "Use ONLY the exact facial identity, eyes, eyebrows, nose, smile, skin tone, and hair texture of the uploaded female reference photo—zero face drift, zero beauty filter, zero plastic smoothed skin. Generate a raw unedited candid smartphone portrait photograph (26mm lens) ideal for a natural Instagram DP. The young Indian woman wears a plain pastel sage-green cotton straight kurti with subtle white hand-stitch thread detail, small oxidized silver jhumka earrings, a tiny black bindi, and dark hair parted naturally with loose flyaway strands. She stands beside a weathered off-white painted home veranda pillar with ordinary potted green ferns and plants softly visible behind her. Flat cool overcast daylight with zero warm orange filter, honest unretouched skin with natural pores and soft smile lines, slightly creased everyday cotton fabric, deep everyday smartphone focus. NO golden hour glow, NO studio lighting, NO fake DSLR bokeh blur, vertical 3:4 portrait, zero text, zero watermarks.",
+    "articleContent": "Clean, honest, non-AI-looking Instagram & WhatsApp DPs for girls! This free 3-prompt Jhumka & Cotton Kurti Gemini pack gives you two unedited natural daylight smartphone portraits (a pastel sage cotton kurti by a home veranda pillar and a white Lucknowi chikankari kurti with maroon dupatta on a cloudy rooftop terrace) plus one minimalist dusty-teal fine-line ink digital illustration with oxidized jhumkas and white jasmine doodles. Built directly for aesthetic simple-girl profile pics that actually look real.",
+    "tags": [
+      "Jhumka Kurti Girl DP",
+      "Kurti Instagram Girl Jhumka Aesthetic",
+      "Simple Girl In Salwar Suit DP",
+      "Cotton Kurti DP",
+      "Girls Instagram DP",
+      "Gemini",
+      "ChatGPT",
+      "Real Phone Camera Prompt",
+      "Digital Illustration",
+      "Prompt Pack"
+    ],
+    "preferredAi": "Gemini",
+    "preferredGender": [
+      "female"
+    ],
+    "parameters": {
+      "aspectRatio": "3:4",
+      "lighting": "Cool Flat Overcast Home Daylight / Risograph Paper Illustration",
+      "camera": "Smartphone 26mm Rear Camera (Natural Deep Focus) + Fine-Line Ink Art",
+      "style": "Raw Everyday Indian Girl DP & Editorial Botanical Illustration"
+    },
+    "seoTitle": "Jhumka Kurti Girl DP Gemini Prompts (3 Free Looks)",
+    "seoDescription": "Copy 3 free Jhumka & Kurti girl Instagram DP prompts for Gemini & ChatGPT: sage cotton kurti veranda photo, white chikankari maroon dupatta terrace DP & teal jasmine doodle art.",
+    "updatedAt": "2027-01-02T03:30:00.000Z",
+    "packItems": [
+      {
+        "id": "jkdp-sage-cotton-veranda-phone",
+        "title": "Sage Cotton Kurti & Oxidized Jhumkas — Veranda DP",
+        "imageUrl": "/images/prompts/jhumka-kurti-girl-dp-sage-cotton-veranda-prompt.jpg",
+        "imageAlt": "Raw natural daylight smartphone DP prompt of Indian girl in pastel sage green cotton kurti and oxidized silver jhumka earrings leaning by weathered veranda pillar",
+        "caption": "Simple everyday home veranda portrait—plain sage cotton kurti, tiny black bindi, real unedited pores, potted ferns, and zero filter glow.",
+        "tool": "Gemini · ChatGPT",
+        "group": "female",
+        "aspectRatio": "3:4",
+        "isFreePreview": true,
+        "isLocked": false,
+        "isPremium": false,
+        "order": 1,
+        "promptText": "Use ONLY the exact facial identity, eyes, eyebrows, nose, jawline, smile, skin tone, and hair texture of the uploaded female reference photo—zero beautification drift, zero face smoothing, and zero glam filter. Generate a raw unedited candid real-life smartphone portrait photograph captured on a 26mm rear camera, framed comfortably from chest/waist up so it crops cleanly for an Instagram or WhatsApp DP. The young Indian woman stands casually beside a weathered off-white painted concrete home veranda pillar, smiling warmly and naturally toward the lens. She wears a plain pastel sage-green cotton straight kurti with subtle white hand-stitch thread lines along the neckline, seams, and three-quarter sleeves, delicate small oxidized silver jhumka earrings, and a tiny black bindi. Her dark wavy hair is parted naturally down the center with realistic loose flyaway strands resting over her shoulders. Behind her are ordinary green potted ferns and plants on the veranda ledge, a faded metal railing, and soft everyday residential neighborhood street tones. Flat cool overcast daylight—honest neutral Indian skin tone with tiny visible pores, light natural under-eye shadows, real fabric wrinkles in the cotton kurti, and unedited true-to-life colors. Deep everyday smartphone focus, NO golden hour glow, NO warm orange tint, NO studio rim light, NO waxy airbrushed skin, NO artificial DSLR bokeh, vertical 3:4 portrait, zero text, zero watermarks."
+      },
+      {
+        "id": "jkdp-white-chikankari-terrace-phone",
+        "title": "White Chikankari Kurti & Maroon Dupatta — Terrace DP",
+        "imageUrl": "/images/prompts/jhumka-kurti-girl-dp-white-chikankari-terrace-prompt.jpg",
+        "imageAlt": "Candid overcast rooftop smartphone prompt of Indian girl in white Lucknowi chikankari kurti, maroon cotton dupatta, and oxidized silver jhumkas",
+        "caption": "Relatable everyday terrace DP under cloudy skies—white chikankari kurta, maroon cotton dupatta, breeze in loose hair, and authentic Indian rooftops behind.",
+        "tool": "Gemini · ChatGPT",
+        "group": "female",
+        "aspectRatio": "3:4",
+        "isFreePreview": true,
+        "isLocked": false,
+        "isPremium": false,
+        "order": 2,
+        "promptText": "Use ONLY the exact facial identity, eyes, eyebrows, nose, smile, skin tone, and hair texture of the uploaded female reference photo—do not alter face shape or smooth away natural skin texture. Generate an authentic unedited candid smartphone rear-camera portrait photograph (26mm wide lens) ideal for a simple Indian girl Instagram DP. The young Indian woman stands casually resting one hand on a weathered chipped pale-blue painted concrete rooftop terrace railing on a cool overcast afternoon, smiling brightly and naturally toward the camera. She wears a classic white cotton Lucknowi chikankari kurta with delicate tonal white embroidery across the yoke, a simple solid deep maroon cotton dupatta draped loosely around her neck and shoulders, small oxidized silver jhumka earrings, and minimal everyday kajal. Natural rooftop breeze blows a few loose dark hair strands across her forehead and cheeks. Behind her stretch authentic everyday Indian neighborhood terraces, unpainted brick walls, black water tanks, satellite dish, rooftop plants, overhead cables, and green trees beneath a pale flat grey overcast sky. Plain flat cool daylight—honest neutral skin with visible pores, faint cheek texture, genuine smile lines, unedited slightly muted colors, and crisp deep everyday phone focus. NO golden sunset light, NO studio flash, NO fake creamy bokeh blur, NO beauty filter, vertical 3:4 portrait, zero logos, zero watermarks, zero text."
+      },
+      {
+        "id": "jkdp-teal-doodle-illustration",
+        "title": "Dusty Teal Kurti, Jhumkas & Jasmine — Doodle Art DP",
+        "imageUrl": "/images/prompts/jhumka-kurti-girl-dp-teal-doodle-illustration-prompt.jpg",
+        "imageAlt": "Aesthetic fine-line ink and flat pastel digital illustration DP of Indian girl in dusty teal kurti with oxidized silver jhumkas and white jasmine botanical doodles",
+        "caption": "Clean modern indie avatar for private/aesthetic Instagram accounts—soft cream paper grain, muted teal kurti, sketched jhumkas, and jasmine sprigs.",
+        "tool": "Gemini · ChatGPT",
+        "group": "female",
+        "aspectRatio": "3:4",
+        "isFreePreview": true,
+        "isLocked": false,
+        "isPremium": false,
+        "order": 3,
+        "promptText": "Using the facial likeness, warm smile, eyebrows, and wavy shoulder-length dark hair of the uploaded female reference photo translated gently into clean contemporary editorial illustration, create a minimalist fine-line ink and flat-pastel digital art portrait ideal for an Instagram DP. Centered neatly from the chest up against a soft warm cream background with subtle grainy risograph paper texture and a crisp thin white inner border, the smiling young Indian woman wears a plain muted dusty-teal cotton kurti with soft fabric fold linework, a tiny black dot bindi, gentle terracotta blush on her cheeks, and intricately sketched oxidized silver jhumka earrings dangling neatly beside her jawline. Delicate hand-drawn black-ink botanical leafy sprigs float sparsely across the cream background alongside three tiny white jasmine flowers tucked gracefully into her wavy dark hair. Muted indie matte color palette of dusty teal, warm cream, charcoal ink, soft terracotta blush, and tiny white petal accents. Clean modern Indian print illustration aesthetic—flat matte texture with crisp expressive ink contours, zero 3D render, zero glossy plastic shading, zero exaggerated anime eyes, vertical 3:4 portrait, zero text, zero signature, zero watermarks."
+      }
+    ],
+    "howToSteps": [
+      "Open Gemini or ChatGPT and upload one clear, filter-free front selfie.",
+      "Copy your favorite Jhumka Kurti DP prompt above (veranda sage cotton, rooftop white chikankari, or teal jasmine doodle illustration).",
+      "Keep the face-lock opening sentence unchanged so your real eyes, smile, and skin tone stay intact.",
+      "Generate in 3:4 ratio, then crop smoothly into a circle inside Instagram or WhatsApp DP settings."
+    ],
+    "expertTips": [
+      "Simple plain colors (sage green, white, dusty teal, maroon dupatta) look 10x more believable than heavily embroidered AI gowns.",
+      "Want a different kurti color? Change only \"pastel sage-green cotton\" to \"mustard yellow cotton\" or \"sky blue cotton\" before generating.",
+      "Use the dusty teal doodle illustration if you prefer a stylish faceless-feel or art-avatar profile picture on Instagram."
+    ],
+    "faqs": [
+      {
+        "question": "Which prompt works best for an everyday simple girl Instagram DP?",
+        "answer": "Variation #1 (Sage Cotton Kurti & Oxidized Jhumkas by the home veranda pillar) is framed specifically for natural chest-up cropping with flat overcast daylight so it looks like a real friend-taken phone photo."
+      },
+      {
+        "question": "How do I get a white chikankari kurti photo with real Indian background?",
+        "answer": "Use Variation #2—it uses a cloudy terrace railing, muted neighborhood rooftops, and natural breezy hair strands instead of fake blurry studio backdrops."
+      },
+      {
+        "question": "Can I make a cute illustrated Jhumka DP instead of a realistic photo?",
+        "answer": "Yes! Variation #3 turns your uploaded selfie into a clean fine-line ink and dusty-teal pastel illustration with oxidized jhumkas and jasmine botanical doodles."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "label": "Jhumka & Cotton Kurti Single DP Prompt",
+        "href": "/jhumka-kurti-aesthetic-girl-instagram-dp-prompt"
+      },
+      {
+        "label": "Punjabi Suit & Look Prompt Pack for Girls (Free)",
+        "href": "/punjabi-suit-prompt-for-gemini-girl"
+      },
+      {
+        "label": "Pahadi Look Prompt Pack for Girls (Free)",
+        "href": "/prompt-for-pahadi-look-for-girl"
+      },
+      {
+        "label": "Valentine's Day 2027 Gemini Prompt Pack (3 Free)",
+        "href": "/valentines-day-2027-gemini-prompt-pack"
+      },
+      {
+        "label": "Rose Day 2027 Gemini AI Photo Prompt Pack (7 Free)",
+        "href": "/rose-day-2027-gemini-ai-photo-prompt-pack"
+      },
+      {
+        "label": "Free Gemini Watermark Remover Online",
+        "href": "/free-gemini-watermark-remover-online"
+      }
+    ]
+  },
+  {
     "id": "prompt-1798699900001",
     "title": "Kashmiri Winter Couple Gemini Prompt Pack — 3 Real Phone-Camera Pheran Looks (Free)",
     "slug": "kashmiri-couple-winter-look-gemini-prompt-pack",
@@ -151,6 +444,10 @@
       {
         "label": "26 January Republic Day 2027 Gemini Prompt Pack (5 Free)",
         "href": "/republic-day-26-january-portrait-prompt"
+      },
+      {
+        "label": "Valentine's Day 2027 Gemini Prompt Pack (3 Free)",
+        "href": "/valentines-day-2027-gemini-prompt-pack"
       }
     ]
   },
@@ -571,6 +868,10 @@
       {
         "label": "Customize Prompts in Prompt Editor",
         "href": "/prompt-editor"
+      },
+      {
+        "label": "Valentine's Day 2027 Gemini Prompt Pack (3 Free)",
+        "href": "/valentines-day-2027-gemini-prompt-pack"
       }
     ]
   },
@@ -781,6 +1082,10 @@
       {
         "label": "Customize Prompts in Prompt Editor",
         "href": "/prompt-editor"
+      },
+      {
+        "label": "Valentine's Day 2027 Gemini Prompt Pack (3 Free)",
+        "href": "/valentines-day-2027-gemini-prompt-pack"
       }
     ]
   },
@@ -1753,6 +2058,10 @@
       {
         "label": "Customize Prompts in Prompt Editor",
         "href": "/prompt-editor"
+      },
+      {
+        "label": "Valentine's Day 2027 Gemini Prompt Pack (3 Free)",
+        "href": "/valentines-day-2027-gemini-prompt-pack"
       }
     ],
     "updatedAt": "2027-01-01T02:09:31.008Z",
@@ -2528,6 +2837,10 @@
       {
         "label": "Punjabi Suit Prompt for Girls",
         "href": "/punjabi-suit-prompt-for-gemini-girl"
+      },
+      {
+        "label": "Jhumka Kurti Girl DP Gemini Prompt Pack (3 Free)",
+        "href": "/jhumka-kurti-girl-dp-gemini-prompt-pack"
       }
     ],
     "updatedAt": "2026-12-27T10:04:44.044Z"
@@ -6519,6 +6832,10 @@
       {
         "label": "Neon wave mirror selfie portrait",
         "href": "/neon-wave-mirror-selfie-portrait"
+      },
+      {
+        "label": "Jhumka Kurti Girl DP Gemini Prompt Pack (3 Free)",
+        "href": "/jhumka-kurti-girl-dp-gemini-prompt-pack"
       }
     ],
     "postType": "pack",
@@ -8960,6 +9277,10 @@
       {
         "label": "Trending Girl Prompt for Instagram",
         "href": "/trending-girl-prompt-for-instagram"
+      },
+      {
+        "label": "Jhumka Kurti Girl DP Gemini Prompt Pack (3 Free)",
+        "href": "/jhumka-kurti-girl-dp-gemini-prompt-pack"
       }
     ],
     "postType": "pack",
@@ -10925,6 +11246,10 @@
       {
         "label": "26 January Republic Day 2027 Gemini Prompt Pack (5 Free)",
         "href": "/republic-day-26-january-portrait-prompt"
+      },
+      {
+        "label": "Valentine's Day 2027 Gemini Prompt Pack (3 Free)",
+        "href": "/valentines-day-2027-gemini-prompt-pack"
       }
     ],
     "postType": "pack",
@@ -11148,6 +11473,10 @@
       {
         "label": "Free Gemini Watermark Remover",
         "href": "/free-gemini-watermark-remover-online"
+      },
+      {
+        "label": "Jhumka Kurti Girl DP Gemini Prompt Pack (3 Free)",
+        "href": "/jhumka-kurti-girl-dp-gemini-prompt-pack"
       }
     ],
     "postType": "pack",
@@ -11530,6 +11859,10 @@
       {
         "label": "Kashmir Snow Pheran Realistic Portrait Prompt",
         "href": "/kashmir-snow-pheran-realistic-portrait-prompt"
+      },
+      {
+        "label": "Jhumka Kurti Girl DP Gemini Prompt Pack (3 Free)",
+        "href": "/jhumka-kurti-girl-dp-gemini-prompt-pack"
       }
     ],
     "postType": "pack",
